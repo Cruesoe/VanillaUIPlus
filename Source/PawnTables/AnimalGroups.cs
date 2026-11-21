@@ -41,12 +41,13 @@ public static class AnimalGroups
 
     public static bool Applies(PawnTable table)
     {
-        return table switch
+        bool enabled = table switch
         {
             PawnTable_Animals => UiPlusMod.Settings.groupAnimalsBySpecies,
             PawnTable_Wildlife => UiPlusMod.Settings.groupWildlifeBySpecies,
             _ => false,
         };
+        return enabled && !GroupedPawnsListsCompat.Handles(table);
     }
 
     public static List<AnimalGroup>? Get(PawnTable table)

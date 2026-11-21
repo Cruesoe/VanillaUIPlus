@@ -298,8 +298,10 @@ public class UiPlusMod : Mod
             "VUIP.ShowScheduleTimeLineTip".Translate(),
             Patch_PawnTable_PawnTableOnGUI.ChronosPointerActive ? "VUIP.ScheduleTimeLineChronosPointer".Translate().ToString() : null);
         SettingsWidgets.Checkbox(list, "VUIP.ShiftClickAssignAreaToAll".Translate(), ref Settings.shiftClickAssignAreaToAll, "VUIP.ShiftClickAssignAreaToAllTip".Translate());
-        SettingsWidgets.Checkbox(list, "VUIP.GroupAnimalsBySpecies".Translate(), ref Settings.groupAnimalsBySpecies, "VUIP.GroupAnimalsBySpeciesTip".Translate());
-        SettingsWidgets.Checkbox(list, "VUIP.GroupWildlifeBySpecies".Translate(), ref Settings.groupWildlifeBySpecies, "VUIP.GroupWildlifeBySpeciesTip".Translate());
+        SettingsWidgets.Checkbox(list, "VUIP.GroupAnimalsBySpecies".Translate(), ref Settings.groupAnimalsBySpecies, "VUIP.GroupAnimalsBySpeciesTip".Translate(),
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
+        SettingsWidgets.Checkbox(list, "VUIP.GroupWildlifeBySpecies".Translate(), ref Settings.groupWildlifeBySpecies, "VUIP.GroupWildlifeBySpeciesTip".Translate(),
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
         SettingsWidgets.Checkbox(list, "VUIP.ShowLeatherColumn".Translate(), ref Settings.showLeatherColumn, "VUIP.ShowLeatherColumnTip".Translate());
 
         SettingsWidgets.Subheader(list, "VUIP.DefaultPawnSettingsSection".Translate());
