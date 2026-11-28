@@ -4,9 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Truncation in the current font, plus wrapped-height, width and translation caches for GameFont.Small; cleared on UI scale or language change and capped in size.
-/// </summary>
+/// <summary>Cleared on UI scale or language change and capped in size.</summary>
 public static class TextCache
 {
     private const int MaxEntries = 512;
@@ -23,7 +21,6 @@ public static class TextCache
     private static float cachedScale = -1f;
     private static LoadedLanguage? cachedLanguage;
 
-    // Text.CalcSize(text).x in the Small font, cached per text.
     public static float Width(string text)
     {
         EnsureFresh();
@@ -84,7 +81,6 @@ public static class TextCache
         return result;
     }
 
-    // Text.CalcHeight for wrapped label text, cached per width.
     public static float WrappedHeight(string? text, float width)
     {
         if (text.NullOrEmpty())

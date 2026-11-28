@@ -6,9 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The body of the base game's pane for animals, insects, mechs and other creatures without the colonist readout: cards for armor, durability, yields, revenge chance and combat, then the remaining inspect text.
-/// </summary>
 public static partial class PawnReadoutDrawer
 {
     private const int CardsPerRow = 3;
@@ -47,13 +44,11 @@ public static partial class PawnReadoutDrawer
         public int Rows => (Cards.Count + CardsPerRow - 1) / CardsPerRow;
     }
 
-    // Height of the cards, or of their rows in list view.
     private static float CreatureCardsHeight(CreatureView view)
     {
         return ReadoutFont.ListView ? CreatureListRows(view) * PawnReadout.RowHeight : view.Rows * PawnReadout.ArmorHeight;
     }
 
-    /// <summary>Pane height for a creature with the card rows and the inspect text that is left.</summary>
     public static float CreaturePaneHeight(Pawn pawn)
     {
         CreatureView view = CreatureViewFor(pawn);

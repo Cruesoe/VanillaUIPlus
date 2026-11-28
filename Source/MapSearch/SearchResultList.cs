@@ -6,9 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// One search dialog's results grouped by kind and flattened into rows. Groups of one show just their item.
-/// </summary>
+/// <summary>Results grouped by kind and flattened into rows; groups of one show just their item.</summary>
 public sealed class SearchResultList<T>
     where T : class
 {

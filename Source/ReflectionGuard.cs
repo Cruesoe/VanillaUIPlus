@@ -6,9 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Resolves private game members once; a missing or reshaped member logs one warning and returns null so the caller falls back to vanilla.
-/// </summary>
+/// <summary>A missing or reshaped member logs one warning and returns null, so the caller falls back to vanilla.</summary>
 public static class ReflectionGuard
 {
     public static bool Found(string owner, string member, object? resolved)
@@ -24,7 +22,6 @@ public static class ReflectionGuard
         return false;
     }
 
-    /// <summary>A direct reference to an instance field.</summary>
     public static AccessTools.FieldRef<T, F>? FieldRef<T, F>(string owner, string member, FieldInfo? field)
     {
         if (!Found(owner, member, field))
@@ -35,7 +32,6 @@ public static class ReflectionGuard
         return Bind(owner, member, () => AccessTools.FieldRefAccess<T, F>(field!));
     }
 
-    /// <summary>A direct reference to a static field.</summary>
     public static AccessTools.FieldRef<F>? StaticFieldRef<F>(string owner, string member, FieldInfo? field)
     {
         if (!Found(owner, member, field))
@@ -46,7 +42,6 @@ public static class ReflectionGuard
         return Bind(owner, member, () => AccessTools.StaticFieldRefAccess<F>(field!));
     }
 
-    /// <summary>A typed delegate for a method.</summary>
     public static TDelegate? Delegate<TDelegate>(string owner, string member, MethodInfo? method)
         where TDelegate : System.Delegate
     {

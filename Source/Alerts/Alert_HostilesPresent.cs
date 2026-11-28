@@ -39,7 +39,6 @@ public class Alert_HostilesPresent : Alert_Critical
     {
         get
         {
-            // Scans at most once per frame.
             if (scannedFrame == Time.frameCount)
             {
                 return hostiles;

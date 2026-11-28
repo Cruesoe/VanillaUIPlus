@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Grouped Pawns Lists: the pawn tables it groups (its per-table setting) are left to it, since it sorts each group through PrimarySortFunction.
-/// </summary>
+/// <summary>Tables Grouped Pawns Lists groups are left to it, since it sorts each group through PrimarySortFunction.</summary>
 public static class GroupedPawnsListsCompat
 {
     public const string PackageId = "name.krypt.rimworld.pawntablegrouped";
@@ -21,7 +19,6 @@ public static class GroupedPawnsListsCompat
     private static Func<object?>? settings;
     private static FieldInfo? tablesEnabled;
 
-    // True when Grouped Pawns Lists groups tables of this def
     public static bool Handles(PawnTableDef? def)
     {
         Resolve();

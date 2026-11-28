@@ -4,9 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// A place on the body apparel goes: body part groups plus layers. Slots no loaded apparel can fill are left out.
-/// </summary>
+/// <summary>Body part groups plus layers; slots no loaded apparel can fill are left out.</summary>
 public sealed class GearSlot
 {
     public readonly string Label;
@@ -63,7 +61,6 @@ public sealed class GearSlot
         return Layers == null || AnyShared(Layers, apparel.layers);
     }
 
-    /// <summary>Whether the pawn has an unmissing body part in this slot's groups.</summary>
     public bool PawnHasParts(Pawn pawn)
     {
         if (Groups == null)

@@ -3,7 +3,6 @@ using HarmonyLib;
 
 namespace VanillaUIPlus;
 
-// Removes the strip Auto Hunt reserves above the table for its toggle.
 [HarmonyPatch]
 public static class Patch_AutoHunt_WildlifeTabWithToggle_ExtraTopSpace
 {

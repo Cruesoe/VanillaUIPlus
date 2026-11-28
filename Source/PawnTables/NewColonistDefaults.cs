@@ -2,9 +2,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Join hooks shared by the pinned defaults (schedule, work priorities, assignments); hooks only one default needs stay with it.
-/// </summary>
 public static class NewColonistDefaults
 {
     // Uses Faction.IsPlayer rather than Faction.OfPlayer, which isn't safe while a save loads.

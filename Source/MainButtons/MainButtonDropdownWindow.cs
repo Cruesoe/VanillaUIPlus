@@ -100,7 +100,6 @@ public sealed class MainButtonDropdownWindow : Window
                 continue;
             }
 
-            // Fill each column top to bottom, then move one column right
             Rect row = new Rect(inRect.x + slot / rows * width, inRect.y + slot % rows * RowHeight, width, RowHeight);
             MainButtonPainter.DrawTab(def, entry, row);
             slot++;

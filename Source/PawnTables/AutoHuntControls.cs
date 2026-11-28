@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Auto Hunt and Auto Tame controls on the Wildlife tab: Auto Hunt's toggle with a settings cog moved to the bottom right, and both mods' controls redrawn on Numbers' wild animals table, where Numbers' tab buttons cover them.
-/// </summary>
+/// <summary>Auto Hunt's toggle and cog move to the bottom right, and both mods' controls are redrawn on Numbers' wild animals table, where Numbers' tab buttons cover them.</summary>
 [StaticConstructorOnStartup]
 public static class AutoHuntControls
 {

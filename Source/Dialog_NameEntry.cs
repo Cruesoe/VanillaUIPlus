@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>A small window that asks for a name: a prompt, a focused text field, Cancel and an accept button.</summary>
 public abstract class Dialog_NameEntry : Window
 {
     private const int MaxNameLength = 40;

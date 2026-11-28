@@ -8,9 +8,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Groups the Animals and Wildlife tabs by species under collapsible header rows; collapsed species are left out of the table's pawn list.
-/// </summary>
+/// <summary>Collapsed species are left out of the table's pawn list.</summary>
 public static class AnimalGroups
 {
     public const int HeaderHeight = 28;

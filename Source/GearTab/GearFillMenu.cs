@@ -6,9 +6,7 @@ using Verse.AI;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The menu an empty slot opens: apparel that fits it, from the pawn's inventory and the map, best first by the pawn's own apparel score.
-/// </summary>
+/// <summary>The menu an empty slot opens: fitting apparel from the inventory and the map, best first by the pawn's apparel score.</summary>
 public static class GearFillMenu
 {
     private const int MaxMapOptions = 30;

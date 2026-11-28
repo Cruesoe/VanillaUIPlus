@@ -4,7 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Everything on the Assign tab as pinned from one pawn, saved with the mod settings.</summary>
+/// <summary>Saved with the mod settings.</summary>
 public class AssignDefaults : IExposable
 {
     public HostilityResponseMode? hostilityResponse;

@@ -7,9 +7,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Pawn inspect pane readout for colonists, slaves, prisoners and (optionally) other people: which pawns get it, the pane size, and a cached stat snapshot.
-/// </summary>
 public static class PawnReadout
 {
     public const string RimHudPackageId = "jaxe.rimhud";
@@ -24,7 +21,6 @@ public static class PawnReadout
     public const float ArmorHeight = ArmorCardHeight + SectionGap;
     public const float SectionGap = 4f;
 
-    // Rows are a line of the list view's text, or the card view's fixed height.
     public static float RowHeight => ReadoutFont.ListView ? ReadoutFont.LineHeight : CardRowHeight;
     public static float FooterHeight => RowHeight;
 
@@ -96,7 +92,6 @@ public static class PawnReadout
             UiPlusSettings settings = UiPlusMod.Settings;
             Pawn? pawn = SelectedPawn();
             float contentHeight;
-            // Each view sizes to its own rows
             if (pawn != null && ShowingNeeds(pawn))
             {
                 contentHeight = For(pawn).Needs.Count * RowHeight;
@@ -119,13 +114,11 @@ public static class PawnReadout
         }
     }
 
-    /// <summary>Whether the stats column shows the pawn's needs instead.</summary>
     public static bool ShowingNeeds(Pawn? pawn)
     {
         return UiPlusMod.Settings.pawnPaneNeedsView && pawn?.needs != null && IsOwn(pawn);
     }
 
-    /// <summary>Colonists, slaves and prisoners of the colony.</summary>
     public static bool IsOwn(Pawn pawn)
     {
         return pawn.Faction == Faction.OfPlayer || pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony;
@@ -483,7 +476,6 @@ public static class PawnReadout
                     shock >= 0.8f ? HealthLevel.Critical : HealthLevel.Warning, () => HealthCardUtility.GetPainTip(pawn), shock));
             }
 
-            // The current inspiration first, with a bar for the time it has left
             Inspiration? inspiration = pawn.mindState?.inspirationHandler?.CurState;
             if (inspiration != null)
             {

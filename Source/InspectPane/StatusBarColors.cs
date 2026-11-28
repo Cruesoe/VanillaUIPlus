@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Mood and health bar fills in the style of Color Coded Mood Bar: its own color settings when it's active, its defaults otherwise.
-/// </summary>
+/// <summary>Color Coded Mood Bar's color settings when it's active, its defaults otherwise.</summary>
 [StaticConstructorOnStartup]
 public static class StatusBarColors
 {

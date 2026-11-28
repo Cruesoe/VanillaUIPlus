@@ -8,9 +8,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// What a growing zone harvests and how many people it feeds as simple meals, worked out the same way as Nice Plants Menu.
-/// </summary>
+/// <summary>Worked out the same way as Nice Plants Menu.</summary>
 public static class CropYield
 {
     // Ticks of growth in a full day, and the share of a grown plant's growth a cycle is counted to.
@@ -57,7 +55,6 @@ public static class CropYield
         }
     }
 
-    /// <summary>The estimate for a full zone of the crop.</summary>
     public struct Estimate
     {
         public int Cells;

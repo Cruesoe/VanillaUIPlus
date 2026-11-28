@@ -6,9 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The Gear tab's private members, called through delegates so other mods' patches on them still run.
-/// </summary>
+/// <summary>Called through delegates so other mods' patches on them still run.</summary>
 public static class GearTabAccess
 {
     public delegate void DrawThingRowCall(ITab_Pawn_Gear tab, ref float y, float width, Thing thing, bool inventory);

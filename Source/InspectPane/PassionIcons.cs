@@ -8,9 +8,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The icon for a skill's passion: Vanilla Skills Expanded's PassionDef icon when that mod is active (covering passions it and other mods add), otherwise the Bio tab's.
-/// </summary>
+/// <summary>Vanilla Skills Expanded's PassionDef icon when that mod is active (covering passions it and other mods add), otherwise the Bio tab's.</summary>
 public static class PassionIcons
 {
     private static bool resolved;

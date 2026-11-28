@@ -3,9 +3,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Moves the colonist bar below the dev-mode toolbar while dev mode is on, by shifting its calculated positions so clicks still line up.
-/// </summary>
+/// <summary>Shifts the colonist bar's calculated positions below the dev-mode toolbar, so clicks still line up.</summary>
 public static class ColonistBarOffset
 {
     private static float appliedOffset = float.NaN;

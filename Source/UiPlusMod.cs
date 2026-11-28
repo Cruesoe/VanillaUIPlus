@@ -559,8 +559,7 @@ public class UiPlusMod : Mod
         }
     }
 
-    // The label key's "Tip" variant is the checkbox tooltip.
-    // The clear action takes true for the slave default.
+    // The label key's "Tip" variant is the tooltip; the clear action takes true for the slave default.
     private static void DrawDefaultSetting(Listing_Standard list, string labelKey, ref bool enabled, bool isSet, bool isSlaveSet, string clearKey, string clearSlaveKey, string noneKey, Action<bool> clear)
     {
         SettingsWidgets.Checkbox(list, labelKey.Translate(), ref enabled, (labelKey + "Tip").Translate());

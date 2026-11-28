@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Every criterion offered in the palette, built once defs are loaded.</summary>
 public static class WorldCriteriaCatalog
 {
     private static List<WorldCriterion>? all;

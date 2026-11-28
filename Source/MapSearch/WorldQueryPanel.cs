@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The advanced world search: conditions dragged from a palette into an all-of list, with nested groups. Shown left of the results.
-/// </summary>
+/// <summary>Conditions dragged from a palette into an all-of list, with nested groups.</summary>
 [StaticConstructorOnStartup]
 public static class WorldQueryPanel
 {

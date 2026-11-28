@@ -4,9 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// One condition in an advanced world search. Defs are kept by defName, since saved searches load before defs exist.
-/// </summary>
+/// <summary>Defs are kept by defName, since saved searches load before defs exist.</summary>
 public abstract class WorldCriterion : IExposable
 {
     public const float ControlRowHeight = 28f;

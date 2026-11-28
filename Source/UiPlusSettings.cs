@@ -291,8 +291,7 @@ public class UiPlusSettings : ModSettings
         savedWorldSearches ??= new List<SavedWorldSearch>();
         savedWorldSearches.RemoveAll(s => s == null);
 
-        // Older settings stored an on/off "showBarBackgrounds" instead of an opacity. Read only while loading values:
-        // the deep-saved world searches make the game call ExposeData again for cross-references and post-load init.
+        // Older settings stored an on/off "showBarBackgrounds"; read only while loading values, as the deep-saved world searches make the game call ExposeData again.
         if (Scribe.mode == LoadSaveMode.Saving)
         {
             Scribe_Values.Look(ref barBackgroundOpacity, "barBackgroundOpacity", UiPlusMod.DefaultBarOpacity);

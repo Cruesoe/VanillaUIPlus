@@ -117,10 +117,8 @@ public static class MainButtonPainter
         return entry.look == MainButtonLook.IconOnly && ResolveIcon(def, entry) != null;
     }
 
-    // Drops a tab's cached tooltip after it is renamed
     public static void ForgetTip(string defName) => TipCache.Remove(defName);
 
-    // A tab's custom name, or its def's label when it has none
     public static string TabLabel(MainButtonDef def, MainButtonLayoutEntry entry)
     {
         return entry.label.NullOrEmpty() ? def.LabelCap.ToString() : entry.label;

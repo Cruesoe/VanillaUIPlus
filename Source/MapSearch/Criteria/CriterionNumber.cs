@@ -7,7 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>A numeric tile value compared against a threshold; values match the world map's Terrain tab.</summary>
+/// <summary>Values match the world map's Terrain tab.</summary>
 public class CriterionNumber : WorldCriterion
 {
     public TileStat stat;

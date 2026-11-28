@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Moves World Domination's world threat alert out of the alert stack and onto a HUD bar under the wealth line.
-/// </summary>
+/// <summary>Moves World Domination's world threat alert out of the alert stack onto a HUD bar under the wealth line.</summary>
 public static class WorldDominationThreat
 {
     private static readonly Type? AlertType = AccessTools.TypeByName("TSA_WorldDomination.Alert_WDWorldThreat");

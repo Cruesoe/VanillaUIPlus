@@ -10,9 +10,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Grows the Bio tab until its left column fits without a scrollbar: each draw measures the sections and stores the missing height per pawn.
-/// </summary>
+/// <summary>Grows the Bio tab until its left column fits without a scrollbar, storing the missing height per pawn.</summary>
 public static class CharacterTabSize
 {
     // Space under the first section when the column overflows, which Progression Education always triggers.

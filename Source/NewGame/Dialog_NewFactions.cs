@@ -7,9 +7,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Lists factions the world default doesn't know about; ticked ones are added to this world and the default, and all listed are remembered.
-/// </summary>
+/// <summary>Ticked factions are added to this world and the default; all listed are remembered.</summary>
 public class Dialog_NewFactions : Window
 {
     // WorldFactionsUIUtility's limit on factions shown in the world's faction list (verified on 1.7).

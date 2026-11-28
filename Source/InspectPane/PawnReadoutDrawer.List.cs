@@ -5,9 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The list view of the readouts: rows of icon, label and value in the base game's list style, with related stats sharing a row.
-/// </summary>
 public static partial class PawnReadoutDrawer
 {
     private const float ListCellGap = 8f;
@@ -15,7 +12,6 @@ public static partial class PawnReadoutDrawer
     // Space before a row's label: the icon and its margins in list view, the card view's icon space otherwise.
     private static float RowIconSpace => ReadoutFont.ListView ? ReadoutFont.IconSize + 8f : IconSpace;
 
-    // A row's icon at its left edge, centered on the row.
     private static Rect RowIconRect(Rect row)
     {
         if (!ReadoutFont.ListView)
@@ -70,7 +66,6 @@ public static partial class PawnReadoutDrawer
         return new Rect(cells.x + (width + ListCellGap) * index, cells.y, width, cells.height);
     }
 
-    // A shared row's icon and label, placed like the other rows' icons and labels.
     private static void SharedRowLabel(Rect row, Texture2D icon, string label)
     {
         GUI.color = SharedRowIconColor;
@@ -83,7 +78,6 @@ public static partial class PawnReadoutDrawer
     private static readonly Texture2D ArmorRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/shield");
     private static readonly Texture2D StatsRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/clipboard-pulse");
 
-    // Armor label, then sharp, blunt and heat with their icons on one row.
     private static void ArmorListRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
         Rect row = NextStatRow(area, ref y);
@@ -99,7 +93,6 @@ public static partial class PawnReadoutDrawer
         Tip(cell, snapshot, ArmorTip, tipId);
     }
 
-    // Movement, work speed and damage per second sharing one row, in the armor row's columns.
     private static void StatListRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
         UiPlusSettings settings = UiPlusMod.Settings;
@@ -301,7 +294,6 @@ public static partial class PawnReadoutDrawer
         Own,
         Armor,
         Stats,
-        // A "Label: value" line from the inspect text, drawn after the stats row.
         Text
     }
 }

@@ -5,9 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Offers factions that mods added since the world default was saved, when the world page first opens with that default.
-/// </summary>
+/// <summary>Offers factions mods added since the world default was saved, when the world page first opens with it.</summary>
 public static class NewFactionOffer
 {
     // Built on the world page's first open and opened on its first draw, so it stacks above the page.

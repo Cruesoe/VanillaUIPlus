@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// The default button on the Schedule tab; see PawnColumnWorker_DefaultButton.
 public class PawnColumnWorker_DefaultSchedule : PawnColumnWorker_DefaultButton
 {
     protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultSchedule;

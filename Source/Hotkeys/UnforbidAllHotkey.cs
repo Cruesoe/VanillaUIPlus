@@ -5,7 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Unforbids every haulable item on the map; inactive while Keyz' Allow Utilities or Allow Tool, which have their own, is loaded.
+// Inactive while Keyz' Allow Utilities or Allow Tool, which have their own, is loaded.
 public static class UnforbidAllHotkey
 {
     private const string KeyzAllowUtilitiesPackageId = "keyz182.KeyzAllowUtilities";

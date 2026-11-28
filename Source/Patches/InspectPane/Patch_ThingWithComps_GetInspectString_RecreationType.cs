@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Adds a recreation building's recreation type to its inspect text, as its info card lists it.
 [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetInspectString))]
 public static class Patch_ThingWithComps_GetInspectString_RecreationType
 {

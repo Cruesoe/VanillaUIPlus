@@ -2,9 +2,6 @@ using System;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Splits inspect text lines of the form "Label: value" so the list view can show them as rows.
-/// </summary>
 public static class InspectRows
 {
     // Longest label a line may have to become a row; longer ones are sentences.

@@ -4,9 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Adds the threat points an incident used to the letter it sends: the points are taken from the incident's parms when its letter is sent and written into the letter, so they are saved with it.
-/// </summary>
+/// <summary>Takes the points from the incident's parms when its letter is sent and writes them into the letter, so they are saved with it.</summary>
 public static class ThreatPoints
 {
     private const string VisibleRaidPointsPackageId = "visibleraidpoints.1trickpwnyta";

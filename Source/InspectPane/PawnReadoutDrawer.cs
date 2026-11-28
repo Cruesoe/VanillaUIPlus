@@ -9,9 +9,6 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Draws the pawn inspect pane readout: the base game's bar row, stats on the left, skills on the right, and an activity line.
-/// </summary>
 [StaticConstructorOnStartup]
 public static partial class PawnReadoutDrawer
 {
@@ -50,7 +47,6 @@ public static partial class PawnReadoutDrawer
     private static readonly Texture2D NeedsViewTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/NeedsView");
     private static readonly Texture2D ArmorDurabilityTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/ArmorDurability");
 
-    // Marks the top row's bars that open a menu.
     private static readonly Texture2D MenuArrowTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/DropdownArrow");
     private static readonly Color MenuArrowColor = new Color(1f, 1f, 1f, 0.6f);
     private const float MenuArrowSize = 10f;
@@ -94,7 +90,6 @@ public static partial class PawnReadoutDrawer
             return;
         }
 
-        // Filled cross when on, outline when off.
         if (Widgets.ButtonImage(button.ContractedBy(3f), on ? SelfTendTex : SelfTendOffTex, Color.white, GenUI.MouseoverColor))
         {
             pawn.playerSettings.selfTend = !on;
@@ -193,8 +188,7 @@ public static partial class PawnReadoutDrawer
         return tip.Resolve();
     }
 
-    // Age, gender, xenotype and ideoligion (left to right) before a divider and the header buttons; tooltips and clicks match the Bio tab (CharacterCardUtility).
-    // Laid out right to left, all at full white. Age and gender are information only; xenotype and ideoligion tint on hover like the header buttons.
+    // Laid out right to left; tooltips and clicks match the Bio tab (CharacterCardUtility), and xenotype and ideoligion tint on hover like the header buttons.
     public static void DrawIdentityIcons(Pawn pawn, Rect paneRect, ref float lineEndWidth)
     {
         bool showAge = pawn.ageTracker != null;
@@ -329,8 +323,7 @@ public static partial class PawnReadoutDrawer
         return Mathf.Min(SkillsWidth, width * 0.55f);
     }
 
-    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots: health, mood and schedule over the stat cards' three columns,
-    // and the area, apparel policy and loadout menus over the skills. Without the skills column the row is split into equal halves.
+    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots over the stat cards and skills; without the skills column it is split into equal halves.
     private static void DrawTopBar(Pawn pawn, float width)
     {
         float rightWidth = UiPlusMod.Settings.pawnPaneShowSkills ? SkillsColumnWidth(width) : (width - ColumnGap) / 2f;
@@ -418,7 +411,6 @@ public static partial class PawnReadoutDrawer
         }
     }
 
-    // Down arrow at the right end of a bar that opens a menu when clicked; brighter on hover.
     private static void DrawMenuArrow(Rect bar)
     {
         Rect arrow = new Rect(bar.xMax - MenuArrowSize - 2f, bar.y + (bar.height - MenuArrowSize) / 2f, MenuArrowSize, MenuArrowSize);

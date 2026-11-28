@@ -55,7 +55,6 @@ public class Alert_TraderPresent : Alert
 
     private void Rebuild()
     {
-        // Scans at most once per frame.
         if (scannedFrame == Time.frameCount)
         {
             return;

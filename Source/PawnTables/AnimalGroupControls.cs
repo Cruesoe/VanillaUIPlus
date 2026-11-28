@@ -8,9 +8,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Draws the Animals and Wildlife tabs' species header cells: controls that set a column's value for every animal of that species, collapsed ones included, and the species' own details.
-/// </summary>
+/// <summary>Species header cells: controls set a column's value for every animal of that species, collapsed ones included.</summary>
 [StaticConstructorOnStartup]
 public static class AnimalGroupControls
 {

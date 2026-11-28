@@ -7,10 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Stands in for the search dialogs' DoWindowContents, QuickSearchWidgetRect and WindowUpdate at their non-generic call sites.
-/// Patches on Dialog_Search&lt;T&gt; itself stop running on 1.7, so the calls are redirected from Window and WindowStack instead.
-/// </summary>
+/// <summary>Patches on Dialog_Search&lt;T&gt; stop running on 1.7, so its DoWindowContents, QuickSearchWidgetRect and WindowUpdate calls are redirected from Window and WindowStack.</summary>
 public static class SearchDialogHooks
 {
     private const int VanillaTilesPerFrame = 500;

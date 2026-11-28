@@ -7,9 +7,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Growing zone inspect pane readout: which zone gets it, the pane size, and a cached snapshot of its crop.
-/// </summary>
 public static class GrowingZoneReadout
 {
     private const int RefreshTicks = 60;

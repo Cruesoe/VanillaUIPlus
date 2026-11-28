@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>A settings dialog with a title, a Reset button and a scrolling listing.</summary>
 public abstract class Dialog_ListingSettings : Window
 {
     private Vector2 scroll;

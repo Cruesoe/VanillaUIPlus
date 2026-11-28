@@ -5,9 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Cards for zones other than growing zones and stockpiles: size, and for a fishing zone its fish population, fish owned and whether it is fishing.
-/// </summary>
 public static partial class ObjectReadout
 {
     private static readonly Texture2D SizeTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/ruler-square-compass");

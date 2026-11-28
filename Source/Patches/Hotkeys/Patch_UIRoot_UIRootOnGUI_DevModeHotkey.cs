@@ -4,8 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Toggles development mode from the main menu or in game; UIRootOnGUI only runs once the UI exists.
-// Runs before the UI and consumes the key, so other keybinds on the same key (Pawn Editor's) don't also fire.
+// UIRootOnGUI also runs on the main menu; consuming the key stops other keybinds on it (Pawn Editor's) firing too.
 [HarmonyPatch(typeof(UIRoot), nameof(UIRoot.UIRootOnGUI))]
 public static class Patch_UIRoot_UIRootOnGUI_DevModeHotkey
 {

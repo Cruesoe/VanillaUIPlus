@@ -8,10 +8,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// With Atmosphere Overhaul active: its hovered-cell readout as two bars of icon cells (pressure and wind; humidity, oxygen and soil water),
-/// its feels-like and ground temperatures in the temperature bar's tooltip, and its rainfall rate beside the weather. Without it, nothing is drawn.
-/// </summary>
+/// <summary>Without Atmosphere Overhaul, nothing is drawn.</summary>
 public static class AtmosphereOverhaulReadout
 {
     private const string PackageId = "acutus.AtmosphereOverhaul.release";
@@ -52,7 +49,6 @@ public static class AtmosphereOverhaulReadout
     private static string? lastSource;
     private static string temperatureTip = string.Empty;
 
-    // One strip cell: icon (or a short label), value, whether it has a reading, and its tooltip.
     private sealed class Cell
     {
         public Texture2D? Icon;
@@ -306,7 +302,7 @@ public static class AtmosphereOverhaulReadout
         Text.Font = font;
     }
 
-    /// <summary>Draws two bars above curBaseY (pressure and wind; humidity, oxygen and soil water) that keep their height whatever the hovered cell.</summary>
+    /// <summary>The bars keep their height whatever the hovered cell.</summary>
     public static void Draw(Map map, ref float curBaseY)
     {
         if (!Update(map))
@@ -327,7 +323,6 @@ public static class AtmosphereOverhaulReadout
         GUI.color = Color.white;
     }
 
-    // One bar of equal cells for Strip[first] to Strip[first + count - 1].
     private static void DrawRow(int first, int count, ref float curBaseY)
     {
         float lineHeight = Text.LineHeight;
@@ -383,7 +378,7 @@ public static class AtmosphereOverhaulReadout
         GUI.color = Color.white;
     }
 
-    /// <summary>Atmosphere Overhaul's feels-like and ground temperatures for the hovered cell, for the temperature bar's tooltip; empty without it.</summary>
+    /// <summary>For the temperature bar's tooltip; empty without Atmosphere Overhaul.</summary>
     public static string TemperatureTip(Map map)
     {
         return Update(map) ? temperatureTip : string.Empty;

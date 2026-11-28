@@ -4,9 +4,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// One card in a readout that isn't about a pawn (growing zones, buildings, items, storage): icon, caption, value, tooltip and an optional click.
-/// </summary>
 public sealed class ReadoutCard
 {
     public string Caption = string.Empty;

@@ -19,7 +19,6 @@ public static class MainButtonLayout
     private static readonly List<MainButtonLayoutEntry> BarSlots = new List<MainButtonLayoutEntry>();
     private static readonly List<bool> BarCompact = new List<bool>();
     private static readonly HashSet<string> KnownNames = new HashSet<string>();
-    // The settings rows drawn this frame, refilled on each draw.
     private static readonly List<MainButtonLayoutEntry> SettingsRows = new List<MainButtonLayoutEntry>();
     private static readonly Color SelectedFill = new Color(0.22f, 0.50f, 0.82f, 0.95f);
     private static readonly Color RowAlt = new Color(1f, 1f, 1f, 0.04f);

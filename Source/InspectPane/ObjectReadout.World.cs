@@ -7,9 +7,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Cards in the world map's inspect pane: caravans, settlements and other world objects that belong to a faction.
-/// </summary>
 public static partial class ObjectReadout
 {
     private static readonly Texture2D PeopleTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/account-multiple-plus");
@@ -44,7 +41,6 @@ public static partial class ObjectReadout
         return worldSelected;
     }
 
-    /// <summary>How much taller the world pane is while a world object with cards is selected.</summary>
     public static float WorldPaneExtra()
     {
         return SelectedWorld() is WorldObject selected ? Mathf.Max(0f, PaneHeight(selected) - WorldPaneBaseHeight) : 0f;
@@ -70,7 +66,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // People, days of food, mass, speed and visibility.
     private static void AddCaravanCards(View current, Caravan caravan, HashSet<string> covered)
     {
         List<Pawn> pawns = caravan.PawnsListForReading;
@@ -183,7 +178,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // The colony's people, wealth and founding date.
     private static void AddColonyCards(View current, Settlement settlement, HashSet<string> covered)
     {
         PrefixCover settled = CoverLabel(current, "Settled".Translate());
@@ -214,7 +208,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Who owns it and how they feel about the colony.
     private static void AddFactionCards(View current, WorldObject worldObject, HashSet<string> covered)
     {
         Faction faction = worldObject.Faction;
