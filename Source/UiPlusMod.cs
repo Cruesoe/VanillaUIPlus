@@ -540,7 +540,8 @@ public class UiPlusMod : Mod
         }
 
         SettingsWidgets.StatusLabel(list, "VUIP.MainBarSummary".Translate(dropdown, hidden));
-        if (SettingsWidgets.Button(list, "VUIP.ConfigureMainBar".Translate()))
+        string? locked = MainButtonLayout.HandedOver ? "VUIP.MainBarOtherMod".Translate("Declutter UI").ToString() : null;
+        if (SettingsWidgets.Button(list, "VUIP.ConfigureMainBar".Translate(), locked))
         {
             Find.WindowStack.Add(new Dialog_MainButtonSettings());
         }

@@ -12,6 +12,10 @@ public static class MainButtonLayout
     public const string MenuPrefix = "VUIP_Menu_";
     private const string NewMenuIcon = "UI/Icons/MainButtons/folder-open";
 
+    // Declutter UI draws the main bar itself, so the bar patch stays off while it is active.
+    public static readonly bool HandedOver = ModsConfig.IsActive(DeclutterUIPackageId);
+    public const string DeclutterUIPackageId = "sk.dmbb";
+
     public static int DropdownClosedOnFrame = -1;
     public static string DropdownClosedMenu = string.Empty;
 
