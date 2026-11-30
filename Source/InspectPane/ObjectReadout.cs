@@ -9,10 +9,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Inspect pane cards for a selected workbench, powered or fueled building, item, storage building or stockpile: which selection gets them, the pane size,
-/// and a cached view of the cards and the inspect text they leave.
-/// </summary>
 [StaticConstructorOnStartup]
 public static partial class ObjectReadout
 {
@@ -42,7 +38,6 @@ public static partial class ObjectReadout
     private static readonly Texture2D PriorityTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/flag-variant");
     private static readonly Texture2D FilterTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/file-tree");
 
-    // Reused while building a view; cleared before each use.
     private static readonly List<string> DeteriorationReasons = new List<string>();
     private static readonly Dictionary<ThingDef, int> ContentCounts = new Dictionary<ThingDef, int>();
 
@@ -397,7 +392,6 @@ public static partial class ObjectReadout
         return stat.Worker.GetExplanationFull(StatRequest.For(thing), stat.toStringNumberSense, value);
     }
 
-    // Bills that can be worked on now, who is working here, and the bench's work speed.
     private static void AddWorkbenchCards(View current, Building_WorkTable table)
     {
         BillStack bills = table.BillStack;
@@ -441,7 +435,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // A facility's stat offsets, and the buildings it is linked to.
     private static void AddFacilityCards(View current, ThingWithComps building, HashSet<string> covered)
     {
         CompFacility? facility = building.GetComp<CompFacility>();
@@ -491,7 +484,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // A heater's or cooler's target temperature and power mode.
     private static void AddTemperatureCards(View current, ThingWithComps building, HashSet<string> covered)
     {
         CompTempControl? control = building.GetComp<CompTempControl>();
@@ -521,7 +513,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // The current project and its progress, who is researching here, and the bench's research speed.
     private static void AddResearchCards(View current, Building_ResearchBench bench, HashSet<string> covered)
     {
         ResearchProjectDef? project = Find.ResearchManager.GetProject();
@@ -570,7 +561,7 @@ public static partial class ObjectReadout
         });
     }
 
-    // Growth, growth rate and harvest; the game's lines for these move into the tooltips, and dying warnings stay as text.
+    // The game's lines for these move into the tooltips; dying warnings stay as text.
     private static void AddPlantCards(View current, Plant plant, HashSet<string> covered)
     {
         if (!plant.def.plant.showGrowthInInspectPane)
@@ -623,7 +614,7 @@ public static partial class ObjectReadout
         }
     }
 
-    // For buildings with no other cards (walls, ancient junk, rock): value, beauty, cover, and what deconstructing or mining gives.
+    // For buildings with no other cards (walls, ancient junk, rock).
     private static void AddGeneralBuildingCards(View current, Thing thing)
     {
         if (thing.def.building?.mineableThing is ThingDef mined && thing.def.building.mineableYield > 0)
@@ -715,7 +706,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // The colony pawn on the building's map that matches, if any.
     private static Pawn? PawnAt(Thing building, Func<Pawn, bool> match)
     {
         List<Pawn> pawns = building.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
@@ -751,7 +741,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // This building's draw or output, its battery, and its grid's surplus.
     private static void AddPowerCards(View current, ThingWithComps building, HashSet<string> covered)
     {
         CompPower? power = building.GetComp<CompPower>();
@@ -832,7 +821,7 @@ public static partial class ObjectReadout
         return (watts > 0.5f ? "+" : string.Empty) + watts.ToString("F0") + " W";
     }
 
-    // Fuel held against capacity; the tooltip keeps the base game's time left and target level.
+    // The tooltip keeps the base game's time left and target level.
     private static void AddFuelCard(View current, ThingWithComps building, HashSet<string> covered)
     {
         CompRefuelable? fuel = building.GetComp<CompRefuelable>();
@@ -854,7 +843,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Quality or stack size, market value, mass, nutrition, freshness and deterioration.
     private static void AddItemCards(View current, Thing thing, HashSet<string> covered)
     {
         int count = thing.stackCount;
@@ -996,7 +984,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Time until it starts to rot at the current temperature, or its rot stage.
     private static void AddFreshnessCard(View current, Thing thing, CompRottable rot, HashSet<string> covered)
     {
         string text = rot.CompInspectStringExtra() ?? string.Empty;
@@ -1033,7 +1020,6 @@ public static partial class ObjectReadout
         current.Cards.Add(card);
     }
 
-    // Space used, contents, total value, priority and filter for a stockpile or storage building.
     private static void AddStorageCards(View current, IStoreSettingsParent parent, SlotGroup group, Map map, HashSet<string> covered)
     {
         ContentCounts.Clear();

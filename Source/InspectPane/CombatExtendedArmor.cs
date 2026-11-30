@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Combat Extended's overall armor, calculated as its Gear tab does (ITab_Inventory.RebuildArmorCache and TryDrawOverallArmor), through reflection.
-/// </summary>
+/// <summary>Calculated as Combat Extended's Gear tab does (ITab_Inventory.RebuildArmorCache and TryDrawOverallArmor).</summary>
 public static class CombatExtendedArmor
 {
     private static bool resolved;
@@ -23,7 +21,6 @@ public static class CombatExtendedArmor
     private static FieldInfo? durabilityCurrent;
     private static PropertyInfo? durabilityMax;
 
-    /// <summary>Whether Combat Extended's armor methods were found.</summary>
     public static bool Available
     {
         get

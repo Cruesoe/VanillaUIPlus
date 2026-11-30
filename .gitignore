@@ -5,17 +5,14 @@ Source/obj/
 *.suo
 *.pdb
 
-# Agent instructions stay local, not on GitHub
 AGENTS.md
 CLAUDE.md
 
-# Local build files and screenshot staging stay off GitHub
 Tools/Screenshots/
 .cursor/
 Directory.Build.props
 Directory.Build.targets
 *.slnx
 
-# Baked Workshop asset packs
 Assets.zip
 Assets.zip.*

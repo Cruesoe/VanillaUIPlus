@@ -1,6 +1,6 @@
 namespace VanillaUIPlus;
 
-// FPS and TPS bar labels, rebuilt only when a counter changes, about once a second.
+// Rebuilt only when a counter changes, about once a second.
 public sealed class CounterBarLabels
 {
     private int labelFps = int.MinValue;

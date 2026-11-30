@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>The move-to or move-from-inventory button on one Gear tab row, with its tooltip and, if it can't be used, why.</summary>
 public sealed class GearRowAction
 {
     public enum ActionKind

@@ -5,9 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Combat Extended's projectile for a ranged verb (the loaded ammo's when there is one) and its pellet count, through reflection.
-/// </summary>
 public static class CombatExtendedRanged
 {
     private static bool resolved;
@@ -16,7 +13,6 @@ public static class CombatExtendedRanged
     private static Type? propertiesType;
     private static FieldInfo? pelletCount;
 
-    // True for a Combat Extended launcher verb.
     public static bool IsLauncher(Verb verb)
     {
         Resolve();

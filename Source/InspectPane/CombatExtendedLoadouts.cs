@@ -7,9 +7,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Combat Extended's loadouts: a pawn's assigned loadout, the list to choose from and its manage dialog, through reflection.
-/// </summary>
 public static class CombatExtendedLoadouts
 {
     private static bool resolved;
@@ -20,7 +17,6 @@ public static class CombatExtendedLoadouts
     private static PropertyInfo? loadouts;
     private static Type? dialogType;
 
-    /// <summary>Whether Combat Extended is active and its loadout members were found.</summary>
     public static bool Available
     {
         get
@@ -53,7 +49,6 @@ public static class CombatExtendedLoadouts
         return label!(loadout) ?? string.Empty;
     }
 
-    // Every loadout in CE's order, for the menu.
     public static IEnumerable<object> All()
     {
         if (loadouts!.GetValue(null) is IEnumerable list)

@@ -6,7 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Tints the tiles of the open world search's results. Added to the surface layer by a patch.</summary>
+/// <summary>Added to the surface layer by a patch.</summary>
 [StaticConstructorOnStartup]
 public class WorldDrawLayer_SearchHighlight : WorldDrawLayer
 {

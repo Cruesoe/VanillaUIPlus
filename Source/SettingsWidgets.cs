@@ -4,9 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Shared settings-screen widgets. A control given a locked reason is drawn grayed and inert, with the reason in its tooltip.
-/// </summary>
+/// <summary>A control given a locked reason is drawn grayed and inert, with the reason in its tooltip.</summary>
 public static class SettingsWidgets
 {
     public static readonly Color MutedColor = new Color(0.72f, 0.72f, 0.72f);

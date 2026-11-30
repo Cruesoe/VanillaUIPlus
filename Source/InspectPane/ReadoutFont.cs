@@ -5,10 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Text for the inspect pane readouts: the Small font at the list view's text size, or the plain Small font in card view.
-/// Widths and truncations are cached per size and cleared when the size, UI scale or language changes.
-/// </summary>
+/// <summary>Widths and truncations are cached per size and cleared when the size, UI scale or language changes.</summary>
 public static class ReadoutFont
 {
     public const int MinSize = 10;
@@ -38,7 +35,6 @@ public static class ReadoutFont
 
     public static bool ListView => UiPlusMod.Settings.inspectListView;
 
-    /// <summary>The Small font's own size in pixels.</summary>
     public static int BaseSize
     {
         get
@@ -132,7 +128,6 @@ public static class ReadoutFont
         return result;
     }
 
-    // Height of the text wrapped to the width.
     public static float WrappedHeight(string text, float width)
     {
         if (!ListView)
@@ -162,7 +157,6 @@ public static class ReadoutFont
         return result;
     }
 
-    // One line of text, cut to fit the rect.
     public static void Label(Rect rect, string text, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
     {
         string shown = Truncate(text, Mathf.Max(0f, rect.width));

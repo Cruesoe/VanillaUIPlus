@@ -7,9 +7,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Moving gear between a pawn's body and inventory. Each check returns null when the action is allowed, otherwise the reason it isn't.
-/// </summary>
+/// <summary>Each check returns null when the action is allowed, otherwise the reason it isn't.</summary>
 public static class GearActions
 {
     public static string? CannotRemoveToInventory(Pawn pawn, Apparel apparel)
@@ -108,7 +106,7 @@ public static class GearActions
         return null;
     }
 
-    /// <summary>Orders the pawn to take the apparel off into its inventory, confirming lost mech bandwidth first.</summary>
+    /// <summary>Confirms lost mech bandwidth first.</summary>
     public static void OrderRemoveToInventory(Pawn pawn, Apparel apparel)
     {
         Action action = () =>
@@ -122,7 +120,7 @@ public static class GearActions
         }
     }
 
-    /// <summary>Orders the pawn to put on apparel from its inventory, confirming lost mech bandwidth from what it replaces first.</summary>
+    /// <summary>Confirms lost mech bandwidth from what it replaces first.</summary>
     public static void OrderWearFromInventory(Pawn pawn, Apparel apparel)
     {
         Action action = () =>
@@ -137,7 +135,7 @@ public static class GearActions
         }
     }
 
-    /// <summary>Orders the pawn to put on apparel from the map, as the base game's right-click Wear does.</summary>
+    /// <summary>As the base game's right-click Wear does.</summary>
     public static void OrderWearFromMap(Pawn pawn, Apparel apparel)
     {
         Action action = () =>
@@ -152,7 +150,7 @@ public static class GearActions
         }
     }
 
-    /// <summary>Moves the weapon into the inventory at once, as dropping one does.</summary>
+    /// <summary>At once, as dropping one does.</summary>
     public static void UnequipToInventory(Pawn pawn, ThingWithComps weapon)
     {
         if (pawn.equipment.TryTransferEquipmentToContainer(weapon, pawn.inventory.innerContainer))
@@ -162,7 +160,7 @@ public static class GearActions
         }
     }
 
-    /// <summary>Equips a weapon from the inventory at once, as the base game's equip does on arrival; the current weapon goes into the inventory.</summary>
+    /// <summary>At once, as the base game's equip does on arrival; the current weapon goes into the inventory.</summary>
     public static void EquipFromInventory(Pawn pawn, Thing weapon)
     {
         string confirmation = EquipmentUtility.GetPersonaWeaponConfirmationText(weapon, pawn);
@@ -198,7 +196,7 @@ public static class GearActions
         GearSnapshot.Invalidate();
     }
 
-    /// <summary>Takes worn apparel off into the inventory; dropped near the pawn if the inventory won't take it.</summary>
+    /// <summary>Dropped near the pawn if the inventory won't take it.</summary>
     public static bool MoveWornToInventory(Pawn pawn, Apparel apparel)
     {
         if (!pawn.apparel.WornApparel.Contains(apparel))
@@ -212,7 +210,7 @@ public static class GearActions
         return true;
     }
 
-    /// <summary>Puts on apparel from the inventory; what it replaces goes into the inventory instead of onto the ground.</summary>
+    /// <summary>What it replaces goes into the inventory instead of onto the ground.</summary>
     public static bool WearFromInventory(Pawn pawn, Apparel apparel, bool forced)
     {
         if (!pawn.inventory.innerContainer.Contains(apparel) || CannotWearFromInventory(pawn, apparel) != null)

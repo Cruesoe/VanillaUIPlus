@@ -7,7 +7,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Adds "(Preparing)" or "(Immediate)" to hostile raid letter titles, from the raid's strategy.
 [HarmonyPatch]
 public static class Patch_IncidentWorker_Raid_GetLetterLabel
 {

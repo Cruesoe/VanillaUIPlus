@@ -7,9 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Typed access to Dialog_Search's protected members for one element type. Ready is false when any member is missing.
-/// </summary>
+/// <summary>Ready is false when any member is missing.</summary>
 public static class SearchDialogAccess<T>
     where T : class
 {

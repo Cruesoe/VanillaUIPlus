@@ -44,7 +44,6 @@ public static class StorageTabSelection
         LastShown.SetTarget(null);
     }
 
-    // Called before the tab draws.
     public static void OnStorageTabDrawn(ITab_Storage tab)
     {
         if (SelStoreSettingsParent == null)

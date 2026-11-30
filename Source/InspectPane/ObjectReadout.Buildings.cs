@@ -8,10 +8,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Cards for the other kinds of building: beds, doors, turrets, plant growers, fermenting barrels, graves and caskets, transporters,
-/// construction frames, deep drills, occupied DLC buildings and art.
-/// </summary>
 public static partial class ObjectReadout
 {
     private static readonly Texture2D BedTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/bed");
@@ -103,7 +99,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // Who the bed is for, its owners, rest effectiveness, comfort and quality.
     private static void AddBedCards(View current, Building_Bed bed, HashSet<string> covered)
     {
         string forTitle = TextCache.Key("VUIP.ObjectPaneBedForShort");
@@ -182,7 +177,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Open, held open or closed, and how long it takes to open.
     private static void AddDoorCards(View current, Building_Door door)
     {
         string stateTitle = TextCache.Key("VUIP.ObjectPaneDoorShort");
@@ -202,7 +196,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Damage per second, range, what it is shooting at and a mortar's shell.
     private static void AddTurretCards(View current, Building_TurretGun turret, HashSet<string> covered)
     {
         Verb? verb = turret.gun?.TryGetComp<CompEquippable>()?.PrimaryVerb;
@@ -285,7 +278,6 @@ public static partial class ObjectReadout
         return damage * shots / cycle;
     }
 
-    // Crop, growth, plants ready, growing season and fertility, as for a growing zone.
     private static void AddGrowerCards(View current, Building_PlantGrower grower, HashSet<string> covered)
     {
         ThingDef crop = grower.GetPlantDefToGrow();
@@ -362,7 +354,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Wort or beer held, fermentation progress and temperature against the ideal range.
     private static void AddBarrelCards(View current, Building_FermentingBarrel barrel, HashSet<string> covered)
     {
         const int capacity = Building_FermentingBarrel.MaxCapacity;
@@ -409,7 +400,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Who is buried here, or who it is assigned to.
     private static void AddGraveCards(View current, Building_Grave grave, HashSet<string> covered)
     {
         CoverLabel(current, "CasketContains".Translate());
@@ -429,7 +419,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // What a casket (cryptosleep casket, ancient casket) holds, if known.
     private static void AddCasketCard(View current, Building_Casket casket, HashSet<string> covered)
     {
         CoverLabel(current, "CasketContains".Translate());
@@ -458,7 +447,6 @@ public static partial class ObjectReadout
         });
     }
 
-    // Transport pods and shuttles: contents and mass.
     private static void AddTransporterCards(View current, CompTransporter transporter, HashSet<string> covered)
     {
         Cover(covered, transporter.CompInspectStringExtra());
@@ -484,7 +472,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // What is being built, work done and materials delivered.
     private static void AddFrameCards(View current, Frame frame, HashSet<string> covered)
     {
         string buildsTitle = TextCache.Key("VUIP.ObjectPaneBuildsShort");
@@ -533,7 +520,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // The resource under a deep drill and progress to the next portion.
     private static void AddDrillCards(View current, Thing drillThing, CompDeepDrill drill, HashSet<string> covered)
     {
         string text = drill.CompInspectStringExtra() ?? string.Empty;
@@ -562,7 +548,6 @@ public static partial class ObjectReadout
         }
     }
 
-    // A building's art: its title, with the author in the tooltip.
     private static void AddArtCard(View current, Thing thing, HashSet<string> covered)
     {
         if (thing.TryGetComp<CompArt>() is not CompArt art || !art.Active)

@@ -2,9 +2,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Whether the improved Gear tab is drawn, and which active mod replaces the same tab if any.
-/// </summary>
 public static class GearTab
 {
     private static readonly string[] ConflictingPackageIds =

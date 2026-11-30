@@ -5,9 +5,7 @@ using Verse.AI;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Puts on apparel from the pawn's inventory, taking as long as the base game's wear job including what it replaces.
-/// </summary>
+/// <summary>Takes as long as the base game's wear job, including what it replaces.</summary>
 public class JobDriver_WearFromInventory : JobDriver
 {
     private int duration;

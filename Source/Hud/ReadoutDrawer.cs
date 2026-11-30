@@ -242,7 +242,6 @@ public static class ReadoutDrawer
         if (Mouse.IsOver(bar))
         {
             string weatherTip = showWeather ? Find.CurrentMap.weatherManager.CurWeatherPerceived.description : string.Empty;
-            // Atmosphere Overhaul's feels-like and ground temperatures for the hovered cell.
             string atmosphereTip = AtmosphereOverhaulReadout.TemperatureTip(Find.CurrentMap);
             string tip = atmosphereTip.Length == 0 ? weatherTip : weatherTip.NullOrEmpty() ? atmosphereTip : atmosphereTip + "\n\n" + weatherTip;
             if (!tip.NullOrEmpty())
@@ -441,7 +440,6 @@ public static class ReadoutDrawer
         return GenCelestial.CelestialSunGlow(tile, Find.TickManager.TicksAbs);
     }
 
-    // Draws the real-time clock as one of the bars.
     internal static void DrawRealtimeClock(ref float curBaseY)
     {
         DateTime now = DateTime.Now;
@@ -461,8 +459,7 @@ public static class ReadoutDrawer
         curBaseY -= lineHeight;
     }
 
-    // The FPS and TPS counters on one split bar, or on a bar each (FPS above TPS) when the two labels would be cut off side by side.
-    // Sized for the widest TPS label outside dev speeds as well as the current labels, so the height doesn't change with the game speed.
+    // One split bar, or one bar each when side by side would cut them off; sized for the widest non-dev TPS label so the height doesn't change with speed.
     internal static void DrawCounterBars(string fpsLabel, string tpsLabel, ref float curBaseY)
     {
         Text.Font = GameFont.Small;

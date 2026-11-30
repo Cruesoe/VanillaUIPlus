@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Draws play-setting icons through IconFit so small glyphs fill the button like the vanilla ones.
 [HarmonyPatch(typeof(Widgets), nameof(Widgets.ButtonImage), typeof(Rect), typeof(Texture2D), typeof(Color), typeof(Color), typeof(bool), typeof(string))]
 public static class Patch_Widgets_ButtonImage
 {

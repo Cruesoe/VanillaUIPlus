@@ -6,9 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Warns when a draining power grid's batteries are below the charge threshold or close to running out.
-/// </summary>
 public class Alert_BatteriesLow : Alert
 {
     // Slower drains count as flat.
@@ -50,7 +47,6 @@ public class Alert_BatteriesLow : Alert
 
     private void Rebuild()
     {
-        // Scans at most once per frame.
         if (scannedFrame == Time.frameCount)
         {
             return;

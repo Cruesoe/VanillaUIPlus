@@ -1,4 +1,4 @@
-# Checks run by Deploy-Mod before deploying: translation keys match the source, no tiny fonts outside the bar label measure, mod textures exist, both game versions, preview size.
+# Checks translation keys match the source, no tiny fonts outside the bar label measure, mod textures exist, both game versions and preview size.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $failures = New-Object System.Collections.Generic.List[string]

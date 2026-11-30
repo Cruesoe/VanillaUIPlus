@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// A thin bar beside each scenario, colored by its starting faction's tech level.
 [HarmonyPatch]
 public static class Patch_Page_SelectScenario_DoScenarioListEntry
 {

@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Adds butchering and shearing yields and the revenge chance to a wild animal's inspect text.
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetInspectString))]
 public static class Patch_Pawn_GetInspectString_WildYields
 {

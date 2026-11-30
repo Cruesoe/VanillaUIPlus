@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Draws the FPS And TPS mod's counter as a bar above the speed controls.
 public static class FpsAndTpsDisplay
 {
     private static readonly Action? Update;

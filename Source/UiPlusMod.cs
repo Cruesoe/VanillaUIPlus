@@ -298,8 +298,10 @@ public class UiPlusMod : Mod
             "VUIP.ShowScheduleTimeLineTip".Translate(),
             Patch_PawnTable_PawnTableOnGUI.ChronosPointerActive ? "VUIP.ScheduleTimeLineChronosPointer".Translate().ToString() : null);
         SettingsWidgets.Checkbox(list, "VUIP.ShiftClickAssignAreaToAll".Translate(), ref Settings.shiftClickAssignAreaToAll, "VUIP.ShiftClickAssignAreaToAllTip".Translate());
-        SettingsWidgets.Checkbox(list, "VUIP.GroupAnimalsBySpecies".Translate(), ref Settings.groupAnimalsBySpecies, "VUIP.GroupAnimalsBySpeciesTip".Translate());
-        SettingsWidgets.Checkbox(list, "VUIP.GroupWildlifeBySpecies".Translate(), ref Settings.groupWildlifeBySpecies, "VUIP.GroupWildlifeBySpeciesTip".Translate());
+        SettingsWidgets.Checkbox(list, "VUIP.GroupAnimalsBySpecies".Translate(), ref Settings.groupAnimalsBySpecies, "VUIP.GroupAnimalsBySpeciesTip".Translate(),
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
+        SettingsWidgets.Checkbox(list, "VUIP.GroupWildlifeBySpecies".Translate(), ref Settings.groupWildlifeBySpecies, "VUIP.GroupWildlifeBySpeciesTip".Translate(),
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
         SettingsWidgets.Checkbox(list, "VUIP.ShowLeatherColumn".Translate(), ref Settings.showLeatherColumn, "VUIP.ShowLeatherColumnTip".Translate());
 
         SettingsWidgets.Subheader(list, "VUIP.DefaultPawnSettingsSection".Translate());
@@ -482,6 +484,12 @@ public class UiPlusMod : Mod
 
     private static void DrawResourceReadoutSection(Listing_Standard list)
     {
+        if (ResourceReadoutTweaks.HandedOver)
+        {
+            list.Label("VUIP.ResourceReadoutHandedOver".Translate());
+            return;
+        }
+
         SettingsWidgets.Checkbox(list, "VUIP.EditResourceReadout".Translate(), ref Settings.editResourceReadout, "VUIP.EditResourceReadoutTip".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.ShowZeroResources".Translate(), ref Settings.showZeroResources, "VUIP.ShowZeroResourcesTip".Translate());
         bool countHidden = Settings.countHiddenInTotals;
@@ -551,8 +559,7 @@ public class UiPlusMod : Mod
         }
     }
 
-    // The label key's "Tip" variant is the checkbox tooltip.
-    // The clear action takes true for the slave default.
+    // The label key's "Tip" variant is the tooltip; the clear action takes true for the slave default.
     private static void DrawDefaultSetting(Listing_Standard list, string labelKey, ref bool enabled, bool isSet, bool isSlaveSet, string clearKey, string clearSlaveKey, string noneKey, Action<bool> clear)
     {
         SettingsWidgets.Checkbox(list, labelKey.Translate(), ref enabled, (labelKey + "Tip").Translate());

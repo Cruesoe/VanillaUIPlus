@@ -5,9 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// 24-hour schedules saved from the Schedule tab, one for colonists and one for slaves, kept with the mod settings and copied onto each pawn that joins.
-/// </summary>
+/// <summary>One for colonists and one for slaves, kept with the mod settings and copied onto each pawn that joins.</summary>
 public static class DefaultSchedule
 {
     private const int HoursPerDay = 24;

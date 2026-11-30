@@ -6,9 +6,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The body of the base game's pane for a growing zone: two rows of cards and a row for blight.
-/// </summary>
 public static partial class PawnReadoutDrawer
 {
     internal static readonly Texture2D GrowthTex = ContentFinder<Texture2D>.Get("UI/Commands/SetPlantToGrow");

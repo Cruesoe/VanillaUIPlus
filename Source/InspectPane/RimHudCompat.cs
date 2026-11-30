@@ -5,9 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// RimHUD's docked pane: while it draws the inspect pane, its height and position win over ours.
-/// </summary>
+/// <summary>While RimHUD draws the inspect pane, its height and position win over ours.</summary>
 public static class RimHudCompat
 {
     private const string PackageId = "Jaxe.RimHUD";
@@ -16,7 +14,6 @@ public static class RimHudCompat
     private static Func<bool>? modifyPane;
     private static Func<float>? paneHeight;
 
-    // True while RimHUD replaces the inspect pane with its own
     public static bool ModifiesPane
     {
         get

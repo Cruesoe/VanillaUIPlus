@@ -7,7 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Picks which factions' settlements count. A specific faction missing from the current game counts as any.</summary>
+/// <summary>A specific faction missing from the current game counts as any.</summary>
 public static class FactionFilter
 {
     public static bool Matches(Faction? faction, FactionMatch match, int factionId, string? factionName)

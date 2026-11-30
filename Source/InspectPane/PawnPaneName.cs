@@ -4,10 +4,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Redraws the inspect pane's name centered on the header's icon row while the pawn readout's header icons are shown.
-/// The base game draws it top-anchored in a 50-high rect (InspectPaneUtility.InspectPaneOnGUI), which puts it below the icons.
-/// </summary>
+/// <summary>Redraws the pane's name on the header's icon row; the base game draws it top-anchored in a 50-high rect (InspectPaneUtility.InspectPaneOnGUI), below the icons.</summary>
 public static class PawnPaneName
 {
     // Set only while InspectPaneUtility.InspectPaneOnGUI runs for the main inspect pane; the label is held for that frame only.

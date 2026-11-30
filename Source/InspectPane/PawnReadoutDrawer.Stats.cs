@@ -157,7 +157,6 @@ public static partial class PawnReadoutDrawer
         Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(fill), bar.height), color);
     }
 
-    // One row per need: label, a bar colored by the low-needs threshold, and the level.
     private static void DrawNeeds(PawnReadout.Snapshot snapshot, Rect rect)
     {
         float labelWidth = 0f;
@@ -207,7 +206,6 @@ public static partial class PawnReadoutDrawer
             + "VUIP.PawnPaneDurabilityTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor);
     }
 
-    // Movement, work speed and damage per second as cards under the armor, filling slots from the left.
     private static void StatCardRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
         UiPlusSettings settings = UiPlusMod.Settings;
@@ -442,7 +440,6 @@ public static partial class PawnReadoutDrawer
             EnsureLanguage();
             if (minStatsWidth < 0f && ReadoutFont.ListView)
             {
-                // The armor row: its label, then three icons with values.
                 float value = SharedValueWidth;
                 float armor = StatLabelWidth + 3f * (ReadoutFont.IconSize + 4f + value) + ListCellGap * 2f + 4f;
                 minStatsWidth = Mathf.Max(armor, StatLabelWidth + ReadoutFont.Width("188%") + 12f);

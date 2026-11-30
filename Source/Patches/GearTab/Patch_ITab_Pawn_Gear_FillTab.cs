@@ -3,7 +3,6 @@ using RimWorld;
 
 namespace VanillaUIPlus;
 
-// Draws the improved Gear tab in place of the base game's when it's turned on.
 [HarmonyPatch(typeof(ITab_Pawn_Gear), "FillTab")]
 public static class Patch_ITab_Pawn_Gear_FillTab
 {

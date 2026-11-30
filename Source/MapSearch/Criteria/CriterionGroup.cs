@@ -6,7 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Combines other criteria. An empty group matches every tile.</summary>
+/// <summary>An empty group matches every tile.</summary>
 public class CriterionGroup : WorldCriterion
 {
     public CriterionGroupMode mode;

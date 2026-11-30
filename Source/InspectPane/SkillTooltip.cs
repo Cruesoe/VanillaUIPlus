@@ -9,9 +9,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Extra sections for the pawn pane's skill tooltips: the stats each skill affects, and Vanilla Skills Expanded expertise (through reflection).
-/// </summary>
 public static class SkillTooltip
 {
     public const string SkillsExpandedPackageId = "vanillaexpanded.skills";
@@ -28,7 +25,6 @@ public static class SkillTooltip
     private static FieldInfo? expertiseSkill;
     private static MethodInfo? expertiseEffects;
 
-    /// <summary>Whether Vanilla Skills Expanded is active.</summary>
     public static bool SkillsExpandedActive => skillsExpandedActive ??= ModsConfig.IsActive(SkillsExpandedPackageId);
 
     // The mod list only changes with a restart.

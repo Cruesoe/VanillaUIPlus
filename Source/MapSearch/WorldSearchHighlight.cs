@@ -5,7 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>The tiles of the open world search's results, for the highlight layer.</summary>
 public static class WorldSearchHighlight
 {
     private static Dialog_WorldSearch? dialog;

@@ -6,16 +6,13 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// A button beside a pawn table's copy/paste buttons: bright when the pawn matches the saved default, click for a menu to set, load or clear it.
-/// Slave rows work on the separate slave default.
-/// </summary>
+/// <summary>Bright when the pawn matches the saved default; slave rows use the separate slave default.</summary>
 [StaticConstructorOnStartup]
 public abstract class PawnColumnWorker_DefaultButton : PawnColumnWorker
 {
     private const float IconSize = 20f;
 
-    // Loaded on first draw: column workers are created off the main thread, where textures can't load. The policy window's "set as default" icon.
+    // Loaded on first draw: column workers are created off the main thread, where textures can't load.
     private static Texture2D? icon;
 
     private static Texture2D Icon =>
@@ -88,7 +85,6 @@ public abstract class PawnColumnWorker_DefaultButton : PawnColumnWorker
         return tips[index]!;
     }
 
-    // Built only when the button is clicked.
     private List<FloatMenuOption> MenuOptions(Pawn pawn, PawnTable table, bool slave, bool isDefault)
     {
         bool isSet = IsSet(slave);

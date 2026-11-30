@@ -3,9 +3,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Work priorities saved from the Work tab, one set for colonists and one for slaves, kept with the mod settings and applied when a pawn's work settings are first set up.
-/// </summary>
+/// <summary>One set for colonists and one for slaves, applied when a pawn's work settings are first set up.</summary>
 public static class DefaultWorkPriorities
 {
     // Keyed by defName; work types that no longer exist or the saved pawn couldn't do are skipped.

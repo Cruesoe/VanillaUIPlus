@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Toggles vanilla's temperature overlay.
 public static class TemperatureOverlayHotkey
 {
     public static void HandleKeys()

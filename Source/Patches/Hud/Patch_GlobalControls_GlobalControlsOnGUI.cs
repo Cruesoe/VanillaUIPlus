@@ -85,7 +85,6 @@ public static class Patch_GlobalControls_GlobalControlsOnGUI
             GlobalControlsUtility.DrawFpsCounter(leftX, width, ref curBaseY);
         }
 
-        // The real-time clock is drawn as one of the bars.
         if (Prefs.ShowRealtimeClock)
         {
             ReadoutDrawer.DrawRealtimeClock(ref curBaseY);

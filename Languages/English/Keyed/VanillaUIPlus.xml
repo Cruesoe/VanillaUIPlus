@@ -206,8 +206,7 @@
   <VUIP.ShowContinueButtonTip>Adds a Continue button to the title screen when a saved game exists. It loads the most recently updated save using RimWorld's normal version and mod-list checks.</VUIP.ShowContinueButtonTip>
   <VUIP.MainBarSection>In-game main bar</VUIP.MainBarSection>
   <VUIP.MainBarSummary>{0} tabs in menus and {1} hidden.</VUIP.MainBarSummary>
-  <VUIP.ConfigureMainBar>Configure main bar...</VUIP.ConfigureMainBar>
-  <VUIP.Continue>Continue</VUIP.Continue>
+  <VUIP.ConfigureMainBar>Configure main bar...</VUIP.ConfigureMainBar>  <VUIP.Continue>Continue</VUIP.Continue>
   <VUIP.NoSavedGamesFound>No saved games found.</VUIP.NoSavedGamesFound>
   <VUIP.ContinueLoading>Loading {0}</VUIP.ContinueLoading>
   <VUIP.ColonistBarSection>Colonist bar</VUIP.ColonistBarSection>
@@ -432,6 +431,7 @@
   <VUIP.WorldQueryFeature>Feature</VUIP.WorldQueryFeature>
   <VUIP.WorldQueryAnyAnimal>Any animal</VUIP.WorldQueryAnyAnimal>
   <VUIP.ResourceReadoutSection>Resource readout (top left)</VUIP.ResourceReadoutSection>
+  <VUIP.ResourceReadoutHandedOver>Resource Readout+ is active and draws the resource readout, so these options are in its settings instead.</VUIP.ResourceReadoutHandedOver>
   <VUIP.CountHiddenInTotals>Count hidden resources in category totals</VUIP.CountHiddenInTotals>
   <VUIP.CountHiddenInTotalsTip>When on, a hidden resource still adds to the total of the category it sits in. When off, category totals only include what is shown.</VUIP.CountHiddenInTotalsTip>
   <VUIP.ShowZeroResources>Show resources with a count of zero</VUIP.ShowZeroResources>
@@ -459,6 +459,7 @@
   <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
   <VUIP.GroupWildlifeBySpecies>Group wildlife by species</VUIP.GroupWildlifeBySpecies>
   <VUIP.GroupWildlifeBySpeciesTip>Groups the Wildlife tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it. Each header shows the species' leather, revenge chances and predator icon, and its hunt and tame checkboxes apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupWildlifeBySpeciesTip>
+  <VUIP.SpeciesGroupingOtherMod>Turned off while {0} groups this tab.</VUIP.SpeciesGroupingOtherMod>
   <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
   <VUIP.AnimalGroupCollapseTip>Click to collapse this species.</VUIP.AnimalGroupCollapseTip>
   <VUIP.AnimalGroupExpandTip>Click to expand this species.</VUIP.AnimalGroupExpandTip>

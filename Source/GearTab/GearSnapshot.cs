@@ -8,9 +8,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// The Gear tab's summary, slots and row warnings for one pawn. Rebuilt when the pawn or its gear changes, and once a second.
-/// </summary>
+/// <summary>Rebuilt when the pawn or its gear changes, and once a second.</summary>
 public sealed class GearSnapshot
 {
     private const int RefreshTicks = 60;
@@ -123,7 +121,6 @@ public sealed class GearSnapshot
         BuildWarnings(pawn);
     }
 
-    /// <summary>The cached snapshot for this pawn, rebuilt when it's stale.</summary>
     public static GearSnapshot For(ITab_Pawn_Gear tab, Pawn pawn)
     {
         int ticks = Find.TickManager?.TicksGame ?? 0;

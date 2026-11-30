@@ -6,9 +6,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Default on/off states for the play-settings toggles (vanilla's and other mods'), set the first time each toggle is drawn in a new game.
-/// </summary>
+/// <summary>Set the first time each toggle is drawn in a new game.</summary>
 public static class PlayButtonDefaults
 {
     private const int Cols = 6;
@@ -40,7 +38,6 @@ public static class PlayButtonDefaults
         CurrentStates.Clear();
     }
 
-    // Called for each toggle in the play-settings row before it draws.
     public static void Apply(string id, ref bool state)
     {
         if (newGame && Applied.Add(id) && UiPlusMod.Settings.playButtonDefaults.TryGetValue(id, out bool wanted))

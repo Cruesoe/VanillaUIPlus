@@ -7,10 +7,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Drag-to-reorder, map-wide counting, hiding and zero-count rows for the resource readout; only the readout changes, not item categories.
-/// Keys are "C:defName" for categories and "T:defName" for things; unsaved rows keep vanilla order after saved ones.
-/// </summary>
+/// <summary>Keys are "C:defName" for categories and "T:defName" for things; unsaved rows keep vanilla order after saved ones.</summary>
 public static class ResourceReadoutTweaks
 {
     public const int CategorizedOpenMask = 32;
@@ -21,6 +18,20 @@ public static class ResourceReadoutTweaks
     public const string TopLevelKey = "TOP";
 
     private static UiPlusSettings Settings => UiPlusMod.Settings;
+
+    // True when Resource Readout+ is active: it replaces the readout and brings these settings over, so the readout patches stay off.
+    public static readonly bool HandedOver = ModsConfig.IsActive("cruesoe.resourcereadoutplus");
+
+    public static readonly HashSet<Type> ReadoutPatches = new HashSet<Type>
+    {
+        typeof(Patch_ResourceReadout_DoReadoutCategorized),
+        typeof(Patch_ResourceReadout_DoReadoutSimple),
+        typeof(Patch_Listing_ResourceReadout_DoCategory),
+        typeof(Patch_Listing_ResourceReadout_DoCategoryChildren),
+        typeof(Patch_Listing_ResourceReadout_DoThingDef),
+        typeof(Patch_ResourceCounter_UpdateResourceCounts),
+        typeof(Patch_TreeNode_SetOpen),
+    };
 
     public static readonly Action<Listing_ResourceReadout, ThingDef, int>? DoThingDef =
         ReflectionGuard.Delegate<Action<Listing_ResourceReadout, ThingDef, int>>(
@@ -143,8 +154,6 @@ public static class ResourceReadoutTweaks
         CategoryTotals.Clear();
         orderedSimpleSource = null;
     }
-
-    // ---- Counting -----------------------------------------------------------------------
 
     public static int Count(ResourceCounter counter, ThingDef def)
     {
@@ -275,8 +284,6 @@ public static class ResourceReadoutTweaks
         return !inner.IsNotFresh() && !outer.Position.Fogged(map);
     }
 
-    // ---- Visibility ---------------------------------------------------------------------
-
     // Hidden rows are left out of the readout but still count towards their category.
     public static bool ShowThing(int count, ThingDef def)
     {
@@ -325,8 +332,6 @@ public static class ResourceReadoutTweaks
     {
         return def.CountAsResource && def.PlayerAcquirable;
     }
-
-    // ---- Lists and order ----------------------------------------------------------------
 
     // Every read of vanilla's top-level list; empty once DrawTopLevel draws it.
     public static List<ThingCategoryDef> VanillaTopLevel(List<ThingCategoryDef> vanilla)
@@ -521,8 +526,6 @@ public static class ResourceReadoutTweaks
         return null;
     }
 
-    // ---- Moves between lists ------------------------------------------------------------
-
     private const int MaxDepth = 64;
 
     private static void LoadMoves()
@@ -640,13 +643,16 @@ public static class ResourceReadoutTweaks
         }
     }
 
-    // ---- Open categories ----------------------------------------------------------------
-
     private static bool restoringOpen;
 
     // Reopens the categories left open last time, since vanilla starts every category closed.
     public static void RestoreOpenCategories()
     {
+        if (HandedOver)
+        {
+            return;
+        }
+
         restoringOpen = true;
         try
         {
@@ -683,8 +689,6 @@ public static class ResourceReadoutTweaks
 
         UiPlusMod.Instance?.WriteSettings();
     }
-
-    // ---- Dragging and the right-click menu ----------------------------------------------
 
     // Draws the categorized top level in place of vanilla's loop, joining every open list into one drag set.
     public static void DrawTopLevel(Listing_ResourceReadout listing)

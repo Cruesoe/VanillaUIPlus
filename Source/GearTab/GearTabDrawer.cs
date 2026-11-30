@@ -6,10 +6,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Draws the improved Gear tab: a summary, the slot strip, then the base game's rows with an HP bar, warnings and inventory buttons.
-/// Rows are drawn by the base game's DrawThingRow, so other mods' patches on it still apply.
-/// </summary>
+/// <summary>Rows use the base game's DrawThingRow, so other mods' patches on it still apply.</summary>
 [StaticConstructorOnStartup]
 public static class GearTabDrawer
 {

@@ -8,9 +8,7 @@ using Verse.Sound;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Groups the Animals and Wildlife tabs by species under collapsible header rows; collapsed species are left out of the table's pawn list.
-/// </summary>
+/// <summary>Collapsed species are left out of the table's pawn list.</summary>
 public static class AnimalGroups
 {
     public const int HeaderHeight = 28;
@@ -41,17 +39,25 @@ public static class AnimalGroups
 
     public static bool Applies(PawnTable table)
     {
-        return table switch
+        bool enabled = table switch
         {
             PawnTable_Animals => UiPlusMod.Settings.groupAnimalsBySpecies,
             PawnTable_Wildlife => UiPlusMod.Settings.groupWildlifeBySpecies,
             _ => false,
         };
+        return enabled && !GroupedPawnsListsCompat.Handles(table);
     }
 
     public static List<AnimalGroup>? Get(PawnTable table)
     {
         return tableGroups.TryGetValue(table, out List<AnimalGroup>? groups) ? groups : null;
+    }
+
+    // Every pawn in the table, including those in collapsed species, which PawnsListForReading leaves out.
+    public static IEnumerable<Pawn> AllPawns(PawnTable table)
+    {
+        List<AnimalGroup>? groups = Get(table);
+        return groups == null ? table.PawnsListForReading : groups.SelectMany(g => g.Pawns);
     }
 
     public static void Clear(PawnTable table)

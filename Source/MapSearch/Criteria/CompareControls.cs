@@ -5,7 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>A value with a comparison, drawn as a mode button, a slider and the formatted value.</summary>
 public static class CompareControls
 {
     private const float ModeWidth = 74f;

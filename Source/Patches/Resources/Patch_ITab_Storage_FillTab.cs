@@ -8,8 +8,7 @@ using UnityEngine;
 
 namespace VanillaUIPlus;
 
-// Sets the tab's window size each draw and points FillTab's layout at our own size, so the setting applies immediately.
-// FillTab lays out from the static readonly WinSize, which .NET 10 folds into a constant, so writing that field does nothing on 1.7.
+// FillTab lays out from the static readonly WinSize, which .NET 10 folds into a constant, so the size is set each draw and FillTab reads ours instead.
 [HarmonyPatch(typeof(ITab_Storage), "FillTab")]
 public static class Patch_ITab_Storage_FillTab
 {

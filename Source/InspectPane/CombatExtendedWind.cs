@@ -6,9 +6,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>
-/// Redraws Combat Extended's wind readout under the date as a HUD split bar: direction on the left, strength on the right.
-/// </summary>
+/// <summary>Redraws Combat Extended's wind readout under the date as a split bar: direction left, strength right.</summary>
 public static class CombatExtendedWind
 {
     // In CE's order, so an angle maps to the compass point CE's own text would name.
@@ -46,7 +44,6 @@ public static class CombatExtendedWind
         }
     }
 
-    // Shown in the direction column when there is no wind to have a direction.
     private const string NoDirection = "--";
 
     private static string? baseTooltip;

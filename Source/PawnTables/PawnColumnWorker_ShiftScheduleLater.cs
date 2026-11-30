@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VanillaUIPlus;
 
-/// <summary>Moves every hour one slot later; 23:00's assignment wraps around to midnight.</summary>
+/// <summary>23:00's assignment wraps around to midnight.</summary>
 public class PawnColumnWorker_ShiftScheduleLater : PawnColumnWorker_ShiftSchedule
 {
     protected override Texture2D Icon => ArrowRightTex;
