@@ -34,7 +34,7 @@ public static class RimHudCompat
         }
 
         resolved = true;
-        if (!ModsConfig.IsActive(PackageId))
+        if (!ModsConfig.IsActive(PackageId) && !ModsConfig.IsActive(PawnReadout.RimHudFixPackageId))
         {
             return;
         }

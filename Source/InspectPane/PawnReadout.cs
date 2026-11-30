@@ -10,6 +10,7 @@ namespace VanillaUIPlus;
 public static class PawnReadout
 {
     public const string RimHudPackageId = "jaxe.rimhud";
+    public const string RimHudFixPackageId = "ruoxue.rimhudfix";
     public const string BetterInspectPanePackageId = "assssssqwww.betterinspectpane";
     public const string CombatExtendedPackageId = "ceteam.combatextended";
     public const float MinPaneWidth = 432f;
@@ -59,6 +60,7 @@ public static class PawnReadout
             {
                 conflictChecked = true;
                 ModMetaData? mod = ModLister.GetActiveModWithIdentifier(RimHudPackageId, ignorePostfix: true)
+                    ?? ModLister.GetActiveModWithIdentifier(RimHudFixPackageId, ignorePostfix: true)
                     ?? ModLister.GetActiveModWithIdentifier(BetterInspectPanePackageId, ignorePostfix: true);
                 conflictingMod = mod?.Name;
             }
