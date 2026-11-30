@@ -27,7 +27,7 @@ public static class Patch_AreaAllowedGUI_DoAreaSelector
             return;
         }
 
-        foreach (Pawn pawn in table.PawnsListForReading)
+        foreach (Pawn pawn in AnimalGroups.AllPawns(table))
         {
             if (pawn.Faction == Faction.OfPlayer && pawn.playerSettings != null && pawn.playerSettings.SupportsAllowedAreas)
             {

@@ -53,6 +53,13 @@ public static class AnimalGroups
         return tableGroups.TryGetValue(table, out List<AnimalGroup>? groups) ? groups : null;
     }
 
+    // Every pawn in the table, including those in collapsed species, which PawnsListForReading leaves out.
+    public static IEnumerable<Pawn> AllPawns(PawnTable table)
+    {
+        List<AnimalGroup>? groups = Get(table);
+        return groups == null ? table.PawnsListForReading : groups.SelectMany(g => g.Pawns);
+    }
+
     public static void Clear(PawnTable table)
     {
         tableGroups.Remove(table);
