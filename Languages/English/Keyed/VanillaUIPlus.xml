@@ -206,9 +206,7 @@
   <VUIP.ShowContinueButtonTip>Adds a Continue button to the title screen when a saved game exists. It loads the most recently updated save using RimWorld's normal version and mod-list checks.</VUIP.ShowContinueButtonTip>
   <VUIP.MainBarSection>In-game main bar</VUIP.MainBarSection>
   <VUIP.MainBarSummary>{0} tabs in menus and {1} hidden.</VUIP.MainBarSummary>
-  <VUIP.ConfigureMainBar>Configure main bar...</VUIP.ConfigureMainBar>
-  <VUIP.MainBarOtherMod>Turned off while {0} draws the main bar.</VUIP.MainBarOtherMod>
-  <VUIP.Continue>Continue</VUIP.Continue>
+  <VUIP.ConfigureMainBar>Configure main bar...</VUIP.ConfigureMainBar>  <VUIP.Continue>Continue</VUIP.Continue>
   <VUIP.NoSavedGamesFound>No saved games found.</VUIP.NoSavedGamesFound>
   <VUIP.ContinueLoading>Loading {0}</VUIP.ContinueLoading>
   <VUIP.ColonistBarSection>Colonist bar</VUIP.ColonistBarSection>
