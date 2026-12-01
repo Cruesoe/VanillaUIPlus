@@ -11,6 +11,7 @@ public class UiPlusSettings : ModSettings
     public bool raidLetterStrategy = true;
     public bool threatPointsInText = true;
     public bool reverseNotificationOrder;
+    public bool staticLetters;
     public float hudWidth = AlertDrawer.DefaultBarWidth;
     // Colors the temperature bar and the time of day bar.
     public bool colorTemperature = true;
@@ -112,6 +113,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref raidLetterStrategy, "raidLetterStrategy", true);
         Scribe_Values.Look(ref threatPointsInText, "threatPointsInText", true);
         Scribe_Values.Look(ref reverseNotificationOrder, "reverseNotificationOrder", false);
+        Scribe_Values.Look(ref staticLetters, "staticLetters", false);
         Scribe_Values.Look(ref colorTemperature, "colorTemperature", true);
         Scribe_Values.Look(ref showPreciseTime, "showPreciseTime", true);
         Scribe_Values.Look(ref showColonyWealth, "showColonyWealth", true);

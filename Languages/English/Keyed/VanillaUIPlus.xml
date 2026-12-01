@@ -518,6 +518,8 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.ThreatPoints>Threat points: {0}</VUIP.ThreatPoints>
   <VUIP.ReverseOrder>Reverse alert and letter order</VUIP.ReverseOrder>
   <VUIP.ReverseOrderTip>Puts letters above alerts and flips both stacks. Newest letters sit toward the top, and critical alerts sit closer to the HUD.</VUIP.ReverseOrderTip>
+  <VUIP.StaticLetters>Static letters</VUIP.StaticLetters>
+  <VUIP.StaticLettersTip>Letters appear in place and stay still: no slide-in, glow or bounce.</VUIP.StaticLettersTip>
   <VUIP.HudWidth>HUD width: {0}px</VUIP.HudWidth>
   <VUIP.HudWidthTip>How wide the right-side HUD bars (alerts, letters, time speed, date, temperature) are.</VUIP.HudWidthTip>
   <VUIP.ColorTemperature>Color the temperature and time bars</VUIP.ColorTemperature>

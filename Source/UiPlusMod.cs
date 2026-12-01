@@ -195,6 +195,7 @@ public class UiPlusMod : Mod
         Settings.hudWidth = Mathf.Round(SettingsWidgets.Slider(list, "VUIP.HudWidth".Translate(Settings.hudWidth.ToString("0")),
             Settings.hudWidth, MinHudWidth, MaxHudWidth, TextCache.Key("VUIP.HudWidthTip"), hudLocked));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ReverseOrder"), ref Settings.reverseNotificationOrder, TextCache.Key("VUIP.ReverseOrderTip"), hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.StaticLetters"), ref Settings.staticLetters, TextCache.Key("VUIP.StaticLettersTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ColorTemperature"), ref Settings.colorTemperature,
             "VUIP.ColorTemperatureTip".Translate(ReadoutDrawer.ComfortMinCelsius.ToStringTemperature("F0"), ReadoutDrawer.ComfortMaxCelsius.ToStringTemperature("F0")), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowPreciseTime"), ref Settings.showPreciseTime, TextCache.Key("VUIP.ShowPreciseTimeTip"), hudLocked);
@@ -480,6 +481,7 @@ public class UiPlusMod : Mod
         Settings.enabled = true;
         Settings.hudWidth = AlertDrawer.DefaultBarWidth;
         Settings.reverseNotificationOrder = false;
+        Settings.staticLetters = false;
         Settings.colorTemperature = true;
         Settings.showPreciseTime = true;
         Settings.showColonyWealth = true;

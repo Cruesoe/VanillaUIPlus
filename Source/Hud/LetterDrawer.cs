@@ -206,8 +206,9 @@ public static class LetterDrawer
         Rect rest = new Rect(UI.screenWidth - AlertDrawer.BarWidth, topY, AlertDrawer.BarWidth, height);
         Rect drawn = rest;
         Color fill = letter.def.color;
+        bool still = UiPlusMod.Settings.staticLetters;
         float age = Time.time - letter.arrivalTime;
-        if (age < 1f)
+        if (age < 1f && !still)
         {
             drawn.y -= (1f - age) * 200f;
             fill.a = age;
@@ -217,7 +218,7 @@ public static class LetterDrawer
             fill.a = 1f;
         }
 
-        if (!Mouse.IsOver(rest) && letter.def.bounce && age > 15f && age % 5f < 1f)
+        if (!still && !Mouse.IsOver(rest) && letter.def.bounce && age > 15f && age % 5f < 1f)
         {
             float t = 2f * (age % 1f) - 1f;
             drawn.x -= UI.screenWidth * 0.06f * (1f - t * t);
@@ -225,7 +226,7 @@ public static class LetterDrawer
 
         if (Event.current.type == EventType.Repaint)
         {
-            if (letter.def.flashInterval > 0f)
+            if (!still && letter.def.flashInterval > 0f)
             {
                 float flashAge = Time.time - (letter.arrivalTime + 1f);
                 if (flashAge > 0f && flashAge % letter.def.flashInterval < 1f)

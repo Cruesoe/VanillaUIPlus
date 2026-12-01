@@ -22,7 +22,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [h2]Settings[/h2]
 Open the settings from the cog beside the play controls. They are one page of folding sections, in the order the parts appear on screen, each with its own reset button.
 [list]
-[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width, the alert and letter order, the temperature and time tints, the clock and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
+[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width, the alert and letter order, static letters, the temperature and time tints, the clock and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
 [*][b]Alerts and letters[/b]: Turns each new alert and snoozing on or off, sets the low battery warning and covers the raid letter additions.
 [*][b]Inspect pane[/b]: List or cards, text size, the pawn pane and the details for selected objects.
 [*][b]Gear tab[/b]: Turns the paper doll on or off.
