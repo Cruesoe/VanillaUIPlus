@@ -57,7 +57,9 @@ public static class Patch_GlobalControls_GlobalControlsOnGUI
             Alert_HostilesPresent.DrawPinned(ref curBaseY);
             DrawDebugAndClock(leftX, 200f, ref curBaseY);
             TimedDetectionRaids? timedDetectionRaids = map?.Parent?.GetComponent<TimedDetectionRaids>();
-            if (timedDetectionRaids != null && timedDetectionRaids.NextRaidCountdownActiveAndVisible)
+            // Left to the "Raids arriving" alert while it shows the same countdown.
+            if (timedDetectionRaids != null && timedDetectionRaids.NextRaidCountdownActiveAndVisible
+                && !(timedDetectionRaids.alertRaidsArrivingIn && timedDetectionRaids.RaidsSentCount == 0))
             {
                 Rect timerRect = new Rect(leftX, curBaseY - 26f, 193f, 26f);
                 Text.Anchor = TextAnchor.MiddleRight;
