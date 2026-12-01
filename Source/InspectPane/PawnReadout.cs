@@ -345,7 +345,7 @@ public static class PawnReadout
                     NeedTexts.Add(level.ToStringPercent());
                     if (level < threshold)
                     {
-                        NeedRows.Add(new HealthRow(PawnReadoutDrawer.NeedIcon, need.LabelCap, NeedTexts[NeedTexts.Count - 1],
+                        NeedRows.Add(new HealthRow(ReadoutIcon.Needs, need.LabelCap, NeedTexts[NeedTexts.Count - 1],
                             level < threshold / 2f ? HealthLevel.Critical : HealthLevel.Warning, need.GetTipString, level));
                     }
                 }
@@ -416,7 +416,7 @@ public static class PawnReadout
             // Bleeding fills towards death from blood loss, with the time left as its value.
             if (BleedRate > 0f)
             {
-                HealthRows.Insert(0, new HealthRow(7, "VUIP.PawnPaneBleeding".Translate(), BleedingText, HealthLevel.Critical,
+                HealthRows.Insert(0, new HealthRow(ReadoutIcon.Bleeding, "VUIP.PawnPaneBleeding".Translate(), BleedingText, HealthLevel.Critical,
                     () => BleedingText, bloodLoss != null ? LethalProgress(bloodLoss) : 0f));
             }
 
@@ -424,7 +424,7 @@ public static class PawnReadout
             {
                 Hediff shown = threat;
                 string value = shown.CurStage?.label is string stage && !stage.NullOrEmpty() ? stage.CapitalizeFirst() : threatProgress.ToStringPercent();
-                HealthRows.Add(new HealthRow(9, shown.LabelBaseCap, value,
+                HealthRows.Add(new HealthRow(ReadoutIcon.Lethal, shown.LabelBaseCap, value,
                     shown.IsCurrentlyLifeThreatening || threatProgress >= 0.5f ? HealthLevel.Critical : HealthLevel.Warning,
                     () => shown.GetTooltip(pawn, false), threatProgress));
             }
@@ -435,12 +435,12 @@ public static class PawnReadout
                 Hediff shown = hediff;
                 string remaining = (hediff as HediffWithComps)?.TryGetComp<HediffComp_Disappears>() is { Props.showRemainingTime: true } disappears
                     ? disappears.CompLabelInBracketsExtra : string.Empty;
-                HealthRows.Add(new HealthRow(8, shown.LabelBaseCap, remaining, HealthLevel.Warning, () => shown.GetTooltip(pawn, false)));
+                HealthRows.Add(new HealthRow(ReadoutIcon.Disease, shown.LabelBaseCap, remaining, HealthLevel.Warning, () => shown.GetTooltip(pawn, false)));
             }
 
             if (tendable.Count > 0)
             {
-                HealthRows.Add(new HealthRow(10, "VUIP.PawnPaneNeedsTending".Translate(), tendable.Count.ToString(), HealthLevel.Warning,
+                HealthRows.Add(new HealthRow(ReadoutIcon.Tending, "VUIP.PawnPaneNeedsTending".Translate(), tendable.Count.ToString(), HealthLevel.Warning,
                     () => TendingTip(tendable)));
             }
 
@@ -449,7 +449,7 @@ public static class PawnReadout
             if (pain >= 0.15f)
             {
                 float shock = Mathf.Clamp01(pain / Mathf.Max(0.01f, pawn.GetStatValue(StatDefOf.PainShockThreshold)));
-                HealthRows.Add(new HealthRow(11, "VUIP.PawnPanePain".Translate(), pain.ToStringPercent(),
+                HealthRows.Add(new HealthRow(ReadoutIcon.Pain, "VUIP.PawnPanePain".Translate(), pain.ToStringPercent(),
                     shock >= 0.8f ? HealthLevel.Critical : HealthLevel.Warning, () => HealthCardUtility.GetPainTip(pawn), shock));
             }
 
@@ -458,7 +458,7 @@ public static class PawnReadout
             {
                 float duration = Mathf.Max(0.01f, inspiration.def.baseDurationDays);
                 float daysLeft = Mathf.Max(0f, duration - inspiration.AgeDays);
-                HealthRows.Insert(0, new HealthRow(-1, inspiration.def.LabelCap, ((int)(daysLeft * GenDate.TicksPerDay)).ToStringTicksToPeriod(),
+                HealthRows.Insert(0, new HealthRow(ReadoutIcon.None, inspiration.def.LabelCap, ((int)(daysLeft * GenDate.TicksPerDay)).ToStringTicksToPeriod(),
                     HealthLevel.Good, () => inspiration.InspectLine, daysLeft / duration));
             }
         }
@@ -494,14 +494,14 @@ public static class PawnReadout
             float severity = hediff.IsLethal ? LethalProgress(hediff) : Mathf.Clamp01(hediff.Severity);
             if (!hediff.def.PossibleToDevelopImmunityNaturally())
             {
-                return new HealthRow(8, hediff.LabelBaseCap, severity.ToStringPercent(), hediff.IsLethal ? HealthLevel.Critical : HealthLevel.Warning,
+                return new HealthRow(ReadoutIcon.Disease, hediff.LabelBaseCap, severity.ToStringPercent(), hediff.IsLethal ? HealthLevel.Critical : HealthLevel.Warning,
                     () => hediff.GetTooltip(hediff.pawn, false), severity);
             }
 
             float immunity = immunizable.Immunity;
             // Immunity minus severity: positive while immunity is ahead, negative while the disease is.
             float margin = immunity - severity;
-            return new HealthRow(8, hediff.LabelBaseCap, margin.ToStringPercent("+0;-0;0"),
+            return new HealthRow(ReadoutIcon.Disease, hediff.LabelBaseCap, margin.ToStringPercent("+0;-0;0"),
                 margin <= 0f ? HealthLevel.Critical : HealthLevel.Good, () => hediff.GetTooltip(hediff.pawn, false), severity, immunity);
         }
 
@@ -535,13 +535,13 @@ public static class PawnReadout
         public readonly string Value;
         public readonly HealthLevel Level;
         public readonly System.Func<string> Tip;
-        public readonly int Icon;
+        public readonly ReadoutIcon Icon;
 
         // How far the row's bar is filled, and an optional second bar beneath it (a disease's immunity).
         public readonly float? Bar;
         public readonly float? SecondBar;
 
-        public HealthRow(int icon, string label, string value, HealthLevel level, System.Func<string> tip, float? bar = null, float? secondBar = null)
+        public HealthRow(ReadoutIcon icon, string label, string value, HealthLevel level, System.Func<string> tip, float? bar = null, float? secondBar = null)
         {
             Icon = icon;
             Label = label;

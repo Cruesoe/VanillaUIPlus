@@ -46,8 +46,12 @@ foreach ($file in Get-ChildItem $textureRoot -Recurse -File) {
     $relative = $file.FullName.Substring($textureRoot.Length + 1).Replace('\', '/')
     [void]$textures.Add(($relative -replace '\.[^./]+$', ''))
 }
-foreach ($m in [regex]::Matches($sourceText, '"(UI/VanillaUIPlus/[A-Za-z0-9_/]*[A-Za-z0-9_])"')) {
-    if (-not $textures.Contains($m.Groups[1].Value)) { $failures.Add("Missing texture: $($m.Groups[1].Value)") }
+$uiIcons = [IO.File]::ReadAllText((Join-Path $root 'Source\UiIcons.cs'))
+$iconFolder = [regex]::Match($uiIcons, 'IconFolder = "([^"]+)"').Groups[1].Value
+$paths = @([regex]::Matches($uiIcons, 'IconFolder \+ "([^"]+)"') | ForEach-Object { $iconFolder + $_.Groups[1].Value })
+$paths += @([regex]::Matches($sourceText, '"(UI/(VanillaUIPlus|Icons/Hud)/[A-Za-z0-9_/-]*[A-Za-z0-9_])"') | ForEach-Object { $_.Groups[1].Value })
+foreach ($path in $paths) {
+    if (-not $textures.Contains($path)) { $failures.Add("Missing texture: $path") }
 }
 
 foreach ($version in '1.6', '1.7') {

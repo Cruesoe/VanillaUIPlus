@@ -40,7 +40,6 @@ public static class WorldQueryPanel
     private static bool dragFromPalette;
     private static readonly List<DropZone> zones = new List<DropZone>();
     private static Rect queryScreenRect;
-    private static Texture2D? savedIcon;
 
     private sealed class DropZone
     {
@@ -53,8 +52,7 @@ public static class WorldQueryPanel
 
     public static bool Active => Available && Open && !Paused && root.children.Count > 0;
 
-    private static Texture2D SavedIcon => savedIcon ??= ContentFinder<Texture2D>.Get(MainButtonPainter.ExtraIconFolder + "/folder-open", reportFailure: false)
-        ?? TexButton.Save;
+    private static Texture2D SavedIcon => UiIcons.FolderOpen;
 
     public static bool Matches(Tile tile)
     {

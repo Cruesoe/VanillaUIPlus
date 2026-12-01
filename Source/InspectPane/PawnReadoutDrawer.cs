@@ -35,12 +35,7 @@ public static partial class PawnReadoutDrawer
     private static readonly Func<SkillRecord, string>? SkillDescription = ReflectionGuard.Delegate<Func<SkillRecord, string>>(
         nameof(SkillUI), "GetSkillDescription", AccessTools.Method(typeof(SkillUI), "GetSkillDescription"));
 
-    private static readonly Texture2D SelfTendTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/SelfTend");
-    private static readonly Texture2D SelfTendOffTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/SelfTendOff");
-    private static readonly Texture2D NeedsViewTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/NeedsView");
-    private static readonly Texture2D ArmorDurabilityTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/ArmorDurability");
 
-    private static readonly Texture2D MenuArrowTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/DropdownArrow");
     private const float MenuArrowSize = 10f;
 
     // Header line: gap holding the divider between the buttons and the pawn's details.
@@ -77,12 +72,12 @@ public static partial class PawnReadoutDrawer
         if (!canDoctor)
         {
             GUI.color = UiStyle.Faded;
-            GUI.DrawTexture(button.ContractedBy(3f), SelfTendOffTex);
+            GUI.DrawTexture(button.ContractedBy(3f), UiIcons.SelfTendOff);
             GUI.color = Color.white;
             return;
         }
 
-        if (Widgets.ButtonImage(button.ContractedBy(3f), on ? SelfTendTex : SelfTendOffTex, Color.white, GenUI.MouseoverColor))
+        if (Widgets.ButtonImage(button.ContractedBy(3f), on ? UiIcons.SelfTend : UiIcons.SelfTendOff, Color.white, GenUI.MouseoverColor))
         {
             pawn.playerSettings.selfTend = !on;
             if (!on)
@@ -117,7 +112,7 @@ public static partial class PawnReadoutDrawer
         }
 
         TooltipHandler.TipRegion(button, on ? TextCache.Key("VUIP.PawnPaneShowStats") : TextCache.Key("VUIP.PawnPaneShowNeeds"));
-        if (Widgets.ButtonImage(button.ContractedBy(2f), NeedsViewTex, Color.white, GenUI.MouseoverColor))
+        if (Widgets.ButtonImage(button.ContractedBy(2f), UiIcons.NeedsView, Color.white, GenUI.MouseoverColor))
         {
             UiPlusMod.Settings.pawnPaneNeedsView = !on;
             UiPlusMod.Instance.WriteSettings();
@@ -407,7 +402,7 @@ public static partial class PawnReadoutDrawer
     {
         Rect arrow = new Rect(bar.xMax - MenuArrowSize - 2f, bar.y + (bar.height - MenuArrowSize) / 2f, MenuArrowSize, MenuArrowSize);
         GUI.color = Mouse.IsOver(bar) ? Color.white : UiStyle.Soft;
-        GUI.DrawTexture(arrow, MenuArrowTex);
+        GUI.DrawTexture(arrow, UiIcons.DropdownArrow);
         GUI.color = Color.white;
     }
 

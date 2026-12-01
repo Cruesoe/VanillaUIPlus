@@ -10,17 +10,6 @@ namespace VanillaUIPlus;
 
 public static partial class ObjectReadout
 {
-    private static readonly Texture2D BedTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/bed");
-    private static readonly Texture2D ComfortTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/tea");
-    private static readonly Texture2D DoorTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/garage-variant");
-    private static readonly Texture2D TargetTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/shield-sword");
-    private static readonly Texture2D RangeTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/ruler");
-    private static readonly Texture2D BuildTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/hammer");
-    private static readonly Texture2D ArtTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/palette");
-    private static readonly Texture2D GraveTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/coffin");
-    private static readonly Texture2D QualityTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/shield-crown");
-    private static readonly Texture2D MedicalTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/hospital-box");
-    private static readonly Texture2D MassTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/scale-balance");
 
     // Whether a casket's contents are known; resolved once for the session, and treated as known if the field is missing.
     private static readonly AccessTools.FieldRef<Building_Casket, bool>? ContentsKnown =
@@ -134,7 +123,7 @@ public static partial class ObjectReadout
         string forBody = forText;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = bed.Medical ? MedicalTex : BedTex, Caption = forTitle, Value = forValue,
+            IconTexture = bed.Medical ? UiIcons.HospitalBox : UiIcons.Bed, Caption = forTitle, Value = forValue,
             Tip = () => Tip(forTitle, (forBody.Length > 0 ? forBody : forValue) + (infection?.Lines.Count > 0 ? "\n" + string.Join("\n", infection.Lines) : string.Empty))
         });
 
@@ -148,15 +137,15 @@ public static partial class ObjectReadout
             Pawn? first = owners.Count > 0 ? owners[0] : null;
             current.Cards.Add(new ReadoutCard
             {
-                IconInstance = first, IconTexture = first == null ? WorkerTex : null, Caption = ownerTitle,
+                IconInstance = first, IconTexture = first == null ? UiIcons.AccountDetails : null, Caption = ownerTitle,
                 Value = first == null ? "Nobody".Translate().Resolve().CapitalizeFirst() : first.LabelShortCap + (owners.Count > 1 ? " +" + (owners.Count - 1) : string.Empty),
                 ValueColor = first == null ? UiStyle.Muted : Color.white, Tip = () => Tip(ownerTitle, ownerBody),
                 Click = first == null ? null : () => CameraJumper.TryJumpAndSelect(first)
             });
         }
 
-        AddStatCard(current, bed, StatDefOf.BedRestEffectiveness, BedTex, v => v.ToStringPercent(), caption: TextCache.Key("VUIP.ObjectPaneRestShort"), perStack: false);
-        AddStatCard(current, bed, StatDefOf.Comfort, ComfortTex, v => v.ToStringPercent(), perStack: false);
+        AddStatCard(current, bed, StatDefOf.BedRestEffectiveness, UiIcons.Bed, v => v.ToStringPercent(), caption: TextCache.Key("VUIP.ObjectPaneRestShort"), perStack: false);
+        AddStatCard(current, bed, StatDefOf.Comfort, UiIcons.Tea, v => v.ToStringPercent(), perStack: false);
         AddQualityCard(current, bed);
     }
 
@@ -171,7 +160,7 @@ public static partial class ObjectReadout
         CoverLabel(current, title);
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = QualityTex, Caption = title, Value = quality.GetLabel().CapitalizeFirst(),
+            IconTexture = UiIcons.ShieldCrown, Caption = title, Value = quality.GetLabel().CapitalizeFirst(),
             Tip = () => Tip(thing.LabelCap, title + ": " + quality.GetLabel()) + "\n\n" + "ClickForMoreInfo".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor),
             Click = () => Find.WindowStack.Add(new Dialog_InfoCard(thing))
         });
@@ -183,7 +172,7 @@ public static partial class ObjectReadout
         string state = TextCache.Key(door.HoldOpen ? "VUIP.ObjectPaneDoorHeldOpen" : door.Open ? "VUIP.ObjectPaneDoorOpen" : "VUIP.ObjectPaneDoorClosed");
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = DoorTex, Caption = stateTitle, Value = state, ValueColor = door.HoldOpen ? UiStyle.Warning : Color.white,
+            IconTexture = UiIcons.GarageVariant, Caption = stateTitle, Value = state, ValueColor = door.HoldOpen ? UiStyle.Warning : Color.white,
             Tip = () => Tip(stateTitle, TextCache.Key("VUIP.ObjectPaneDoorTip"))
         });
 
@@ -191,7 +180,7 @@ public static partial class ObjectReadout
         float seconds = door.TicksToOpenNow.TicksToSeconds();
         current.Cards.Add(new ReadoutCard
         {
-            Icon = 4, Caption = speedTitle, Value = seconds.ToString("0.0") + " s",
+            Icon = ReadoutIcon.Movement, Caption = speedTitle, Value = seconds.ToString("0.0") + " s",
             Tip = () => Tip(speedTitle, "VUIP.ObjectPaneOpenTimeTip".Translate(seconds.ToString("0.0")).Resolve())
         });
     }
@@ -208,7 +197,7 @@ public static partial class ObjectReadout
         string dpsTitle = TextCache.Key("VUIP.PawnPaneRangedDpsShort");
         current.Cards.Add(new ReadoutCard
         {
-            Icon = 6, Caption = dpsTitle, Value = dps >= 0f ? dps.ToString("0.00") : "-", ValueColor = dps >= 0f ? Color.white : UiStyle.Muted,
+            Icon = ReadoutIcon.Damage, Caption = dpsTitle, Value = dps >= 0f ? dps.ToString("0.00") : "-", ValueColor = dps >= 0f ? Color.white : UiStyle.Muted,
             Tip = () => tip
         });
 
@@ -218,7 +207,7 @@ public static partial class ObjectReadout
         PrefixCover minLines = CoverLabel(current, "MinimumRange".Translate());
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = RangeTex, Caption = rangeTitle, Value = minRange > 0f ? minRange.ToString("F0") + " - " + range.ToString("F0") : range.ToString("F0"),
+            IconTexture = UiIcons.Ruler, Caption = rangeTitle, Value = minRange > 0f ? minRange.ToString("F0") + " - " + range.ToString("F0") : range.ToString("F0"),
             Tip = () => Tip(rangeTitle, minLines.Joined + "VUIP.ObjectPaneRangeTip".Translate(range.ToString("F0")).Resolve())
         });
 
@@ -226,7 +215,7 @@ public static partial class ObjectReadout
         Thing? target = turret.CurrentTarget.Thing;
         current.Cards.Add(new ReadoutCard
         {
-            IconInstance = target, IconTexture = target == null ? TargetTex : null, Caption = targetTitle,
+            IconInstance = target, IconTexture = target == null ? UiIcons.ShieldSword : null, Caption = targetTitle,
             Value = target != null ? target.LabelShortCap : TextCache.Key(turret.Active ? "VUIP.ObjectPaneTurretIdle" : "VUIP.ObjectPaneTurretInactive"),
             ValueColor = target != null ? ColorLibrary.RedReadable : turret.Active ? UiStyle.Muted : UiStyle.Warning,
             Tip = () => Tip(targetTitle, target != null ? target.LabelCap.ToString() : TextCache.Key(turret.Active ? "VUIP.ObjectPaneTurretIdleTip" : "VUIP.ObjectPaneTurretInactiveTip"))
@@ -240,7 +229,7 @@ public static partial class ObjectReadout
             ThingDef? loaded = shell.LoadedShell;
             current.Cards.Add(new ReadoutCard
             {
-                IconThing = loaded, IconTexture = loaded == null ? TargetTex : null, Caption = shellTitle,
+                IconThing = loaded, IconTexture = loaded == null ? UiIcons.ShieldSword : null, Caption = shellTitle,
                 Value = loaded != null ? loaded.LabelCap.ToString() : TextCache.Key("VUIP.ObjectPaneEmpty"),
                 ValueColor = loaded != null ? Color.white : UiStyle.Warning,
                 Tip = () => Tip(shellTitle, loaded != null ? loaded.LabelCap.ToString() : "ShellNotLoaded".Translate().Resolve())
@@ -317,7 +306,7 @@ public static partial class ObjectReadout
         float average = plants > 0 ? growth / plants : 0f;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = PawnReadoutDrawer.GrowthTex, Caption = growthTitle, Value = plants > 0 ? average.ToStringPercent() : "-",
+            IconTexture = UiIcons.PlantToGrow, Caption = growthTitle, Value = plants > 0 ? average.ToStringPercent() : "-",
             ValueColor = plants > 0 ? Color.white : UiStyle.Muted, Tip = () => Tip(growthTitle, "VUIP.ObjectPaneAverageGrowth".Translate(average.ToStringPercent()).Resolve())
         });
 
@@ -325,7 +314,7 @@ public static partial class ObjectReadout
         bool harvestable = crop.plant.Harvestable;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = PawnReadoutDrawer.HarvestTex, Caption = readyTitle, Value = harvestable ? ready.ToString() : "-",
+            IconTexture = UiIcons.Harvest, Caption = readyTitle, Value = harvestable ? ready.ToString() : "-",
             ValueColor = !harvestable ? UiStyle.Muted : ready > 0 ? UiStyle.Good : Color.white,
             Tip = () => Tip(readyTitle, harvestable
                 ? "VUIP.ZonePaneReadyTip".Translate(ready, crop.label, crop.plant.harvestMinGrowth.ToStringPercent()).Resolve()
@@ -340,7 +329,7 @@ public static partial class ObjectReadout
             string seasonTitle = TextCache.Key("VUIP.ZonePaneSeasonShort");
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = PawnReadoutDrawer.SeasonTex, Caption = seasonTitle, Value = TextCache.Key(season ? "VUIP.ObjectPaneSeasonNow" : "VUIP.ObjectPaneSeasonNotNow"),
+                IconTexture = UiIcons.DrugSchedule, Caption = seasonTitle, Value = TextCache.Key(season ? "VUIP.ObjectPaneSeasonNow" : "VUIP.ObjectPaneSeasonNotNow"),
                 ValueColor = season ? UiStyle.Good : ColorLibrary.RedReadable, Tip = () => Tip(seasonTitle, seasonText)
             });
         }
@@ -349,7 +338,7 @@ public static partial class ObjectReadout
         float fertility = grower.def.fertility;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = PawnReadoutDrawer.FertilityTex, Caption = fertilityTitle, Value = fertility.ToStringPercent(),
+            IconTexture = UiIcons.FertilityOverlay, Caption = fertilityTitle, Value = fertility.ToStringPercent(),
             Tip = () => Tip(fertilityTitle, "VUIP.ObjectPaneGrowerFertilityTip".Translate(fertility.ToStringPercent()).Resolve())
         });
     }
@@ -380,7 +369,7 @@ public static partial class ObjectReadout
             string progressTitle = TextCache.Key("VUIP.ObjectPaneProgressShort");
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = ProgressTex, Caption = progressTitle, Value = fermented ? "Fermented".Translate().Resolve() : barrel.Progress.ToStringPercent(),
+                IconTexture = UiIcons.FlaskOutline, Caption = progressTitle, Value = fermented ? "Fermented".Translate().Resolve() : barrel.Progress.ToStringPercent(),
                 ValueColor = fermented ? UiStyle.Good : Color.white,
                 Tip = () => Tip(progressTitle, (Joined(progressLines) + Joined(slowLines)).TrimEndNewlines().NullOrEmpty()
                     ? (fermented ? "Fermented".Translate().Resolve() : barrel.Progress.ToStringPercent())
@@ -394,7 +383,7 @@ public static partial class ObjectReadout
         string temperatureTitle = "Temperature".Translate().Resolve();
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = TemperatureTex, Caption = temperatureTitle, Value = temperature.ToStringTemperature("F0"),
+            IconTexture = UiIcons.TempReset, Caption = temperatureTitle, Value = temperature.ToStringTemperature("F0"),
             ValueColor = ideal ? Color.white : UiStyle.Warning,
             Tip = () => Tip(temperatureTitle, (temperatureLines.Joined + idealLines.Joined).TrimEndNewlines())
         });
@@ -410,7 +399,7 @@ public static partial class ObjectReadout
         Pawn? assigned = grave.AssignedPawn;
         current.Cards.Add(new ReadoutCard
         {
-            IconInstance = buried ?? assigned, IconTexture = buried == null && assigned == null ? GraveTex : null,
+            IconInstance = buried ?? assigned, IconTexture = buried == null && assigned == null ? UiIcons.Coffin : null,
             Caption = buried == null && assigned != null ? TextCache.Key("VUIP.ObjectPaneReservedShort") : title,
             Value = (buried ?? assigned)?.LabelShortCap ?? TextCache.Key("VUIP.ObjectPaneEmpty"),
             ValueColor = buried != null ? Color.white : UiStyle.Muted,
@@ -428,7 +417,7 @@ public static partial class ObjectReadout
         string body = known ? casket.SearchableContents.ContentsString.CapitalizeFirst() : "UnknownLower".Translate().Resolve().CapitalizeFirst();
         current.Cards.Add(new ReadoutCard
         {
-            IconInstance = known ? held : null, IconTexture = known && held != null ? null : GraveTex, Caption = title,
+            IconInstance = known ? held : null, IconTexture = known && held != null ? null : UiIcons.Coffin, Caption = title,
             Value = !known ? "UnknownLower".Translate().Resolve().CapitalizeFirst() : held != null ? held.LabelShortCap : TextCache.Key("VUIP.ObjectPaneEmpty"),
             ValueColor = known && held != null ? Color.white : UiStyle.Muted, Tip = () => Tip(title, body)
         });
@@ -440,7 +429,7 @@ public static partial class ObjectReadout
         string title = TextCache.Key("VUIP.ObjectPaneOccupantShort");
         current.Cards.Add(new ReadoutCard
         {
-            IconInstance = occupant, IconTexture = occupant == null ? WorkerTex : null, Caption = title,
+            IconInstance = occupant, IconTexture = occupant == null ? UiIcons.AccountDetails : null, Caption = title,
             Value = occupant?.LabelShortCap ?? TextCache.Key("VUIP.ObjectPaneEmpty"), ValueColor = occupant != null ? Color.white : UiStyle.Muted,
             Tip = () => Tip(title, occupant?.LabelCap ?? TextCache.Key("VUIP.ObjectPaneEmptyTip")),
             Click = occupant == null || !occupant.Spawned ? null : () => CameraJumper.TryJumpAndSelect(occupant)
@@ -455,7 +444,7 @@ public static partial class ObjectReadout
         string contents = transporter.innerContainer.ContentsString.CapitalizeFirst();
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = ContentsTex, Caption = contentsTitle, Value = count > 0 ? count.ToString() : TextCache.Key("VUIP.ObjectPaneEmpty"),
+            IconTexture = UiIcons.TreasureChest, Caption = contentsTitle, Value = count > 0 ? count.ToString() : TextCache.Key("VUIP.ObjectPaneEmpty"),
             ValueColor = count > 0 ? Color.white : UiStyle.Muted, Tip = () => Tip(contentsTitle, contents)
         });
 
@@ -466,7 +455,7 @@ public static partial class ObjectReadout
             float capacity = transporter.MassCapacity;
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = MassTex, Caption = massTitle, Value = used.ToString("F0") + " / " + capacity.ToString("F0") + " kg",
+                IconTexture = UiIcons.ScaleBalance, Caption = massTitle, Value = used.ToString("F0") + " / " + capacity.ToString("F0") + " kg",
                 ValueColor = used > capacity ? ColorLibrary.RedReadable : Color.white, Tip = () => Tip(massTitle, "VUIP.ObjectPaneTransporterMassTip".Translate(used.ToString("F0"), capacity.ToString("F0")).Resolve())
             });
         }
@@ -479,7 +468,7 @@ public static partial class ObjectReadout
         string buildLabel = frame.LabelEntityToBuild.CapitalizeFirst();
         current.Cards.Add(new ReadoutCard
         {
-            IconThing = builds, IconTexture = builds == null ? BuildTex : null, Caption = buildsTitle, Value = buildLabel, Tip = () => Tip(buildsTitle, buildLabel),
+            IconThing = builds, IconTexture = builds == null ? UiIcons.Hammer : null, Caption = buildsTitle, Value = buildLabel, Tip = () => Tip(buildsTitle, buildLabel),
             Click = builds == null ? null : () => Find.WindowStack.Add(new Dialog_InfoCard(builds, frame.Stuff))
         });
 
@@ -488,7 +477,7 @@ public static partial class ObjectReadout
         float done = frame.PercentComplete;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = BuildTex, Caption = workTitle, Value = done.ToStringPercent(), Tip = () => Tip(workTitle, workLines.Joined.TrimEndNewlines())
+            IconTexture = UiIcons.Hammer, Caption = workTitle, Value = done.ToStringPercent(), Tip = () => Tip(workTitle, workLines.Joined.TrimEndNewlines())
         });
 
         covered.Add("ContainedResources".Translate() + ":");
@@ -533,7 +522,7 @@ public static partial class ObjectReadout
         string resourceTitle = "ResourceBelow".Translate().Resolve();
         current.Cards.Add(new ReadoutCard
         {
-            IconThing = resource, IconTexture = resource == null ? BuildTex : null, Caption = resourceTitle,
+            IconThing = resource, IconTexture = resource == null ? UiIcons.Hammer : null, Caption = resourceTitle,
             Value = resource?.LabelCap.ToString() ?? "None".Translate().Resolve(), ValueColor = resource != null ? Color.white : UiStyle.Muted,
             Tip = () => Tip(resourceTitle, text)
         });
@@ -543,7 +532,7 @@ public static partial class ObjectReadout
             string progressTitle = TextCache.Key("VUIP.ObjectPaneProgressShort");
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = ProgressTex, Caption = progressTitle, Value = drill.ProgressToNextPortionPercent.ToStringPercent("F0"), Tip = () => Tip(progressTitle, text)
+                IconTexture = UiIcons.FlaskOutline, Caption = progressTitle, Value = drill.ProgressToNextPortionPercent.ToStringPercent("F0"), Tip = () => Tip(progressTitle, text)
             });
         }
     }
@@ -560,7 +549,7 @@ public static partial class ObjectReadout
         string title = TextCache.Key("VUIP.ObjectPaneArtShort");
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = ArtTex, Caption = title, Value = art.Title.CapitalizeFirst(), Tip = () => Tip(title, text) + Hint("VUIP.ObjectPaneArtClick"),
+            IconTexture = UiIcons.Palette, Caption = title, Value = art.Title.CapitalizeFirst(), Tip = () => Tip(title, text) + Hint("VUIP.ObjectPaneArtClick"),
             Click = () => Find.WindowStack.Add(new Dialog_InfoCard(thing))
         });
     }

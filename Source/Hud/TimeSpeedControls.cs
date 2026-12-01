@@ -29,8 +29,6 @@ public static class TimeSpeedControls
         ReflectionGuard.Delegate<Func<TickManager, bool>>(nameof(TickManager), "NothingHappeningInGame",
             AccessTools.Method(typeof(TickManager), "NothingHappeningInGame"));
 
-    private const string UltrafastTexPath = "UI/VanillaUIPlus/TimeSpeedButton_Ultrafast";
-    private static Texture2D? ultrafastTex;
     private static int handledKeyFrame = -1;
     private static KeyCode handledKeyCode;
     private static int rateFrame = -1;
@@ -298,8 +296,7 @@ public static class TimeSpeedControls
     {
         if (speed == TimeSpeed.Ultrafast)
         {
-            ultrafastTex ??= ContentFinder<Texture2D>.Get(UltrafastTexPath, reportFailure: false) ?? TexButton.SpeedButtonTextures[(uint)speed];
-            return ultrafastTex;
+            return UiIcons.Ultrafast;
         }
 
         return TexButton.SpeedButtonTextures[(uint)speed];

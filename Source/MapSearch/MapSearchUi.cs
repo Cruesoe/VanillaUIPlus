@@ -21,14 +21,12 @@ public static class MapSearchUi
     private static SearchResultList<Thing>? mapList;
     private static Dialog_WorldSearch? worldDialog;
     private static SearchResultList<WorldSearchElement>? worldList;
-    private static Texture2D? cogIcon;
 
     // The dialog whose results this mod last drew, and when; while vanilla draws them, vanilla's height is kept.
     private static Window? drawnDialog;
     private static int drawnFrame;
 
-    private static Texture2D CogIcon => cogIcon ??= ContentFinder<Texture2D>.Get(MainButtonPainter.ExtraIconFolder + "/cog", reportFailure: false)
-        ?? TexButton.OpenInspectSettings;
+    private static Texture2D CogIcon => UiIcons.Cog;
 
     public static bool MapReady => UiPlusMod.Settings.groupSearchResults && SearchDialogAccess<Thing>.Ready && SetInitialSizeAndPosition != null;
 

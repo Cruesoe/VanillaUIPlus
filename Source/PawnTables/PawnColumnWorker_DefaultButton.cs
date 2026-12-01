@@ -12,11 +12,7 @@ public abstract class PawnColumnWorker_DefaultButton : PawnColumnWorker
 {
     private const float IconSize = 20f;
 
-    // Loaded on first draw: column workers are created off the main thread, where textures can't load.
-    private static Texture2D? icon;
-
-    private static Texture2D Icon =>
-        icon ??= ContentFinder<Texture2D>.Get("UI/Buttons/MakeDefault", reportFailure: false) ?? TexButton.Save;
+    private static Texture2D Icon => UiIcons.MakeDefault;
 
     // Indexed by (slave ? 2 : 0) + (matches ? 1 : 0); built on first use.
     private readonly string?[] tips = new string?[4];

@@ -10,7 +10,6 @@ namespace VanillaUIPlus;
 public static class MainButtonPainter
 {
     public const string NonePath = "none";
-    public const string ExtraIconFolder = "UI/Icons/MainButtons";
     // Shared main button icon folder, used by Bradson's Main Button Icons for buttons of mods that may not be active.
     private const string ModIconFolder = "UI/Buttons/MainButtons";
     private const float IconSize = 32f;
@@ -291,7 +290,7 @@ public static class MainButtonPainter
             iconPaths.Add(path);
         }
 
-        AddFolder(ExtraIconFolder, seen, iconPaths);
+        AddFolder(UiIcons.IconFolder, seen, iconPaths);
         AddFolder(ModIconFolder, seen, iconPaths);
         return iconPaths;
     }

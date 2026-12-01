@@ -12,14 +12,10 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
 {
     private const float IconSize = 22f;
 
-    // Loaded on first draw, on the main thread, like the default button's texture.
-    private static Texture2D? arrowLeftTex;
-    private static Texture2D? arrowRightTex;
-
     private string? cellTip;
 
-    protected static Texture2D ArrowLeftTex => arrowLeftTex ??= ContentFinder<Texture2D>.Get("UI/Widgets/ArrowLeft");
-    protected static Texture2D ArrowRightTex => arrowRightTex ??= ContentFinder<Texture2D>.Get("UI/Widgets/ArrowRight");
+    protected static Texture2D ArrowLeftTex => UiIcons.ArrowLeft;
+    protected static Texture2D ArrowRightTex => UiIcons.ArrowRight;
 
     protected abstract Texture2D Icon { get; }
 

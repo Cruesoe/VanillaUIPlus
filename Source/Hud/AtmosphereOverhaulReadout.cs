@@ -35,10 +35,6 @@ public static class AtmosphereOverhaulReadout
     private static string humidPrefix = string.Empty;
     private static string soilPrefix = string.Empty;
 
-    private static Texture2D? pressureTex;
-    private static Texture2D? windTex;
-    private static Texture2D? humidityTex;
-    private static Texture2D? soilTex;
 
     private static readonly Regex Number = new Regex(@"-?\d+(?:[.,]\d+)?", RegexOptions.Compiled);
     private static readonly Regex Fraction = new Regex(@"(\d+)\s*/\s*(\d+)", RegexOptions.Compiled);
@@ -89,20 +85,16 @@ public static class AtmosphereOverhaulReadout
         feelsPrefix = KeyPrefix("AO_FeelsLike");
         humidPrefix = KeyPrefix("AO_ReadoutHumid");
         soilPrefix = KeyPrefix("AO_ReadoutSoil");
-        pressureTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-pressure");
-        windTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-wind");
-        humidityTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-humidity");
-        soilTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-soil");
         for (int i = 0; i < Cells; i++)
         {
             Strip[i] = new Cell();
         }
 
-        Strip[0].Icon = pressureTex;
-        Strip[1].Icon = windTex;
-        Strip[2].Icon = humidityTex;
+        Strip[0].Icon = UiIcons.AtmospherePressure;
+        Strip[1].Icon = UiIcons.AtmosphereWind;
+        Strip[2].Icon = UiIcons.AtmosphereHumidity;
         Strip[3].Label = "O2";
-        Strip[4].Icon = soilTex;
+        Strip[4].Icon = UiIcons.AtmosphereSoil;
         return buildReadout != null;
     }
 

@@ -37,7 +37,6 @@ public static class AutoHuntControls
     private static Type? autoTameDialogType;
     private static Type? numbersWindowType;
     private static AccessTools.FieldRef<object, PawnTableDef>? numbersTableDef;
-    private static Texture2D? settingsIcon;
 
     private static bool? initialized;
 
@@ -185,8 +184,7 @@ public static class AutoHuntControls
 
     private static void DrawSettingsButton(Rect rect)
     {
-        settingsIcon ??= ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/AutoHuntSettings");
-        if (Widgets.ButtonImage(rect, settingsIcon) && AutoHuntMod() is { } mod)
+        if (Widgets.ButtonImage(rect, UiIcons.AutoHuntSettings) && AutoHuntMod() is { } mod)
         {
             Find.WindowStack.Add(new Dialog_ModSettings(mod));
         }

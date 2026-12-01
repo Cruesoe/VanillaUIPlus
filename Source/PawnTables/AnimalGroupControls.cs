@@ -21,8 +21,8 @@ public static class AnimalGroupControls
 
     private static readonly Texture2D[] careTextures =
     {
-        ContentFinder<Texture2D>.Get("UI/Icons/Medical/NoCare"),
-        ContentFinder<Texture2D>.Get("UI/Icons/Medical/NoMeds"),
+        UiIcons.NoCare,
+        UiIcons.NoMeds,
         ThingDefOf.MedicineHerbal.uiIcon,
         ThingDefOf.MedicineIndustrial.uiIcon,
         ThingDefOf.MedicineUltratech.uiIcon,

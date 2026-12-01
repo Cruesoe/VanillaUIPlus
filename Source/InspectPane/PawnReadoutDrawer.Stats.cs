@@ -9,9 +9,6 @@ public static partial class PawnReadoutDrawer
 {
     private const float CardGap = 4f;
     private const float IconSpace = 28f;
-    // Icon index for low-need rows: the needs view texture rather than an atlas cell.
-    public const int NeedIcon = 12;
-    private static readonly Texture2D ReadoutIcons = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/PawnReadoutIcons");
     private static readonly Rect[] IconPixels =
     {
         new Rect(16f, 8f, 95f, 111f), new Rect(148f, 5f, 87f, 118f),
@@ -39,7 +36,7 @@ public static partial class PawnReadoutDrawer
             if (PawnReadout.ArmorUnavailable)
             {
                 StatRow(rect, ref y, TextCache.Key("VUIP.PawnPaneArmor"), "-", UiStyle.Muted, snapshot,
-                    _ => TextCache.Key("VUIP.PawnPaneArmorCombatExtended"), 0x5C1A01, 1);
+                    _ => TextCache.Key("VUIP.PawnPaneArmorCombatExtended"), 0x5C1A01, ReadoutIcon.Blunt);
             }
             else if (list)
             {
@@ -89,7 +86,7 @@ public static partial class PawnReadoutDrawer
     private static void HealthRow(Rect area, ref float y, PawnReadout.HealthRow health, int tipId)
     {
         Rect row = NextStatRow(area, ref y);
-        if (health.Icon >= 0)
+        if (health.Icon != ReadoutIcon.None)
         {
             DrawStatIcon(RowIconRect(row), health.Icon);
         }
@@ -101,7 +98,7 @@ public static partial class PawnReadoutDrawer
             _ => ColorLibrary.RedReadable,
         };
         // Rows without an icon start their label at the row edge, in line with the cards.
-        float labelX = health.Icon >= 0 ? RowIconSpace : 4f;
+        float labelX = health.Icon != ReadoutIcon.None ? RowIconSpace : 4f;
         float labelWidth = ReadoutFont.Width(health.Label) + 4f;
         Label(new Rect(row.x + labelX, row.y, Mathf.Min(labelWidth, row.width * 0.45f), row.height), health.Label, UiStyle.Muted);
         float valueX = row.xMax;
@@ -188,9 +185,9 @@ public static partial class PawnReadoutDrawer
 
     private static void ArmorRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
-        Card(CardSlot(area, y, 0), 0, TextCache.Key("VUIP.PawnPaneArmorSharpShort"), snapshot.ArmorSharpText, Color.white, snapshot, ArmorTip, 0x5C1A21);
-        Card(CardSlot(area, y, 1), 1, TextCache.Key("VUIP.PawnPaneArmorBluntShort"), snapshot.ArmorBluntText, Color.white, snapshot, ArmorTip, 0x5C1A22);
-        Card(CardSlot(area, y, 2), 2, TextCache.Key("VUIP.PawnPaneArmorHeatShort"), snapshot.ArmorHeatText, Color.white, snapshot, ArmorTip, 0x5C1A23);
+        Card(CardSlot(area, y, 0), ReadoutIcon.Sharp, TextCache.Key("VUIP.PawnPaneArmorSharpShort"), snapshot.ArmorSharpText, Color.white, snapshot, ArmorTip, 0x5C1A21);
+        Card(CardSlot(area, y, 1), ReadoutIcon.Blunt, TextCache.Key("VUIP.PawnPaneArmorBluntShort"), snapshot.ArmorBluntText, Color.white, snapshot, ArmorTip, 0x5C1A22);
+        Card(CardSlot(area, y, 2), ReadoutIcon.Heat, TextCache.Key("VUIP.PawnPaneArmorHeatShort"), snapshot.ArmorHeatText, Color.white, snapshot, ArmorTip, 0x5C1A23);
         y += PawnReadout.ArmorCardHeight + PawnReadout.SectionGap;
     }
 
@@ -207,15 +204,15 @@ public static partial class PawnReadoutDrawer
         int slot = 0;
         if (settings.pawnPaneShowSpeed)
         {
-            Card(CardSlot(area, y, slot++), 4, TextCache.Key("VUIP.PawnPaneMovementShort"), snapshot.MoveText, Color.white, snapshot,
+            Card(CardSlot(area, y, slot++), ReadoutIcon.Movement, TextCache.Key("VUIP.PawnPaneMovementShort"), snapshot.MoveText, Color.white, snapshot,
                 s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
-            Card(CardSlot(area, y, slot++), 5, TextCache.Key("VUIP.PawnPaneWorkSpeedShort"), snapshot.WorkText, Color.white, snapshot,
+            Card(CardSlot(area, y, slot++), ReadoutIcon.WorkSpeed, TextCache.Key("VUIP.PawnPaneWorkSpeedShort"), snapshot.WorkText, Color.white, snapshot,
                 s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
         }
 
         if (settings.pawnPaneShowDps)
         {
-            Card(CardSlot(area, y, slot), 6, snapshot.Ranged ? TextCache.Key("VUIP.PawnPaneRangedDpsShort") : TextCache.Key("VUIP.PawnPaneMeleeDpsShort"),
+            Card(CardSlot(area, y, slot), ReadoutIcon.Damage, snapshot.Ranged ? TextCache.Key("VUIP.PawnPaneRangedDpsShort") : TextCache.Key("VUIP.PawnPaneMeleeDpsShort"),
                 snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, snapshot, CombatTip, 0x5C1A04);
         }
 
@@ -228,7 +225,7 @@ public static partial class PawnReadoutDrawer
         return new Rect(area.x + (width + CardGap) * slot, y, width, PawnReadout.ArmorCardHeight);
     }
 
-    private static void Card(Rect card, int icon, string caption, string value, Color valueColor,
+    private static void Card(Rect card, ReadoutIcon icon, string caption, string value, Color valueColor,
         PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId, ThingDef? iconThing = null, Texture2D? iconTexture = null)
     {
         CardFace(card, icon, caption, value, valueColor, iconThing, iconTexture);
@@ -236,7 +233,7 @@ public static partial class PawnReadoutDrawer
     }
 
     // The card without its tooltip, for readouts that aren't about a pawn.
-    private static void CardFace(Rect card, int icon, string caption, string value, Color valueColor, ThingDef? iconThing = null, Texture2D? iconTexture = null,
+    private static void CardFace(Rect card, ReadoutIcon icon, string caption, string value, Color valueColor, ThingDef? iconThing = null, Texture2D? iconTexture = null,
         Thing? iconInstance = null)
     {
         DrawCardFrame(card);
@@ -334,10 +331,10 @@ public static partial class PawnReadoutDrawer
     }
 
     private static void StatRow(Rect area, ref float y, string label, string value, Color valueColor,
-        PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId, int icon = -1)
+        PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId, ReadoutIcon icon = ReadoutIcon.None)
     {
         Rect row = NextStatRow(area, ref y);
-        if (icon >= 0)
+        if (icon != ReadoutIcon.None)
         {
             DrawStatIcon(RowIconRect(row), icon);
         }
@@ -363,23 +360,23 @@ public static partial class PawnReadoutDrawer
     }
 
     // Tight source bounds preserve each icon's proportions and remove the atlas cell padding.
-    private static void DrawStatIcon(Rect rect, int icon)
+    private static void DrawStatIcon(Rect rect, ReadoutIcon icon)
     {
-        if (icon == NeedIcon)
+        if (icon == ReadoutIcon.Needs)
         {
             GUI.color = UiStyle.IconTint;
-            GUI.DrawTexture(rect, NeedsViewTex, ScaleMode.ScaleToFit);
+            GUI.DrawTexture(rect, UiIcons.NeedsView, ScaleMode.ScaleToFit);
             GUI.color = Color.white;
             return;
         }
 
-        Rect source = IconPixels[icon];
+        Rect source = IconPixels[(int)icon];
         float scale = Mathf.Min(rect.width / source.width, rect.height / source.height);
         Rect target = new Rect(rect.center.x - source.width * scale / 2f, rect.center.y - source.height * scale / 2f,
             source.width * scale, source.height * scale);
-        Rect uv = new Rect(source.x / ReadoutIcons.width, 1f - source.yMax / ReadoutIcons.height,
-            source.width / ReadoutIcons.width, source.height / ReadoutIcons.height);
-        GUI.DrawTextureWithTexCoords(target, ReadoutIcons, uv, true);
+        Rect uv = new Rect(source.x / UiIcons.ReadoutAtlas.width, 1f - source.yMax / UiIcons.ReadoutAtlas.height,
+            source.width / UiIcons.ReadoutAtlas.width, source.height / UiIcons.ReadoutAtlas.height);
+        GUI.DrawTextureWithTexCoords(target, UiIcons.ReadoutAtlas, uv, true);
     }
 
     private static void Tip(Rect rect, PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId)

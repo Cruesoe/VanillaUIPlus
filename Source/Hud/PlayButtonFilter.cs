@@ -29,7 +29,6 @@ public static class PlayButtonFilter
     private static int drawnThisPass;
     private static bool vanillaSeeded;
     public const string SettingsId = "VUIP_Settings";
-    private static Texture2D? settingsIcon;
     private static string? settingsTip;
 
     public static void Begin(bool world)
@@ -136,7 +135,7 @@ public static class PlayButtonFilter
     public static void DrawSettingsButton(WidgetRow row, bool world)
     {
         EnsureVanillaSeeded();
-        Texture2D? tex = SettingsIcon();
+        Texture2D tex = UiIcons.Cog;
         if (tex == null)
         {
             return;
@@ -353,7 +352,7 @@ public static class PlayButtonFilter
 
     private static void SeedSettings(bool world)
     {
-        Texture2D? tex = SettingsIcon();
+        Texture2D tex = UiIcons.Cog;
         if (tex == null)
         {
             return;
@@ -366,18 +365,6 @@ public static class PlayButtonFilter
     private static string ButtonId(bool world)
     {
         return (world ? "world:" : "map:") + SettingsId;
-    }
-
-    private static Texture2D? SettingsIcon()
-    {
-        if (settingsIcon != null)
-        {
-            return settingsIcon;
-        }
-
-        settingsIcon = ContentFinder<Texture2D>.Get(MainButtonPainter.ExtraIconFolder + "/cog", reportFailure: false)
-            ?? TexButton.OpenInspectSettings;
-        return settingsIcon;
     }
 
     private static void Seed(bool world, Texture2D tex, string tooltipKey, bool toggle = true)
