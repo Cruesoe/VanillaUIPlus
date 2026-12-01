@@ -4,14 +4,14 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 
 [h2]Features[/h2]
 [list]
-[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, day counter, colony wealth, outdoor temperature, five adjustable game speeds, default play button states for new games, and a button that tucks the play buttons away while their keybinds keep working.
+[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, day counter, colony wealth, outdoor temperature, five adjustable game speeds, an option to hide the speed buttons while their keys keep working, one grid to show or hide each play button and set its state for new games, and a button that tucks the play buttons away while their keybinds keep working.
 [*][b]Raid letters:[/b] Each raid shows its threat points and whether the raiders are preparing or attacking now.
 [*][b]Alerts:[/b] New alerts warn of hostiles, bleeding out, traders still available and low batteries, and any alert can be snoozed with a right-click.
 [*][b]Inspect pane:[/b] A taller two-column pane shows armor, movement, work speed and damage, with skills, needs and the current activity at a glance. Every pane is a compact list in the base game's style, with adjustable text size, or cards if you prefer.
 [*][b]Selected objects:[/b] Growing zones, workbenches, research benches, facilities, heaters, powered and fueled buildings, items, plants, beds, doors, turrets, walls, stockpiles, shelves, caravans and settlements show their key numbers: bills and workers, power and grid surplus, fuel, target temperature, value, hit points, weapon damage and armor penetration, apparel armor, freshness, storage space and priority.
 [*][b]Gear tab:[/b] A paper doll: the portrait between apparel slots with quality borders, health bars and lock and forced badges, the weapon beneath it and the inventory as a grid, beside bars for mass, comfortable temperature, armor and damage. Click an item for its menu or an empty slot to fill it. A button switches to the base game's list.
 [*][b]Quick dial:[/b] Right-click a button in the Architect tab to add it to your quick dial, then right-click the map with nothing selected to pick it from a ring around the cursor. Builds, orders and zones all work, and the middle still opens the Architect tab.
-[*][b]Main bar:[/b] Bottom tabs can be reordered, renamed, hidden or grouped into your own dropdown menus, by dragging them in an editor with a live preview of the bar.
+[*][b]Main bar:[/b] Bottom tabs can be reordered, renamed, hidden or grouped into your own dropdown menus (drop one tab onto another to start one), by dragging them in an editor with a live preview of the bar.
 [*][b]Pawn tables:[/b] The Animals and Wildlife tabs group by species (shift-click a header to expand or collapse them all), schedules shift an hour at a time, and schedules, work priorities and assignments can be saved as defaults for new colonists.
 [*][b]Resources:[/b] The resource readout shows each resource's name beside its count, with tooltips for what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. It can be reordered, regrouped and filtered, and can count everything on the map. With Resource Readout+ active, it takes over the readout, with its own settings.
 [*][b]Search:[/b] Map and world search results are grouped by kind, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
@@ -22,7 +22,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [h2]Settings[/h2]
 Open the settings from the cog beside the play controls. They are one page of folding sections, in the order the parts appear on screen, each with its own reset button.
 [list]
-[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width, the alert and letter order, the temperature and time tints, the clock and wealth lines, the five game speeds and the play buttons.
+[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width, the alert and letter order, the temperature and time tints, the clock and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
 [*][b]Alerts and letters[/b]: Turns each new alert and snoozing on or off, sets the low battery warning and covers the raid letter additions.
 [*][b]Inspect pane[/b]: List or cards, text size, the pawn pane and the details for selected objects.
 [*][b]Gear tab[/b]: Turns the paper doll on or off.

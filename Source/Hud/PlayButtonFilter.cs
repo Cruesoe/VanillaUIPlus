@@ -199,115 +199,6 @@ public static class PlayButtonFilter
         }
     }
 
-    public static void DrawSettings(Listing_Standard list, float width)
-    {
-        EnsureVanillaSeeded();
-        Text.Font = GameFont.Small;
-        list.Label("VUIP.PlayButtonsTip".Translate());
-        list.Gap(6f);
-
-        float gridHeight = Mathf.Max(GridHeight(MapButtons), GridHeight(WorldButtons));
-        Rect row = list.GetRect(32f + 8f + gridHeight + 28f);
-        Rect left = row.LeftHalf().ContractedBy(4f);
-        Rect right = row.RightHalf().ContractedBy(4f);
-        DrawColumn(left, "VUIP.PlayButtonsMap".Translate(), MapButtons);
-        DrawColumn(right, "VUIP.PlayButtonsWorld".Translate(), WorldButtons);
-        list.Gap(6f);
-    }
-
-    private static void DrawColumn(Rect rect, string title, List<PlayButtonEntry> buttons)
-    {
-        Listing_Standard column = new Listing_Standard();
-        column.Begin(rect);
-        Text.Anchor = TextAnchor.MiddleCenter;
-        column.Label(title);
-        Text.Anchor = TextAnchor.UpperLeft;
-        DrawGrid(column, buttons);
-        Rect buttonsRect = column.GetRect(24f);
-        Rect showRect = new Rect(buttonsRect.x, buttonsRect.y, (buttonsRect.width - 4f) / 2f, 24f);
-        Rect hideRect = new Rect(showRect.xMax + 4f, buttonsRect.y, showRect.width, 24f);
-        if (Widgets.ButtonText(showRect, "VUIP.PlayButtonsShowAll".Translate()))
-        {
-            SetAll(buttons, true);
-        }
-
-        if (Widgets.ButtonText(hideRect, "VUIP.PlayButtonsHideAll".Translate()))
-        {
-            SetAll(buttons, false);
-        }
-
-        column.End();
-    }
-
-    private static void DrawGrid(Listing_Standard list, List<PlayButtonEntry> buttons)
-    {
-        const int cols = 6;
-        const float size = 24f;
-        const float gap = 4f;
-        int count = buttons.Count;
-        int rows = Mathf.Max(1, Mathf.CeilToInt(count / (float)cols));
-        Rect grid = list.GetRect(rows * size + (rows - 1) * gap);
-        float gridWidth = cols * size + (cols - 1) * gap;
-        float x0 = grid.x + Mathf.Max(0f, (grid.width - gridWidth) / 2f);
-        for (int i = 0; i < count; i++)
-        {
-            PlayButtonEntry entry = buttons[i];
-            int col = i % cols;
-            int row = i / cols;
-            Rect cell = new Rect(x0 + col * (size + gap), grid.y + row * (size + gap), size, size);
-            bool shown = UiPlusMod.Settings.IsPlayButtonShown(entry.Id);
-            Color old = GUI.color;
-            if (!shown)
-            {
-                GUI.color = UiStyle.Faded;
-            }
-
-            if (entry.Texture != null)
-            {
-                IconFit.Draw(cell, entry.Texture);
-            }
-
-            GUI.color = old;
-            Widgets.DrawHighlightIfMouseover(cell);
-            if (!shown)
-            {
-                Widgets.DrawBox(cell);
-            }
-
-            if (!entry.Tooltip.NullOrEmpty())
-            {
-                TooltipHandler.TipRegion(cell, entry.Tooltip);
-            }
-
-            if (Widgets.ButtonInvisible(cell))
-            {
-                UiPlusMod.Settings.SetPlayButtonShown(entry.Id, !shown);
-                SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-            }
-        }
-
-        list.Gap(4f);
-    }
-
-    private static float GridHeight(List<PlayButtonEntry> buttons)
-    {
-        const int cols = 6;
-        const float size = 24f;
-        const float gap = 4f;
-        int rows = Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(buttons.Count, 1) / (float)cols));
-        return rows * size + (rows - 1) * gap;
-    }
-
-    private static void SetAll(List<PlayButtonEntry> buttons, bool shown)
-    {
-        foreach (PlayButtonEntry entry in buttons)
-        {
-            UiPlusMod.Settings.SetPlayButtonShown(entry.Id, shown);
-        }
-
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-    }
-
     private static string MakeId(Texture2D tex)
     {
         Dictionary<Texture2D, string> cache = worldView ? WorldIdByTex : MapIdByTex;
@@ -328,9 +219,10 @@ public static class PlayButtonFilter
         if (byId.TryGetValue(id, out PlayButtonEntry? existing))
         {
             existing.Texture = tex;
-            if (!tooltip.NullOrEmpty())
+            if (!tooltip.NullOrEmpty() && tooltip != existing.Tooltip)
             {
                 existing.Tooltip = tooltip;
+                existing.TipText = null;
             }
 
             return;

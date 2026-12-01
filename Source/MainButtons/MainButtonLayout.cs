@@ -498,6 +498,24 @@ public static class MainButtonLayout
         }));
     }
 
+    // A new menu in the target tab's place, named after it, holding the target and then the moved tab.
+    public static MainButtonLayoutEntry GroupIntoNewMenu(MainButtonLayoutEntry target, MainButtonLayoutEntry moved)
+    {
+        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
+        MainButtonLayoutEntry menu = new MainButtonLayoutEntry
+        {
+            defName = UniqueMenuId(),
+            placement = MainButtonPlacement.Bar,
+            look = MainButtonLook.TextAndIcon,
+            iconPath = NewMenuIcon,
+            label = Label(target)
+        };
+        entries.Insert(Mathf.Max(0, entries.IndexOf(target)), menu);
+        Place(target, MainButtonPlacement.Dropdown, menu.defName, null);
+        Place(moved, MainButtonPlacement.Dropdown, menu.defName, null);
+        return menu;
+    }
+
     public static void RenameMenu(MainButtonLayoutEntry menu, string name)
     {
         menu.label = name;

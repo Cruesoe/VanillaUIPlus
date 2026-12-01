@@ -114,7 +114,11 @@ public sealed partial class Dialog_MainButtonSettings : Window
 
         MainButtonLayoutEntry moved = dragging;
         dragging = null;
-        if (drop.Valid)
+        if (drop.GroupWith != null)
+        {
+            Select(MainButtonLayout.GroupIntoNewMenu(drop.GroupWith, moved));
+        }
+        else if (drop.Valid)
         {
             MainButtonLayout.Place(moved, drop.Placement, drop.MenuId, drop.Before);
             if (drop.Placement == MainButtonPlacement.Dropdown)
@@ -136,10 +140,17 @@ public sealed partial class Dialog_MainButtonSettings : Window
         public MainButtonPlacement Placement;
         public string MenuId;
         public MainButtonLayoutEntry? Before;
+        // A bar tab the dragged tab joins in a new menu.
+        public MainButtonLayoutEntry? GroupWith;
 
         public static Drop To(MainButtonPlacement placement, string menuId, MainButtonLayoutEntry? before)
         {
             return new Drop { Valid = true, Placement = placement, MenuId = menuId, Before = before };
+        }
+
+        public static Drop Group(MainButtonLayoutEntry target)
+        {
+            return new Drop { Valid = true, MenuId = string.Empty, GroupWith = target };
         }
     }
 }

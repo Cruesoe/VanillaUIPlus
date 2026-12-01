@@ -477,17 +477,12 @@
   <VUIP.SpeedSuperfastTip>Коэффициент тика для кнопки третьей скорости.</VUIP.SpeedSuperfastTip>
   <VUIP.SpeedUltrafast>4x Скорость: {0}x</VUIP.SpeedUltrafast>
   <VUIP.SpeedUltrafastTip>Коэффициент тиков для режима Ультра-скорости. Доступен без режима разработки, если режим Ультра-скорости не скрыт.</VUIP.SpeedUltrafastTip>
-  <VUIP.PlayButtonsTip>Нажмите на кнопку, чтобы показать или скрыть её на панели в правом нижнем углу экрана. Затемнённые кнопки скрыты. Здесь также находится кнопка настроек Vanilla UI+. Дополнительные кнопки из других модов появятся здесь после того, как вы увидите их в игре.</VUIP.PlayButtonsTip>
   <VUIP.PlayButtonsMap>Колония</VUIP.PlayButtonsMap>
   <VUIP.PlayButtonsWorld>Мир</VUIP.PlayButtonsWorld>
-  <VUIP.PlayButtonDefaultsSection>Настройки по умолчанию для новых игр</VUIP.PlayButtonDefaultsSection>
-  <VUIP.PlayButtonDefaultsTip>Нажимайте на переключатель, чтобы менять состояние по умолчанию: не задано, включено или выключено. Новые игры будут начинаться с этими настройками, а в сохранённых играх останутся собственные настройки.</VUIP.PlayButtonDefaultsTip>
   <VUIP.PlayButtonDefaultsUseCurrent>Использовать текущие настройки</VUIP.PlayButtonDefaultsUseCurrent>
   <VUIP.PlayButtonDefaultsNoGame>Загрузите игру, чтобы скопировать её текущие настройки.</VUIP.PlayButtonDefaultsNoGame>
-  <VUIP.PlayButtonDefaultsClear>Очистить</VUIP.PlayButtonDefaultsClear>
   <VUIP.PlayButtonDefaultOn>В новых играх: вкл</VUIP.PlayButtonDefaultOn>
   <VUIP.PlayButtonDefaultOff>В новых играх: выкл</VUIP.PlayButtonDefaultOff>
-  <VUIP.PlayButtonDefaultNone>В новых играх: не задано</VUIP.PlayButtonDefaultNone>
   <VUIP.PlayButtonsShowAll>Показать все</VUIP.PlayButtonsShowAll>
   <VUIP.PlayButtonsHideAll>Скрыть все</VUIP.PlayButtonsHideAll>
   <VUIP.PlayButtonSettingsTip>Настройки Vanilla UI+.</VUIP.PlayButtonSettingsTip>
@@ -517,4 +512,6 @@
   <VUIP.AtmosphereOxygenTip>Кислород: {0}%</VUIP.AtmosphereOxygenTip>
   <VUIP.AtmosphereSoilTip>Вода в почве: {0} of {1} mm</VUIP.AtmosphereSoilTip>
   <VUIP.AtmosphereNoSoilTip>В почве нет воды.</VUIP.AtmosphereNoSoilTip>
+  <VUIP.HideSpeedButtons>Скрыть кнопки скорости</VUIP.HideSpeedButtons>
+  <VUIP.HideSpeedButtonsTip>Скрывает кнопки паузы и регулировки скорости. Клавиша пробела и клавиши скорости (1–4) по-прежнему работают.</VUIP.HideSpeedButtonsTip>
 </LanguageData>

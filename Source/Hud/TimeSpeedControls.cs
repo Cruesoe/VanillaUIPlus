@@ -47,6 +47,12 @@ public static class TimeSpeedControls
     public static void Draw(ref float curBaseY)
     {
         DrewThisGui = true;
+        if (UiPlusMod.Settings.hideSpeedButtons)
+        {
+            HandleKeys(Find.TickManager);
+            return;
+        }
+
         float pad = 3f;
         Vector2 buttonSize = TimeControls.TimeButSize;
         float height = buttonSize.y + pad * 2f;
@@ -110,7 +116,7 @@ public static class TimeSpeedControls
         HandleKeys(tickManager);
     }
 
-    private static void HandleKeys(TickManager tickManager)
+    public static void HandleKeys(TickManager tickManager)
     {
         if (Event.current.type != EventType.KeyDown)
         {

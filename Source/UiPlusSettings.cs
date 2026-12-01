@@ -65,6 +65,7 @@ public class UiPlusSettings : ModSettings
     public Dictionary<string, bool> defaultRoyalFavorRewards = new Dictionary<string, bool>();
     // The fertility overlay for growing zones and the terrain overlay for buildings that need it.
     public bool placingOverlays = true;
+    public bool hideSpeedButtons;
     public bool disableUltrafast;
     public EventSpeedMode eventSpeedMode = EventSpeedMode.Normal;
     public float speedNormal = TimeSpeedControls.DefaultSpeedNormal;
@@ -175,6 +176,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Collections.Look(ref defaultRoyalFavorRewards, "defaultRoyalFavorRewards", LookMode.Value, LookMode.Value);
         defaultRoyalFavorRewards ??= new Dictionary<string, bool>();
         Scribe_Values.Look(ref placingOverlays, "placingOverlays", true);
+        Scribe_Values.Look(ref hideSpeedButtons, "hideSpeedButtons", false);
         Scribe_Values.Look(ref disableUltrafast, "disableUltrafast", false);
         Scribe_Values.Look(ref eventSpeedMode, "eventSpeedMode", EventSpeedMode.Normal);
         Scribe_Values.Look(ref speedNormal, "speedNormal", TimeSpeedControls.DefaultSpeedNormal);

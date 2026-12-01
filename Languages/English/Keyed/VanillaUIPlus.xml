@@ -497,7 +497,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.MainBarMoreRowTip>The More menu. Drag it in the list or along the bar to move it. It only appears on the bar while at least one tab is in it, and tabs from mods added later go into it. It can be renamed but not deleted.</VUIP.MainBarMoreRowTip>
   <VUIP.MainBarMenuRowTip>A dropdown menu. Drag it in the list or along the bar to move it, and drag tabs onto it to put them inside. It only appears on the bar while at least one tab is in it.</VUIP.MainBarMenuRowTip>
   <VUIP.MainBarNewMenu>New menu...</VUIP.MainBarNewMenu>
-  <VUIP.MainBarNewMenuTip>Add a dropdown menu to the bar, then drag tabs onto it in the list.</VUIP.MainBarNewMenuTip>
+  <VUIP.MainBarNewMenuTip>Add a dropdown menu to the bar, then drag tabs onto it in the list. You can also drop a tab onto another tab on the bar to put both in a new menu.</VUIP.MainBarNewMenuTip>
   <VUIP.MainBarMenuNamePrompt>Menu name:</VUIP.MainBarMenuNamePrompt>
   <VUIP.MainBarMenuDefaultName>Menu {0}</VUIP.MainBarMenuDefaultName>
   <VUIP.MainBarMenuDelete>Delete</VUIP.MainBarMenuDelete>
@@ -552,17 +552,15 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.SpeedSuperfastTip>Tick multiplier for the third speed button.</VUIP.SpeedSuperfastTip>
   <VUIP.SpeedUltrafast>4x speed: {0}x</VUIP.SpeedUltrafast>
   <VUIP.SpeedUltrafastTip>Tick multiplier for ultrafast. Available without development mode unless ultrafast is hidden.</VUIP.SpeedUltrafastTip>
-  <VUIP.PlayButtonsTip>Click a button to show or hide it in the bottom-right bar. Dimmed buttons are hidden. Includes the Vanilla UI+ settings button. Extra buttons from other mods appear here after you've seen them in a game.</VUIP.PlayButtonsTip>
+  <VUIP.PlayButtonsTip>Click a button to cycle it: shown and on in new games, shown and off, hidden and off, hidden and on. Buttons that aren't on/off switches just show or hide. Right-click a button to choose directly, or to leave its new-game state to the game. Dimmed buttons are hidden, and the corner box is the state new games start with; saved games keep their own. Includes the Vanilla UI+ settings button. Buttons from other mods appear here after you've seen them in a game.</VUIP.PlayButtonsTip>
   <VUIP.PlayButtonsMap>Colony</VUIP.PlayButtonsMap>
   <VUIP.PlayButtonsWorld>World</VUIP.PlayButtonsWorld>
-  <VUIP.PlayButtonDefaultsSection>Default states for new games</VUIP.PlayButtonDefaultsSection>
-  <VUIP.PlayButtonDefaultsTip>Click a toggle to cycle its default: not set, on, off. A new game starts with these states; saved games keep their own.</VUIP.PlayButtonDefaultsTip>
   <VUIP.PlayButtonDefaultsUseCurrent>Use current</VUIP.PlayButtonDefaultsUseCurrent>
   <VUIP.PlayButtonDefaultsNoGame>Open a game to copy its current states.</VUIP.PlayButtonDefaultsNoGame>
-  <VUIP.PlayButtonDefaultsClear>Clear</VUIP.PlayButtonDefaultsClear>
+  <VUIP.PlayButtonDefaultsClear>Clear new-game states</VUIP.PlayButtonDefaultsClear>
   <VUIP.PlayButtonDefaultOn>New games: on</VUIP.PlayButtonDefaultOn>
   <VUIP.PlayButtonDefaultOff>New games: off</VUIP.PlayButtonDefaultOff>
-  <VUIP.PlayButtonDefaultNone>New games: not set</VUIP.PlayButtonDefaultNone>
+  <VUIP.PlayButtonDefaultNone>New games: as the game sets it</VUIP.PlayButtonDefaultNone>
   <VUIP.PlayButtonsShowAll>Show all</VUIP.PlayButtonsShowAll>
   <VUIP.PlayButtonsHideAll>Hide all</VUIP.PlayButtonsHideAll>
   <VUIP.PlayButtonsCollapse>Hide the buttons and overlay toggles in this bar. Their keybinds still work.</VUIP.PlayButtonsCollapse>
@@ -646,4 +644,15 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.MainBarChooseMenu>Choose a menu</VUIP.MainBarChooseMenu>
   <VUIP.MainBarShowModHidden>Show even when its mod hides it</VUIP.MainBarShowModHidden>
   <VUIP.MainBarShowModHiddenTip>This tab's mod decides whether it appears. Ticked, it always appears where you put it; unticked, it appears only while its mod shows it.</VUIP.MainBarShowModHiddenTip>
+  <VUIP.HideSpeedButtons>Hide speed buttons</VUIP.HideSpeedButtons>
+  <VUIP.HideSpeedButtonsTip>Hides the pause and speed buttons. Space and the speed keys (1-4) still work.</VUIP.HideSpeedButtonsTip>
+  <VUIP.PlayButtonShow>Show in the bar</VUIP.PlayButtonShow>
+  <VUIP.PlayButtonHide>Hide from the bar</VUIP.PlayButtonHide>
+  <VUIP.PlayButtonShown>Shown in the bar</VUIP.PlayButtonShown>
+  <VUIP.PlayButtonHidden>Hidden from the bar</VUIP.PlayButtonHidden>
+  <VUIP.PlayButtonCurrent>{0} (current)</VUIP.PlayButtonCurrent>
+  <VUIP.PlayButtonCellHint>Click to cycle, right-click to choose.</VUIP.PlayButtonCellHint>
+  <VUIP.PlayButtonDefaultsUseCurrentTip>New games start with each switch as it is in this game.</VUIP.PlayButtonDefaultsUseCurrentTip>
+  <VUIP.PlayButtonDefaultsClearTip>Leave every switch's new-game state to the game.</VUIP.PlayButtonDefaultsClearTip>
+  <VUIP.RequiresSettingOff>Requires "{0}" to be off.</VUIP.RequiresSettingOff>
 </LanguageData>

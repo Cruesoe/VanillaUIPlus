@@ -32,6 +32,8 @@ public class UiPlusMod : Mod
     // The locked reason for options that only work with the custom HUD; its text never changes while the game runs.
     private static string? hudRequiredReason;
 
+    private static string? ultrafastOffReason;
+
     private static string? HudLocked => Settings.enabled ? null : hudRequiredReason ??= SettingsWidgets.RequiresSetting("VUIP.Enabled");
 
     // In the order they appear on screen, top to bottom.
@@ -199,6 +201,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), hudLocked);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudTimeSpeed"));
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideSpeedButtons"), ref Settings.hideSpeedButtons, TextCache.Key("VUIP.HideSpeedButtonsTip"), hudLocked);
         bool ultrafastWasDisabled = Settings.disableUltrafast;
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.DisableUltrafast"), ref Settings.disableUltrafast, TextCache.Key("VUIP.DisableUltrafastTip"), hudLocked);
         if (Settings.disableUltrafast && !ultrafastWasDisabled)
@@ -229,7 +232,11 @@ public class UiPlusMod : Mod
             Settings.speedNormal = DrawSpeedSlider(list, "VUIP.SpeedNormal", Settings.speedNormal, 0.1f, 3f, hudLocked);
             Settings.speedFast = DrawSpeedSlider(list, "VUIP.SpeedFast", Settings.speedFast, 0.1f, 6f, hudLocked);
             Settings.speedSuperfast = DrawSpeedSlider(list, "VUIP.SpeedSuperfast", Settings.speedSuperfast, 0.1f, 15f, hudLocked);
-            Settings.speedUltrafast = DrawSpeedSlider(list, "VUIP.SpeedUltrafast", Settings.speedUltrafast, 0.1f, 150f, hudLocked);
+            // With ultrafast hidden its key only works in development mode.
+            string? ultrafastLocked = hudLocked ?? (Settings.disableUltrafast && !Prefs.DevMode
+                ? ultrafastOffReason ??= "VUIP.RequiresSettingOff".Translate(TextCache.Key("VUIP.DisableUltrafast"))
+                : null);
+            Settings.speedUltrafast = DrawSpeedSlider(list, "VUIP.SpeedUltrafast", Settings.speedUltrafast, 0.1f, 150f, ultrafastLocked);
         }
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudPlayButtons"));
@@ -287,7 +294,8 @@ public class UiPlusMod : Mod
 
     private static void DrawPawnTables(Listing_Standard list)
     {
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ScheduleTools"), ref Settings.scheduleTools, TextCache.Key("VUIP.ScheduleToolsTip"));
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ScheduleTools"), ref Settings.scheduleTools, TextCache.Key("VUIP.ScheduleToolsTip"),
+            StepAside.Reason(SteppedAsideFeature.ScheduleTimeLine));
         bool groupsHandedOver = GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) && GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.GroupAnimalsBySpecies"), ref Settings.groupAnimalsBySpecies, TextCache.Key("VUIP.GroupAnimalsBySpeciesTip"),
             groupsHandedOver ? GroupedPawnsListsCompat.Reason : null);
@@ -475,6 +483,7 @@ public class UiPlusMod : Mod
         Settings.colorTemperature = true;
         Settings.showPreciseTime = true;
         Settings.showColonyWealth = true;
+        Settings.hideSpeedButtons = false;
         Settings.disableUltrafast = false;
         Settings.eventSpeedMode = EventSpeedMode.Normal;
         Settings.speedNormal = TimeSpeedControls.DefaultSpeedNormal;

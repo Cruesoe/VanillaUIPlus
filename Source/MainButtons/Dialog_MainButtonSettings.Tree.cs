@@ -355,6 +355,11 @@ public sealed partial class Dialog_MainButtonSettings
                     target = Drop.To(MainButtonPlacement.Dropdown, entry.defName, null);
                     highlight = row.Rect;
                 }
+                else if (!MainButtonLayout.IsMenu(entry) && !draggingMenu && within > 0.25f && within < 0.75f && !ReferenceEquals(entry, dragging))
+                {
+                    target = Drop.Group(entry);
+                    highlight = row.Rect;
+                }
                 else
                 {
                     target = Drop.To(MainButtonPlacement.Bar, string.Empty, upper ? entry : NextAt(index + 1, 0, false));
