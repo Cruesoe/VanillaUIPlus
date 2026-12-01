@@ -85,11 +85,19 @@ public static class Patch_ResourceReadout_DoReadoutSimple
         Color color = GUI.color;
         Widgets.ThingIcon(icon, def);
         GUI.color = color;
-        if (Mouse.IsOver(icon))
+        if (ResourceReadoutTweaks.Improved)
+        {
+            if (Mouse.IsOver(row))
+            {
+                ResourceReadoutTweaks.ThingTip(row, default, def);
+            }
+        }
+        else if (Mouse.IsOver(icon))
         {
             TooltipHandler.TipRegion(icon, def.LabelCap + ": " + def.description.CapitalizeFirst());
         }
 
         Widgets.Label(new Rect(34f, row.y + 2f, row.width - 34f, row.height), count.ToStringCached());
+        ResourceReadoutTweaks.DrawSimpleName(row, def, count);
     }
 }

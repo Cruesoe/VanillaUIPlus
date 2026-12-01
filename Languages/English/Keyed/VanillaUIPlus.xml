@@ -178,8 +178,10 @@
   <VUIP.ColonyResetTip>Restore pawn table, resource readout, item filter, overlay, search and main bar options to their defaults. This also clears the saved defaults for new colonists and slaves, your resource order and hidden resources, and your main bar layout. Saved world searches are kept.</VUIP.ColonyResetTip>
   <VUIP.NewGameResetTip>Restore title screen and scenario list options to their defaults, and clear the saved storyteller, world and quest reward defaults.</VUIP.NewGameResetTip>
   <VUIP.LettersSection>Letters</VUIP.LettersSection>
-  <VUIP.EditResourceReadout>Edit the resource readout</VUIP.EditResourceReadout>
-  <VUIP.EditResourceReadoutTip>Drag a row in the resource list at the top left to move it; in categorized mode it can also be dropped into another open category or onto the top level. Right-click a row for options, including sending it back, counting everything on the map and hiding it. Simple and categorized modes each remember their own order, and storage categories are not changed. While this is on, right-clicking the list no longer passes the click to the map underneath.</VUIP.EditResourceReadoutTip>
+  <VUIP.EditResourceReadout>Improve the resource readout</VUIP.EditResourceReadout>
+  <VUIP.EditResourceReadoutTip>Widens the resource list at the top left to show each resource's name beside its count, and gives each row a tooltip with how many are in storage, how many are elsewhere on the map and their value. Click a row to jump to where it is stored, and again for the next stack. Top-left messages move to the right of the wider list.
+
+Drag a row in the resource list at the top left to move it; in categorized mode it can also be dropped into another open category or onto the top level. Right-click a row for options, including sending it back, counting everything on the map and hiding it. Simple and categorized modes each remember their own order, and storage categories are not changed. While this is on, right-clicking the list no longer passes the click to the map underneath.</VUIP.EditResourceReadoutTip>
   <VUIP.Advanced>Advanced</VUIP.Advanced>
   <VUIP.RequiresSetting>Requires "{0}" to be on.</VUIP.RequiresSetting>
   <VUIP.DefaultPawnSettingsSection>Defaults for new colonists</VUIP.DefaultPawnSettingsSection>
@@ -452,6 +454,12 @@
   <VUIP.ResourceCountAllOnMapTip>Counts every one of this lying on the map (except under fog), not just what is in storage. On a category, this applies to everything inside it.</VUIP.ResourceCountAllOnMapTip>
   <VUIP.ResourceCountAllInherited>set on its category</VUIP.ResourceCountAllInherited>
   <VUIP.ResourceCountingAllTip>Counting everything on the map, not just what is in storage.</VUIP.ResourceCountingAllTip>
+  <VUIP.ResourceTipInStorage>In storage: {0}</VUIP.ResourceTipInStorage>
+  <VUIP.ResourceTipOnMap>On the map: {0} (counting everything, not just storage)</VUIP.ResourceTipOnMap>
+  <VUIP.ResourceTipOutsideStorage>Elsewhere on the map: {0}</VUIP.ResourceTipOutsideStorage>
+  <VUIP.ResourceTipValue>Value: {0}</VUIP.ResourceTipValue>
+  <VUIP.ResourceTipHelp>Click to jump to where it is stored, again for the next stack. Drag to move it. Right-click for options.</VUIP.ResourceTipHelp>
+  <VUIP.ResourceNoneToJumpTo>No {0} to jump to.</VUIP.ResourceNoneToJumpTo>
   <VUIP.ReturnResourceToGroup>Return to its original group</VUIP.ReturnResourceToGroup>
   <VUIP.ResourceMoveIntoItself>A category can't be moved inside itself.</VUIP.ResourceMoveIntoItself>
   <VUIP.ResetResourceOrder>Reset resource order</VUIP.ResetResourceOrder>
