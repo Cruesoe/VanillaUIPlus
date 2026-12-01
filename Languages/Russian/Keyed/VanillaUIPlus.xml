@@ -419,38 +419,17 @@
   <VUIP.ClearQuestRewardDefaults>Очистить настройки по умолчанию для наград за квесты</VUIP.ClearQuestRewardDefaults>
   <VUIP.UnforbidAllDone>Разрешено предметов {0} .</VUIP.UnforbidAllDone>
   <VUIP.UnforbidAllNone>Запрещённых предметов не найдено.</VUIP.UnforbidAllNone>
-  <VUIP.MainBarTip>Перетаскивайте строки, чтобы менять их порядок, в том числе кнопки меню. Нажмите на значок, чтобы изменить его. Режимы «Значок», «Оба» и «Текст» определяют способ отображения кнопки. Режимы «Панель», «Меню» и «Скрыть» определяют её расположение: при выборе «Меню» можно поместить вкладку в существующее выпадающее меню или создать новое. Скрытые вкладки и вкладки в меню сохраняют свои клавиши.</VUIP.MainBarTip>
-  <VUIP.MainBarDragTip>Перетащите, чтобы изменить порядок.</VUIP.MainBarDragTip>
-  <VUIP.MainBarLookIcon>Значок</VUIP.MainBarLookIcon>
-  <VUIP.MainBarLookBoth>Оба</VUIP.MainBarLookBoth>
-  <VUIP.MainBarLookText>Текст</VUIP.MainBarLookText>
-  <VUIP.MainBarLookIconTip>Только значок</VUIP.MainBarLookIconTip>
-  <VUIP.MainBarLookBothTip>Текст и значок</VUIP.MainBarLookBothTip>
-  <VUIP.MainBarLookTextTip>Только текст</VUIP.MainBarLookTextTip>
-  <VUIP.MainBarIconTip>Нажмите, чтобы выбрать значок для этой кнопки.</VUIP.MainBarIconTip>
   <VUIP.MainBarIconPicker>Выбрать значок</VUIP.MainBarIconPicker>
   <VUIP.MainBarIconDefault>По умолчанию</VUIP.MainBarIconDefault>
   <VUIP.MainBarIconNone>Нет</VUIP.MainBarIconNone>
-  <VUIP.MainBarOnBar>Панель</VUIP.MainBarOnBar>
   <VUIP.MainBarOnBarTip>Оставить эту вкладку на главной панели.</VUIP.MainBarOnBarTip>
-  <VUIP.MainBarDropdown>Меню</VUIP.MainBarDropdown>
   <VUIP.MainBarDropdownTip>Поместить эту вкладку в выпадающее меню: выберите существующее или создайте новое.</VUIP.MainBarDropdownTip>
-  <VUIP.MainBarHidden>Скрыть</VUIP.MainBarHidden>
   <VUIP.MainBarHiddenTip>Скрыть эту вкладку с панели. Её горячая клавиша продолжит работать.</VUIP.MainBarHiddenTip>
-  <VUIP.MainBarShow>Показать</VUIP.MainBarShow>
-  <VUIP.MainBarShowTip>Вернуть эту вкладку на главную панель.</VUIP.MainBarShowTip>
   <VUIP.MainBarMore>Ещё</VUIP.MainBarMore>
   <VUIP.MainBarMoreTip>Вкладки перемещены за пределы главной панели.</VUIP.MainBarMoreTip>
-  <VUIP.MainBarMoreRowTip>Кнопка меню «Ещё». Перетащите её, чтобы разместить среди остальных вкладок. Она отображается только тогда, когда в неё помещена хотя бы одна вкладка. Сюда попадают вкладки из модов, добавленных позднее.</VUIP.MainBarMoreRowTip>
-  <VUIP.MainBarMenuRowTip>Кнопка выпадающего меню. Перетащите её, чтобы разместить среди остальных вкладок. Она отображается только тогда, когда в неё помещена хотя бы одна вкладка.</VUIP.MainBarMenuRowTip>
   <VUIP.MainBarNewMenu>Новое меню...</VUIP.MainBarNewMenu>
-  <VUIP.MainBarNewMenuTip>Добавить выпадающее меню на панель, а затем поместить в него вкладки с помощью кнопки «Меню».</VUIP.MainBarNewMenuTip>
   <VUIP.MainBarMenuNamePrompt>Название меню:</VUIP.MainBarMenuNamePrompt>
   <VUIP.MainBarMenuDefaultName>Меню  {0}</VUIP.MainBarMenuDefaultName>
-  <VUIP.MainBarTabNamePrompt>Название вкладки:</VUIP.MainBarTabNamePrompt>
-  <VUIP.MainBarTabRenameTip>Нажмите, чтобы переименовать эту вкладку. Введите "{0}" чтобы восстановить её исходное название.</VUIP.MainBarTabRenameTip>
-  <VUIP.MainBarMenuRename>Переименовать</VUIP.MainBarMenuRename>
-  <VUIP.MainBarMenuRenameTip>Переименовать это меню.</VUIP.MainBarMenuRenameTip>
   <VUIP.MainBarMenuDelete>Удалить</VUIP.MainBarMenuDelete>
   <VUIP.MainBarMenuDeleteTip>Удалите это меню. Его вкладки перемещаются в раздел «Ещё».</VUIP.MainBarMenuDeleteTip>
   <VUIP.MainBarMenuDeleteMoreTip>«Ещё» удалить нельзя: в нём хранятся вкладки из модов, добавленных позже.</VUIP.MainBarMenuDeleteMoreTip>
