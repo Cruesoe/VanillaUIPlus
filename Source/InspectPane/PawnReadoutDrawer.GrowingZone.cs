@@ -13,10 +13,6 @@ public static partial class PawnReadoutDrawer
     internal static readonly Texture2D FertilityTex = ContentFinder<Texture2D>.Get("UI/Buttons/ShowFertilityOverlay");
     internal static readonly Texture2D SeasonTex = ContentFinder<Texture2D>.Get("UI/Icons/DrugPolicy/Schedule");
 
-    internal static Color MutedColor => LabelColor;
-    internal static Color GoodColor => TemperatureGreen;
-    internal static Color WarningTextColor => WarningColor;
-
     // Width of the zone's body at the last draw, for measuring its text; kept for the session.
     private static float zoneBodyWidth = 408f;
 

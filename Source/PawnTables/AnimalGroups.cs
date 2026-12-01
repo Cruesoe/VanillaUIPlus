@@ -13,8 +13,6 @@ public static class AnimalGroups
 {
     public const int HeaderHeight = 28;
 
-    private static readonly Color BorderColor = new Color(1f, 1f, 1f, 0.2f);
-
     private static readonly ConditionalWeakTable<PawnTable, List<AnimalGroup>> tableGroups = new ConditionalWeakTable<PawnTable, List<AnimalGroup>>();
 
     // Every species starts collapsed each time a pawn table tab opens.
@@ -143,7 +141,7 @@ public static class AnimalGroups
     private static bool DrawHeader(Rect rect, AnimalGroup group, PawnTable table, List<PawnColumnDef> columns, List<float> columnWidths, float availableWidth)
     {
         bool isCollapsed = !expanded.Contains(group.Race);
-        GUI.color = BorderColor;
+        GUI.color = UiStyle.Border;
         Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width);
         GUI.color = Color.white;
         Widgets.DrawLightHighlight(rect);
@@ -198,7 +196,7 @@ public static class AnimalGroups
             int y = top;
             for (int k = group.Start; k < group.End; k++)
             {
-                GUI.color = BorderColor;
+                GUI.color = UiStyle.Border;
                 Widgets.DrawLineHorizontal(x, y, width);
                 GUI.color = Color.white;
                 Rect cell = new Rect(x, y, width, (int)rowHeights[k]);
@@ -222,7 +220,7 @@ public static class AnimalGroups
                     column.Worker.DoCell(cell, pawn, table);
                     if (merged)
                     {
-                        GUI.color = BorderColor;
+                        GUI.color = UiStyle.Border;
                         Widgets.DrawLineVertical(cell.xMin, cell.yMin, cell.height);
                         Widgets.DrawLineVertical(cell.xMax, cell.yMin, cell.height);
                         GUI.color = Color.white;

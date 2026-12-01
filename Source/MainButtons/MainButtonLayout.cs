@@ -20,9 +20,6 @@ public static class MainButtonLayout
     private static readonly List<bool> BarCompact = new List<bool>();
     private static readonly HashSet<string> KnownNames = new HashSet<string>();
     private static readonly List<MainButtonLayoutEntry> SettingsRows = new List<MainButtonLayoutEntry>();
-    private static readonly Color SelectedFill = new Color(0.22f, 0.50f, 0.82f, 0.95f);
-    private static readonly Color RowAlt = new Color(1f, 1f, 1f, 0.04f);
-    private static readonly Color DropLine = new Color(0.45f, 0.78f, 1f, 1f);
     private static bool merged;
     private static int mergedDefCount;
     private static int dragFrom = -1;
@@ -295,7 +292,7 @@ public static class MainButtonLayout
                 y = block.y;
             }
 
-            Widgets.DrawBoxSolid(new Rect(block.x, y - 1.5f, block.width, 3f), DropLine);
+            Widgets.DrawBoxSolid(new Rect(block.x, y - 1.5f, block.width, 3f), UiStyle.DropLine);
         }
 
         list.Gap(6f);
@@ -320,12 +317,12 @@ public static class MainButtonLayout
 
         if (index % 2 == 1)
         {
-            Widgets.DrawBoxSolid(row, RowAlt);
+            Widgets.DrawBoxSolid(row, UiStyle.RowAlt);
         }
 
         if (dragFrom == index)
         {
-            Widgets.DrawBoxSolid(row, new Color(0.45f, 0.78f, 1f, 0.18f));
+            Widgets.DrawBoxSolid(row, UiStyle.DragSource);
         }
         else if (dragFrom < 0)
         {
@@ -351,7 +348,7 @@ public static class MainButtonLayout
         Color old = GUI.color;
         if (!menu && (entry.placement == MainButtonPlacement.Hidden || entry.followsMod && !def!.buttonVisible))
         {
-            GUI.color = new Color(1f, 1f, 1f, 0.45f);
+            GUI.color = UiStyle.Faded;
         }
 
         Text.Anchor = TextAnchor.MiddleLeft;
@@ -449,7 +446,7 @@ public static class MainButtonLayout
     private static void DrawGrip(Rect rect)
     {
         Color old = GUI.color;
-        GUI.color = new Color(1f, 1f, 1f, 0.4f);
+        GUI.color = UiStyle.Faded;
         float cx = rect.center.x;
         float cy = rect.center.y;
         for (int i = -1; i <= 1; i++)
@@ -538,7 +535,7 @@ public static class MainButtonLayout
     {
         if (selected)
         {
-            Widgets.DrawBoxSolid(rect, SelectedFill);
+            Widgets.DrawBoxSolid(rect, UiStyle.Selected);
         }
 
         Color old = GUI.color;
@@ -548,7 +545,7 @@ public static class MainButtonLayout
         }
         else
         {
-            GUI.color = new Color(1f, 1f, 1f, 0.45f);
+            GUI.color = UiStyle.Faded;
         }
 
         Text.Font = GameFont.Small;

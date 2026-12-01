@@ -416,7 +416,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = BillsTex, Caption = billsTitle, Value = active + " / " + bills.Count,
-            ValueColor = active > 0 ? Color.white : PawnReadoutDrawer.MutedColor,
+            ValueColor = active > 0 ? Color.white : UiStyle.Muted,
             Tip = () => Tip(billsTitle, billsBody) + Hint("VUIP.ObjectPaneBillsClick"),
             Click = () => InspectPaneUtility.OpenTab(typeof(ITab_Bills))
         });
@@ -430,7 +430,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             Icon = 5, Caption = TextCache.Key("VUIP.PawnPaneWorkSpeedShort"), Value = speed.ToStringPercent(),
-            ValueColor = speed < 0.999f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            ValueColor = speed < 0.999f ? UiStyle.Warning : Color.white,
             Tip = () => Tip(speedStat.LabelCap, speedLines.Joined + StatExplanation(table, speedStat, speed))
         });
     }
@@ -456,7 +456,7 @@ public static partial class ObjectReadout
                 current.Cards.Add(new ReadoutCard
                 {
                     Icon = offset.stat == StatDefOf.WorkTableWorkSpeedFactor ? 5 : -1, IconThing = offset.stat == StatDefOf.WorkTableWorkSpeedFactor ? null : building.def,
-                    Caption = title, Value = offset.ValueToStringAsOffset, ValueColor = inactive ? PawnReadoutDrawer.MutedColor : PawnReadoutDrawer.GoodColor,
+                    Caption = title, Value = offset.ValueToStringAsOffset, ValueColor = inactive ? UiStyle.Muted : UiStyle.Good,
                     Tip = () => Tip(title, text)
                 });
             }
@@ -480,7 +480,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconInstance = linked.Count > 0 ? linked[0] : null, IconThing = linked.Count > 0 ? null : building.def, Caption = linkedTitle, Value = linked.Count.ToString(),
-            ValueColor = linked.Count > 0 ? Color.white : PawnReadoutDrawer.MutedColor, Tip = () => Tip(linkedTitle, linkedBody)
+            ValueColor = linked.Count > 0 ? Color.white : UiStyle.Muted, Tip = () => Tip(linkedTitle, linkedBody)
         });
     }
 
@@ -507,7 +507,7 @@ public static partial class ObjectReadout
             current.Cards.Add(new ReadoutCard
             {
                 IconTexture = PowerTex, Caption = modeTitle, Value = mode,
-                ValueColor = trader.Off ? PawnReadoutDrawer.MutedColor : control.operatingAtHighPower ? PawnReadoutDrawer.WarningTextColor : Color.white,
+                ValueColor = trader.Off ? UiStyle.Muted : control.operatingAtHighPower ? UiStyle.Warning : Color.white,
                 Tip = () => Tip(modeTitle, text)
             });
         }
@@ -542,7 +542,7 @@ public static partial class ObjectReadout
             covered.Add($"{"CurrentProject".Translate()}: {"None".Translate()}");
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = ResearchTex, Caption = projectTitle, Value = "None".Translate().Resolve(), ValueColor = PawnReadoutDrawer.MutedColor,
+                IconTexture = ResearchTex, Caption = projectTitle, Value = "None".Translate().Resolve(), ValueColor = UiStyle.Muted,
                 Tip = () => Tip(projectTitle, TextCache.Key("VUIP.ObjectPaneNoResearch")) + Hint("VUIP.ObjectPaneResearchClick"), Click = openTab
             });
         }
@@ -556,7 +556,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             Icon = 5, Caption = TextCache.Key("VUIP.ObjectPaneSpeedShort"), Value = speed.ToStringPercent(),
-            ValueColor = speed < 0.999f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            ValueColor = speed < 0.999f ? UiStyle.Warning : Color.white,
             Tip = () => Tip(speedStat.LabelCap, speedLines.Joined + StatExplanation(bench, speedStat, speed))
         });
     }
@@ -577,7 +577,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = PawnReadoutDrawer.GrowthTex, Caption = growthTitle, Value = plant.Growth.ToStringPercent(),
-            ValueColor = plant.HarvestableNow ? PawnReadoutDrawer.GoodColor : Color.white, Tip = () => Tip(growthTitle, growthLine)
+            ValueColor = plant.HarvestableNow ? UiStyle.Good : Color.white, Tip = () => Tip(growthTitle, growthLine)
         });
 
         if (growing)
@@ -589,7 +589,7 @@ public static partial class ObjectReadout
             current.Cards.Add(new ReadoutCard
             {
                 IconTexture = FertilityTex, Caption = TextCache.Key("VUIP.ObjectPaneRateShort"), Value = rate.ToStringPercent(),
-                ValueColor = rate <= 0f ? ColorLibrary.RedReadable : rate < 0.99f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+                ValueColor = rate <= 0f ? ColorLibrary.RedReadable : rate < 0.99f ? UiStyle.Warning : Color.white,
                 Tip = () => Tip(rateLabel, rateLines.Joined + calc)
             });
         }
@@ -607,7 +607,7 @@ public static partial class ObjectReadout
             current.Cards.Add(new ReadoutCard
             {
                 IconThing = product, Caption = title, Value = ready ? yield + " " + product.label : TextCache.Key("VUIP.ObjectPaneNotReady"),
-                ValueColor = ready ? PawnReadoutDrawer.GoodColor : PawnReadoutDrawer.MutedColor,
+                ValueColor = ready ? UiStyle.Good : UiStyle.Muted,
                 Tip = () => Tip(title, ready ? "VUIP.ObjectPaneHarvestTip".Translate(yield, product.label).Resolve()
                     : "VUIP.ObjectPaneNotReadyTip".Translate(plant.def.LabelCap, plant.def.plant.harvestMinGrowth.ToStringPercent()).Resolve())
             });
@@ -736,7 +736,7 @@ public static partial class ObjectReadout
 
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = WorkerTex, Caption = title, Value = TextCache.Key("VUIP.ObjectPaneNoWorker"), ValueColor = PawnReadoutDrawer.MutedColor,
+            IconTexture = WorkerTex, Caption = title, Value = TextCache.Key("VUIP.ObjectPaneNoWorker"), ValueColor = UiStyle.Muted,
             Tip = () => Tip(title, TextCache.Key(noneTipKey))
         });
     }
@@ -768,12 +768,12 @@ public static partial class ObjectReadout
             {
                 bool unpowered = building.Spawned && !trader.PowerOn && FlickUtility.WantsToBeOn(building) && !building.IsBrokenDown();
                 card.Value = TextCache.Key(unpowered ? "VUIP.ObjectPaneUnpowered" : "VUIP.ObjectPanePowerOff");
-                card.ValueColor = unpowered ? ColorLibrary.RedReadable : PawnReadoutDrawer.MutedColor;
+                card.ValueColor = unpowered ? ColorLibrary.RedReadable : UiStyle.Muted;
             }
             else
             {
                 card.Value = Watts(output);
-                card.ValueColor = output > 0f ? PawnReadoutDrawer.GoodColor : output < 0f ? Color.white : PawnReadoutDrawer.MutedColor;
+                card.ValueColor = output > 0f ? UiStyle.Good : output < 0f ? Color.white : UiStyle.Muted;
             }
 
             current.Cards.Add(card);
@@ -787,7 +787,7 @@ public static partial class ObjectReadout
             current.Cards.Add(new ReadoutCard
             {
                 IconTexture = BatteryTex, Caption = title, Value = battery.StoredEnergy.ToString("F0") + " / " + battery.Props.storedEnergyMax.ToString("F0") + " Wd",
-                ValueColor = pct <= 0f ? ColorLibrary.RedReadable : pct < 0.25f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+                ValueColor = pct <= 0f ? ColorLibrary.RedReadable : pct < 0.25f ? UiStyle.Warning : Color.white,
                 Tip = () => Tip(title, text)
             });
         }
@@ -811,7 +811,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconThing = ThingDefOf.PowerConduit, Caption = gridTitle, Value = Watts(gain),
-            ValueColor = gain >= 0f ? Color.white : stored > 0f ? PawnReadoutDrawer.WarningTextColor : ColorLibrary.RedReadable,
+            ValueColor = gain >= 0f ? Color.white : stored > 0f ? UiStyle.Warning : ColorLibrary.RedReadable,
             Tip = () => Tip(gridTitle, gridText) + Hint("VUIP.ObjectPaneGridTip")
         });
     }
@@ -838,7 +838,7 @@ public static partial class ObjectReadout
         {
             IconThing = fuelDef, IconTexture = fuelDef == null ? PowerTex : null, Caption = title,
             Value = fuel.Fuel.ToStringDecimalIfSmall() + " / " + fuel.Props.fuelCapacity.ToStringDecimalIfSmall(),
-            ValueColor = !fuel.HasFuel ? ColorLibrary.RedReadable : fuel.FuelPercentOfMax < 0.25f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            ValueColor = !fuel.HasFuel ? ColorLibrary.RedReadable : fuel.FuelPercentOfMax < 0.25f ? UiStyle.Warning : Color.white,
             Tip = () => Tip(title, text)
         });
     }
@@ -930,7 +930,7 @@ public static partial class ObjectReadout
             current.Cards.Add(new ReadoutCard
             {
                 IconTexture = DecayTex, Caption = title, Value = "PerDay".Translate(rate.ToStringByStyle(ToStringStyle.FloatMaxTwo)).Resolve(),
-                ValueColor = PawnReadoutDrawer.WarningTextColor, Tip = () => Tip(title, body)
+                ValueColor = UiStyle.Warning, Tip = () => Tip(title, body)
             });
         }
     }
@@ -958,7 +958,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = HitPointsTex, Caption = title, Value = hp + " / " + max,
-            ValueColor = hp >= max ? Color.white : hp > max / 2 ? PawnReadoutDrawer.WarningTextColor : ColorLibrary.RedReadable,
+            ValueColor = hp >= max ? Color.white : hp > max / 2 ? UiStyle.Warning : ColorLibrary.RedReadable,
             Tip = () => Tip(title, "VUIP.ObjectPaneHitPointsTip".Translate(hp, max, ((float)hp / Mathf.Max(1, max)).ToStringPercent()).Resolve())
         });
     }
@@ -979,7 +979,7 @@ public static partial class ObjectReadout
         string body = tip ?? TextCache.Key("VUIP.PawnPaneRangedDpsUnknown");
         current.Cards.Add(new ReadoutCard
         {
-            Icon = 6, Caption = title, Value = dps >= 0f ? dps.ToString("0.00") : "-", ValueColor = dps >= 0f ? Color.white : PawnReadoutDrawer.MutedColor,
+            Icon = 6, Caption = title, Value = dps >= 0f ? dps.ToString("0.00") : "-", ValueColor = dps >= 0f ? Color.white : UiStyle.Muted,
             Tip = () => tip != null ? body : Tip(title, body)
         });
     }
@@ -998,7 +998,7 @@ public static partial class ObjectReadout
                 break;
             case RotStage.Dessicated:
                 card.Value = "RotStateDessicated".Translate().Resolve();
-                card.ValueColor = PawnReadoutDrawer.MutedColor;
+                card.ValueColor = UiStyle.Muted;
                 break;
             default:
                 // Same rate and thresholds as CompRottable.CompInspectStringExtra.
@@ -1006,12 +1006,12 @@ public static partial class ObjectReadout
                 if (rate < 0.001f)
                 {
                     card.Value = "CurrentlyFrozen".Translate().Resolve().CapitalizeFirst();
-                    card.ValueColor = PawnReadoutDrawer.GoodColor;
+                    card.ValueColor = UiStyle.Good;
                 }
                 else
                 {
                     card.Value = rot.TicksUntilRotAtCurrentTemp.ToStringTicksToPeriod();
-                    card.ValueColor = rate < 0.999f ? Color.white : PawnReadoutDrawer.WarningTextColor;
+                    card.ValueColor = rate < 0.999f ? Color.white : UiStyle.Warning;
                 }
 
                 break;
@@ -1064,7 +1064,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = SpaceTex, Caption = spaceTitle, Value = stacks + " / " + capacity,
-            ValueColor = stacks >= capacity ? PawnReadoutDrawer.WarningTextColor : Color.white, Tip = () => Tip(spaceTitle, spaceBody)
+            ValueColor = stacks >= capacity ? UiStyle.Warning : Color.white, Tip = () => Tip(spaceTitle, spaceBody)
         });
 
         string contentsTitle = "Contents".Translate().Resolve();
@@ -1083,7 +1083,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconThing = most, IconTexture = most == null ? ContentsTex : null, Caption = contentsTitle,
-            Value = stacks > 0 ? items.ToStringCached() : TextCache.Key("VUIP.ObjectPaneEmpty"), ValueColor = stacks > 0 ? Color.white : PawnReadoutDrawer.MutedColor,
+            Value = stacks > 0 ? items.ToStringCached() : TextCache.Key("VUIP.ObjectPaneEmpty"), ValueColor = stacks > 0 ? Color.white : UiStyle.Muted,
             Tip = () => Tip(contentsTitle, contentsBody)
         });
 

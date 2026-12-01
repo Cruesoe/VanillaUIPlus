@@ -81,7 +81,7 @@ public static class PlayButtonDefaults
         }
         else
         {
-            GUI.color = new Color(1f, 1f, 1f, 0.4f);
+            GUI.color = UiStyle.Faded;
             Widgets.ButtonText(currentRect, "VUIP.PlayButtonDefaultsUseCurrent".Translate(), active: false);
             GUI.color = Color.white;
             TooltipHandler.TipRegion(currentRect, "VUIP.PlayButtonDefaultsNoGame".Translate());
@@ -121,7 +121,7 @@ public static class PlayButtonDefaults
             Rect cell = new Rect(x0 + index % Cols * (Size + Gap), grid.y + index / Cols * (Size + Gap), Size, Size);
             index++;
             bool set = defaults.TryGetValue(entry.Id, out bool on);
-            GUI.color = set ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+            GUI.color = set ? Color.white : UiStyle.Faded;
             if (entry.Texture != null)
             {
                 IconFit.Draw(cell, entry.Texture);

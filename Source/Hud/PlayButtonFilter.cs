@@ -225,7 +225,7 @@ public static class PlayButtonFilter
             Color old = GUI.color;
             if (!shown)
             {
-                GUI.color = new Color(1f, 1f, 1f, 0.28f);
+                GUI.color = UiStyle.Faded;
             }
 
             if (entry.Texture != null)

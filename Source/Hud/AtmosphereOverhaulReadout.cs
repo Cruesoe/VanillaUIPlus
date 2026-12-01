@@ -347,12 +347,12 @@ public static class AtmosphereOverhaulReadout
             }
         }
 
-        Color tint = cell.Known ? Color.white : PawnReadoutDrawer.MutedColor;
+        Color tint = cell.Known ? Color.white : UiStyle.Muted;
         float x = rect.x + Mathf.Max(2f, (rect.width - cell.ContentWidth) / 2f);
         if (cell.Icon != null)
         {
             Rect icon = new Rect(x, rect.center.y - IconSize / 2f, IconSize, IconSize);
-            GUI.color = cell.Known ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            GUI.color = cell.Known ? Color.white : UiStyle.Faded;
             if (cell.Rotate)
             {
                 Widgets.DrawTextureRotated(icon, cell.Icon, cell.Angle);
@@ -366,7 +366,7 @@ public static class AtmosphereOverhaulReadout
         }
         else
         {
-            GUI.color = PawnReadoutDrawer.MutedColor;
+            GUI.color = UiStyle.Muted;
             float labelWidth = Text.CalcSize(cell.Label).x;
             Widgets.Label(new Rect(x, rect.y, labelWidth, rect.height), cell.Label);
             x += labelWidth + IconGap;

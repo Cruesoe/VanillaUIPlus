@@ -51,8 +51,6 @@ public static class ReadoutDrawer
     private static bool valueColumnTwelveHour;
     private static bool valueColumnPrecise;
     private static LoadedLanguage? valueColumnLanguage;
-    private static readonly Color NightFill = Color.HSVToRGB(0.63f, 0.62f, 0.36f);
-    private static readonly Color DayFill = Color.HSVToRGB(0.11f, 0.70f, 0.42f);
 
     public static void ResetPlaySettingsHeight()
     {
@@ -381,9 +379,6 @@ public static class ReadoutDrawer
 
     internal static float InfoFillAlpha => Mathf.Clamp(Mathf.Max(UiPlusMod.Settings.barBackgroundOpacity, 0.55f), 0.55f, 0.9f);
 
-    private static readonly Color TempCold = new Color(0.16f, 0.34f, 0.78f);
-    private static readonly Color TempComfort = new Color(0.12f, 0.50f, 0.18f);
-    private static readonly Color TempHot = new Color(0.78f, 0.14f, 0.12f);
     public const float ComfortMinCelsius = 16f;
     public const float ComfortMaxCelsius = 26f;
 
@@ -392,15 +387,15 @@ public static class ReadoutDrawer
         Color rgb;
         if (celsius < ComfortMinCelsius)
         {
-            rgb = Color.Lerp(TempCold, TempComfort, Mathf.InverseLerp(0f, ComfortMinCelsius, celsius));
+            rgb = Color.Lerp(UiStyle.ColdFill, UiStyle.ComfortFill, Mathf.InverseLerp(0f, ComfortMinCelsius, celsius));
         }
         else if (celsius <= ComfortMaxCelsius)
         {
-            rgb = TempComfort;
+            rgb = UiStyle.ComfortFill;
         }
         else
         {
-            rgb = Color.Lerp(TempComfort, TempHot, Mathf.InverseLerp(ComfortMaxCelsius, 40f, celsius));
+            rgb = Color.Lerp(UiStyle.ComfortFill, UiStyle.HotFill, Mathf.InverseLerp(ComfortMaxCelsius, 40f, celsius));
         }
 
         rgb.a = InfoFillAlpha;
@@ -409,7 +404,7 @@ public static class ReadoutDrawer
 
     private static Color DayNightFill()
     {
-        Color color = Color.Lerp(NightFill, DayFill, Mathf.Clamp01(CurrentSunGlow()));
+        Color color = Color.Lerp(UiStyle.NightFill, UiStyle.DayFill, Mathf.Clamp01(CurrentSunGlow()));
         color.a = InfoFillAlpha;
         return color;
     }

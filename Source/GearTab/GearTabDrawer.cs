@@ -21,14 +21,11 @@ public static class GearTabDrawer
     private const float VanillaButtonsWidth = 24f + 24f + 24f + 60f;
     private const float Gap = 4f;
 
-    private static readonly Texture2D LoadBarTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.35f, 0.45f, 0.55f));
-    private static readonly Texture2D LoadBarHeavyTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.75f, 0.6f, 0.2f));
-    private static readonly Texture2D LoadBarOverTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.75f, 0.25f, 0.2f));
-    private static readonly Texture2D HitPointsTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.55f, 0.55f, 0.55f, 0.8f));
-    private static readonly Texture2D HitPointsLowTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.8f, 0.3f, 0.25f, 0.9f));
-    private static readonly Color CellColor = new Color(1f, 1f, 1f, 0.05f);
-    private static readonly Color EmptySlotColor = new Color(1f, 1f, 1f, 0.025f);
-    private static readonly Color MutedText = new Color(0.6f, 0.6f, 0.6f);
+    private static readonly Texture2D LoadBarTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.LoadBar);
+    private static readonly Texture2D LoadBarHeavyTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.LoadBarHeavy);
+    private static readonly Texture2D LoadBarOverTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.LoadBarOver);
+    private static readonly Texture2D HitPointsTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.HitPoints);
+    private static readonly Texture2D HitPointsLowTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.HitPointsLow);
 
     // Lifetime: the tab; only one Gear tab is open at a time.
     private static Vector2 scrollPosition;
@@ -118,10 +115,10 @@ public static class GearTabDrawer
             for (int i = 0; i < 3; i++)
             {
                 Rect cell = new Rect(i * (cellWidth + Gap), y, cellWidth, SummaryRowHeight);
-                Widgets.DrawBoxSolid(cell, CellColor);
+                Widgets.DrawBoxSolid(cell, UiStyle.CellFill);
                 Rect text = cell.ContractedBy(6f, 0f);
                 Text.Anchor = TextAnchor.MiddleLeft;
-                GUI.color = MutedText;
+                GUI.color = UiStyle.Muted;
                 Widgets.Label(text, snapshot.ArmorLabels[i]);
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.MiddleRight;
@@ -136,7 +133,7 @@ public static class GearTabDrawer
         if (snapshot.ShowWeapon)
         {
             Rect row = new Rect(0f, y, width, SummaryRowHeight);
-            Widgets.DrawBoxSolid(row, CellColor);
+            Widgets.DrawBoxSolid(row, UiStyle.CellFill);
             Text.Anchor = TextAnchor.MiddleLeft;
             Widgets.Label(row.ContractedBy(6f, 0f), snapshot.WeaponText);
             Text.Anchor = TextAnchor.UpperLeft;
@@ -163,7 +160,7 @@ public static class GearTabDrawer
         {
             GearSlotState state = slots[i];
             Rect box = new Rect(i * (slotWidth + Gap), y, slotWidth, SlotHeight);
-            Widgets.DrawBoxSolid(box, state.Item != null ? CellColor : EmptySlotColor);
+            Widgets.DrawBoxSolid(box, state.Item != null ? UiStyle.CellFill : UiStyle.CardFill);
             if (state.Problem != null)
             {
                 GUI.color = ColorLibrary.RedReadable;
@@ -179,7 +176,7 @@ public static class GearTabDrawer
             else
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
-                GUI.color = state.Problem != null ? ColorLibrary.RedReadable : MutedText;
+                GUI.color = state.Problem != null ? ColorLibrary.RedReadable : UiStyle.Muted;
                 Widgets.Label(box, TextCache.Truncate(state.Slot.Label, box.width - 2f));
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;

@@ -15,7 +15,6 @@ public static class AlertDrawer
 
     public static float BarWidth => UiPlusMod.Settings.hudWidth;
     public static float TextWidth => BarWidth - HorizontalPad * 2f;
-    private static readonly Color BarRgb = new Color(0.08f, 0.08f, 0.08f, 1f);
     private static readonly Dictionary<Type, Func<Alert, Color>> BgColorGetters = new Dictionary<Type, Func<Alert, Color>>();
     private static readonly Dictionary<Type, Action<Alert>?> OnClickActions = new Dictionary<Type, Action<Alert>?>();
 
@@ -59,7 +58,7 @@ public static class AlertDrawer
             if (barColorFrame != Time.frameCount)
             {
                 barColorFrame = Time.frameCount;
-                barColorCached = BarRgb;
+                barColorCached = UiStyle.HudBar;
                 barColorCached.a = UiPlusMod.Settings.barBackgroundOpacity;
             }
 

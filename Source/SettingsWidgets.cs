@@ -7,7 +7,6 @@ namespace VanillaUIPlus;
 /// <summary>A control given a locked reason is drawn grayed and inert, with the reason in its tooltip.</summary>
 public static class SettingsWidgets
 {
-    public static readonly Color MutedColor = new Color(0.72f, 0.72f, 0.72f);
     private static readonly Color LockedSliderOverlay = new Color(
         Widgets.WindowBGFillColor.r, Widgets.WindowBGFillColor.g, Widgets.WindowBGFillColor.b, 0.6f);
 
@@ -46,7 +45,7 @@ public static class SettingsWidgets
     public static void StatusLabel(Listing_Standard list, string label)
     {
         Color old = GUI.color;
-        GUI.color = MutedColor;
+        GUI.color = UiStyle.Muted;
         list.Label(label);
         GUI.color = old;
     }
@@ -136,7 +135,7 @@ public static class SettingsWidgets
         }
 
         Color old = GUI.color;
-        GUI.color = locked ? Widgets.InactiveColor : MutedColor;
+        GUI.color = locked ? Widgets.InactiveColor : UiStyle.Muted;
         Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(row.ContractedBy(4f, 0f), (expanded ? "▼  " : "▶  ") + "VUIP.Advanced".Translate());
         Text.Anchor = TextAnchor.UpperLeft;

@@ -120,7 +120,7 @@ public static partial class PawnReadoutDrawer
         view.Cards.Add(new CreatureCard { Icon = 2, Caption = TextCache.Key("VUIP.PawnPaneArmorHeatShort"), Value = snapshot.ArmorHeatText, Tip = ArmorTip, TipId = 0x5C1A23, Line = CreatureLine.Armor });
         if (snapshot.HasDurability)
         {
-            Color color = snapshot.DurabilityPercent < 0.25f ? ColorLibrary.RedReadable : snapshot.DurabilityPercent < 0.5f ? WarningColor : Color.white;
+            Color color = snapshot.DurabilityPercent < 0.25f ? ColorLibrary.RedReadable : snapshot.DurabilityPercent < 0.5f ? UiStyle.Warning : Color.white;
             view.Cards.Add(new CreatureCard
             {
                 IconTexture = ArmorDurabilityTex, Value = snapshot.DurabilityText, ValueColor = color, Tip = DurabilityTip, TipId = 0x5C1A24,
@@ -154,7 +154,7 @@ public static partial class PawnReadoutDrawer
             view.Cards.Add(new CreatureCard
             {
                 Icon = 6, Caption = TextCache.Key(snapshot.Ranged ? "VUIP.PawnPaneRangedDpsShort" : "VUIP.PawnPaneMeleeDpsShort"), Value = snapshot.DpsText,
-                ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? LabelColor : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
+                ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
             });
         }
     }

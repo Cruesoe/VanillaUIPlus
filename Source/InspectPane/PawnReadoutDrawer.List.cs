@@ -68,13 +68,12 @@ public static partial class PawnReadoutDrawer
 
     private static void SharedRowLabel(Rect row, Texture2D icon, string label)
     {
-        GUI.color = SharedRowIconColor;
+        GUI.color = UiStyle.IconTint;
         GUI.DrawTexture(RowIconRect(row), icon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
-        ReadoutFont.Label(new Rect(row.x + RowIconSpace, row.y, Mathf.Min(StatLabelWidth, row.width * 0.45f) - RowIconSpace, row.height), label, LabelColor);
+        ReadoutFont.Label(new Rect(row.x + RowIconSpace, row.y, Mathf.Min(StatLabelWidth, row.width * 0.45f) - RowIconSpace, row.height), label, UiStyle.Muted);
     }
 
-    private static readonly Color SharedRowIconColor = new Color(0.8f, 0.8f, 0.8f);
     private static readonly Texture2D ArmorRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/shield");
     private static readonly Texture2D StatsRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/clipboard-pulse");
 
@@ -112,7 +111,7 @@ public static partial class PawnReadoutDrawer
         if (settings.pawnPaneShowDps)
         {
             Rect dps = SharedCell(row, slot);
-            ListCell(dps, 6, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? LabelColor : Color.white);
+            ListCell(dps, 6, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white);
             Tip(dps, snapshot, CombatTip, 0x5C1A04);
         }
     }
@@ -133,7 +132,7 @@ public static partial class PawnReadoutDrawer
         float captionWidth = Mathf.Min(ReadoutFont.Width(caption) + 4f, available);
         float valueWidth = Mathf.Min(ReadoutFont.Width(value) + 2f, Mathf.Max(available - captionWidth - ListCellGap, available / 2f));
         ReadoutFont.Label(new Rect(right - 4f - valueWidth, row.y, valueWidth, row.height), value, valueColor, TextAnchor.MiddleRight);
-        ReadoutFont.Label(new Rect(x, row.y, Mathf.Min(captionWidth, available - valueWidth - ListCellGap), row.height), caption, LabelColor);
+        ReadoutFont.Label(new Rect(x, row.y, Mathf.Min(captionWidth, available - valueWidth - ListCellGap), row.height), caption, UiStyle.Muted);
     }
 
     internal static float CardListHeight(List<ReadoutCard> cards)

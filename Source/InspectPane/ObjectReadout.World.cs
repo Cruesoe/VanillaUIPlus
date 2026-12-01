@@ -144,7 +144,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = FoodTex, Caption = foodTitle, Value = plenty ? TextCache.Key("VUIP.WorldPaneFoodPlenty") : "VUIP.WorldPaneDays".Translate(days.ToString("0.#")).Resolve(),
-            ValueColor = plenty ? Color.white : days < 1f ? ColorLibrary.RedReadable : days < 3f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            ValueColor = plenty ? Color.white : days < 1f ? ColorLibrary.RedReadable : days < 3f ? UiStyle.Warning : Color.white,
             Tip = () => Tip(foodTitle, TextCache.Key("VUIP.WorldPaneFoodTip"))
         });
 
@@ -229,7 +229,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = RelationTex, Caption = relationTitle, Value = relationValue,
-            ValueColor = kind == FactionRelationKind.Hostile ? ColorLibrary.RedReadable : kind == FactionRelationKind.Ally ? PawnReadoutDrawer.GoodColor : Color.white,
+            ValueColor = kind == FactionRelationKind.Hostile ? ColorLibrary.RedReadable : kind == FactionRelationKind.Ally ? UiStyle.Good : Color.white,
             Tip = () => Tip(relationTitle, relationValue)
         });
     }

@@ -41,7 +41,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = FishTex, Caption = populationTitle, Value = population.ToString("F0") + " (" + FishingUtility.FishPopulationLabel(population) + ")",
-            ValueColor = declining ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            ValueColor = declining ? UiStyle.Warning : Color.white,
             Tip = () => Tip(populationTitle, (populationLines.Joined + declineLines.Joined).TrimEndNewlines())
         });
 
@@ -57,7 +57,7 @@ public static partial class ObjectReadout
         current.Cards.Add(new ReadoutCard
         {
             IconTexture = FishTex, Caption = statusTitle, Value = TextCache.Key(fishing ? "VUIP.ObjectPaneFishingNow" : "VUIP.ObjectPaneFishingStopped"),
-            ValueColor = fishing ? PawnReadoutDrawer.GoodColor : PawnReadoutDrawer.WarningTextColor,
+            ValueColor = fishing ? UiStyle.Good : UiStyle.Warning,
             Tip = () => Tip(statusTitle, cannotLines.Lines.Count > 0 ? cannotLines.Joined.TrimEndNewlines() : TextCache.Key("VUIP.ObjectPaneFishingNowTip"))
         });
     }

@@ -10,7 +10,6 @@ namespace VanillaUIPlus;
 public static class Patch_PawnTable_PawnTableOnGUI
 {
     private const float LineWidth = 2f;
-    private static readonly Color LineColor = new Color(1f, 1f, 1f, 0.8f);
 
     public static void Postfix(PawnTable __instance, Vector2 position,
         List<float> ___cachedColumnWidths, Vector2 ___scrollPosition)
@@ -49,7 +48,7 @@ public static class Patch_PawnTable_PawnTableOnGUI
             {
                 float x = (int)position.x + offset
                     + Mathf.Clamp(width * dayPercent - LineWidth / 2f, 0f, width - LineWidth);
-                Widgets.DrawBoxSolid(new Rect(x, (int)position.y + headerHeight, LineWidth, height), LineColor);
+                Widgets.DrawBoxSolid(new Rect(x, (int)position.y + headerHeight, LineWidth, height), UiStyle.TimeLine);
             }
 
             offset += width;

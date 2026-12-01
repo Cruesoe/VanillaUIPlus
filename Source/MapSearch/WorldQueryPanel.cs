@@ -23,10 +23,6 @@ public static class WorldQueryPanel
     private const float IconSize = 20f;
     private const float DragThreshold = 4f;
 
-    private static readonly Color DropLineColor = new Color(1f, 1f, 1f, 0.7f);
-    private static readonly Color RemoveTint = new Color(1f, 0.3f, 0.3f, 0.12f);
-    private static readonly Color DraggedSourceTint = new Color(0f, 0f, 0f, 0.45f);
-
     public static bool Open;
     public static bool Paused;
     private static CriterionGroup root = new CriterionGroup(CriterionGroupMode.All);
@@ -208,7 +204,7 @@ public static class WorldQueryPanel
 
         if (criterion == dragging && Event.current.type == EventType.Repaint)
         {
-            Widgets.DrawBoxSolid(rect, DraggedSourceTint);
+            Widgets.DrawBoxSolid(rect, UiStyle.DragSource);
         }
     }
 
@@ -216,7 +212,7 @@ public static class WorldQueryPanel
     {
         string hint = "VUIP.WorldQueryPaletteHint".Translate();
         float hintHeight = Text.CalcHeight(hint, rect.width);
-        GUI.color = SettingsWidgets.MutedColor;
+        GUI.color = UiStyle.Muted;
         Widgets.Label(new Rect(rect.x, rect.y, rect.width, hintHeight), hint);
         GUI.color = Color.white;
 
@@ -226,7 +222,7 @@ public static class WorldQueryPanel
         zones.Add(new DropZone { Group = null, ScreenRect = ToScreen(outRect) });
         if (dragging != null && !dragFromPalette && Event.current.type == EventType.Repaint && ToScreen(outRect).Contains(MouseScreen))
         {
-            Widgets.DrawBoxSolid(outRect, RemoveTint);
+            Widgets.DrawBoxSolid(outRect, UiStyle.RemoveTint);
         }
 
         palette ??= WorldCriteriaCatalog.All.Where(c => !paletteSearch.filter.Active || paletteSearch.filter.Matches(c.Label)).ToList();
@@ -418,7 +414,7 @@ public static class WorldQueryPanel
         }
 
         Vector2 start = GUIUtility.ScreenToGUIPoint(new Vector2(zone.ScreenRect.x + 2f, y));
-        Widgets.DrawBoxSolid(new Rect(start.x, start.y - 1f, zone.ScreenRect.width - 4f, 2f), DropLineColor);
+        Widgets.DrawBoxSolid(new Rect(start.x, start.y - 1f, zone.ScreenRect.width - 4f, 2f), UiStyle.DropLine);
     }
 
     private static float Height(WorldCriterion criterion)
@@ -462,7 +458,7 @@ public static class WorldQueryPanel
 
     private static void DrawHint(Rect rect, string text)
     {
-        GUI.color = SettingsWidgets.MutedColor;
+        GUI.color = UiStyle.Muted;
         Text.Anchor = TextAnchor.MiddleCenter;
         Widgets.Label(rect, text);
         Text.Anchor = TextAnchor.UpperLeft;
