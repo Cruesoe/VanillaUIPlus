@@ -78,7 +78,7 @@ public static partial class PawnReadoutDrawer
     {
         if (ReadoutFont.ListView && y > top)
         {
-            Widgets.DrawBoxSolid(new Rect(area.x, y - 1f, area.width, 1f), UiStyle.DividerSoft);
+            UiWidgets.LineHorizontal(area.x, y - 1f, area.width, UiStyle.DividerSoft);
         }
     }
 
@@ -116,12 +116,12 @@ public static partial class PawnReadoutDrawer
             float barWidth = Mathf.Max(0f, valueX - 4f - barX);
             if (health.SecondBar.HasValue)
             {
-                HealthBar(new Rect(barX, row.y + row.height / 2f - 4f, barWidth, 3f), health.Bar.Value, UiStyle.Bad);
-                HealthBar(new Rect(barX, row.y + row.height / 2f + 1f, barWidth, 3f), health.SecondBar.Value, UiStyle.Good);
+                UiWidgets.Track(new Rect(barX, row.y + row.height / 2f - 4f, barWidth, 3f), health.Bar.Value, UiStyle.Bad);
+                UiWidgets.Track(new Rect(barX, row.y + row.height / 2f + 1f, barWidth, 3f), health.SecondBar.Value, UiStyle.Good);
             }
             else
             {
-                HealthBar(new Rect(barX, row.y + row.height / 2f - 3f, barWidth, 6f), health.Bar.Value,
+                UiWidgets.Track(new Rect(barX, row.y + row.height / 2f - 3f, barWidth, 6f), health.Bar.Value,
                     health.Level switch
                     {
                         PawnReadout.HealthLevel.Critical => UiStyle.Bad,
@@ -141,12 +141,6 @@ public static partial class PawnReadoutDrawer
     private static void HealthTip(Rect row, PawnReadout.HealthRow health, int tipId)
     {
         TooltipHandler.TipRegion(row, new TipSignal(() => health.Tip(), tipId));
-    }
-
-    private static void HealthBar(Rect bar, float fill, Color color)
-    {
-        Widgets.DrawBoxSolid(bar, UiStyle.BarTrack);
-        Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(fill), bar.height), color);
     }
 
     private static void DrawNeeds(PawnReadout.Snapshot snapshot, Rect rect)
@@ -171,9 +165,7 @@ public static partial class PawnReadoutDrawer
                 level < threshold / 2f ? ColorLibrary.RedReadable : level < threshold ? UiStyle.Warning : Color.white, TextAnchor.MiddleRight);
             float barX = row.x + 4f + shownLabel + 6f;
             Rect bar = new Rect(barX, row.y + row.height / 2f - 3f, Mathf.Max(0f, row.xMax - valueWidth - 10f - barX), 6f);
-            Widgets.DrawBoxSolid(bar, UiStyle.BarTrack);
-            Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(level), bar.height),
-                level < threshold / 2f ? UiStyle.Bad : level < threshold ? UiStyle.Warning : UiStyle.Good);
+            UiWidgets.Track(bar, level, level < threshold / 2f ? UiStyle.Bad : level < threshold ? UiStyle.Warning : UiStyle.Good);
             if (Mouse.IsOver(row))
             {
                 TooltipHandler.TipRegion(row, new TipSignal(need.GetTipString, 0x5C1A30 + i));
@@ -236,7 +228,7 @@ public static partial class PawnReadoutDrawer
     private static void CardFace(Rect card, ReadoutIcon icon, string caption, string value, Color valueColor, ThingDef? iconThing = null, Texture2D? iconTexture = null,
         Thing? iconInstance = null)
     {
-        DrawCardFrame(card);
+        UiWidgets.CardFrame(card);
         Widgets.DrawHighlightIfMouseover(card);
         Rect iconRect = new Rect(card.x + 6f, card.center.y - 12f, 24f, 24f);
         if (iconTexture != null)
@@ -279,21 +271,6 @@ public static partial class PawnReadoutDrawer
         GUI.color = valueColor;
         GUI.Label(text, value, ArmorValueStyle);
         GUI.color = Color.white;
-    }
-
-    private static void DrawCardFrame(Rect card)
-    {
-        Widgets.DrawBoxSolid(new Rect(card.x + 2f, card.y, card.width - 4f, card.height), UiStyle.CardFill);
-        Widgets.DrawBoxSolid(new Rect(card.x, card.y + 2f, 2f, card.height - 4f), UiStyle.CardFill);
-        Widgets.DrawBoxSolid(new Rect(card.xMax - 2f, card.y + 2f, 2f, card.height - 4f), UiStyle.CardFill);
-        Widgets.DrawBoxSolid(new Rect(card.x + 2f, card.y, card.width - 4f, 1f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.x + 2f, card.yMax - 1f, card.width - 4f, 1f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.x, card.y + 2f, 1f, card.height - 4f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.xMax - 1f, card.y + 2f, 1f, card.height - 4f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.x + 1f, card.y + 1f, 1f, 1f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.xMax - 2f, card.y + 1f, 1f, 1f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.x + 1f, card.yMax - 2f, 1f, 1f), UiStyle.CardBorder);
-        Widgets.DrawBoxSolid(new Rect(card.xMax - 2f, card.yMax - 2f, 1f, 1f), UiStyle.CardBorder);
     }
 
     private static GUIStyle ArmorValueStyle
@@ -349,7 +326,7 @@ public static partial class PawnReadoutDrawer
     {
         Rect row = new Rect(area.x, y, area.width, PawnReadout.RowHeight);
         y += PawnReadout.RowHeight;
-        Widgets.DrawBoxSolid(new Rect(row.x, row.y, row.width, 1f), UiStyle.DividerSoft);
+        UiWidgets.LineHorizontal(row.x, row.y, row.width, UiStyle.DividerSoft);
         Widgets.DrawHighlightIfMouseover(row);
         return row;
     }

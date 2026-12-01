@@ -318,7 +318,7 @@ public static class AtmosphereOverhaulReadout
     {
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        AlertDrawer.DrawBarBackground(bar);
+        UiWidgets.HudBarBackground(bar);
         float width = bar.width / count;
         for (int i = 0; i < count; i++)
         {

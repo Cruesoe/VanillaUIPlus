@@ -80,15 +80,6 @@ public static class AlertDrawer
         return fill;
     }
 
-    public static void DrawBarBackground(Rect rect)
-    {
-        Color color = BarColor;
-        if (color.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, color);
-        }
-    }
-
     // Wrapped heights are cached by label; unwrapped rows are one line high.
     public static float HeightFor(Alert alert)
     {
@@ -111,7 +102,7 @@ public static class AlertDrawer
             rect.x -= BounceOffset(bounce);
         }
 
-        DrawBarBackground(rect);
+        UiWidgets.HudBarBackground(rect);
         Color bg = GetBackgroundColor(alert);
         if (bg.a > 0.001f)
         {

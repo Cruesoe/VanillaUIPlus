@@ -58,7 +58,7 @@ public static class TimeSpeedControls
         float height = buttonSize.y + pad * 2f;
         float x = UI.screenWidth - AlertDrawer.BarWidth;
         float y = curBaseY - height;
-        AlertDrawer.DrawBarBackground(new Rect(x, y, AlertDrawer.BarWidth, height));
+        UiWidgets.HudBarBackground(new Rect(x, y, AlertDrawer.BarWidth, height));
         DrawButtons(new Rect(x + pad, y + pad, AlertDrawer.BarWidth - pad * 2f, buttonSize.y));
         curBaseY -= height;
     }

@@ -72,7 +72,7 @@ public static class ReadoutDrawer
 
         float height = Mathf.Max(EstimatePlaySettingsHeight(worldView, pad, gridWidth), cachedPlaySettingsHeight);
         float y = bottom - height;
-        AlertDrawer.DrawBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, y, AlertDrawer.BarWidth, height));
+        UiWidgets.HudBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, y, AlertDrawer.BarWidth, height));
 
         // The epsilon stops a full row wrapping early on float rounding.
         rowVisibility.Init(UI.screenWidth - sidePad, bottom - pad - icon, UIDirection.LeftThenUp, gridWidth + 0.1f);
@@ -145,12 +145,12 @@ public static class ReadoutDrawer
         Rect dateBlock = new Rect(x, y, AlertDrawer.BarWidth, lineHeight * (2 + (showDay ? 1 : 0)));
 
         Color hourFill = UiPlusMod.Settings.colorDayNight ? DayNightFill() : default;
-        DrawSplitBar(new Rect(x, y, AlertDrawer.BarWidth, lineHeight), dateHourLabel, dateSeasonLabel, ValueColumnWidth(AlertDrawer.BarWidth), leftFill: hourFill);
-        DrawBar(new Rect(x, y + lineHeight, AlertDrawer.BarWidth, lineHeight), dateDateLabel);
+        UiWidgets.HudBar(new Rect(x, y, AlertDrawer.BarWidth, lineHeight), dateHourLabel, dateSeasonLabel, ValueColumnWidth(AlertDrawer.BarWidth), leftFill: hourFill);
+        UiWidgets.HudBar(new Rect(x, y + lineHeight, AlertDrawer.BarWidth, lineHeight), dateDateLabel);
         float nextY = y + lineHeight * 2f;
         if (showDay)
         {
-            DrawBar(new Rect(x, nextY, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
+            UiWidgets.HudBar(new Rect(x, nextY, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
             nextY += lineHeight;
         }
 
@@ -198,7 +198,7 @@ public static class ReadoutDrawer
                 watcher.WealthPawns.ToStringMoney());
         }
 
-        DrawBar(rect, wealthLabel);
+        UiWidgets.HudBar(rect, wealthLabel);
         TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
     }
 
@@ -235,7 +235,7 @@ public static class ReadoutDrawer
         string temperature = tempLabel;
         string weather = showWeather ? AtmosphereOverhaulReadout.WeatherLabel(Find.CurrentMap, Find.CurrentMap.weatherManager.CurWeatherPerceived) : string.Empty;
         Color tempFill = UiPlusMod.Settings.colorTemperature ? TemperatureFill(celsius) : default;
-        DrawSplitBar(bar, temperature, weather, ValueColumnWidth(bar.width), leftFill: tempFill);
+        UiWidgets.HudBar(bar, temperature, weather, ValueColumnWidth(bar.width), leftFill: tempFill);
 
         if (Mouse.IsOver(bar))
         {
@@ -266,7 +266,7 @@ public static class ReadoutDrawer
         {
             GameCondition condition = VisibleConditions[i];
             Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-            DrawBar(bar, condition.LabelCap, ConditionBarColor(condition));
+            UiWidgets.HudBar(bar, condition.LabelCap, fill: ConditionBarColor(condition));
 
             // TooltipString allocates, so it is only built while hovered.
             if (Mouse.IsOver(bar))
@@ -314,49 +314,6 @@ public static class ReadoutDrawer
         {
             CollectVisibleConditions(manager.Parent, into);
         }
-    }
-
-    internal static void DrawSplitBar(Rect rect, string leftText, string rightText, float leftWidth = -1f, Color fill = default, Color leftFill = default)
-    {
-        if (leftWidth < 0f)
-        {
-            leftWidth = rect.width / 2f;
-        }
-
-        Rect left = new Rect(rect.x, rect.y, leftWidth, rect.height);
-        Rect right = new Rect(rect.x + leftWidth, rect.y, rect.width - leftWidth, rect.height);
-
-        if (fill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, fill);
-        }
-        else
-        {
-            AlertDrawer.DrawBarBackground(rect);
-        }
-
-        if (leftFill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(left, leftFill);
-        }
-
-        if (Mouse.IsOver(rect))
-        {
-            Widgets.DrawHighlight(rect);
-        }
-
-        Text.Font = GameFont.Small;
-        bool oldWrap = Text.WordWrap;
-        Text.WordWrap = false;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(left, TextCache.Truncate(leftText, left.width));
-        if (!rightText.NullOrEmpty())
-        {
-            Widgets.Label(right, TextCache.Truncate(rightText, right.width));
-        }
-
-        Text.WordWrap = oldWrap;
-        Text.Anchor = TextAnchor.UpperLeft;
     }
 
     private static Color ConditionBarColor(GameCondition condition)
@@ -450,7 +407,7 @@ public static class ReadoutDrawer
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        DrawBar(bar, clockLabel);
+        UiWidgets.HudBar(bar, clockLabel);
         curBaseY -= lineHeight;
     }
 
@@ -463,13 +420,13 @@ public static class ReadoutDrawer
         float halfText = AlertDrawer.BarWidth / 2f - CounterPad * 2f;
         if (TextCache.Width(WidestTpsLabel) <= halfText && TextCache.Width(fpsLabel) <= halfText && TextCache.Width(tpsLabel) <= halfText)
         {
-            DrawSplitBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), fpsLabel, tpsLabel);
+            UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), fpsLabel, tpsLabel);
             curBaseY -= lineHeight;
             return;
         }
 
-        DrawBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), tpsLabel);
-        DrawBar(new Rect(x, curBaseY - lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), fpsLabel);
+        UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), tpsLabel);
+        UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), fpsLabel);
         curBaseY -= lineHeight * 2f;
     }
 
@@ -479,38 +436,13 @@ public static class ReadoutDrawer
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        DrawSplitBar(bar, leftText, rightText, ValueColumnWidth(AlertDrawer.BarWidth));
+        UiWidgets.HudBar(bar, leftText, rightText, ValueColumnWidth(AlertDrawer.BarWidth));
         if (!tooltip.NullOrEmpty())
         {
             TooltipHandler.TipRegion(bar, tooltip);
         }
 
         curBaseY -= lineHeight;
-    }
-
-    internal static void DrawBar(Rect rect, string text, Color fill = default)
-    {
-        if (fill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, fill);
-        }
-        else
-        {
-            AlertDrawer.DrawBarBackground(rect);
-        }
-
-        if (Mouse.IsOver(rect))
-        {
-            Widgets.DrawHighlight(rect);
-        }
-
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        bool oldWrap = Text.WordWrap;
-        Text.WordWrap = false;
-        Widgets.Label(rect, TextCache.Truncate(text, rect.width));
-        Text.WordWrap = oldWrap;
-        Text.Anchor = TextAnchor.UpperLeft;
     }
 
     private static int MinuteOfHour(long ticksAbs, float longitude)

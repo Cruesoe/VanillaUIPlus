@@ -412,7 +412,7 @@ public static class WorldQueryPanel
         }
 
         Vector2 start = GUIUtility.ScreenToGUIPoint(new Vector2(zone.ScreenRect.x + 2f, y));
-        Widgets.DrawBoxSolid(new Rect(start.x, start.y - 1f, zone.ScreenRect.width - 4f, 2f), UiStyle.DropLine);
+        UiWidgets.DropLine(start.x, start.y, zone.ScreenRect.width - 4f);
     }
 
     private static float Height(WorldCriterion criterion)

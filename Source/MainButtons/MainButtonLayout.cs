@@ -292,7 +292,7 @@ public static class MainButtonLayout
                 y = block.y;
             }
 
-            Widgets.DrawBoxSolid(new Rect(block.x, y - 1.5f, block.width, 3f), UiStyle.DropLine);
+            UiWidgets.DropLine(block.x, y, block.width);
         }
 
         list.Gap(6f);

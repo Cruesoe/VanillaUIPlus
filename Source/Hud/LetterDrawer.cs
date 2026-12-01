@@ -289,7 +289,7 @@ public static class LetterDrawer
                 }
             }
 
-            AlertDrawer.DrawBarBackground(drawn);
+            UiWidgets.HudBarBackground(drawn);
             Color tint = AlertDrawer.LetterFillColor(letter.def.color);
             tint.a = fill.a;
             GUI.color = tint;

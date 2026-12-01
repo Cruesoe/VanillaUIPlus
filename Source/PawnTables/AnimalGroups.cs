@@ -141,9 +141,7 @@ public static class AnimalGroups
     private static bool DrawHeader(Rect rect, AnimalGroup group, PawnTable table, List<PawnColumnDef> columns, List<float> columnWidths, float availableWidth)
     {
         bool isCollapsed = !expanded.Contains(group.Race);
-        GUI.color = UiStyle.Border;
-        Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width);
-        GUI.color = Color.white;
+        UiWidgets.LineHorizontal(rect.x, rect.y, rect.width, UiStyle.Border);
         Widgets.DrawLightHighlight(rect);
         if (Mouse.IsOver(rect))
         {
@@ -196,9 +194,7 @@ public static class AnimalGroups
             int y = top;
             for (int k = group.Start; k < group.End; k++)
             {
-                GUI.color = UiStyle.Border;
-                Widgets.DrawLineHorizontal(x, y, width);
-                GUI.color = Color.white;
+                UiWidgets.LineHorizontal(x, y, width, UiStyle.Border);
                 Rect cell = new Rect(x, y, width, (int)rowHeights[k]);
                 Pawn pawn = pawns[k];
                 bool merged = false;
@@ -220,10 +216,8 @@ public static class AnimalGroups
                     column.Worker.DoCell(cell, pawn, table);
                     if (merged)
                     {
-                        GUI.color = UiStyle.Border;
-                        Widgets.DrawLineVertical(cell.xMin, cell.yMin, cell.height);
-                        Widgets.DrawLineVertical(cell.xMax, cell.yMin, cell.height);
-                        GUI.color = Color.white;
+                        UiWidgets.LineVertical(cell.xMin, cell.yMin, cell.height, UiStyle.Border);
+                        UiWidgets.LineVertical(cell.xMax, cell.yMin, cell.height, UiStyle.Border);
                     }
                 }
 

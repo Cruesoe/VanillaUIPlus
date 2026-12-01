@@ -147,7 +147,7 @@ public static class DubsTpsDisplay
 
         if (!hideCounter)
         {
-            AlertDrawer.DrawBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - 52f, AlertDrawer.BarWidth, 52f));
+            UiWidgets.HudBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - 52f, AlertDrawer.BarWidth, 52f));
         }
 
         object[] args = { UI.screenWidth - AlertDrawer.BarWidth, AlertDrawer.BarWidth, curBaseY };

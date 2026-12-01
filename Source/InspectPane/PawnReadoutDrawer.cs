@@ -187,9 +187,7 @@ public static partial class PawnReadoutDrawer
             return;
         }
 
-        GUI.color = UiStyle.Divider;
-        Widgets.DrawLineVertical(paneRect.width - lineEndWidth - IdentityDividerGap / 2f, 4f, 16f);
-        GUI.color = Color.white;
+        UiWidgets.LineVertical(paneRect.width - lineEndWidth - IdentityDividerGap / 2f, 4f, 16f, UiStyle.Divider);
         lineEndWidth += IdentityDividerGap;
 
         // Same conditions, tooltip and click as the Bio tab's ideoligion plate (IdeoUIUtility.DrawIdeoPlate).
@@ -270,9 +268,7 @@ public static partial class PawnReadoutDrawer
                 float skillsWidth = SkillsColumnWidth(body.width);
                 Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
                 stats.xMax = skills.x - ColumnGap;
-                GUI.color = UiStyle.Divider;
-                Widgets.DrawLineVertical(skills.x - ColumnGap / 2f, body.y, body.height);
-                GUI.color = Color.white;
+                UiWidgets.LineVertical(skills.x - ColumnGap / 2f, body.y, body.height, UiStyle.Divider);
                 DrawSkills(pawn, skills);
             }
 
@@ -286,9 +282,7 @@ public static partial class PawnReadoutDrawer
             }
 
             Rect footer = new Rect(0f, body.yMax + PawnReadout.SectionGap, rect.width, PawnReadout.FooterHeight);
-            GUI.color = UiStyle.Divider;
-            Widgets.DrawLineHorizontal(0f, footer.y - PawnReadout.SectionGap / 2f, rect.width);
-            GUI.color = Color.white;
+            UiWidgets.LineHorizontal(0f, footer.y - PawnReadout.SectionGap / 2f, rect.width, UiStyle.Divider);
             DrawFooter(pawn, footer);
         }
         catch (Exception exception)
@@ -493,7 +487,7 @@ public static partial class PawnReadoutDrawer
         float cellWidth = (rect.width - SkillGap) / 2f;
         float rowHeight = PawnReadout.RowHeight;
         float skillsHeight = Mathf.Min(rect.height, PawnReadout.SkillRows * rowHeight);
-        Widgets.DrawBoxSolid(new Rect(rect.x + cellWidth + SkillGap / 2f, rect.y, 1f, skillsHeight), UiStyle.Divider);
+        UiWidgets.LineVertical(rect.x + cellWidth + SkillGap / 2f, rect.y, skillsHeight, UiStyle.Divider);
         for (int i = 0; i < skills.Count; i++)
         {
             SkillRecord? skill = pawn.skills.GetSkill(skills[i]);
@@ -516,7 +510,7 @@ public static partial class PawnReadoutDrawer
     private static void DrawSkill(SkillRecord skill, Rect cell)
     {
         Widgets.DrawHighlightIfMouseover(cell);
-        Widgets.DrawBoxSolid(new Rect(cell.x, cell.yMax - 1f, cell.width, 1f), UiStyle.DividerSoft);
+        UiWidgets.LineHorizontal(cell.x, cell.yMax - 1f, cell.width, UiStyle.DividerSoft);
         int level = skill.GetLevel();
         bool disabled = skill.TotallyDisabled;
         if (!disabled && (ModsConfig.BiotechActive || ModsConfig.AnomalyActive) && skill.Aptitude != 0)
