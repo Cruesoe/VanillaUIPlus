@@ -255,7 +255,7 @@ public class UiPlusMod : Mod
         // Changes the letters themselves, so it works with or without the custom HUD.
         SettingsWidgets.Subheader(list, "VUIP.LettersSection".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.RaidLetterStrategy".Translate(), ref Settings.raidLetterStrategy, "VUIP.RaidLetterStrategyTip".Translate());
-        string? threatPointsLocked = ThreatPoints.OtherModActive ? "VUIP.ThreatPointsOtherMod".Translate().ToString() : null;
+        string? threatPointsLocked = StepAside.Reason(SteppedAsideFeature.ThreatPoints);
         SettingsWidgets.Checkbox(list, "VUIP.ThreatPointsInText".Translate(), ref Settings.threatPointsInText, "VUIP.ThreatPointsInTextTip".Translate(), threatPointsLocked);
         SettingsWidgets.Checkbox(list, "VUIP.ThreatPointsInLabel".Translate(), ref Settings.threatPointsInLabel, "VUIP.ThreatPointsInLabelTip".Translate(), threatPointsLocked);
         SettingsWidgets.Checkbox(list, "VUIP.ThreatPointsFriendly".Translate(), ref Settings.threatPointsFriendly, "VUIP.ThreatPointsFriendlyTip".Translate(), threatPointsLocked);
@@ -274,7 +274,7 @@ public class UiPlusMod : Mod
         DrawPawnPaneSection(list);
 
         SettingsWidgets.Subheader(list, "VUIP.GearTabSection".Translate());
-        string? gearLocked = GearTab.ConflictingMod is { } conflict ? "VUIP.GearTabOtherModActive".Translate(conflict).ToString() : null;
+        string? gearLocked = StepAside.Reason(SteppedAsideFeature.GearTab);
         SettingsWidgets.Checkbox(list, "VUIP.GearTabEnabled".Translate(), ref Settings.gearTabEnabled, "VUIP.GearTabEnabledTip".Translate(), gearLocked);
 
         SettingsWidgets.Subheader(list, "VUIP.ObjectPaneSection".Translate());
@@ -296,12 +296,12 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, "VUIP.ShowShiftScheduleArrows".Translate(), ref Settings.showShiftScheduleArrows, "VUIP.ShowShiftScheduleArrowsTip".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.ShowScheduleTimeLine".Translate(), ref Settings.showScheduleTimeLine,
             "VUIP.ShowScheduleTimeLineTip".Translate(),
-            Patch_PawnTable_PawnTableOnGUI.ChronosPointerActive ? "VUIP.ScheduleTimeLineChronosPointer".Translate().ToString() : null);
+            StepAside.Reason(SteppedAsideFeature.ScheduleTimeLine));
         SettingsWidgets.Checkbox(list, "VUIP.ShiftClickAssignAreaToAll".Translate(), ref Settings.shiftClickAssignAreaToAll, "VUIP.ShiftClickAssignAreaToAllTip".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.GroupAnimalsBySpecies".Translate(), ref Settings.groupAnimalsBySpecies, "VUIP.GroupAnimalsBySpeciesTip".Translate(),
-            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? GroupedPawnsListsCompat.Reason : null);
         SettingsWidgets.Checkbox(list, "VUIP.GroupWildlifeBySpecies".Translate(), ref Settings.groupWildlifeBySpecies, "VUIP.GroupWildlifeBySpeciesTip".Translate(),
-            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? "VUIP.SpeciesGroupingOtherMod".Translate(GroupedPawnsListsCompat.ModName).ToString() : null);
+            GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? GroupedPawnsListsCompat.Reason : null);
         SettingsWidgets.Checkbox(list, "VUIP.ShowLeatherColumn".Translate(), ref Settings.showLeatherColumn, "VUIP.ShowLeatherColumnTip".Translate());
 
         SettingsWidgets.Subheader(list, "VUIP.DefaultPawnSettingsSection".Translate());
@@ -393,7 +393,7 @@ public class UiPlusMod : Mod
 
     private static void DrawPawnPaneSection(Listing_Standard list)
     {
-        string? conflictLocked = PawnReadout.ConflictingMod is { } conflict ? "VUIP.PawnPaneOtherModActive".Translate(conflict).ToString() : null;
+        string? conflictLocked = StepAside.Reason(SteppedAsideFeature.PawnPane);
         SettingsWidgets.Checkbox(list, "VUIP.PawnPaneEnabled".Translate(), ref Settings.pawnPaneEnabled, "VUIP.PawnPaneEnabledTip".Translate(), conflictLocked);
         string? locked = conflictLocked ?? (Settings.pawnPaneEnabled ? null : SettingsWidgets.RequiresSetting("VUIP.PawnPaneEnabled"));
         SettingsWidgets.Checkbox(list, "VUIP.PawnPaneOtherPawns".Translate(), ref Settings.pawnPaneOtherPawns, "VUIP.PawnPaneOtherPawnsTip".Translate(), locked);
@@ -486,7 +486,7 @@ public class UiPlusMod : Mod
     {
         if (ResourceReadoutTweaks.HandedOver)
         {
-            list.Label("VUIP.ResourceReadoutHandedOver".Translate());
+            list.Label(StepAside.Reason(SteppedAsideFeature.ResourceReadout));
             return;
         }
 
@@ -584,15 +584,7 @@ public class UiPlusMod : Mod
     // A hotkey another mod already provides is shown locked, naming that mod.
     private static void DrawKeybindsSection(Listing_Standard list)
     {
-        string? unforbidLocked = null;
-        if (UnforbidAllHotkey.HandledByOtherMod)
-        {
-            string handledByMod = UnforbidAllHotkey.KeyzAllowUtilitiesActive
-                ? "VUIP.KeyzAllowUtilitiesName".Translate()
-                : "VUIP.AllowToolName".Translate();
-            unforbidLocked = "VUIP.UnforbidAllHandledByOtherMod".Translate(handledByMod);
-        }
-
+        string? unforbidLocked = StepAside.Reason(SteppedAsideFeature.UnforbidAllHotkey);
         SettingsWidgets.Checkbox(list, KeybindSettingLabel("VUIP.EnableUnforbidAllHotkey", VUIPDefOf.VUIP_UnforbidAll),
             ref Settings.enableUnforbidAllHotkey, "VUIP.EnableUnforbidAllHotkeyTip".Translate(), unforbidLocked);
 

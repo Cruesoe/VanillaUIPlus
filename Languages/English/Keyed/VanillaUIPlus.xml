@@ -222,7 +222,6 @@
   <VUIP.PawnPaneSection>Pawn inspect pane</VUIP.PawnPaneSection>
   <VUIP.PawnPaneEnabled>Improved inspect pane</VUIP.PawnPaneEnabled>
   <VUIP.PawnPaneEnabledTip>Replaces the inspect pane for colonists, slaves and prisoners with a taller two-column readout: armor, speed, damage and health on the left, skills on the right, and the current activity and weapon underneath. The base game's health, mood, schedule and area bars stay on top.</VUIP.PawnPaneEnabledTip>
-  <VUIP.PawnPaneOtherModActive>Turned off while {0} is active, because both draw the same pane.</VUIP.PawnPaneOtherModActive>
   <VUIP.PawnPaneShowArmor>Show armor</VUIP.PawnPaneShowArmor>
   <VUIP.PawnPaneShowArmorTip>Overall sharp, blunt and heat armor, worked out the same way as the Gear tab. Animals, insects and other creatures get the same details in place of the base game's pane text, with Combat Extended's natural armor durability, meat and leather, revenge chance and combat stats.</VUIP.PawnPaneShowArmorTip>
   <VUIP.PawnPaneOtherPawns>Also show for enemies, visitors and traders</VUIP.PawnPaneOtherPawns>
@@ -296,7 +295,6 @@
   <VUIP.GearTabSection>Gear tab</VUIP.GearTabSection>
   <VUIP.GearTabEnabled>Improved gear tab</VUIP.GearTabEnabled>
   <VUIP.GearTabEnabledTip>Replaces the Gear tab's layout: mass carried, comfortable temperature, armor and damage at the top, a row of apparel slots that shows what's missing, and the usual item list with health bars, warnings and buttons to move gear to and from the inventory. Click a slot to choose apparel for it.</VUIP.GearTabEnabledTip>
-  <VUIP.GearTabOtherModActive>Turned off while {0} is active, because both draw the Gear tab.</VUIP.GearTabOtherModActive>
   <VUIP.GearLoadValue>{0} / {1} kg</VUIP.GearLoadValue>
   <VUIP.GearOutdoorTemperature>Outdoors now: {0}</VUIP.GearOutdoorTemperature>
   <VUIP.GearArmorNatural>Natural: {0}</VUIP.GearArmorNatural>
@@ -431,7 +429,7 @@
   <VUIP.WorldQueryFeature>Feature</VUIP.WorldQueryFeature>
   <VUIP.WorldQueryAnyAnimal>Any animal</VUIP.WorldQueryAnyAnimal>
   <VUIP.ResourceReadoutSection>Resource readout (top left)</VUIP.ResourceReadoutSection>
-  <VUIP.ResourceReadoutHandedOver>Resource Readout+ is active and draws the resource readout, so these options are in its settings instead.</VUIP.ResourceReadoutHandedOver>
+  <VUIP.SteppedAside>Turned off while {0} is active, because it does the same job.</VUIP.SteppedAside>
   <VUIP.CountHiddenInTotals>Count hidden resources in category totals</VUIP.CountHiddenInTotals>
   <VUIP.CountHiddenInTotalsTip>When on, a hidden resource still adds to the total of the category it sits in. When off, category totals only include what is shown.</VUIP.CountHiddenInTotalsTip>
   <VUIP.ShowZeroResources>Show resources with a count of zero</VUIP.ShowZeroResources>
@@ -454,7 +452,6 @@
   <VUIP.ShowShiftScheduleArrows>Schedule shift arrows</VUIP.ShowShiftScheduleArrows>
   <VUIP.ShowScheduleTimeLine>Current-time line on schedules</VUIP.ShowScheduleTimeLine>
   <VUIP.ShowScheduleTimeLineTip>Draws a thin white line across the pawn schedules at the current map's local time. The line moves continuously through the day. Enabled independently of the custom HUD.</VUIP.ShowScheduleTimeLineTip>
-  <VUIP.ScheduleTimeLineChronosPointer>Chronos Pointer is active and provides its own time indicators. Disable Chronos Pointer to use this line.</VUIP.ScheduleTimeLineChronosPointer>
   <VUIP.GroupAnimalsBySpecies>Group animals by species</VUIP.GroupAnimalsBySpecies>
   <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
   <VUIP.GroupWildlifeBySpecies>Group wildlife by species</VUIP.GroupWildlifeBySpecies>
@@ -545,9 +542,6 @@
   <VUIP.KeybindsResetTip>Restore keybind options to their defaults. Does not change the key assigned in the game's keybinding settings.</VUIP.KeybindsResetTip>
   <VUIP.EnableUnforbidAllHotkey>Enable "Unforbid all" hotkey</VUIP.EnableUnforbidAllHotkey>
   <VUIP.EnableUnforbidAllHotkeyTip>Press the "Unforbid all" key (Home by default; change it in the game's keybinding settings) to unforbid every forbidden item on the current map.</VUIP.EnableUnforbidAllHotkeyTip>
-  <VUIP.KeyzAllowUtilitiesName>Keyz' Allow Utilities</VUIP.KeyzAllowUtilitiesName>
-  <VUIP.AllowToolName>Allow Tool</VUIP.AllowToolName>
-  <VUIP.UnforbidAllHandledByOtherMod>{0} is active and already provides this shortcut, so Vanilla UI+'s own "Unforbid all" hotkey is disabled to avoid a conflict.</VUIP.UnforbidAllHandledByOtherMod>
   <VUIP.UnforbidAllDone>Allowed {0} items.</VUIP.UnforbidAllDone>
   <VUIP.UnforbidAllNone>No forbidden items found.</VUIP.UnforbidAllNone>
   <VUIP.EnableTemperatureOverlayHotkey>Enable "Toggle temperature overlay" hotkey</VUIP.EnableTemperatureOverlayHotkey>
@@ -611,7 +605,6 @@
   <VUIP.ThreatPointsInLabelTip>Puts the threat points in front of a raid or other threat letter's title, such as "(1234) Raid".</VUIP.ThreatPointsInLabelTip>
   <VUIP.ThreatPointsFriendly>Also show them for friendly raids</VUIP.ThreatPointsFriendly>
   <VUIP.ThreatPointsFriendlyTip>Shows threat points on letters for allies who come to help, not only for hostile threats.</VUIP.ThreatPointsFriendlyTip>
-  <VUIP.ThreatPointsOtherMod>Visible Raid Points is active and already shows them.</VUIP.ThreatPointsOtherMod>
   <VUIP.ThreatPoints>Threat points: {0}</VUIP.ThreatPoints>
   <VUIP.WrapLetterText>Allow letter text to wrap</VUIP.WrapLetterText>
   <VUIP.WrapLetterTextTip>When off (default), each letter is one line with an ellipsis. When on, long letter titles such as "Quest active: ..." wrap onto more lines so the whole title can be read.</VUIP.WrapLetterTextTip>

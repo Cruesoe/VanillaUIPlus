@@ -12,15 +12,11 @@ public static class Patch_PawnTable_PawnTableOnGUI
     private const float LineWidth = 2f;
     private static readonly Color LineColor = new Color(1f, 1f, 1f, 0.8f);
 
-    private static bool? chronosPointerActive;
-
-    public static bool ChronosPointerActive => chronosPointerActive ??= ModsConfig.IsActive("coolnether123.chronospointer");
-
     public static void Postfix(PawnTable __instance, Vector2 position,
         List<float> ___cachedColumnWidths, Vector2 ___scrollPosition)
     {
         Map? map = Find.CurrentMap;
-        if (!UiPlusMod.Settings.showScheduleTimeLine || ChronosPointerActive
+        if (!UiPlusMod.Settings.showScheduleTimeLine || StepAside.Active(SteppedAsideFeature.ScheduleTimeLine)
             || map == null || Event.current.type != EventType.Repaint)
         {
             return;

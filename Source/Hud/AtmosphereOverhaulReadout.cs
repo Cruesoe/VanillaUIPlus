@@ -11,7 +11,6 @@ namespace VanillaUIPlus;
 /// <summary>Without Atmosphere Overhaul, nothing is drawn.</summary>
 public static class AtmosphereOverhaulReadout
 {
-    private const string PackageId = "acutus.AtmosphereOverhaul.release";
     private const string ControlsType = "AtmosphereOverhaul.Patches.GlobalControlsPatch";
     private const string WeatherType = "AtmosphereOverhaul.Patches.GlobalMapWeather";
     private const string NotificationsType = "AtmosphereOverhaul.Patches.ModernNotificationsCompat";
@@ -75,7 +74,7 @@ public static class AtmosphereOverhaulReadout
         }
 
         resolved = true;
-        if (ModLister.GetActiveModWithIdentifier(PackageId, ignorePostfix: true) == null)
+        if (!OtherMods.IsActive(OtherMods.AtmosphereOverhaul))
         {
             return false;
         }

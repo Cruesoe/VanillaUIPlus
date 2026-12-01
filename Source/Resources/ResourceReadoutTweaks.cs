@@ -20,7 +20,7 @@ public static class ResourceReadoutTweaks
     private static UiPlusSettings Settings => UiPlusMod.Settings;
 
     // True when Resource Readout+ is active: it replaces the readout and brings these settings over, so the readout patches stay off.
-    public static readonly bool HandedOver = ModsConfig.IsActive("cruesoe.resourcereadoutplus");
+    public static bool HandedOver => StepAside.Active(SteppedAsideFeature.ResourceReadout);
 
     public static readonly HashSet<Type> ReadoutPatches = new HashSet<Type>
     {

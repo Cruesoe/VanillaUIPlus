@@ -9,10 +9,6 @@ namespace VanillaUIPlus;
 
 public static class PawnReadout
 {
-    public const string RimHudPackageId = "jaxe.rimhud";
-    public const string RimHudFixPackageId = "ruoxue.rimhudfix";
-    public const string BetterInspectPanePackageId = "assssssqwww.betterinspectpane";
-    public const string CombatExtendedPackageId = "ceteam.combatextended";
     public const float MinPaneWidth = 432f;
     public const float MaxPaneWidth = 720f;
     public const float DefaultPaneWidth = 560f;
@@ -34,9 +30,6 @@ public static class PawnReadout
     private const int RefreshTicks = 60;
     private const float RefreshSeconds = 1f;
 
-    private static string? conflictingMod;
-    private static bool conflictChecked;
-    private static bool? combatExtendedActive;
     private static List<SkillDef>? skillsInOrder;
     private static LoadedLanguage? skillsLanguage;
     private static Snapshot? snapshot;
@@ -45,29 +38,11 @@ public static class PawnReadout
     private static int cardFrame = -1;
     private static Pawn? cardPawn;
 
-    public static bool CombatExtendedActive => combatExtendedActive ??= ModLister.GetActiveModWithIdentifier(CombatExtendedPackageId, ignorePostfix: true) != null;
+    public static bool CombatExtendedActive => OtherMods.IsActive(OtherMods.CombatExtended);
 
     /// <summary>Combat Extended is active but its armor methods couldn't be found, so the armor cards can't be shown.</summary>
     public static bool ArmorUnavailable => CombatExtendedActive && !CombatExtendedArmor.Available;
-    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && ConflictingMod == null;
-
-    /// <summary>Name of an active mod that replaces the same pane (RimHUD, Better Inspect Pane), or null.</summary>
-    public static string? ConflictingMod
-    {
-        get
-        {
-            if (!conflictChecked)
-            {
-                conflictChecked = true;
-                ModMetaData? mod = ModLister.GetActiveModWithIdentifier(RimHudPackageId, ignorePostfix: true)
-                    ?? ModLister.GetActiveModWithIdentifier(RimHudFixPackageId, ignorePostfix: true)
-                    ?? ModLister.GetActiveModWithIdentifier(BetterInspectPanePackageId, ignorePostfix: true);
-                conflictingMod = mod?.Name;
-            }
-
-            return conflictingMod;
-        }
-    }
+    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && !StepAside.Active(SteppedAsideFeature.PawnPane);
 
     // Rebuilt when play data reloads (a language switch reloads every def), so it never holds stale SkillDefs.
     public static List<SkillDef> SkillsInOrder
