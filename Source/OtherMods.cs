@@ -16,6 +16,7 @@ public static class OtherMods
     public const string GroupedPawnsLists = "name.krypt.rimworld.pawntablegrouped";
     public const string KeyzAllowUtilities = "keyz182.KeyzAllowUtilities";
     public const string NiceInventoryTab = "andromeda.niceinventorytab";
+    public const string LaptopBatteryStatus = "Mlie.LaptopBatteryStatus";
     public const string Numbers = "Mehni.Numbers";
     public const string ResourceReadoutPlus = "cruesoe.resourcereadoutplus";
     public const string RimHud = "jaxe.rimhud";
