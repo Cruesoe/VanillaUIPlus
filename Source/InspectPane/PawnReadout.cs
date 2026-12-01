@@ -177,6 +177,9 @@ public static class PawnReadout
         cardFrame = -1;
     }
 
+    /// <summary>The tallest an inspect tab can stand over the current pane, capped as the base game caps its tabs.</summary>
+    public static float MaxTabHeight() => UI.screenHeight - 35f - CurrentPaneHeight() - 30f;
+
     /// <summary>Height of the base game's pane, or of ours while a readout pawn is selected, with a card row while a creature is, with the readout while a growing zone is, or with cards while a building, item or stockpile is.</summary>
     public static float CurrentPaneHeight()
     {

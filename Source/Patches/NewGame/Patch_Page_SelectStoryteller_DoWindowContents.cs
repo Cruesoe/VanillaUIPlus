@@ -16,7 +16,7 @@ public static class Patch_Page_SelectStoryteller_DoWindowContents
         }
 
         Rect button = NewGameDefaults.ButtonRect(rect);
-        TooltipHandler.TipRegion(button, "VUIP.SetStorytellerDefaultTip".Translate());
+        TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetStorytellerDefaultTip"));
         if (!Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
         {
             return;

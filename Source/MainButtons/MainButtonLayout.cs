@@ -299,7 +299,7 @@ public static class MainButtonLayout
         string newMenu = "VUIP.MainBarNewMenu".Translate();
         Rect button = list.GetRect(30f);
         button.width = Mathf.Max(160f, Text.CalcSize(newMenu).x + 24f);
-        TooltipHandler.TipRegion(button, "VUIP.MainBarNewMenuTip".Translate());
+        TooltipHandler.TipRegion(button, TextCache.Key("VUIP.MainBarNewMenuTip"));
         if (dragFrom < 0 && Widgets.ButtonText(button, newMenu))
         {
             PromptNewMenu(null);
@@ -360,7 +360,7 @@ public static class MainButtonLayout
 
         if (menu)
         {
-            TooltipHandler.TipRegion(label, (IsMore(entry) ? "VUIP.MainBarMoreRowTip" : "VUIP.MainBarMenuRowTip").Translate());
+            TooltipHandler.TipRegion(label, TextCache.Key(IsMore(entry) ? "VUIP.MainBarMoreRowTip" : "VUIP.MainBarMenuRowTip"));
         }
         else if (Mouse.IsOver(label))
         {
@@ -455,7 +455,7 @@ public static class MainButtonLayout
         }
 
         GUI.color = old;
-        TooltipHandler.TipRegion(rect, "VUIP.MainBarDragTip".Translate());
+        TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.MainBarDragTip"));
     }
 
     private static void DrawLookChoices(Rect rect, MainButtonLayoutEntry entry)
@@ -577,7 +577,7 @@ public static class MainButtonLayout
         }
 
         Widgets.DrawHighlightIfMouseover(rect);
-        TooltipHandler.TipRegion(rect, "VUIP.MainBarIconTip".Translate());
+        TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.MainBarIconTip"));
         if (dragFrom < 0 && Widgets.ButtonInvisible(rect))
         {
             Find.WindowStack.Add(new MainButtonIconPicker(entry));

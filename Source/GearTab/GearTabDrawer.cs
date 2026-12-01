@@ -63,10 +63,9 @@ public static class GearTabDrawer
 
         if (Event.current.type == EventType.Layout)
         {
-            // As the base game sizes the tab, capped by the current inspect pane height instead of the base game's.
             float wanted = headerHeight + listY + 70f;
             size.y = wanted > BaseHeight
-                ? Mathf.Min(wanted, UI.screenHeight - 35f - PawnReadout.CurrentPaneHeight() - 30f)
+                ? Mathf.Min(wanted, PawnReadout.MaxTabHeight())
                 : BaseHeight;
             scrollViewHeight = listY + 20f;
         }

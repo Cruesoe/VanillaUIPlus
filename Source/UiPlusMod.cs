@@ -214,7 +214,7 @@ public class UiPlusMod : Mod
                 TimeSpeedControls.ShowEventSpeedMenu();
             }
 
-            TooltipHandler.TipRegion(eventRect, "VUIP.EventSpeedTip".Translate());
+            TooltipHandler.TipRegion(eventRect, TextCache.Key("VUIP.EventSpeedTip"));
         }
 
         SettingsWidgets.AdvancedToggle(list, ref speedAdvancedExpanded, hudLocked);

@@ -168,7 +168,7 @@ public static class WorldQueryPanel
         Rect handle = new Rect(header.x, header.y, remove.x - header.x - 4f, header.height);
         DrawLabel(handle, criterion);
         Widgets.DrawHighlightIfMouseover(handle);
-        TooltipHandler.TipRegion(handle, "VUIP.WorldQueryDragTip".Translate());
+        TooltipHandler.TipRegion(handle, TextCache.Key("VUIP.WorldQueryDragTip"));
         TryPress(handle, criterion, fromPalette: false);
 
         float y = header.yMax;
@@ -246,7 +246,7 @@ public static class WorldQueryPanel
 
             DrawLabel(labelRect, criterion);
             Widgets.DrawHighlightIfMouseover(row);
-            TooltipHandler.TipRegion(row, "VUIP.WorldQueryPaletteTip".Translate());
+            TooltipHandler.TipRegion(row, TextCache.Key("VUIP.WorldQueryPaletteTip"));
             TryPress(row, criterion, fromPalette: true);
         }
 

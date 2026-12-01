@@ -84,7 +84,7 @@ public static class PlayButtonDefaults
             GUI.color = UiStyle.Faded;
             Widgets.ButtonText(currentRect, "VUIP.PlayButtonDefaultsUseCurrent".Translate(), active: false);
             GUI.color = Color.white;
-            TooltipHandler.TipRegion(currentRect, "VUIP.PlayButtonDefaultsNoGame".Translate());
+            TooltipHandler.TipRegion(currentRect, TextCache.Key("VUIP.PlayButtonDefaultsNoGame"));
         }
 
         if (Widgets.ButtonText(clearRect, "VUIP.PlayButtonDefaultsClear".Translate()))
