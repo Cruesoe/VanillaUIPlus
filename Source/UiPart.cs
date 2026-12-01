@@ -12,5 +12,6 @@ public enum UiPart
     AnimalGroups,
     MainBar,
     ResourceReadout,
-    SearchDialogs
+    SearchDialogs,
+    QuickDial
 }

@@ -12,6 +12,7 @@ public static class OtherMods
     public const string AutoTame = "ceramic.autotame";
     public const string BetterInspectPane = "assssssqwww.betterinspectpane";
     public const string ChronosPointer = "coolnether123.chronospointer";
+    public const string DubsMintMenus = "Dubwise.DubsMintMenus";
     public const string CombatExtended = "ceteam.combatextended";
     public const string GroupedPawnsLists = "name.krypt.rimworld.pawntablegrouped";
     public const string KeyzAllowUtilities = "keyz182.KeyzAllowUtilities";
@@ -23,6 +24,7 @@ public static class OtherMods
     public const string RimHudFix = "ruoxue.rimhudfix";
     public const string RpgStyleInventory = "sandy.rpgstyleinventory.avilmask.revamped";
     public const string SkillsExpanded = "vanillaexpanded.skills";
+    public const string UIRethemedArchitect = "LazyFridayStudio.UIRethemed.Architect";
     public const string UIRethemedInspectorTabs = "lazyfridaystudio.uirethemed.inspectortabs";
     public const string VisibleRaidPoints = "visibleraidpoints.1trickpwnyta";
 

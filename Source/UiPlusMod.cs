@@ -360,6 +360,9 @@ public class UiPlusMod : Mod
             DesignatorOverlay.BuildTerrainAffordance.Restore();
         }
 
+        SettingsWidgets.Subheader(list, "VUIP.QuickDialSection".Translate());
+        DrawQuickDialSection(list);
+
         SettingsWidgets.Subheader(list, "VUIP.SearchSection".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.GroupSearchResults".Translate(), ref Settings.groupSearchResults, "VUIP.GroupSearchResultsTip".Translate());
         SettingsWidgets.Checkbox(list, "VUIP.WorldSearchAllTiles".Translate(), ref Settings.worldSearchAllTiles, "VUIP.WorldSearchAllTilesTip".Translate());
@@ -544,6 +547,16 @@ public class UiPlusMod : Mod
         }
     }
 
+    private static void DrawQuickDialSection(Listing_Standard list)
+    {
+        SettingsWidgets.Checkbox(list, "VUIP.QuickDialEnabled".Translate(), ref Settings.quickDial, "VUIP.QuickDialEnabledTip".Translate(), QuickDialCompat.Reason());
+        SettingsWidgets.StatusLabel(list, "VUIP.QuickDialSummary".Translate(Settings.quickDialFavorites.Count));
+        if (SettingsWidgets.Button(list, "VUIP.QuickDialFavorites".Translate(), Settings.quickDial ? null : SettingsWidgets.RequiresSetting("VUIP.QuickDialEnabled")))
+        {
+            Find.WindowStack.Add(new Dialog_QuickDialFavorites());
+        }
+    }
+
     private static void DrawMainButtonSummary(Listing_Standard list)
     {
         MainButtonLayout.EnsureInitialized();
@@ -723,6 +736,7 @@ public class UiPlusMod : Mod
         Settings.shiftClickAssignAreaToAll = true;
         Settings.groupAnimalsBySpecies = true;
         Settings.groupWildlifeBySpecies = true;
+        Settings.quickDial = true;
         Settings.showLeatherColumn = true;
         Settings.applyDefaultSchedule = true;
         Settings.defaultSchedule = null;

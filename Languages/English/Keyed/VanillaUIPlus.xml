@@ -374,6 +374,24 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.ResizeFilterTabTip>Opens the storage filter tab at a fixed size instead of vanilla's cramped default, so more categories are visible without scrolling.</VUIP.ResizeFilterTabTip>
   <VUIP.FilterTabWidth>Width</VUIP.FilterTabWidth>
   <VUIP.FilterTabHeight>Height</VUIP.FilterTabHeight>
+  <VUIP.QuickDialSection>Quick dial</VUIP.QuickDialSection>
+  <VUIP.QuickDialEnabled>Quick dial on right-click</VUIP.QuickDialEnabled>
+  <VUIP.QuickDialEnabledTip>Right-clicking the map with nothing selected opens a dial of your favorite Architect buttons around the cursor, instead of the Architect tab. Click a button, or hold the right button, move onto one and let go. The middle of the dial opens the Architect tab.\n\nTo add a favorite, right-click any button in the Architect tab and choose "Add to quick dial". With no favorites, right-click opens the Architect tab as usual.</VUIP.QuickDialEnabledTip>
+  <VUIP.QuickDialSteppedAside>Turned off while {0} opens its own wheel on right-click.</VUIP.QuickDialSteppedAside>
+  <VUIP.QuickDialSummary>Favorites: {0}</VUIP.QuickDialSummary>
+  <VUIP.QuickDialFavorites>Arrange favorites</VUIP.QuickDialFavorites>
+  <VUIP.QuickDialOrderHint>Drag a favorite to change its place. Number 1 sits at the top of the inner ring and the rest follow clockwise: 6 on the inner ring, 12 on the middle and 18 on the outer. The dial shows the first {0}.</VUIP.QuickDialOrderHint>
+  <VUIP.QuickDialOverflowTip>The dial shows only the first {0} favorites. Drag this one higher to put it on the dial.</VUIP.QuickDialOverflowTip>
+  <VUIP.QuickDialNone>No favorites yet. Right-click a button in the Architect tab and choose "Add to quick dial".</VUIP.QuickDialNone>
+  <VUIP.QuickDialMissing>Not in this mod list</VUIP.QuickDialMissing>
+  <VUIP.QuickDialClearConfirm>Remove every favorite from the quick dial?</VUIP.QuickDialClearConfirm>
+  <VUIP.QuickDialAdd>Add to quick dial</VUIP.QuickDialAdd>
+  <VUIP.QuickDialRemove>Remove from quick dial</VUIP.QuickDialRemove>
+  <VUIP.QuickDialHubTip>Open the Architect tab.</VUIP.QuickDialHubTip>
+  <VUIP.QuickDialNeedsResearch>Needs research: {0}</VUIP.QuickDialNeedsResearch>
+  <VUIP.QuickDialUnavailable>Not available right now.</VUIP.QuickDialUnavailable>
+  <VUIP.QuickDialNotAllowed>Not allowed in this scenario.</VUIP.QuickDialNotAllowed>
+  <VUIP.PartQuickDial>Quick dial</VUIP.PartQuickDial>
   <VUIP.SearchSection>Map and world search</VUIP.SearchSection>
   <VUIP.GroupSearchResults>Group search results</VUIP.GroupSearchResults>
   <VUIP.GroupSearchResultsTip>The map and world search dialogs list results grouped by kind, such as all steel together, with a count. Click a group to open or close it. Hovering a map group points at every item in it.</VUIP.GroupSearchResultsTip>

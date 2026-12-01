@@ -20,7 +20,8 @@ public static class UiParts
         "VUIP.PartAnimalGroups",
         "VUIP.PartMainBar",
         "VUIP.PartResourceReadout",
-        "VUIP.PartSearchDialogs"
+        "VUIP.PartSearchDialogs",
+        "VUIP.PartQuickDial"
     };
 
     private static readonly string?[] Failures = new string?[LabelKeys.Length];

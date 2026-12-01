@@ -85,6 +85,8 @@ public class UiPlusSettings : ModSettings
     public bool showScheduleTimeLine = true;
     public bool groupAnimalsBySpecies = true;
     public bool groupWildlifeBySpecies = true;
+    public bool quickDial = true;
+    public List<string> quickDialFavorites = new List<string>();
     public bool applyDefaultSchedule = true;
     public List<string>? defaultSchedule;
     public bool applyDefaultWorkPriorities = true;
@@ -240,6 +242,9 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref showScheduleTimeLine, "showScheduleTimeLine", true);
         Scribe_Values.Look(ref groupAnimalsBySpecies, "groupAnimalsBySpecies", true);
         Scribe_Values.Look(ref groupWildlifeBySpecies, "groupWildlifeBySpecies", true);
+        Scribe_Values.Look(ref quickDial, "quickDial", true);
+        Scribe_Collections.Look(ref quickDialFavorites, "quickDialFavorites", LookMode.Value);
+        quickDialFavorites ??= new List<string>();
         Scribe_Values.Look(ref applyDefaultSchedule, "applyDefaultSchedule", true);
         Scribe_Collections.Look(ref defaultSchedule, "defaultSchedule", LookMode.Value);
         Scribe_Values.Look(ref applyDefaultWorkPriorities, "applyDefaultWorkPriorities", true);

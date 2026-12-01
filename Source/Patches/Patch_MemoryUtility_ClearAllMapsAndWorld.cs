@@ -27,5 +27,6 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         AreaAllowedTable.Current = null;
         MapSearchUi.Forget();
         MainButtonPainter.Forget();
+        QuickDialFavorites.Forget();
     }
 }
