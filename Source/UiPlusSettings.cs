@@ -115,6 +115,8 @@ public class UiPlusSettings : ModSettings
     public float speedSuperfast = TimeSpeedControls.DefaultSpeedSuperfast;
     public float speedUltrafast = TimeSpeedControls.DefaultSpeedUltrafast;
     public Dictionary<string, bool> showPlayButtons = new Dictionary<string, bool>();
+    // Set from the play-settings row's own collapse button.
+    public bool playButtonsCollapsed;
     public Dictionary<string, bool> playButtonDefaults = new Dictionary<string, bool>();
     public bool hideTutorialButton = true;
     public bool showContinueButton = true;
@@ -270,6 +272,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref speedSuperfast, "speedSuperfast", TimeSpeedControls.DefaultSpeedSuperfast);
         Scribe_Values.Look(ref speedUltrafast, "speedUltrafast", TimeSpeedControls.DefaultSpeedUltrafast);
         Scribe_Collections.Look(ref showPlayButtons, "showPlayButtons", LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref playButtonsCollapsed, "playButtonsCollapsed", false);
         showPlayButtons ??= new Dictionary<string, bool>();
         Scribe_Collections.Look(ref playButtonDefaults, "playButtonDefaults", LookMode.Value, LookMode.Value);
         playButtonDefaults ??= new Dictionary<string, bool>();

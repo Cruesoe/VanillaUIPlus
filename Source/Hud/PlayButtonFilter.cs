@@ -18,6 +18,8 @@ public static class PlayButtonFilter
     private static readonly Dictionary<Texture2D, string> WorldIdByTex = new Dictionary<Texture2D, string>();
 
     public static bool Filtering;
+    // Set while the collapse button draws, so the filter lets it through.
+    public static bool DrawingOwn;
     public static int LastDrawnMap;
     public static int LastDrawnWorld;
     public static bool DidDrawMap;
@@ -80,13 +82,40 @@ public static class PlayButtonFilter
 
         string id = MakeId(tex);
         Register(id, tex, tooltip ?? string.Empty);
-        if (!UiPlusMod.Settings.IsPlayButtonShown(id))
+        if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
             return false;
         }
 
         drawnThisPass++;
         return true;
+    }
+
+    private static bool Collapsed => UiPlusMod.Settings.playButtonsCollapsed;
+
+    // Hidden icons only skip drawing: the base game still checks their keybinds while drawing the row.
+    public static void DrawCollapseButton(WidgetRow row)
+    {
+        bool collapsed = Collapsed;
+        string tip = TextCache.Key(collapsed ? "VUIP.PlayButtonsExpand" : "VUIP.PlayButtonsCollapse");
+        DrawingOwn = true;
+        bool clicked;
+        try
+        {
+            clicked = row.ButtonIcon(collapsed ? TexButton.Reveal : TexButton.Collapse, tip, doMouseoverSound: true);
+        }
+        finally
+        {
+            DrawingOwn = false;
+        }
+
+        drawnThisPass++;
+        if (clicked)
+        {
+            UiPlusMod.Settings.playButtonsCollapsed = !collapsed;
+            NotifyChanged();
+            UiPlusMod.Instance?.WriteSettings();
+        }
     }
 
     // The id of a toggle in the row being drawn, marking it as a toggle; Allow has registered it.
@@ -115,7 +144,13 @@ public static class PlayButtonFilter
     {
         EnsureVanillaSeeded();
         List<PlayButtonEntry> buttons = world ? WorldButtons : MapButtons;
-        int count = 0;
+        if (Collapsed)
+        {
+            return 1;
+        }
+
+        // The collapse button.
+        int count = 1;
         for (int i = 0; i < buttons.Count; i++)
         {
             if (UiPlusMod.Settings.IsPlayButtonShown(buttons[i].Id))
@@ -145,7 +180,7 @@ public static class PlayButtonFilter
         string id = ButtonId(world);
         settingsTip ??= "VUIP.PlayButtonSettingsTip".Translate();
         Register(id, tex, settingsTip);
-        if (!UiPlusMod.Settings.IsPlayButtonShown(id))
+        if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
             return;
         }

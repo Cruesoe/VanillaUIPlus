@@ -127,7 +127,7 @@ public static class AnimalGroups
         Widgets.EndScrollView();
         if (toggled != null)
         {
-            Toggle(toggled, table);
+            Toggle(toggled, groups, table, Event.current.shift);
         }
     }
 
@@ -256,17 +256,34 @@ public static class AnimalGroups
         return rowY;
     }
 
-    private static void Toggle(ThingDef race, PawnTable table)
+    // Shift applies the clicked species' change to every species.
+    private static void Toggle(ThingDef race, List<AnimalGroup> groups, PawnTable table, bool all)
     {
-        if (expanded.Add(race))
+        bool expand = !expanded.Contains(race);
+        if (all)
         {
-            SoundDefOf.TabOpen.PlayOneShotOnCamera();
+            foreach (AnimalGroup group in groups)
+            {
+                if (expand)
+                {
+                    expanded.Add(group.Race);
+                }
+                else
+                {
+                    expanded.Remove(group.Race);
+                }
+            }
+        }
+        else if (expand)
+        {
+            expanded.Add(race);
         }
         else
         {
             expanded.Remove(race);
-            SoundDefOf.TabClose.PlayOneShotOnCamera();
         }
+
+        (expand ? SoundDefOf.TabOpen : SoundDefOf.TabClose).PlayOneShotOnCamera();
 
         // Notify_PawnsChanged also resizes the tab to the new table height.
         table.SetDirty();

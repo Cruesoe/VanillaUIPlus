@@ -493,13 +493,13 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.ShowScheduleTimeLine>Current-time line on schedules</VUIP.ShowScheduleTimeLine>
   <VUIP.ShowScheduleTimeLineTip>Draws a thin white line across the pawn schedules at the current map's local time. The line moves continuously through the day. Enabled independently of the custom HUD.</VUIP.ShowScheduleTimeLineTip>
   <VUIP.GroupAnimalsBySpecies>Group animals by species</VUIP.GroupAnimalsBySpecies>
-  <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
+  <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
   <VUIP.GroupWildlifeBySpecies>Group wildlife by species</VUIP.GroupWildlifeBySpecies>
-  <VUIP.GroupWildlifeBySpeciesTip>Groups the Wildlife tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it. Each header shows the species' leather, revenge chances and predator icon, and its hunt and tame checkboxes apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupWildlifeBySpeciesTip>
+  <VUIP.GroupWildlifeBySpeciesTip>Groups the Wildlife tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. Each header shows the species' leather, revenge chances and predator icon, and its hunt and tame checkboxes apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupWildlifeBySpeciesTip>
   <VUIP.SpeciesGroupingOtherMod>Turned off while {0} groups this tab.</VUIP.SpeciesGroupingOtherMod>
   <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
-  <VUIP.AnimalGroupCollapseTip>Click to collapse this species.</VUIP.AnimalGroupCollapseTip>
-  <VUIP.AnimalGroupExpandTip>Click to expand this species.</VUIP.AnimalGroupExpandTip>
+  <VUIP.AnimalGroupCollapseTip>Click to collapse this species.\nShift-click to collapse every species.</VUIP.AnimalGroupCollapseTip>
+  <VUIP.AnimalGroupExpandTip>Click to expand this species.\nShift-click to expand every species.</VUIP.AnimalGroupExpandTip>
   <VUIP.AnimalGroupApplyTip>Sets this for all {0} animals of this species that can take it.</VUIP.AnimalGroupApplyTip>
   <VUIP.AnimalGroupMixed>(mixed)</VUIP.AnimalGroupMixed>
   <VUIP.AnimalGroupMixedShort>?</VUIP.AnimalGroupMixedShort>
@@ -710,6 +710,8 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.PlayButtonDefaultNone>New games: not set</VUIP.PlayButtonDefaultNone>
   <VUIP.PlayButtonsShowAll>Show all</VUIP.PlayButtonsShowAll>
   <VUIP.PlayButtonsHideAll>Hide all</VUIP.PlayButtonsHideAll>
+  <VUIP.PlayButtonsCollapse>Hide the buttons and overlay toggles in this bar. Their keybinds still work.</VUIP.PlayButtonsCollapse>
+  <VUIP.PlayButtonsExpand>Show the buttons and overlay toggles in this bar.</VUIP.PlayButtonsExpand>
   <VUIP.PlayButtonSettingsTip>Open Vanilla UI+ settings.</VUIP.PlayButtonSettingsTip>
   <VUIP.ClearSnoozes>Clear snoozes</VUIP.ClearSnoozes>
   <VUIP.ClearSnoozesDone>Cleared {0} snoozed alerts.</VUIP.ClearSnoozesDone>
