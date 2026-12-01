@@ -3,16 +3,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-public enum SteppedAsideFeature
-{
-    PawnPane,
-    GearTab,
-    ResourceReadout,
-    ThreatPoints,
-    UnforbidAllHotkey,
-    ScheduleTimeLine
-}
-
 /// <summary>Features Vanilla UI+ leaves to another mod that does the same job; the first active mod listed for a feature takes it over.</summary>
 public static class StepAside
 {

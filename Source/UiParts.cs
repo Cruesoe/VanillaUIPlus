@@ -5,21 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-public enum UiPart
-{
-    Hud,
-    Alerts,
-    Letters,
-    PawnPane,
-    GrowingZonePane,
-    ObjectPane,
-    GearTab,
-    AnimalGroups,
-    MainBar,
-    ResourceReadout,
-    SearchDialogs
-}
-
 /// <summary>A part that throws while drawing is turned off for the session and the base game draws it instead; the settings page can turn it back on.</summary>
 public static class UiParts
 {
