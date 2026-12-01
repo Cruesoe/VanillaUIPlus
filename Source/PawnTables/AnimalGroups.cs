@@ -43,7 +43,7 @@ public static class AnimalGroups
             PawnTable_Wildlife => UiPlusMod.Settings.groupWildlifeBySpecies,
             _ => false,
         };
-        return enabled && !GroupedPawnsListsCompat.Handles(table);
+        return enabled && !UiParts.Off(UiPart.AnimalGroups) && !GroupedPawnsListsCompat.Handles(table);
     }
 
     public static List<AnimalGroup>? Get(PawnTable table)

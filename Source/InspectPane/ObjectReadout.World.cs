@@ -31,7 +31,7 @@ public static partial class ObjectReadout
         {
             worldFrame = frame;
             worldSelected = null;
-            if (UiPlusMod.Settings.worldPaneEnabled && Find.World != null && Find.WorldSelector is { NumSelectedObjects: 1 } selector
+            if (UiPlusMod.Settings.worldPaneEnabled && !UiParts.Off(UiPart.ObjectPane) && Find.World != null && Find.WorldSelector is { NumSelectedObjects: 1 } selector
                 && selector.SingleSelectedObject is WorldObject selected && ViewFor(selected).Cards.Count > 0)
             {
                 worldSelected = selected;

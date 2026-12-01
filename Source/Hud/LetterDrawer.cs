@@ -327,7 +327,7 @@ public static class LetterDrawer
         if (letter.CanDismissWithRightClick && Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(drawn))
         {
             SoundDefOf.Click.PlayOneShotOnCamera();
-            Find.LetterStack.RemoveLetter(letter);
+            UiParts.Later(() => Find.LetterStack.RemoveLetter(letter));
             Event.current.Use();
             return true;
         }

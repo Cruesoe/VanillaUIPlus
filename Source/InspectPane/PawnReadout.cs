@@ -42,7 +42,7 @@ public static class PawnReadout
 
     /// <summary>Combat Extended is active but its armor methods couldn't be found, so the armor cards can't be shown.</summary>
     public static bool ArmorUnavailable => CombatExtendedActive && !CombatExtendedArmor.Available;
-    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && !StepAside.Active(SteppedAsideFeature.PawnPane);
+    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && !StepAside.Active(SteppedAsideFeature.PawnPane) && !UiParts.Off(UiPart.PawnPane);
 
     // Rebuilt when play data reloads (a language switch reloads every def), so it never holds stale SkillDefs.
     public static List<SkillDef> SkillsInOrder

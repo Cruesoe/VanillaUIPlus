@@ -40,7 +40,7 @@ public static class Patch_AlertsReadoutOnGUI
 
     public static bool Prefix(AlertsReadout __instance)
     {
-        if (!UiPlusMod.Enabled || !Ready)
+        if (!UiPlusMod.Enabled || !Ready || UiParts.Off(UiPart.Alerts))
         {
             return true;
         }
@@ -50,87 +50,100 @@ public static class Patch_AlertsReadoutOnGUI
             return false;
         }
 
-        List<Alert> activeAlerts = ActiveAlerts!(__instance);
-        if (activeAlerts == null || activeAlerts.Count == 0)
+        UiParts.Enter();
+        try
         {
-            return false;
-        }
-
-        List<AlertPriority> prios = Prios!(__instance);
-        if (prios == null || prios.Count == 0)
-        {
-            return false;
-        }
-
-        // Draws from reused snapshots, since drawing an alert can add or remove alerts.
-        AlertsToDraw.Clear();
-        AlertsToDraw.AddRange(activeAlerts);
-        PrioritiesToDraw.Clear();
-        PrioritiesToDraw.AddRange(prios);
-
-        Alert? hovered = null;
-        AlertPriority firstPriority = AlertPriority.Critical;
-        bool sawPriority = false;
-        float alertsHeight = __instance.AlertsHeight;
-        bool reverse = UiPlusMod.Settings.reverseNotificationOrder;
-        float top = reverse
-            ? LetterDrawer.HudBaseY - alertsHeight
-            : Find.LetterStack.LastTopY - alertsHeight;
-        Rect stackRect = new Rect(UI.screenWidth - AlertDrawer.BarWidth, top, AlertDrawer.BarWidth, LastFinalY!(__instance) - top);
-        float dark = GenUI.BackgroundDarkAlphaForText();
-        if (dark > 0.001f)
-        {
-            GUI.color = new Color(1f, 1f, 1f, dark);
-            Widgets.DrawShadowAround(stackRect);
-            GUI.color = Color.white;
-        }
-
-        float y = top < 0f ? 0f : top;
-        int mouseoverIndex = -1;
-        int pStart = reverse ? PrioritiesToDraw.Count - 1 : 0;
-        int pEnd = reverse ? -1 : PrioritiesToDraw.Count;
-        int pStep = reverse ? -1 : 1;
-        for (int p = pStart; p != pEnd; p += pStep)
-        {
-            AlertPriority priority = PrioritiesToDraw[p];
-            int iStart = reverse ? AlertsToDraw.Count - 1 : 0;
-            int iEnd = reverse ? -1 : AlertsToDraw.Count;
-            int iStep = reverse ? -1 : 1;
-            for (int i = iStart; i != iEnd; i += iStep)
+            List<Alert> activeAlerts = ActiveAlerts!(__instance);
+            if (activeAlerts == null || activeAlerts.Count == 0)
             {
-                Alert alert = AlertsToDraw[i];
-                if (alert.Priority != priority)
-                {
-                    continue;
-                }
-
-                if (!sawPriority)
-                {
-                    firstPriority = priority;
-                    sawPriority = true;
-                }
-
-                Rect drawn = alert.DrawAt(y, priority != firstPriority);
-                if (Mouse.IsOver(drawn))
-                {
-                    hovered = alert;
-                    mouseoverIndex = activeAlerts.IndexOf(alert);
-                }
-
-                y += drawn.height;
+                return false;
             }
-        }
 
-        LastFinalY!(__instance) = y;
-        MouseoverIndex!(__instance) = mouseoverIndex;
-        UIHighlighter.HighlightOpportunity(stackRect, "Alerts");
-        if (hovered != null)
+            List<AlertPriority> prios = Prios!(__instance);
+            if (prios == null || prios.Count == 0)
+            {
+                return false;
+            }
+
+            // Draws from reused snapshots, since drawing an alert can add or remove alerts.
+            AlertsToDraw.Clear();
+            AlertsToDraw.AddRange(activeAlerts);
+            PrioritiesToDraw.Clear();
+            PrioritiesToDraw.AddRange(prios);
+
+            Alert? hovered = null;
+            AlertPriority firstPriority = AlertPriority.Critical;
+            bool sawPriority = false;
+            float alertsHeight = __instance.AlertsHeight;
+            bool reverse = UiPlusMod.Settings.reverseNotificationOrder;
+            float top = reverse
+                ? LetterDrawer.HudBaseY - alertsHeight
+                : Find.LetterStack.LastTopY - alertsHeight;
+            Rect stackRect = new Rect(UI.screenWidth - AlertDrawer.BarWidth, top, AlertDrawer.BarWidth, LastFinalY!(__instance) - top);
+            float dark = GenUI.BackgroundDarkAlphaForText();
+            if (dark > 0.001f)
+            {
+                GUI.color = new Color(1f, 1f, 1f, dark);
+                Widgets.DrawShadowAround(stackRect);
+                GUI.color = Color.white;
+            }
+
+            float y = top < 0f ? 0f : top;
+            int mouseoverIndex = -1;
+            int pStart = reverse ? PrioritiesToDraw.Count - 1 : 0;
+            int pEnd = reverse ? -1 : PrioritiesToDraw.Count;
+            int pStep = reverse ? -1 : 1;
+            for (int p = pStart; p != pEnd; p += pStep)
+            {
+                AlertPriority priority = PrioritiesToDraw[p];
+                int iStart = reverse ? AlertsToDraw.Count - 1 : 0;
+                int iEnd = reverse ? -1 : AlertsToDraw.Count;
+                int iStep = reverse ? -1 : 1;
+                for (int i = iStart; i != iEnd; i += iStep)
+                {
+                    Alert alert = AlertsToDraw[i];
+                    if (alert.Priority != priority)
+                    {
+                        continue;
+                    }
+
+                    if (!sawPriority)
+                    {
+                        firstPriority = priority;
+                        sawPriority = true;
+                    }
+
+                    Rect drawn = alert.DrawAt(y, priority != firstPriority);
+                    if (Mouse.IsOver(drawn))
+                    {
+                        hovered = alert;
+                        mouseoverIndex = activeAlerts.IndexOf(alert);
+                    }
+
+                    y += drawn.height;
+                }
+            }
+
+            LastFinalY!(__instance) = y;
+            MouseoverIndex!(__instance) = mouseoverIndex;
+            UIHighlighter.HighlightOpportunity(stackRect, "Alerts");
+            if (hovered != null)
+            {
+                AlertDrawer.DrawInfoPane(hovered);
+                PlayerKnowledgeDatabase.KnowledgeDemonstrated(ConceptDefOf.Alerts, KnowledgeAmount.FrameDisplayed);
+                CheckAddOrRemoveAlert!(__instance, hovered, false);
+            }
+
+            return false;
+        }
+        catch (Exception exception)
         {
-            AlertDrawer.DrawInfoPane(hovered);
-            PlayerKnowledgeDatabase.KnowledgeDemonstrated(ConceptDefOf.Alerts, KnowledgeAmount.FrameDisplayed);
-            CheckAddOrRemoveAlert!(__instance, hovered, false);
+            UiParts.Fail(UiPart.Alerts, exception);
+            return true;
         }
-
-        return false;
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

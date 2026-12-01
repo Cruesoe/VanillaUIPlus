@@ -18,19 +18,37 @@ public static class SearchDialogHooks
 
     public static void DoWindowContents(Window window, Rect inRect)
     {
-        if (window is Dialog_MapSearch map && MapSearchUi.MapReady)
+        if (UiParts.Off(UiPart.SearchDialogs) || window is not (Dialog_MapSearch or Dialog_WorldSearch))
         {
-            MapSearchUi.DrawMap(map, inRect);
+            window.DoWindowContents(inRect);
             return;
         }
 
-        if (window is Dialog_WorldSearch world && MapSearchUi.WorldReady)
+        UiParts.Enter();
+        try
         {
-            MapSearchUi.DrawWorld(world, inRect);
-            return;
-        }
+            if (window is Dialog_MapSearch map && MapSearchUi.MapReady)
+            {
+                MapSearchUi.DrawMap(map, inRect);
+                return;
+            }
 
-        window.DoWindowContents(inRect);
+            if (window is Dialog_WorldSearch world && MapSearchUi.WorldReady)
+            {
+                MapSearchUi.DrawWorld(world, inRect);
+                return;
+            }
+
+            window.DoWindowContents(inRect);
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.SearchDialogs, exception);
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 
     public static Rect QuickSearchWidgetRect(Window window, Rect winRect, Rect inRect)

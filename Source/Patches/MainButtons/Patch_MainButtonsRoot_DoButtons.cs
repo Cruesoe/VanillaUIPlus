@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -10,7 +11,7 @@ public static class Patch_MainButtonsRoot_DoButtons
 {
     public static bool Prefix()
     {
-        if (Current.ProgramState != ProgramState.Playing)
+        if (Current.ProgramState != ProgramState.Playing || UiParts.Off(UiPart.MainBar))
         {
             return true;
         }
@@ -20,7 +21,20 @@ public static class Patch_MainButtonsRoot_DoButtons
             return false;
         }
 
-        MainButtonLayout.DrawBar();
-        return false;
+        UiParts.Enter();
+        try
+        {
+            MainButtonLayout.DrawBar();
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.MainBar, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

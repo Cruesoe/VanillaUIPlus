@@ -429,6 +429,20 @@
   <VUIP.WorldQueryFeature>Feature</VUIP.WorldQueryFeature>
   <VUIP.WorldQueryAnyAnimal>Any animal</VUIP.WorldQueryAnyAnimal>
   <VUIP.ResourceReadoutSection>Resource readout (top left)</VUIP.ResourceReadoutSection>
+  <VUIP.PartsFailedSection>Switched back after an error</VUIP.PartsFailedSection>
+  <VUIP.PartFailed>{0} hit an error and the base game's version is shown instead for this session: {1}</VUIP.PartFailed>
+  <VUIP.PartRestore>Turn {0} back on</VUIP.PartRestore>
+  <VUIP.PartHud>The HUD</VUIP.PartHud>
+  <VUIP.PartAlerts>Alerts</VUIP.PartAlerts>
+  <VUIP.PartLetters>Letters</VUIP.PartLetters>
+  <VUIP.PartPawnPane>The pawn inspect pane</VUIP.PartPawnPane>
+  <VUIP.PartGrowingZonePane>The growing zone pane</VUIP.PartGrowingZonePane>
+  <VUIP.PartObjectPane>The object inspect pane</VUIP.PartObjectPane>
+  <VUIP.PartGearTab>The Gear tab</VUIP.PartGearTab>
+  <VUIP.PartAnimalGroups>Species grouping</VUIP.PartAnimalGroups>
+  <VUIP.PartMainBar>The main bar</VUIP.PartMainBar>
+  <VUIP.PartResourceReadout>The resource readout</VUIP.PartResourceReadout>
+  <VUIP.PartSearchDialogs>Map and world search</VUIP.PartSearchDialogs>
   <VUIP.SteppedAside>Turned off while {0} is active, because it does the same job.</VUIP.SteppedAside>
   <VUIP.CountHiddenInTotals>Count hidden resources in category totals</VUIP.CountHiddenInTotals>
   <VUIP.CountHiddenInTotalsTip>When on, a hidden resource still adds to the total of the category it sits in. When off, category totals only include what is shown.</VUIP.CountHiddenInTotalsTip>

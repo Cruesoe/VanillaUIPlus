@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -15,18 +16,31 @@ public static class Patch_TimeControls_DoTimeControlsGUI
             return true;
         }
 
-        if (TimeSpeedControls.DrewThisGui)
+        UiParts.Enter();
+        try
         {
+            if (TimeSpeedControls.DrewThisGui)
+            {
+                return false;
+            }
+
+            if (UiPlusMod.Settings.hideSpeedButtons)
+            {
+                TimeSpeedControls.HandleKeys(Find.TickManager);
+                return false;
+            }
+
+            TimeSpeedControls.DrawButtons(timerRect);
             return false;
         }
-
-        if (UiPlusMod.Settings.hideSpeedButtons)
+        catch (Exception exception)
         {
-            TimeSpeedControls.HandleKeys(Find.TickManager);
-            return false;
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
         }
-
-        TimeSpeedControls.DrawButtons(timerRect);
-        return false;
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

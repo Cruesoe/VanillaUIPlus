@@ -16,7 +16,7 @@ public class UiPlusMod : Mod
     public static UiPlusSettings Settings = null!;
     public static UiPlusMod Instance = null!;
 
-    public static bool Enabled => Settings.enabled;
+    public static bool Enabled => Settings.enabled && !UiParts.Off(UiPart.Hud);
 
     private const int PageCount = 6;
 
@@ -124,12 +124,39 @@ public class UiPlusMod : Mod
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                 "VUIP.ResetPageConfirm".Translate(titleKey.Translate(), resetTip), reset, destructive: true)));
         list.GapLine();
+        DrawFailedParts(list);
         drawContents(list);
 
         list.End();
         pageHeight[pageIndex] = list.CurHeight + 12f;
         pageScroll[pageIndex] = scroll;
         Widgets.EndScrollView();
+    }
+
+    // Lists parts switched back to the base game's version after an error, with a button to turn each back on.
+    private static void DrawFailedParts(Listing_Standard list)
+    {
+        bool any = false;
+        for (int i = 0; i < UiParts.Count; i++)
+        {
+            UiPart part = (UiPart)i;
+            if (UiParts.Failure(part) is not { } failure)
+            {
+                continue;
+            }
+
+            if (!any)
+            {
+                any = true;
+                SettingsWidgets.Subheader(list, TextCache.Key("VUIP.PartsFailedSection"));
+            }
+
+            SettingsWidgets.StatusLabel(list, "VUIP.PartFailed".Translate(UiParts.Label(part), failure));
+            if (SettingsWidgets.Button(list, "VUIP.PartRestore".Translate(UiParts.Label(part).UncapitalizeFirst())))
+            {
+                UiParts.Restore(part);
+            }
+        }
     }
 
     private void DrawHudPageContents(Listing_Standard list)

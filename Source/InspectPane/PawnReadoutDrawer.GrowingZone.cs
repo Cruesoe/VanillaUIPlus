@@ -42,7 +42,7 @@ public static partial class PawnReadoutDrawer
         }
         catch (Exception exception)
         {
-            Log.ErrorOnce($"[Vanilla UI+] Error drawing growing zone readout for {zone}: {exception}", 0x5C1B7E);
+            UiParts.Fail(UiPart.GrowingZonePane, exception);
         }
         finally
         {

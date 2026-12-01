@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -28,45 +29,58 @@ public static class Patch_WorldGlobalControls_WorldGlobalControlsOnGUI
             return false;
         }
 
-        float leftX = UI.screenWidth - 200f;
-        float curBaseY = UI.screenHeight - 4f;
-        if (Current.ProgramState == ProgramState.Playing)
+        UiParts.Enter();
+        try
         {
-            curBaseY -= 35f;
-        }
-
-        WidgetRow rowVisibility = RowVisibility!(__instance);
-        GlobalControlsUtility.DoPlaySettings(rowVisibility, worldView: true, ref curBaseY);
-        if (Current.ProgramState == ProgramState.Playing)
-        {
-            // Kept flush with the colony HUD, which drops the same gaps.
-            GlobalControlsUtility.DoTimespeedControls(leftX, 200f, ref curBaseY);
-            if (Find.CurrentMap != null || Find.WorldSelector.AnyObjectOrTileSelected)
+            float leftX = UI.screenWidth - 200f;
+            float curBaseY = UI.screenHeight - 4f;
+            if (Current.ProgramState == ProgramState.Playing)
             {
-                GlobalControlsUtility.DoDate(leftX, 200f, ref curBaseY);
+                curBaseY -= 35f;
             }
 
-            ReadoutDrawer.DrawGameConditions(Find.World.gameConditionManager, ref curBaseY);
-            Alert_HostilesPresent.DrawPinned(ref curBaseY);
-        }
+            WidgetRow rowVisibility = RowVisibility!(__instance);
+            GlobalControlsUtility.DoPlaySettings(rowVisibility, worldView: true, ref curBaseY);
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                // Kept flush with the colony HUD, which drops the same gaps.
+                GlobalControlsUtility.DoTimespeedControls(leftX, 200f, ref curBaseY);
+                if (Find.CurrentMap != null || Find.WorldSelector.AnyObjectOrTileSelected)
+                {
+                    GlobalControlsUtility.DoDate(leftX, 200f, ref curBaseY);
+                }
 
-        Patch_GlobalControls_GlobalControlsOnGUI.DrawDebugAndClock(leftX, 200f, ref curBaseY);
-        if (!Find.WorldTargeter.IsTargeting)
+                ReadoutDrawer.DrawGameConditions(Find.World.gameConditionManager, ref curBaseY);
+                Alert_HostilesPresent.DrawPinned(ref curBaseY);
+            }
+
+            Patch_GlobalControls_GlobalControlsOnGUI.DrawDebugAndClock(leftX, 200f, ref curBaseY);
+            if (!Find.WorldTargeter.IsTargeting)
+            {
+                Find.WorldRoutePlanner.DoRoutePlannerButton(ref curBaseY);
+            }
+
+            if (!Find.PlaySettings.lockNorthUp)
+            {
+                CompassWidget.CompassOnGUI(ref curBaseY);
+            }
+
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                curBaseY -= 10f;
+                Find.LetterStack.LettersOnGUI(curBaseY);
+            }
+
+            return false;
+        }
+        catch (Exception exception)
         {
-            Find.WorldRoutePlanner.DoRoutePlannerButton(ref curBaseY);
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
         }
-
-        if (!Find.PlaySettings.lockNorthUp)
+        finally
         {
-            CompassWidget.CompassOnGUI(ref curBaseY);
+            UiParts.Exit();
         }
-
-        if (Current.ProgramState == ProgramState.Playing)
-        {
-            curBaseY -= 10f;
-            Find.LetterStack.LettersOnGUI(curBaseY);
-        }
-
-        return false;
     }
 }

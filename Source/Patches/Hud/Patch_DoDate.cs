@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 
@@ -13,7 +14,20 @@ public static class Patch_DoDate
             return true;
         }
 
-        ReadoutDrawer.DrawDate(ref curBaseY);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            ReadoutDrawer.DrawDate(ref curBaseY);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

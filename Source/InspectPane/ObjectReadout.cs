@@ -72,6 +72,11 @@ public static partial class ObjectReadout
     /// <summary>The single selected building, item or stockpile when it gets cards, otherwise null; worked out once per frame.</summary>
     public static ISelectable? Selected()
     {
+        if (UiParts.Off(UiPart.ObjectPane))
+        {
+            return null;
+        }
+
         int frame = Time.frameCount;
         if (frame != selectedFrame)
         {
@@ -146,7 +151,7 @@ public static partial class ObjectReadout
         }
         catch (Exception exception)
         {
-            Log.ErrorOnce($"[Vanilla UI+] Error drawing object readout for {selectable}: {exception}", 0x5C1C7E);
+            UiParts.Fail(UiPart.ObjectPane, exception);
         }
         finally
         {

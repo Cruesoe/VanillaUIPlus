@@ -298,7 +298,7 @@ public static partial class PawnReadoutDrawer
         }
         catch (Exception exception)
         {
-            Log.ErrorOnce($"[Vanilla UI+] Error drawing pawn readout for {pawn}: {exception}", 0x5C1A7E);
+            UiParts.Fail(UiPart.PawnPane, exception);
         }
         finally
         {
