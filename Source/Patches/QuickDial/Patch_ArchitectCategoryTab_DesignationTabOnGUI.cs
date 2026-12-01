@@ -22,6 +22,8 @@ public static class Patch_ArchitectCategoryTab_DesignationTabOnGUI
             .Cast<MethodBase>();
     }
 
+    // Before every other prefix: Better Architect draws the whole tab, right-click menu included, inside its own.
+    [HarmonyPriority(int.MaxValue)]
     public static void Prefix()
     {
         QuickDial.ArchitectDepth++;
