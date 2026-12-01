@@ -52,7 +52,7 @@ public static class UiWidgets
     /// <summary>The HUD's bar background, in the alert bar color the settings choose.</summary>
     public static void HudBarBackground(Rect rect)
     {
-        Color color = AlertDrawer.BarColor;
+        Color color = UiStyle.HudBar;
         if (color.a > 0.001f)
         {
             Widgets.DrawBoxSolid(rect, color);

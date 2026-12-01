@@ -9,9 +9,9 @@ namespace VanillaUIPlus;
 
 public static class PawnReadout
 {
-    public const float MinPaneWidth = 432f;
-    public const float MaxPaneWidth = 720f;
-    public const float DefaultPaneWidth = 560f;
+    private const float PaneWidthWanted = 560f;
+    // Needs below this fraction are listed with the stats.
+    public const float NeedThreshold = 0.3f;
     public const float TopBarHeight = 21f;
     public const float CardRowHeight = 22f;
     public const float ArmorCardHeight = 42f;
@@ -66,7 +66,6 @@ public static class PawnReadout
     {
         get
         {
-            UiPlusSettings settings = UiPlusMod.Settings;
             Pawn? pawn = SelectedPawn();
             float contentHeight;
             if (pawn != null && ShowingNeeds(pawn))
@@ -82,12 +81,11 @@ public static class PawnReadout
                     rows += current.HealthRows.Count + current.NeedRows.Count;
                 }
 
-                contentHeight = rows * RowHeight + (settings.pawnPaneShowArmor ? (ArmorUnavailable ? RowHeight : StatLineHeight) : 0f)
-                    + (settings.pawnPaneShowSpeed || settings.pawnPaneShowDps ? StatLineHeight : 0f);
+                contentHeight = rows * RowHeight + (ArmorUnavailable ? RowHeight : StatLineHeight) + StatLineHeight;
             }
 
             float height = Mathf.Max(StatRows * RowHeight, contentHeight);
-            return settings.pawnPaneShowSkills ? Mathf.Max(height, SkillRows * RowHeight) : height;
+            return Mathf.Max(height, SkillRows * RowHeight);
         }
     }
 
@@ -142,7 +140,7 @@ public static class PawnReadout
 
     private static Pawn? FindCardPawn()
     {
-        if (!Enabled || !UiPlusMod.Settings.pawnPaneShowArmor || ArmorUnavailable || Find.Selector == null || Find.Selector.NumSelected != 1)
+        if (!Enabled || ArmorUnavailable || Find.Selector == null || Find.Selector.NumSelected != 1)
         {
             return null;
         }
@@ -162,9 +160,7 @@ public static class PawnReadout
 
     public static float PaneWidth(float vanillaWidth)
     {
-        bool skills = UiPlusMod.Settings.pawnPaneShowSkills;
-        float width = skills ? Mathf.Max(vanillaWidth, UiPlusMod.Settings.pawnPaneWidth) : Mathf.Max(vanillaWidth, MinPaneWidth);
-        return Mathf.Max(width, PawnReadoutDrawer.MinPaneWidth(skills));
+        return Mathf.Max(vanillaWidth, PaneWidthWanted, PawnReadoutDrawer.MinPaneWidth());
     }
 
     // Drops the cached pawn and snapshot so an unloaded game isn't kept in memory.
@@ -327,7 +323,7 @@ public static class PawnReadout
             BleedRate = pawn.health.hediffSet.BleedRateTotal;
             TicksToBleedOut = BleedRate > 0f ? HealthUtility.TicksUntilDeathDueToBloodLoss(pawn) : int.MaxValue;
 
-            float threshold = UiPlusMod.Settings.pawnPaneNeedThreshold / 100f;
+            const float threshold = NeedThreshold;
             if (pawn.needs != null && IsOwn(pawn))
             {
                 foreach (Need need in pawn.needs.AllNeeds)

@@ -92,26 +92,19 @@ public static partial class PawnReadoutDrawer
 
     private static void StatListRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
-        UiPlusSettings settings = UiPlusMod.Settings;
         Rect row = NextStatRow(area, ref y);
         SharedRowLabel(row, UiIcons.ClipboardPulse, TextCache.Key("VUIP.PawnPaneStats"));
         int slot = 0;
-        if (settings.pawnPaneShowSpeed)
-        {
-            Rect move = SharedCell(row, slot++);
-            ListCell(move, ReadoutIcon.Movement, null, null, snapshot.MoveText, Color.white);
-            Tip(move, snapshot, s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
-            Rect work = SharedCell(row, slot++);
-            ListCell(work, ReadoutIcon.WorkSpeed, null, null, snapshot.WorkText, Color.white);
-            Tip(work, snapshot, s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
-        }
+        Rect move = SharedCell(row, slot++);
+        ListCell(move, ReadoutIcon.Movement, null, null, snapshot.MoveText, Color.white);
+        Tip(move, snapshot, s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
+        Rect work = SharedCell(row, slot++);
+        ListCell(work, ReadoutIcon.WorkSpeed, null, null, snapshot.WorkText, Color.white);
+        Tip(work, snapshot, s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
 
-        if (settings.pawnPaneShowDps)
-        {
-            Rect dps = SharedCell(row, slot);
-            ListCell(dps, ReadoutIcon.Damage, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white);
-            Tip(dps, snapshot, CombatTip, 0x5C1A04);
-        }
+        Rect dps = SharedCell(row, slot);
+        ListCell(dps, ReadoutIcon.Damage, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white);
+        Tip(dps, snapshot, CombatTip, 0x5C1A04);
     }
 
     // One row: icon, label, and the value right-aligned at valueRight (the row's right edge when 0); the value gives way to the label only past half the row.

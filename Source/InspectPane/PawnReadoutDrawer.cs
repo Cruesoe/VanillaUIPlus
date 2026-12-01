@@ -263,14 +263,11 @@ public static partial class PawnReadoutDrawer
             PawnReadout.Snapshot snapshot = PawnReadout.For(pawn);
             Rect body = new Rect(0f, PawnReadout.TopBarHeight + PawnReadout.SectionGap, rect.width, PawnReadout.BodyHeight);
             Rect stats = body;
-            if (UiPlusMod.Settings.pawnPaneShowSkills)
-            {
-                float skillsWidth = SkillsColumnWidth(body.width);
-                Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
-                stats.xMax = skills.x - ColumnGap;
-                UiWidgets.LineVertical(skills.x - ColumnGap / 2f, body.y, body.height, UiStyle.Divider);
-                DrawSkills(pawn, skills);
-            }
+            float skillsWidth = SkillsColumnWidth(body.width);
+            Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
+            stats.xMax = skills.x - ColumnGap;
+            UiWidgets.LineVertical(skills.x - ColumnGap / 2f, body.y, body.height, UiStyle.Divider);
+            DrawSkills(pawn, skills);
 
             if (PawnReadout.ShowingNeeds(pawn))
             {
@@ -304,19 +301,19 @@ public static partial class PawnReadoutDrawer
         return Mathf.Min(SkillsWidth, width * 0.55f);
     }
 
-    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots over the stat cards and skills; without the skills column it is split into equal halves.
+    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots over the stat cards and skills.
     private static void DrawTopBar(Pawn pawn, float width)
     {
-        float rightWidth = UiPlusMod.Settings.pawnPaneShowSkills ? SkillsColumnWidth(width) : (width - ColumnGap) / 2f;
+        float rightWidth = SkillsColumnWidth(width);
         Rect left = new Rect(0f, TopBarY, width - rightWidth - ColumnGap, BarHeight);
         Rect right = new Rect(width - rightWidth, TopBarY, rightWidth, BarHeight);
 
         Bar(BarSlot(left, 0), pawn.health.summaryHealth.SummaryHealthPercent, HealthUtility.GetGeneralConditionLabel(pawn, shortVersion: true), false,
-            UiPlusMod.Settings.pawnPaneColorHealthBar ? StatusBarColors.HealthTexture(pawn) : HealthTex, BarBGTex);
+            StatusBarColors.HealthTexture(pawn), BarBGTex);
 
         if (pawn.needs?.mood != null)
         {
-            Texture2D moodTex = UiPlusMod.Settings.pawnPaneColorMoodBar && pawn.mindState?.mentalBreaker != null ? StatusBarColors.MoodTexture(pawn) : MoodTex;
+            Texture2D moodTex = pawn.mindState?.mentalBreaker != null ? StatusBarColors.MoodTexture(pawn) : MoodTex;
             Bar(BarSlot(left, 1), pawn.needs.mood.CurLevelPercentage, pawn.needs.mood.MoodString.CapitalizeFirst(), false, moodTex, BarBGTex);
         }
 

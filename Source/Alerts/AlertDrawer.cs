@@ -26,10 +26,7 @@ public static class AlertDrawer
             AccessTools.Method("RimWorld.AlertBounce:CalculateHorizontalOffset"));
 
     private static readonly Dictionary<Color, Color> LetterFillCache = new Dictionary<Color, Color>();
-    private static int snoozeSuffixDays = -1;
-    private static string snoozeSuffix = string.Empty;
-    private static int barColorFrame = -1;
-    private static Color barColorCached;
+    private static string? snoozeSuffix;
 
     // The hovered alert's info pane text is rebuilt every few frames rather than every frame.
     private const int PaneRefreshFrames = 15;
@@ -51,21 +48,6 @@ public static class AlertDrawer
         Widgets.EndGroup();
     };
 
-    public static Color BarColor
-    {
-        get
-        {
-            if (barColorFrame != Time.frameCount)
-            {
-                barColorFrame = Time.frameCount;
-                barColorCached = UiStyle.HudBar;
-                barColorCached.a = UiPlusMod.Settings.barBackgroundOpacity;
-            }
-
-            return barColorCached;
-        }
-    }
-
     public static Color LetterFillColor(Color letterColor)
     {
         if (LetterFillCache.TryGetValue(letterColor, out Color cached))
@@ -80,15 +62,9 @@ public static class AlertDrawer
         return fill;
     }
 
-    // Wrapped heights are cached by label; unwrapped rows are one line high.
     public static float HeightFor(Alert alert)
     {
         Text.Font = GameFont.Small;
-        if (UiPlusMod.Settings.wrapText)
-        {
-            return TextCache.WrappedHeight(alert.Label, TextWidth);
-        }
-
         return Text.LineHeight;
     }
 
@@ -113,14 +89,8 @@ public static class AlertDrawer
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         bool oldWrap = Text.WordWrap;
-        Text.WordWrap = UiPlusMod.Settings.wrapText;
-        string label = alert.Label ?? string.Empty;
-        if (!UiPlusMod.Settings.wrapText)
-        {
-            label = TextCache.Truncate(label, TextWidth);
-        }
-
-        Widgets.Label(new Rect(HorizontalPad, 0f, TextWidth, height), label);
+        Text.WordWrap = false;
+        Widgets.Label(new Rect(HorizontalPad, 0f, TextWidth, height), TextCache.Truncate(alert.Label ?? string.Empty, TextWidth));
         Text.WordWrap = oldWrap;
         Text.Anchor = TextAnchor.UpperLeft;
         Widgets.EndGroup();
@@ -172,17 +142,9 @@ public static class AlertDrawer
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
         const float paneWidth = 330f;
-        int snoozeDays = Mathf.Clamp(UiPlusMod.Settings.snoozeDays, 1, 15);
-        if (!ReferenceEquals(alert, paneAlert)
-            || snoozeDays != snoozeSuffixDays
-            || Time.frameCount - paneFrame >= PaneRefreshFrames)
+        if (!ReferenceEquals(alert, paneAlert) || Time.frameCount - paneFrame >= PaneRefreshFrames)
         {
-            if (snoozeDays != snoozeSuffixDays)
-            {
-                snoozeSuffixDays = snoozeDays;
-                snoozeSuffix = "\n\n" + "VUIP.SnoozeTip".Translate(snoozeDays);
-            }
-
+            snoozeSuffix ??= "\n\n" + "VUIP.SnoozeTip".Translate(SnoozeTracker.SnoozeDays);
             paneAlert = alert;
             paneFrame = Time.frameCount;
             TaggedString explanation = alert.GetExplanation();

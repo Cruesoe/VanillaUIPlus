@@ -29,33 +29,19 @@ public static class ThreatPoints
         IncidentDef? def = pendingDef;
         IncidentParms? parms = pendingParms;
         End();
-        UiPlusSettings settings = UiPlusMod.Settings;
         if (def == null || parms == null || letter is not ChoiceLetter choice || StepAside.Active(SteppedAsideFeature.ThreatPoints) || parms.points <= 0f
-            || !(settings.threatPointsInText || settings.threatPointsInLabel) || !Shown(def, settings))
+            || !UiPlusMod.Settings.threatPointsInText || !Shown(def))
         {
             return;
         }
 
-        int points = Mathf.RoundToInt(parms.points);
-        if (settings.threatPointsInLabel)
-        {
-            choice.Label = "(" + points + ") " + choice.Label;
-        }
-
-        if (settings.threatPointsInText)
-        {
-            choice.Text = choice.Text + "\n\n" + "VUIP.ThreatPoints".Translate(points);
-        }
+        choice.Text = choice.Text + "\n\n" + "VUIP.ThreatPoints".Translate(Mathf.RoundToInt(parms.points));
     }
 
-    // Hostile threats, and friendly raids when asked for.
-    private static bool Shown(IncidentDef def, UiPlusSettings settings)
+    // Hostile threats only; friendly raids are left alone.
+    private static bool Shown(IncidentDef def)
     {
-        if (def.Worker is IncidentWorker_RaidFriendly)
-        {
-            return settings.threatPointsFriendly;
-        }
-
-        return def.category == IncidentCategoryDefOf.ThreatBig || def.category == IncidentCategoryDefOf.ThreatSmall;
+        return def.Worker is not IncidentWorker_RaidFriendly
+            && (def.category == IncidentCategoryDefOf.ThreatBig || def.category == IncidentCategoryDefOf.ThreatSmall);
     }
 }

@@ -11,11 +11,6 @@ public static class Patch_UIRoot_UIRootOnGUI_DevModeHotkey
     [HarmonyPrefix]
     public static void ToggleDevModeOnHotkey()
     {
-        if (!UiPlusMod.Settings.enableDevModeHotkey)
-        {
-            return;
-        }
-
         Event? ev = Event.current;
         if (ev is null || ev.type != EventType.KeyDown || ev.keyCode == KeyCode.None)
         {

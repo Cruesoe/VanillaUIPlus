@@ -140,23 +140,17 @@ public static partial class PawnReadoutDrawer
             });
         }
 
-        if (settings.pawnPaneShowSpeed)
+        view.Cards.Add(new CreatureCard
         {
-            view.Cards.Add(new CreatureCard
-            {
-                Icon = ReadoutIcon.Movement, Caption = TextCache.Key("VUIP.PawnPaneMovementShort"), Value = snapshot.MoveText, TipId = 0x5C1A03, Line = CreatureLine.Stats,
-                Tip = s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed)
-            });
-        }
+            Icon = ReadoutIcon.Movement, Caption = TextCache.Key("VUIP.PawnPaneMovementShort"), Value = snapshot.MoveText, TipId = 0x5C1A03, Line = CreatureLine.Stats,
+            Tip = s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed)
+        });
 
-        if (settings.pawnPaneShowDps)
+        view.Cards.Add(new CreatureCard
         {
-            view.Cards.Add(new CreatureCard
-            {
-                Icon = ReadoutIcon.Damage, Caption = TextCache.Key(snapshot.Ranged ? "VUIP.PawnPaneRangedDpsShort" : "VUIP.PawnPaneMeleeDpsShort"), Value = snapshot.DpsText,
-                ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
-            });
-        }
+            Icon = ReadoutIcon.Damage, Caption = TextCache.Key(snapshot.Ranged ? "VUIP.PawnPaneRangedDpsShort" : "VUIP.PawnPaneMeleeDpsShort"), Value = snapshot.DpsText,
+            ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
+        });
     }
 
     // Meat or leather: the product's icon and name, with the amount a butcher gets before efficiency.

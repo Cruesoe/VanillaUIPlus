@@ -48,7 +48,7 @@ public static class WorldQueryPanel
         public readonly List<Rect> ChildScreenRects = new List<Rect>();
     }
 
-    public static bool Available => UiPlusMod.Settings.worldSearchAllTiles && UiPlusMod.Settings.worldSearchAdvanced;
+    public static bool Available => UiPlusMod.Settings.worldSearchAllTiles;
 
     public static bool Active => Available && Open && !Paused && root.children.Count > 0;
 

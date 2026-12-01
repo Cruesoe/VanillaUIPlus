@@ -24,12 +24,6 @@ public static class Patch_TimeControls_DoTimeControlsGUI
                 return false;
             }
 
-            if (UiPlusMod.Settings.hideSpeedButtons)
-            {
-                TimeSpeedControls.HandleKeys(Find.TickManager);
-                return false;
-            }
-
             TimeSpeedControls.DrawButtons(timerRect);
             return false;
         }

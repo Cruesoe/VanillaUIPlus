@@ -28,36 +28,29 @@ public static partial class PawnReadoutDrawer
 
     private static void DrawStats(PawnReadout.Snapshot snapshot, Rect rect)
     {
-        UiPlusSettings settings = UiPlusMod.Settings;
         float y = rect.y;
         bool list = ReadoutFont.ListView;
-        if (settings.pawnPaneShowArmor)
+        if (PawnReadout.ArmorUnavailable)
         {
-            if (PawnReadout.ArmorUnavailable)
-            {
-                StatRow(rect, ref y, TextCache.Key("VUIP.PawnPaneArmor"), "-", UiStyle.Muted, snapshot,
-                    _ => TextCache.Key("VUIP.PawnPaneArmorCombatExtended"), 0x5C1A01, ReadoutIcon.Blunt);
-            }
-            else if (list)
-            {
-                ArmorListRow(rect, ref y, snapshot);
-            }
-            else
-            {
-                ArmorRow(rect, ref y, snapshot);
-            }
+            StatRow(rect, ref y, TextCache.Key("VUIP.PawnPaneArmor"), "-", UiStyle.Muted, snapshot,
+                _ => TextCache.Key("VUIP.PawnPaneArmorCombatExtended"), 0x5C1A01, ReadoutIcon.Blunt);
+        }
+        else if (list)
+        {
+            ArmorListRow(rect, ref y, snapshot);
+        }
+        else
+        {
+            ArmorRow(rect, ref y, snapshot);
         }
 
-        if (settings.pawnPaneShowSpeed || settings.pawnPaneShowDps)
+        if (list)
         {
-            if (list)
-            {
-                StatListRow(rect, ref y, snapshot);
-            }
-            else
-            {
-                StatCardRow(rect, ref y, snapshot);
-            }
+            StatListRow(rect, ref y, snapshot);
+        }
+        else
+        {
+            StatCardRow(rect, ref y, snapshot);
         }
 
         for (int i = 0; i < snapshot.HealthRows.Count; i++)
@@ -151,7 +144,7 @@ public static partial class PawnReadoutDrawer
             labelWidth = Mathf.Max(labelWidth, ReadoutFont.Width(snapshot.Needs[i].LabelCap));
         }
 
-        float threshold = UiPlusMod.Settings.pawnPaneNeedThreshold / 100f;
+        const float threshold = PawnReadout.NeedThreshold;
         float valueWidth = ReadoutFont.Width("100%") + 6f;
         float y = rect.y;
         for (int i = 0; i < snapshot.Needs.Count; i++)
@@ -192,21 +185,14 @@ public static partial class PawnReadoutDrawer
 
     private static void StatCardRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
-        UiPlusSettings settings = UiPlusMod.Settings;
         int slot = 0;
-        if (settings.pawnPaneShowSpeed)
-        {
-            Card(CardSlot(area, y, slot++), ReadoutIcon.Movement, TextCache.Key("VUIP.PawnPaneMovementShort"), snapshot.MoveText, Color.white, snapshot,
-                s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
-            Card(CardSlot(area, y, slot++), ReadoutIcon.WorkSpeed, TextCache.Key("VUIP.PawnPaneWorkSpeedShort"), snapshot.WorkText, Color.white, snapshot,
-                s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
-        }
+        Card(CardSlot(area, y, slot++), ReadoutIcon.Movement, TextCache.Key("VUIP.PawnPaneMovementShort"), snapshot.MoveText, Color.white, snapshot,
+            s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
+        Card(CardSlot(area, y, slot++), ReadoutIcon.WorkSpeed, TextCache.Key("VUIP.PawnPaneWorkSpeedShort"), snapshot.WorkText, Color.white, snapshot,
+            s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
 
-        if (settings.pawnPaneShowDps)
-        {
-            Card(CardSlot(area, y, slot), ReadoutIcon.Damage, snapshot.Ranged ? TextCache.Key("VUIP.PawnPaneRangedDpsShort") : TextCache.Key("VUIP.PawnPaneMeleeDpsShort"),
-                snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, snapshot, CombatTip, 0x5C1A04);
-        }
+        Card(CardSlot(area, y, slot), ReadoutIcon.Damage, snapshot.Ranged ? TextCache.Key("VUIP.PawnPaneRangedDpsShort") : TextCache.Key("VUIP.PawnPaneMeleeDpsShort"),
+            snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, snapshot, CombatTip, 0x5C1A04);
 
         y += PawnReadout.ArmorCardHeight + PawnReadout.SectionGap;
     }
@@ -438,8 +424,8 @@ public static partial class PawnReadoutDrawer
         }
     }
 
-    public static float MinPaneWidth(bool withSkills)
+    public static float MinPaneWidth()
     {
-        return MinStatsWidth + (withSkills ? ColumnGap + SkillsWidth : 0f) + 24f;
+        return MinStatsWidth + ColumnGap + SkillsWidth + 24f;
     }
 }

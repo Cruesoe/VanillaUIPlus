@@ -20,7 +20,6 @@ public static class ReadoutDrawer
     private static int dateMinute = int.MinValue;
     private static int dateDay = int.MinValue;
     private static float dateLongLatX = float.NaN;
-    private static bool dateShowDay;
     private static bool dateTwelveHour;
     private static bool dateShowPreciseTime;
     private static Season dateSeason;
@@ -35,9 +34,6 @@ public static class ReadoutDrawer
     private static int wealthRounded = int.MinValue;
     private static string wealthLabel = string.Empty;
     private static string wealthTip = string.Empty;
-    private static IntVec3 tempCell = IntVec3.Invalid;
-    private static int tempTick = -1;
-    private static float tempCached;
     private static int tempLabelRounded = int.MinValue;
     private static TemperatureDisplayMode tempLabelMode;
     private static string tempLabel = string.Empty;
@@ -89,7 +85,6 @@ public static class ReadoutDrawer
         int hour = GenDate.HourInteger(ticksAbs, longLat.x);
         int minute = MinuteOfHour(ticksAbs, longLat.x);
         Season season = GenDate.Season(ticksAbs, longLat);
-        bool showDay = UiPlusMod.Settings.showColonyDay;
         bool showWealth = UiPlusMod.Settings.showColonyWealth && CurrentWealthMap() != null;
         bool showThreat = WorldDominationThreat.Visible;
         int colonyDay = GenDate.DaysPassed + 1;
@@ -99,7 +94,6 @@ public static class ReadoutDrawer
             || (showPreciseTime && minute != dateMinute)
             || colonyDay != dateDay
             || season != dateSeason
-            || showDay != dateShowDay
             || twelveHour != dateTwelveHour
             || showPreciseTime != dateShowPreciseTime
             || longLat.x != dateLongLatX
@@ -109,7 +103,6 @@ public static class ReadoutDrawer
             dateMinute = minute;
             dateDay = colonyDay;
             dateSeason = season;
-            dateShowDay = showDay;
             dateTwelveHour = twelveHour;
             dateShowPreciseTime = showPreciseTime;
             dateLongLatX = longLat.x;
@@ -117,7 +110,7 @@ public static class ReadoutDrawer
             dateHourLabel = HourLabel(hour, minute, showPreciseTime);
             dateDateLabel = GenDate.DateReadoutStringAt(ticksAbs, longLat);
             dateSeasonLabel = SeasonLabelVisible ? ShortSeason(season).LabelCap() + (season.IsPermanent() ? " ∞" : string.Empty) : string.Empty;
-            dateDayLabel = showDay ? "VUIP.ColonyDay".Translate(colonyDay).ToString() : string.Empty;
+            dateDayLabel = "VUIP.ColonyDay".Translate(colonyDay);
 
             // The tooltip only changes with the date, so it is rebuilt here rather than on hover.
             StringBuilder tip = new StringBuilder();
@@ -138,21 +131,17 @@ public static class ReadoutDrawer
 
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
-        int lines = 2 + (showDay ? 1 : 0) + (showWealth ? 1 : 0) + (showThreat ? 1 : 0);
+        int lines = 3 + (showWealth ? 1 : 0) + (showThreat ? 1 : 0);
         float totalHeight = lineHeight * lines;
         float y = curBaseY - totalHeight;
         float x = UI.screenWidth - AlertDrawer.BarWidth;
-        Rect dateBlock = new Rect(x, y, AlertDrawer.BarWidth, lineHeight * (2 + (showDay ? 1 : 0)));
+        Rect dateBlock = new Rect(x, y, AlertDrawer.BarWidth, lineHeight * 3f);
 
-        Color hourFill = UiPlusMod.Settings.colorDayNight ? DayNightFill() : default;
+        Color hourFill = UiPlusMod.Settings.colorTemperature ? DayNightFill() : default;
         UiWidgets.HudBar(new Rect(x, y, AlertDrawer.BarWidth, lineHeight), dateHourLabel, dateSeasonLabel, ValueColumnWidth(AlertDrawer.BarWidth), leftFill: hourFill);
         UiWidgets.HudBar(new Rect(x, y + lineHeight, AlertDrawer.BarWidth, lineHeight), dateDateLabel);
-        float nextY = y + lineHeight * 2f;
-        if (showDay)
-        {
-            UiWidgets.HudBar(new Rect(x, nextY, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
-            nextY += lineHeight;
-        }
+        UiWidgets.HudBar(new Rect(x, y + lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
+        float nextY = y + lineHeight * 3f;
 
         if (showWealth)
         {
@@ -223,7 +212,7 @@ public static class ReadoutDrawer
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
         // The label is rebuilt only when the shown whole degree or the display mode changes, as vanilla does.
-        float celsius = CurrentTemperature();
+        float celsius = Find.CurrentMap.mapTemperature.OutdoorTemp;
         int rounded = Mathf.RoundToInt(GenTemperature.CelsiusTo(celsius, Prefs.TemperatureMode));
         if (rounded != tempLabelRounded || Prefs.TemperatureMode != tempLabelMode)
         {
@@ -334,7 +323,7 @@ public static class ReadoutDrawer
         return color;
     }
 
-    internal static float InfoFillAlpha => Mathf.Clamp(Mathf.Max(UiPlusMod.Settings.barBackgroundOpacity, 0.55f), 0.55f, 0.9f);
+    internal const float InfoFillAlpha = 0.78f;
 
     public const float ComfortMinCelsius = 16f;
     public const float ComfortMaxCelsius = 26f;
@@ -562,53 +551,5 @@ public static class ReadoutDrawer
         }
 
         return default;
-    }
-
-    private static float CurrentTemperature()
-    {
-        Map map = Find.CurrentMap;
-        if (UiPlusMod.Settings.outdoorTemperature)
-        {
-            return map.mapTemperature.OutdoorTemp;
-        }
-
-        IntVec3 cell = UI.MouseCell();
-        int tick = Find.TickManager.TicksGame;
-        if (tempTick == tick && tempCell == cell)
-        {
-            return tempCached;
-        }
-
-        tempTick = tick;
-        tempCell = cell;
-        IntVec3 usefulCell = cell;
-        Room? room = cell.GetRoom(map);
-        if (room == null)
-        {
-            for (int i = 0; i < 9; i++)
-            {
-                IntVec3 neighbor = cell + GenAdj.AdjacentCellsAndInside[i];
-                if (!neighbor.InBounds(map))
-                {
-                    continue;
-                }
-
-                Room? neighborRoom = neighbor.GetRoom(map);
-                if (neighborRoom != null && ((!neighborRoom.PsychologicallyOutdoors && !neighborRoom.UsesOutdoorTemperature) || (!neighborRoom.PsychologicallyOutdoors && (room == null || room.PsychologicallyOutdoors)) || (neighborRoom.PsychologicallyOutdoors && room == null)))
-                {
-                    usefulCell = neighbor;
-                    room = neighborRoom;
-                }
-            }
-        }
-
-        if (room == null || usefulCell.Fogged(map))
-        {
-            tempCached = map.mapTemperature.OutdoorTemp;
-            return tempCached;
-        }
-
-        tempCached = room.Temperature;
-        return tempCached;
     }
 }

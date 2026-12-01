@@ -83,27 +83,20 @@ public static partial class ObjectReadout
     // Growing zones have their own readout.
     private static bool HandlesZone(Zone zone)
     {
-        return zone switch
-        {
-            Zone_Growing => false,
-            Zone_Stockpile => UiPlusMod.Settings.storagePaneEnabled,
-            _ => UiPlusMod.Settings.buildingPaneEnabled,
-        };
+        return zone is not Zone_Growing && UiPlusMod.Settings.objectPanes;
     }
 
     private static bool Handles(Thing thing)
     {
-        if (!thing.Spawned || thing is Pawn || thing.def.hideInspect)
+        if (!UiPlusMod.Settings.objectPanes || !thing.Spawned || thing is Pawn || thing.def.hideInspect)
         {
             return false;
         }
 
-        UiPlusSettings settings = UiPlusMod.Settings;
         return thing.def.category switch
         {
-            ThingCategory.Building => settings.workbenchPaneEnabled || settings.powerPaneEnabled || settings.storagePaneEnabled || settings.buildingPaneEnabled,
-            ThingCategory.Item => settings.itemPaneEnabled,
-            ThingCategory.Plant => settings.plantPaneEnabled && thing is Plant,
+            ThingCategory.Building or ThingCategory.Item => true,
+            ThingCategory.Plant => thing is Plant,
             _ => false,
         };
     }
@@ -165,53 +158,45 @@ public static partial class ObjectReadout
 
         current = new View { Selectable = selectable, RealTime = now };
         HashSet<string> covered = new HashSet<string>();
-        UiPlusSettings settings = UiPlusMod.Settings;
         if (selectable is Thing thing)
         {
             current.Top = thing.def.onlyShowInspectString ? 0f : ThingTop;
             if (thing.def.category == ThingCategory.Building)
             {
-                if (settings.workbenchPaneEnabled && thing is Building_WorkTable table)
+                if (thing is Building_WorkTable table)
                 {
                     AddWorkbenchCards(current, table);
                 }
 
-                if (settings.workbenchPaneEnabled && thing is Building_ResearchBench bench)
+                if (thing is Building_ResearchBench bench)
                 {
                     AddResearchCards(current, bench, covered);
                 }
 
-                if (settings.workbenchPaneEnabled && thing is ThingWithComps facility)
+                if (thing is ThingWithComps facility)
                 {
                     AddFacilityCards(current, facility, covered);
                 }
 
-                if (settings.powerPaneEnabled && thing is ThingWithComps building)
+                if (thing is ThingWithComps building)
                 {
                     AddPowerCards(current, building, covered);
                     AddTemperatureCards(current, building, covered);
                     AddFuelCard(current, building, covered);
                 }
 
-                if (settings.storagePaneEnabled && thing is Building_Storage storage)
+                if (thing is Building_Storage storage)
                 {
                     AddStorageCards(current, storage, storage.GetSlotGroup(), storage.Map, covered);
                 }
 
-                if (settings.buildingPaneEnabled)
-                {
-                    AddOtherBuildingCards(current, thing, covered);
-                }
-
-                if (settings.buildingPaneEnabled && current.Cards.Count == 0 && thing is not Frame)
+                AddOtherBuildingCards(current, thing, covered);
+                if (current.Cards.Count == 0 && thing is not Frame)
                 {
                     AddGeneralBuildingCards(current, thing);
                 }
 
-                if (settings.buildingPaneEnabled)
-                {
-                    AddArtCard(current, thing, covered);
-                }
+                AddArtCard(current, thing, covered);
             }
             else if (thing is Plant plant)
             {

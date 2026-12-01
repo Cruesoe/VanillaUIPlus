@@ -43,8 +43,7 @@ public static partial class ResourceReadoutTweaks
     public static int CountIn(ResourceCounter counter, ThingCategoryDef category)
     {
         EnsureCaches();
-        bool skipHidden = !Settings.countHiddenInTotals && HiddenDefs.Count > 0;
-        if (CountAllDefs.Count == 0 && Moved.Count == 0 && !skipHidden)
+        if (CountAllDefs.Count == 0 && Moved.Count == 0)
         {
             return counter.GetCountIn(category);
         }
@@ -64,11 +63,6 @@ public static partial class ResourceReadoutTweaks
         int total = 0;
         foreach (Def child in Children(category))
         {
-            if (skipHidden && HiddenDefs.Contains(child))
-            {
-                continue;
-            }
-
             total += child is ThingCategoryDef inner ? CountIn(counter, inner) : Count(counter, (ThingDef)child);
         }
 
