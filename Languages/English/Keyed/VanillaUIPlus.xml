@@ -296,14 +296,11 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.PawnPaneShowStats>Show stats</VUIP.PawnPaneShowStats>
   <VUIP.GearTabSection>Gear tab</VUIP.GearTabSection>
   <VUIP.GearTabEnabled>Improved gear tab</VUIP.GearTabEnabled>
-  <VUIP.GearTabEnabledTip>Replaces the Gear tab's layout with a paper doll: the pawn's portrait between apparel slots, the weapon beneath it, the inventory as a grid, and bars for mass carried, comfortable temperature, armor and damage. Click an item for its menu, or an empty slot to choose apparel for it. A button on the tab switches to a list with health bars, warnings and buttons to move gear to and from the inventory.</VUIP.GearTabEnabledTip>
+  <VUIP.GearTabEnabledTip>Replaces the Gear tab's layout with a paper doll: the pawn's portrait between apparel slots, the weapon beneath it, the inventory as a grid, and bars for mass carried, comfortable temperature, armor and damage. Click an item for its menu, or an empty slot to choose apparel for it. A button on the tab switches to the base game's list.</VUIP.GearTabEnabledTip>
   <VUIP.GearLoadValue>{0} / {1} kg</VUIP.GearLoadValue>
   <VUIP.GearOutdoorTemperature>Outdoors now: {0}</VUIP.GearOutdoorTemperature>
   <VUIP.GearArmorNatural>Natural: {0}</VUIP.GearArmorNatural>
   <VUIP.GearArmorTip>Weighted by how much of the body each piece of apparel covers, as on the base game's Gear tab.</VUIP.GearArmorTip>
-  <VUIP.GearRangedValue>Ranged: {0} damage per second, range {1}</VUIP.GearRangedValue>
-  <VUIP.GearMeleeValue>Melee: {0}</VUIP.GearMeleeValue>
-  <VUIP.GearUtility>Utility</VUIP.GearUtility>
   <VUIP.GearSlotHead>Head</VUIP.GearSlotHead>
   <VUIP.GearSlotHeadTip>Hats and helmets</VUIP.GearSlotHeadTip>
   <VUIP.GearSlotShirt>Shirt</VUIP.GearSlotShirt>

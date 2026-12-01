@@ -11,20 +11,19 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     {
         if (!GearTab.Enabled)
         {
-            GearTabAccess.Size(__instance).x = GearTabDrawer.VanillaWidth;
+            GearTabDrawer.ResetWidth(ref GearTabAccess.Size(__instance));
             return true;
         }
 
         UiParts.Enter();
         try
         {
-            GearTabDrawer.Draw(__instance);
-            return false;
+            return !GearTabDrawer.Draw(__instance);
         }
         catch (Exception exception)
         {
             UiParts.Fail(UiPart.GearTab, exception);
-            GearTabAccess.Size(__instance).x = GearTabDrawer.VanillaWidth;
+            GearTabDrawer.ResetWidth(ref GearTabAccess.Size(__instance));
             return true;
         }
         finally

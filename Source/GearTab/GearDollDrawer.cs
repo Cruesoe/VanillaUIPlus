@@ -402,8 +402,11 @@ public static class GearDollDrawer
 
     private static void DrawInventory(ITab_Pawn_Gear tab, GearSnapshot snapshot, Rect rect)
     {
-        float y = rect.y;
+        Widgets.BeginGroup(rect);
+        float y = 0f;
         Widgets.ListSeparator(ref y, rect.width, snapshot.InventoryHeader);
+        Widgets.EndGroup();
+        y += rect.y;
         Rect area = new Rect(rect.x, y, rect.width, rect.yMax - y);
         List<Thing> items = snapshot.InventoryRows;
         int columns = Mathf.Max(1, Mathf.FloorToInt(area.width / CellSize));

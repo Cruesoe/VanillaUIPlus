@@ -9,8 +9,6 @@ namespace VanillaUIPlus;
 /// <summary>Called through delegates so other mods' patches on them still run.</summary>
 public static class GearTabAccess
 {
-    public delegate void DrawThingRowCall(ITab_Pawn_Gear tab, ref float y, float width, Thing thing, bool inventory);
-
     private const string Owner = "ITab_Pawn_Gear";
 
     private static bool resolved;
@@ -21,7 +19,6 @@ public static class GearTabAccess
     private static Func<ITab_Pawn_Gear, Pawn, bool>? shouldShowApparel;
     private static Func<ITab_Pawn_Gear, Pawn, bool>? shouldShowEquipment;
     private static Func<ITab_Pawn_Gear, Pawn, bool>? shouldShowOverallArmor;
-    private static DrawThingRowCall? drawThingRow;
     private static AccessTools.FieldRef<InspectTabBase, Vector2>? size;
     private static Action<ITab_Pawn_Gear, Thing>? interfaceDrop;
 
@@ -32,7 +29,7 @@ public static class GearTabAccess
         {
             Resolve();
             return selPawnForGear != null && canControl != null && canControlColonist != null && shouldShowInventory != null
-                && shouldShowApparel != null && shouldShowEquipment != null && shouldShowOverallArmor != null && drawThingRow != null && size != null;
+                && shouldShowApparel != null && shouldShowEquipment != null && shouldShowOverallArmor != null && size != null;
         }
     }
 
@@ -50,7 +47,6 @@ public static class GearTabAccess
 
     public static bool ShouldShowOverallArmor(ITab_Pawn_Gear tab, Pawn pawn) => shouldShowOverallArmor!(tab, pawn);
 
-    public static void DrawThingRow(ITab_Pawn_Gear tab, ref float y, float width, Thing thing, bool inventory) => drawThingRow!(tab, ref y, width, thing, inventory);
 
     public static ref Vector2 Size(ITab_Pawn_Gear tab) => ref size!(tab);
 
@@ -80,8 +76,6 @@ public static class GearTabAccess
         shouldShowApparel = ShouldShow("ShouldShowApparel");
         shouldShowEquipment = ShouldShow("ShouldShowEquipment");
         shouldShowOverallArmor = ShouldShow("ShouldShowOverallArmor");
-        drawThingRow = ReflectionGuard.Delegate<DrawThingRowCall>(Owner, "DrawThingRow",
-            AccessTools.Method(type, "DrawThingRow", new[] { typeof(float).MakeByRefType(), typeof(float), typeof(Thing), typeof(bool) }));
         interfaceDrop = ReflectionGuard.Delegate<Action<ITab_Pawn_Gear, Thing>>(Owner, "InterfaceDrop", AccessTools.Method(type, "InterfaceDrop", new[] { typeof(Thing) }));
         size = ReflectionGuard.FieldRef<InspectTabBase, Vector2>("InspectTabBase", "size", AccessTools.Field(typeof(InspectTabBase), "size"));
     }

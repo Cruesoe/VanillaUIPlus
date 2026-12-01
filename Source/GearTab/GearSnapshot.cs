@@ -39,8 +39,7 @@ public sealed class GearSnapshot
     public readonly string[] ArmorTips = new string[3];
 
     public readonly bool ShowWeapon;
-    public readonly string WeaponText = string.Empty;
-    public readonly string? WeaponTip;
+    public string? WeaponTip { get; private set; }
 
     public float ComfortMin { get; private set; }
     public float ComfortMax { get; private set; }
@@ -63,7 +62,6 @@ public sealed class GearSnapshot
     public Thing? Primary { get; private set; }
     private readonly Dictionary<string, GearSlotState> slotsByKey = new Dictionary<string, GearSlotState>();
 
-    public readonly List<GearSlotState> Slots = new List<GearSlotState>();
     private readonly Dictionary<Thing, string> warnings = new Dictionary<Thing, string>();
     private readonly Dictionary<Thing, GearRowAction> actions = new Dictionary<Thing, GearRowAction>();
 
@@ -78,11 +76,7 @@ public sealed class GearSnapshot
     public readonly List<Thing> ApparelRows = new List<Thing>();
     public readonly List<Thing> InventoryRows = new List<Thing>();
 
-    public readonly string EquipmentHeader = "Equipment".Translate();
-    public readonly string UtilityHeader = "VUIP.GearUtility".Translate();
-    public readonly string ApparelHeader = "Apparel".Translate();
     public readonly string InventoryHeader = "Inventory".Translate();
-    public readonly string ForceTip = "VUIP.GearForceTip".Translate();
 
     private GearSnapshot(ITab_Pawn_Gear tab, Pawn pawn, int tick, int fingerprint)
     {
@@ -134,7 +128,6 @@ public sealed class GearSnapshot
         if (!pawn.Dead && pawn.equipment != null && GearTabAccess.ShouldShowEquipment(tab, pawn))
         {
             ShowWeapon = true;
-            WeaponText = WeaponSummary(pawn, out WeaponTip);
             BuildWeaponBars(pawn);
         }
 
@@ -163,6 +156,11 @@ public sealed class GearSnapshot
         }
 
         return snapshot;
+    }
+
+    public static bool CanShowDoll(ITab_Pawn_Gear tab, Pawn pawn)
+    {
+        return !pawn.Dead && pawn.RaceProps.Humanlike && pawn.apparel != null && GearTabAccess.ShouldShowApparel(tab, pawn);
     }
 
     /// <summary>Rebuilds on the next draw, after an action changed the pawn's gear.</summary>
@@ -344,24 +342,6 @@ public sealed class GearSnapshot
         ArmorTips[index] = sb.ToString();
     }
 
-    private static string WeaponSummary(Pawn pawn, out string? tip)
-    {
-        Verb? verb = pawn.equipment?.PrimaryEq?.PrimaryVerb;
-        if (verb != null && !verb.IsMeleeAttack)
-        {
-            float distance = Mathf.Min(verb.verbProps.range, ShootTuning.DistMedium);
-            float shooterHit = ShotReport.HitFactorFromShooter(pawn, distance);
-            float weaponHit = verb.verbProps.GetHitChanceFactor(verb.EquipmentSource, distance);
-            float dps = PawnReadout.RangedDps(pawn, verb, distance, shooterHit, weaponHit, out tip);
-            tip ??= "VUIP.PawnPaneRangedDpsUnknown".Translate();
-            return "VUIP.GearRangedValue".Translate(dps >= 0f ? dps.ToString("0.00") : "-", verb.verbProps.range.ToString("0"));
-        }
-
-        float melee = pawn.GetStatValue(StatDefOf.MeleeDPS);
-        tip = StatDefOf.MeleeDPS.LabelCap.Resolve().AsTipTitle() + "\n\n" + StatDefOf.MeleeDPS.description;
-        return "VUIP.GearMeleeValue".Translate(StatDefOf.MeleeDPS.ValueToString(melee));
-    }
-
     private void BuildSlots(Pawn pawn)
     {
         List<Apparel> worn = pawn.apparel.WornApparel;
@@ -408,7 +388,6 @@ public sealed class GearSnapshot
             string plainTip = tip.ToString().TrimEnd();
             string clickTip = plainTip + "\n\n" + "VUIP.GearSlotClickTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor);
             GearSlotState state = new GearSlotState(slot, item, problem, plainTip, clickTip);
-            Slots.Add(state);
             slotsByKey[slot.Key] = state;
         }
     }
@@ -467,7 +446,8 @@ public sealed class GearSnapshot
         float shooterHit = ShotReport.HitFactorFromShooter(pawn, distance);
         float weaponHit = verb.verbProps.GetHitChanceFactor(verb.EquipmentSource, distance);
         ShowRanged = true;
-        RangedDps = PawnReadout.RangedDps(pawn, verb, distance, shooterHit, weaponHit, out _);
+        RangedDps = PawnReadout.RangedDps(pawn, verb, distance, shooterHit, weaponHit, out string? tip);
+        WeaponTip = tip ?? "VUIP.PawnPaneRangedDpsUnknown".Translate();
         RangedText = RangedDps >= 0f ? RangedDps.ToString("0.0") : "-";
         Range = verb.verbProps.range;
         RangeText = "VUIP.GearRangeTiles".Translate(Range.ToString("0"));
