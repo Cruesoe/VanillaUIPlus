@@ -62,6 +62,8 @@ public class UiPlusSettings : ModSettings
     public bool pawnPaneNeedsView;
     public float pawnPaneWidth = PawnReadout.DefaultPaneWidth;
     public bool gearTabEnabled = true;
+    // Set from the Gear tab's own button, not the settings page.
+    public bool gearTabListView;
     public bool collapseFilterCategoriesByDefault = true;
     public bool focusStorageSearch;
     public bool resizeFilterTab = true;
@@ -199,6 +201,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref pawnPaneNeedsView, "pawnPaneNeedsView");
         Scribe_Values.Look(ref pawnPaneWidth, "pawnPaneWidth", PawnReadout.DefaultPaneWidth);
         Scribe_Values.Look(ref gearTabEnabled, "gearTabEnabled", true);
+        Scribe_Values.Look(ref gearTabListView, "gearTabListView", false);
         Scribe_Values.Look(ref collapseFilterCategoriesByDefault, "collapseFilterCategoriesByDefault", true);
         Scribe_Values.Look(ref focusStorageSearch, "focusStorageSearch", false);
         Scribe_Values.Look(ref resizeFilterTab, "resizeFilterTab", true);

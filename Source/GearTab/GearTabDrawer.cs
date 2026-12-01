@@ -11,7 +11,9 @@ namespace VanillaUIPlus;
 public static class GearTabDrawer
 {
     private const float TopPadding = 20f;
+    public const float VanillaWidth = 460f;
     private const float BaseHeight = 450f;
+    private const float ToggleWidth = 100f;
     private const float SummaryRowHeight = 24f;
     private const float SlotHeight = 34f;
     private const float MaxSlotWidth = 64f;
@@ -27,6 +29,8 @@ public static class GearTabDrawer
     private static readonly Texture2D HitPointsTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.HitPoints);
     private static readonly Texture2D HitPointsLowTex = SolidColorMaterials.NewSolidColorTexture(UiStyle.HitPointsLow);
 
+    private static UiPlusSettings Settings => UiPlusMod.Settings;
+
     // Lifetime: the tab; only one Gear tab is open at a time.
     private static Vector2 scrollPosition;
     private static float scrollViewHeight;
@@ -40,9 +44,41 @@ public static class GearTabDrawer
         Text.Font = GameFont.Small;
         Rect rect = new Rect(0f, TopPadding, size.x, size.y - TopPadding);
         Rect inner = rect.ContractedBy(10f);
-        if (Prefs.DevMode && Widgets.ButtonText(new Rect(rect.xMax - 18f - 125f, 5f, 115f, Text.LineHeight), "Dev tool..."))
+        float buttonRight = rect.xMax - 18f;
+        if (Prefs.DevMode)
         {
-            Find.WindowStack.Add(new FloatMenu(DebugToolsPawns.PawnGearDevOptions(pawn)));
+            if (Widgets.ButtonText(new Rect(buttonRight - 125f, 5f, 115f, Text.LineHeight), "Dev tool..."))
+            {
+                Find.WindowStack.Add(new FloatMenu(DebugToolsPawns.PawnGearDevOptions(pawn)));
+            }
+
+            buttonRight -= 125f;
+        }
+
+        bool doll = snapshot.ShowDoll && !Settings.gearTabListView;
+        if (snapshot.ShowDoll)
+        {
+            DrawViewToggle(doll, buttonRight);
+        }
+
+        if (doll)
+        {
+            if (Event.current.type == EventType.Layout)
+            {
+                Vector2 wanted = GearDollDrawer.WantedSize(snapshot);
+                size.x = wanted.x;
+                size.y = Mathf.Min(Mathf.Max(wanted.y, BaseHeight), PawnReadout.MaxTabHeight());
+            }
+
+            GearDollDrawer.Draw(tab, snapshot, inner);
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            return;
+        }
+
+        if (Event.current.type == EventType.Layout)
+        {
+            size.x = VanillaWidth;
         }
 
         Widgets.BeginGroup(inner);
@@ -74,6 +110,18 @@ public static class GearTabDrawer
         Widgets.EndGroup();
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
+    }
+
+    private static void DrawViewToggle(bool doll, float right)
+    {
+        Rect button = new Rect(right - ToggleWidth - 10f, 5f, ToggleWidth, Text.LineHeight);
+        string key = doll ? "VUIP.GearShowList" : "VUIP.GearShowDoll";
+        TooltipHandler.TipRegion(button, TextCache.Key(key + "Tip"));
+        if (Widgets.ButtonText(button, TextCache.Key(key)))
+        {
+            Settings.gearTabListView = doll;
+            Settings.Write();
+        }
     }
 
     private static void DrawSummary(GearSnapshot snapshot, float width, ref float y)
@@ -291,7 +339,7 @@ public static class GearTabDrawer
             fraction < ThoughtWorker_ApparelDamaged.MinForFrayed ? HitPointsLowTex : HitPointsTex);
     }
 
-    private static void Perform(Pawn pawn, Thing thing, GearRowAction action)
+    internal static void Perform(Pawn pawn, Thing thing, GearRowAction action)
     {
         switch (action.Kind)
         {

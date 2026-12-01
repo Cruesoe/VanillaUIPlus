@@ -28,7 +28,16 @@ public static class UiStyle
     public static readonly Color LoadBarHeavy = new Color(0.75f, 0.6f, 0.2f);
     public static readonly Color LoadBarOver = new Color(0.75f, 0.25f, 0.2f);
     public static readonly Color HitPoints = new Color(0.55f, 0.55f, 0.55f, 0.8f);
+    public static readonly Color GaugeBar = new Color(0.45f, 0.55f, 0.6f);
     public static readonly Color HitPointsLow = new Color(0.8f, 0.3f, 0.25f, 0.9f);
+
+    // Gear slot borders by quality; normal quality uses CardBorder.
+    public static readonly Color QualityAwful = new Color(0.55f, 0.32f, 0.28f);
+    public static readonly Color QualityPoor = new Color(0.5f, 0.5f, 0.5f);
+    public static readonly Color QualityGood = new Color(0.42f, 0.7f, 0.38f);
+    public static readonly Color QualityExcellent = new Color(0.35f, 0.58f, 0.88f);
+    public static readonly Color QualityMasterwork = new Color(0.68f, 0.45f, 0.88f);
+    public static readonly Color QualityLegendary = new Color(0.95f, 0.66f, 0.22f);
 
     public static readonly Color Selected = new Color(0.22f, 0.50f, 0.82f, 0.95f);
     public static readonly Color DropLine = new Color(0.45f, 0.78f, 1f, 1f);

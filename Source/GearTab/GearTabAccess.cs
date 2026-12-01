@@ -23,6 +23,7 @@ public static class GearTabAccess
     private static Func<ITab_Pawn_Gear, Pawn, bool>? shouldShowOverallArmor;
     private static DrawThingRowCall? drawThingRow;
     private static AccessTools.FieldRef<InspectTabBase, Vector2>? size;
+    private static Action<ITab_Pawn_Gear, Thing>? interfaceDrop;
 
     /// <summary>Whether every member was found; otherwise the base game's tab is drawn.</summary>
     public static bool Available
@@ -53,6 +54,16 @@ public static class GearTabAccess
 
     public static ref Vector2 Size(ITab_Pawn_Gear tab) => ref size!(tab);
 
+    // Optional: without it the doll's item menu offers no drop.
+    public static Action<ITab_Pawn_Gear, Thing>? InterfaceDrop
+    {
+        get
+        {
+            Resolve();
+            return interfaceDrop;
+        }
+    }
+
     private static void Resolve()
     {
         if (resolved)
@@ -71,6 +82,7 @@ public static class GearTabAccess
         shouldShowOverallArmor = ShouldShow("ShouldShowOverallArmor");
         drawThingRow = ReflectionGuard.Delegate<DrawThingRowCall>(Owner, "DrawThingRow",
             AccessTools.Method(type, "DrawThingRow", new[] { typeof(float).MakeByRefType(), typeof(float), typeof(Thing), typeof(bool) }));
+        interfaceDrop = ReflectionGuard.Delegate<Action<ITab_Pawn_Gear, Thing>>(Owner, "InterfaceDrop", AccessTools.Method(type, "InterfaceDrop", new[] { typeof(Thing) }));
         size = ReflectionGuard.FieldRef<InspectTabBase, Vector2>("InspectTabBase", "size", AccessTools.Field(typeof(InspectTabBase), "size"));
     }
 

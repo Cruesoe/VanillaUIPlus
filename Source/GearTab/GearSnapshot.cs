@@ -42,6 +42,27 @@ public sealed class GearSnapshot
     public readonly string WeaponText = string.Empty;
     public readonly string? WeaponTip;
 
+    public float ComfortMin { get; private set; }
+    public float ComfortMax { get; private set; }
+    public float? Outdoor { get; private set; }
+    public readonly float[] ArmorValues = new float[3];
+    public float MeleeDps { get; private set; }
+    public string MeleeText { get; private set; } = string.Empty;
+    public string MeleeTip { get; private set; } = string.Empty;
+    public bool ShowRanged { get; private set; }
+    public float RangedDps { get; private set; }
+    public string RangedText { get; private set; } = string.Empty;
+    public float Range { get; private set; }
+    public string RangeText { get; private set; } = string.Empty;
+
+    // The doll: the piece in each slot, or the worn piece covering an empty one; anything else worn or held goes in Overflow.
+    public bool ShowDoll { get; private set; }
+    public readonly Apparel?[] DollItems = new Apparel?[GearDoll.SlotCount];
+    public readonly Apparel?[] DollCovers = new Apparel?[GearDoll.SlotCount];
+    public readonly List<Thing> Overflow = new List<Thing>();
+    public Thing? Primary { get; private set; }
+    private readonly Dictionary<string, GearSlotState> slotsByKey = new Dictionary<string, GearSlotState>();
+
     public readonly List<GearSlotState> Slots = new List<GearSlotState>();
     private readonly Dictionary<Thing, string> warnings = new Dictionary<Thing, string>();
     private readonly Dictionary<Thing, GearRowAction> actions = new Dictionary<Thing, GearRowAction>();
@@ -88,12 +109,15 @@ public sealed class GearSnapshot
             ShowTemperature = true;
             float min = pawn.GetStatValue(StatDefOf.ComfyTemperatureMin);
             float max = pawn.GetStatValue(StatDefOf.ComfyTemperatureMax);
+            ComfortMin = min;
+            ComfortMax = max;
             TemperatureText = min.ToStringTemperature("F0") + " ~ " + max.ToStringTemperature("F0");
             TemperatureTip = ("ComfyTemperatureRange".Translate() + ": " + TemperatureText).AsTipTitle();
             Map? map = pawn.MapHeld;
             if (map != null)
             {
                 float outdoor = map.mapTemperature.OutdoorTemp;
+                Outdoor = outdoor;
                 TemperatureOutside = outdoor < min || outdoor > max;
                 TemperatureTip += "\n\n" + "VUIP.GearOutdoorTemperature".Translate(outdoor.ToStringTemperature("F0"));
             }
@@ -111,11 +135,16 @@ public sealed class GearSnapshot
         {
             ShowWeapon = true;
             WeaponText = WeaponSummary(pawn, out WeaponTip);
+            BuildWeaponBars(pawn);
         }
 
         if (!pawn.Dead && pawn.RaceProps.Humanlike && pawn.apparel != null)
         {
             BuildSlots(pawn);
+            if (ShowApparel)
+            {
+                BuildDoll(pawn);
+            }
         }
 
         BuildWarnings(pawn);
@@ -146,6 +175,11 @@ public sealed class GearSnapshot
     public static void Forget()
     {
         current = null;
+    }
+
+    public GearSlotState? SlotState(GearDollSlot slot)
+    {
+        return slotsByKey.TryGetValue(GearDoll.LabelKey(slot), out GearSlotState? state) ? state : null;
     }
 
     public string? WarningFor(Thing thing)
@@ -279,6 +313,7 @@ public sealed class GearSnapshot
     private void SetArmor(Pawn pawn, int index, StatDef stat, string labelKey)
     {
         float value = PawnReadout.OverallArmor(pawn, stat);
+        ArmorValues[index] = value;
         ArmorLabels[index] = labelKey.Translate();
         ArmorTexts[index] = value.ToStringPercent("F0");
 
@@ -372,8 +407,70 @@ public sealed class GearSnapshot
 
             string plainTip = tip.ToString().TrimEnd();
             string clickTip = plainTip + "\n\n" + "VUIP.GearSlotClickTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor);
-            Slots.Add(new GearSlotState(slot, item, problem, plainTip, clickTip));
+            GearSlotState state = new GearSlotState(slot, item, problem, plainTip, clickTip);
+            Slots.Add(state);
+            slotsByKey[slot.Key] = state;
         }
+    }
+
+    private void BuildDoll(Pawn pawn)
+    {
+        ShowDoll = true;
+        List<Apparel> worn = pawn.apparel.WornApparel;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            int slot = (int)GearDoll.SlotFor(worn[i]);
+            if (DollItems[slot] == null)
+            {
+                DollItems[slot] = worn[i];
+            }
+            else
+            {
+                Overflow.Add(worn[i]);
+            }
+        }
+
+        for (int slot = 0; slot < GearDoll.SlotCount; slot++)
+        {
+            if (DollItems[slot] == null)
+            {
+                DollCovers[slot] = GearDoll.CoveredBy((GearDollSlot)slot, worn, pawn.RaceProps.body);
+            }
+        }
+
+        if (ShowEquipment)
+        {
+            Primary = pawn.equipment!.Primary;
+            List<ThingWithComps> equipment = pawn.equipment.AllEquipmentListForReading;
+            for (int i = 0; i < equipment.Count; i++)
+            {
+                if (equipment[i] != Primary)
+                {
+                    Overflow.Add(equipment[i]);
+                }
+            }
+        }
+    }
+
+    private void BuildWeaponBars(Pawn pawn)
+    {
+        MeleeDps = pawn.GetStatValue(StatDefOf.MeleeDPS);
+        MeleeText = MeleeDps.ToString("0.0");
+        MeleeTip = StatDefOf.MeleeDPS.LabelCap.Resolve().AsTipTitle() + "\n\n" + StatDefOf.MeleeDPS.description;
+        Verb? verb = pawn.equipment?.PrimaryEq?.PrimaryVerb;
+        if (verb == null || verb.IsMeleeAttack)
+        {
+            return;
+        }
+
+        float distance = Mathf.Min(verb.verbProps.range, ShootTuning.DistMedium);
+        float shooterHit = ShotReport.HitFactorFromShooter(pawn, distance);
+        float weaponHit = verb.verbProps.GetHitChanceFactor(verb.EquipmentSource, distance);
+        ShowRanged = true;
+        RangedDps = PawnReadout.RangedDps(pawn, verb, distance, shooterHit, weaponHit, out _);
+        RangedText = RangedDps >= 0f ? RangedDps.ToString("0.0") : "-";
+        Range = verb.verbProps.range;
+        RangeText = "VUIP.GearRangeTiles".Translate(Range.ToString("0"));
     }
 
     // Body part groups the pawn has a bad mood thought about leaving uncovered, from the base game and Ideology nudity thoughts.
