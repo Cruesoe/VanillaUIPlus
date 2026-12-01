@@ -13,6 +13,8 @@ public sealed class QuickDialWindow : Window
     private const float ButtonSize = 64f;
     private const float HubSize = 56f;
     private const float EdgeRoom = 8f;
+    private const float BackdropRoom = 16f;
+    private const float IconInset = 9f;
     // Seconds the right button must be held before letting go over a button picks it.
     private const float HoldToPick = 0.25f;
 
@@ -31,6 +33,7 @@ public sealed class QuickDialWindow : Window
 
     private readonly List<Slot> slots;
     private readonly Vector2 center;
+    private readonly int rings;
     private readonly float openedAt;
     private bool held = true;
 
@@ -51,7 +54,7 @@ public sealed class QuickDialWindow : Window
         soundClose = null;
         onlyOneOfTypeAllowed = true;
 
-        int rings = slots.Count <= Holds[0] ? 1 : slots.Count <= Holds[0] + Holds[1] ? 2 : 3;
+        rings = slots.Count <= Holds[0] ? 1 : slots.Count <= Holds[0] + Holds[1] ? 2 : 3;
         float reach = Radii[rings - 1] + ButtonSize / 2f + EdgeRoom;
         center = new Vector2(
             Mathf.Clamp(mouse.x, Mathf.Min(reach, UI.screenWidth / 2f), Mathf.Max(UI.screenWidth - reach, UI.screenWidth / 2f)),
@@ -141,6 +144,7 @@ public sealed class QuickDialWindow : Window
     private void DrawDial()
     {
         Text.Font = GameFont.Small;
+        DrawBackdrop();
         Slot? hovered = null;
         foreach (Slot slot in slots)
         {
@@ -152,12 +156,10 @@ public sealed class QuickDialWindow : Window
 
         Rect hub = new Rect(center.x - HubSize / 2f, center.y - HubSize / 2f, HubSize, HubSize);
         bool overHub = Mouse.IsOver(hub);
-        GUI.color = overHub ? GenUI.MouseoverColor : Color.white;
-        GUI.DrawTexture(hub, Command.BGTex);
-        GUI.color = Color.white;
+        DrawPlate(hub, overHub, off: false, UiStyle.DropLine);
         if (MainButtonDefOf.Architect.Icon is { } icon)
         {
-            Widgets.DrawTextureFitted(hub, icon, 0.6f);
+            Widgets.DrawTextureFitted(hub, icon, 0.55f);
         }
 
         if (overHub)
@@ -173,17 +175,56 @@ public sealed class QuickDialWindow : Window
         HandleInput(hovered, overHub);
     }
 
-    // Drawn as the base game draws an Architect button, grayed out when it can't be used.
+    // A dark disc behind every ring in use, with a faint guide line along each ring.
+    private void DrawBackdrop()
+    {
+        if (Event.current.type != EventType.Repaint)
+        {
+            return;
+        }
+
+        float radius = Radii[rings - 1] + ButtonSize / 2f + BackdropRoom;
+        GUI.color = UiStyle.DialBackdrop;
+        GUI.DrawTexture(new Rect(center.x - radius, center.y - radius, radius * 2f, radius * 2f), DialTextures.Glow);
+        GUI.color = UiStyle.DividerSoft;
+        for (int ring = 0; ring < rings; ring++)
+        {
+            float r = Radii[ring];
+            GUI.DrawTexture(new Rect(center.x - r, center.y - r, r * 2f, r * 2f), DialTextures.Line);
+        }
+
+        GUI.color = Color.white;
+    }
+
+    private static void DrawPlate(Rect rect, bool over, bool off, Color rim)
+    {
+        if (Event.current.type != EventType.Repaint)
+        {
+            return;
+        }
+
+        Color plate = over && !off ? UiStyle.DialPlateHover : UiStyle.DialPlate;
+        if (off)
+        {
+            plate.a *= 0.7f;
+        }
+
+        GUI.color = plate;
+        GUI.DrawTexture(rect, DialTextures.Disc);
+        GUI.color = over && !off ? UiStyle.DropLine : off ? UiStyle.Divider : rim;
+        GUI.DrawTexture(rect, DialTextures.Rim);
+        GUI.color = Color.white;
+    }
+
+    // A round button with the Architect icon, grayed out when it can't be used.
     private static bool DrawSlot(Slot slot)
     {
         Designator designator = slot.Entry.Designator;
         bool off = slot.Unavailable != null || designator.Disabled;
         bool over = Mouse.IsOver(slot.Rect);
+        DrawPlate(slot.Rect, over, off, UiStyle.CardBorder);
         Material? material = off ? TexUI.GrayscaleGUI : null;
-        GUI.color = off ? Command.LowLightBgColor : over ? GenUI.MouseoverColor : Color.white;
-        GenUI.DrawTextureWithMaterial(slot.Rect, Command.BGTex, material);
-        GUI.color = Color.white;
-        designator.DrawIcon(slot.Rect, material, new GizmoRenderParms { lowLight = off });
+        designator.DrawIcon(slot.Rect.ContractedBy(IconInset), material, new GizmoRenderParms { lowLight = off });
         GUI.color = Color.white;
         if (over)
         {

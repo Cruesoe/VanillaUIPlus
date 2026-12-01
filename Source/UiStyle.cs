@@ -41,6 +41,9 @@ public static class UiStyle
 
     public static readonly Color Selected = new Color(0.22f, 0.50f, 0.82f, 0.95f);
     public static readonly Color DropLine = new Color(0.45f, 0.78f, 1f, 1f);
+    public static readonly Color DialBackdrop = new Color(0.05f, 0.06f, 0.07f, 0.8f);
+    public static readonly Color DialPlate = new Color(0.14f, 0.16f, 0.18f, 0.96f);
+    public static readonly Color DialPlateHover = new Color(0.2f, 0.27f, 0.33f, 1f);
     public static readonly Color DragSource = new Color(0.45f, 0.78f, 1f, 0.18f);
     public static readonly Color RemoveTint = new Color(1f, 0.3f, 0.3f, 0.12f);
     public static readonly Color TimeLine = new Color(1f, 1f, 1f, 0.8f);
