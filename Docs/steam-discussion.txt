@@ -4,9 +4,10 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 
 [h2]HUD[/h2]
 [list]
-[*]Alerts, letters, date, weather and speed controls are drawn as equal-width bars. You can set their width, opacity, wrapping, order and how many letters show.
+[*]Alerts, letters, date, weather and speed controls are drawn as equal-width bars. You can set their width and order, and make new letters appear without the slide-in, glow and bounce.
 [*]Optional extras: a precise clock, a colony day counter, colony wealth, and the outdoor temperature with temperature and day/night tints.
-[*]Five game speeds with adjustable tick rates, including ultrafast without development mode. You choose what happens when an event slows the game, and can hide speed or play-setting buttons you never use or give the play-setting toggles default states for new games.
+[*]Five game speeds with adjustable tick rates, including ultrafast without development mode. You choose what happens when an event slows the game, and can hide the speed buttons while their keys keep working.
+[*]One grid per view shows or hides each play button and sets whether it starts on or off in new games. A button in the corner tucks the play buttons away while their keybinds keep working.
 [*]Raid letters show the raid's threat points and whether the raiders are preparing or attacking now.
 [*]Prefer vanilla's HUD? Turn the custom HUD off and keep everything else.
 [/list]
@@ -14,7 +15,8 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 [h2]Alerts[/h2]
 [list]
 [*]New alerts for hostiles on the map, colonists or prisoners bleeding out, traders still available, and batteries running low or draining.
-[*]Right-click any alert to snooze it for a few days.
+[*]Right-click any alert to snooze it for three days.
+[*]Only one raid countdown: the line above the clock is left out while the "Raids arriving" alert shows the same time.
 [*]The research-bench warning stays hidden until you can build a bench.
 [/list]
 
@@ -37,9 +39,19 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 
 [h2]Gear tab[/h2]
 [list]
-[*]Mass carried, comfortable temperature, armor and damage at the top.
-[*]A row of apparel slots marks empty slots and ones that upset the pawn. Click a slot to pick apparel for it from the inventory or the map, best first.
-[*]Items show health bars and warnings: torn, outside the apparel policy, a shield that blocks shooting, or biocoded to someone else.
+[*]A paper doll: the pawn's portrait between its apparel slots, the weapon beneath it and the inventory as a grid.
+[*]Bars beside it show mass carried, comfortable temperature against today's weather, armor and damage.
+[*]Items show quality borders, health bars, lock and forced badges, and warnings: torn, outside the apparel policy, a shield that blocks shooting, or biocoded to someone else.
+[*]Click an item for its menu (wear, equip, force, move to inventory, drop, info). Click an empty slot to pick apparel for it from the inventory or the map, best first. Slots that upset the pawn are marked.
+[*]A button at the top switches to the base game's list.
+[/list]
+
+[h2]Quick dial[/h2]
+[list]
+[*]Right-click any button in the Architect tab to add it to your quick dial. Builds, orders and zones all work.
+[*]Right-click the map with nothing selected to open the dial: round buttons in rings around the cursor. Click one, or hold the right button and let go over it.
+[*]The middle opens the Architect tab. Buttons you can't use yet are grayed, with what they need in the tooltip.
+[*]The settings list your favorites to reorder or remove.
 [/list]
 
 [h2]Defaults for new colonists[/h2]
@@ -66,8 +78,8 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 
 [h2]Everything else[/h2]
 [list]
-[*]Main bar: reorder, rename and hide bottom tabs, group them into your own dropdown menus, and show them as icons, text or both.
-[*]Resources: reorder, regroup and hide rows, list items you have none of, and count everything on the map, not just what's stored.
+[*]Main bar: an editor with a live preview of the bar. Drag tabs to reorder them, hide or rename them, change their icons, show them as icons, text or both, and drop one tab onto another to put both in a new dropdown menu.
+[*]Resources: names beside the counts, tooltips with what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. Rows can be reordered, regrouped and hidden, items you have none of can be listed, and a row can count everything on the map, not just what's stored.
 [*]Search: map and world results are grouped by kind. The advanced world search combines conditions such as biome, temperature, growing period and stone, tints matching tiles on the planet, and can save searches.
 [*]Overlays: fertility turns on while you draw growing zones, and terrain affordance while you place buildings.
 [*]Shortcuts: Home allows every forbidden item, Backslash toggles the temperature overlay and Numpad Minus toggles development mode. All three are optional and can be rebound.

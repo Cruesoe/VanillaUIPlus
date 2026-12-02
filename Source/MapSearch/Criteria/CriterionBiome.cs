@@ -15,7 +15,7 @@ public class CriterionBiome : CriterionDefSet<BiomeDef>
     {
     }
 
-    protected override string Title => "Biome".Translate();
+    protected override string Title => TextCache.Key("Biome");
 
     public override bool Matches(Tile tile)
     {

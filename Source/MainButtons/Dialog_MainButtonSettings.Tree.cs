@@ -233,18 +233,9 @@ public sealed partial class Dialog_MainButtonSettings
         }
     }
 
-    // Lifetime: the session; one string per tab count.
-    private static readonly Dictionary<int, string> CountTags = new Dictionary<int, string>();
-
     private static string CountTag(int count)
     {
-        if (!CountTags.TryGetValue(count, out string? tag))
-        {
-            tag = "VUIP.MainBarMenuCount".Translate(count);
-            CountTags[count] = tag;
-        }
-
-        return tag;
+        return TextCache.Key("VUIP.MainBarMenuCount", count.ToStringCached());
     }
 
     private static void RowLabel(Rect rect, string text, Color color)

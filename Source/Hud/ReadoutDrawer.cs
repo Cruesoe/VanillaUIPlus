@@ -23,6 +23,8 @@ public static class ReadoutDrawer
     private static bool dateTwelveHour;
     private static bool dateShowPreciseTime;
     private static Season dateSeason;
+    private static bool dateSeasonVisible;
+    private static LoadedLanguage? dateLanguage;
     private static string dateHourLabel = string.Empty;
     private static string dateDateLabel = string.Empty;
     private static string dateSeasonLabel = string.Empty;
@@ -37,6 +39,11 @@ public static class ReadoutDrawer
     private static int tempLabelRounded = int.MinValue;
     private static TemperatureDisplayMode tempLabelMode;
     private static string tempLabel = string.Empty;
+    // Rebuilt at most once a second while hovered; the map reference is dropped with Forget.
+    private static Map? tempTipMap;
+    private static bool tempTipWeather;
+    private static float tempTipTime = -1f;
+    private static string? tempTip;
     private static int clockMinute = -1;
     private static int clockHour = -1;
     private static bool clockTwelveHour;
@@ -47,6 +54,12 @@ public static class ReadoutDrawer
     private static bool valueColumnTwelveHour;
     private static bool valueColumnPrecise;
     private static LoadedLanguage? valueColumnLanguage;
+
+    public static void Forget()
+    {
+        tempTipMap = null;
+        tempTip = null;
+    }
 
     public static void ResetPlaySettingsHeight()
     {
@@ -90,10 +103,13 @@ public static class ReadoutDrawer
         int colonyDay = GenDate.DaysPassed + 1;
         bool twelveHour = Prefs.TwelveHourClockMode;
         bool showPreciseTime = UiPlusMod.Settings.showPreciseTime;
+        bool seasonVisible = SeasonLabelVisible;
         if (hour != dateHour
             || (showPreciseTime && minute != dateMinute)
             || colonyDay != dateDay
             || season != dateSeason
+            || seasonVisible != dateSeasonVisible
+            || LanguageDatabase.activeLanguage != dateLanguage
             || twelveHour != dateTwelveHour
             || showPreciseTime != dateShowPreciseTime
             || longLat.x != dateLongLatX
@@ -103,13 +119,15 @@ public static class ReadoutDrawer
             dateMinute = minute;
             dateDay = colonyDay;
             dateSeason = season;
+            dateSeasonVisible = seasonVisible;
+            dateLanguage = LanguageDatabase.activeLanguage;
             dateTwelveHour = twelveHour;
             dateShowPreciseTime = showPreciseTime;
             dateLongLatX = longLat.x;
             dateLongLatY = longLat.y;
             dateHourLabel = HourLabel(hour, minute, showPreciseTime);
             dateDateLabel = GenDate.DateReadoutStringAt(ticksAbs, longLat);
-            dateSeasonLabel = SeasonLabelVisible ? ShortSeason(season).LabelCap() + (season.IsPermanent() ? " ∞" : string.Empty) : string.Empty;
+            dateSeasonLabel = seasonVisible ? ShortSeason(season).LabelCap() + (season.IsPermanent() ? " ∞" : string.Empty) : string.Empty;
             dateDayLabel = "VUIP.ColonyDay".Translate(colonyDay);
 
             // The tooltip only changes with the date, so it is rebuilt here rather than on hover.
@@ -228,12 +246,20 @@ public static class ReadoutDrawer
 
         if (Mouse.IsOver(bar))
         {
-            string weatherTip = showWeather ? Find.CurrentMap.weatherManager.CurWeatherPerceived.description : string.Empty;
-            string atmosphereTip = AtmosphereOverhaulReadout.TemperatureTip(Find.CurrentMap);
-            string tip = atmosphereTip.Length == 0 ? weatherTip : weatherTip.NullOrEmpty() ? atmosphereTip : atmosphereTip + "\n\n" + weatherTip;
-            if (!tip.NullOrEmpty())
+            float now = Time.realtimeSinceStartup;
+            if (Find.CurrentMap != tempTipMap || showWeather != tempTipWeather || now - tempTipTime >= 1f || now < tempTipTime)
             {
-                TooltipHandler.TipRegion(bar, tip);
+                tempTipMap = Find.CurrentMap;
+                tempTipWeather = showWeather;
+                tempTipTime = now;
+                string weatherTip = showWeather ? Find.CurrentMap.weatherManager.CurWeatherPerceived.description : string.Empty;
+                string atmosphereTip = AtmosphereOverhaulReadout.TemperatureTip(Find.CurrentMap);
+                tempTip = atmosphereTip.Length == 0 ? weatherTip : weatherTip.NullOrEmpty() ? atmosphereTip : atmosphereTip + "\n\n" + weatherTip;
+            }
+
+            if (!tempTip.NullOrEmpty())
+            {
+                TooltipHandler.TipRegion(bar, tempTip);
             }
         }
 

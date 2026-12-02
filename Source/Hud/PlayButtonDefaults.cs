@@ -1,18 +1,12 @@
 using System.Collections.Generic;
 using RimWorld;
-using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace VanillaUIPlus;
 
 /// <summary>Set the first time each toggle is drawn in a new game.</summary>
 public static class PlayButtonDefaults
 {
-    private const int Cols = 6;
-    private const float Size = 24f;
-    private const float Gap = 4f;
-
     // Each toggle's state as last drawn, by button id; lives for the loaded game.
     private static readonly Dictionary<string, bool> CurrentStates = new Dictionary<string, bool>();
     // Toggles already given their default in the current new game.

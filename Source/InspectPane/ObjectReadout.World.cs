@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
@@ -9,7 +10,6 @@ namespace VanillaUIPlus;
 
 public static partial class ObjectReadout
 {
-
     // The world pane's height without cards (WorldInspectPane uses InspectPaneUtility.PaneSizeFor's fixed height).
     public const float WorldPaneBaseHeight = InspectPaneUtility.PaneHeight;
 
@@ -25,7 +25,7 @@ public static partial class ObjectReadout
             worldFrame = frame;
             worldSelected = null;
             if (UiPlusMod.Settings.objectPanes && !UiParts.Off(UiPart.ObjectPane) && Find.World != null && Find.WorldSelector is { NumSelectedObjects: 1 } selector
-                && selector.SingleSelectedObject is WorldObject selected && ViewFor(selected).Cards.Count > 0)
+                && selector.SingleSelectedObject is WorldObject selected && HasCards(selected))
             {
                 worldSelected = selected;
             }
@@ -36,7 +36,15 @@ public static partial class ObjectReadout
 
     public static float WorldPaneExtra()
     {
-        return SelectedWorld() is WorldObject selected ? Mathf.Max(0f, PaneHeight(selected) - WorldPaneBaseHeight) : 0f;
+        try
+        {
+            return SelectedWorld() is WorldObject selected ? Mathf.Max(0f, PaneHeight(selected) - WorldPaneBaseHeight) : 0f;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.ObjectPane, exception);
+            return 0f;
+        }
     }
 
     private static void AddWorldCards(View current, WorldObject worldObject, HashSet<string> covered)

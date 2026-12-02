@@ -19,6 +19,9 @@ public static partial class ResourceReadoutTweaks
 
     private static readonly Dictionary<ThingDef, Func<string>> TipGetters = new Dictionary<ThingDef, Func<string>>();
     private static readonly StringBuilder TipText = new StringBuilder();
+    private static ThingDef? tipDef;
+    private static float tipTime = -1f;
+    private static string tip = string.Empty;
 
     private static int drawnFrame = -10;
     private static float drawnRight;
@@ -105,7 +108,21 @@ public static partial class ResourceReadoutTweaks
         return getter;
     }
 
+    // Rebuilt at most twice a second while the same row is hovered.
     private static string Tip(ThingDef def)
+    {
+        float now = Time.realtimeSinceStartup;
+        if (def != tipDef || now - tipTime >= 0.5f || now < tipTime)
+        {
+            tipDef = def;
+            tipTime = now;
+            tip = BuildTip(def);
+        }
+
+        return tip;
+    }
+
+    private static string BuildTip(ThingDef def)
     {
         TipText.Clear();
         TipText.AppendLine(def.LabelCap.AsTipTitle());

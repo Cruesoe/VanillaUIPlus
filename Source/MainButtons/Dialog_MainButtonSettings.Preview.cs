@@ -53,7 +53,7 @@ public sealed partial class Dialog_MainButtonSettings
             MainButtonDef? def = menu ? null : MainButtonLayout.DefOf(entry);
             string label = MainButtonLayout.Label(entry);
             string shortened = menu || def == null || !entry.label.NullOrEmpty() ? label : def.ShortenedLabelCap.ToString();
-            MainButtonPainter.Draw(slot, entry, def, label, shortened, disabled: false, barPercent: 0f, onClick: null);
+            MainButtonPainter.Draw(slot, entry, def, label, shortened, disabled: false, barPercent: 0f);
             if (ReferenceEquals(entry, dragging))
             {
                 Widgets.DrawBoxSolid(slot, UiStyle.DragSource);

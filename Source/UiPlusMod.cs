@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -29,12 +30,17 @@ public class UiPlusMod : Mod
     // Stands in for the main switch of a section without one.
     private static bool noSwitch;
 
-    // The locked reason for options that only work with the custom HUD; its text never changes while the game runs.
-    private static string? hudRequiredReason;
+    private static readonly Listing_Standard SettingsList = new Listing_Standard { maxOneColumn = true };
 
-    private static string? ultrafastOffReason;
+    // Slider values by hundredths, shown as "0.##".
+    private static readonly Dictionary<int, string> SpeedTexts = new Dictionary<int, string>();
 
-    private static string? HudLocked => Settings.enabled ? null : hudRequiredReason ??= SettingsWidgets.RequiresSetting("VUIP.Enabled");
+    // Rebuilt when the temperature unit or language changes.
+    private static string colorTemperatureTip = string.Empty;
+    private static TemperatureDisplayMode colorTemperatureMode;
+    private static int colorTemperatureGeneration = -1;
+
+    private static string? HudLocked => Settings.enabled ? null : SettingsWidgets.RequiresSetting("VUIP.Enabled");
 
     // In the order they appear on screen, top to bottom.
     private enum SettingsSection
@@ -57,17 +63,40 @@ public class UiPlusMod : Mod
 
     public override string SettingsCategory()
     {
-        return "VUIP.SettingsCategory".Translate();
+        return TextCache.Key("VUIP.SettingsCategory");
+    }
+
+    private static string ColorTemperatureTip()
+    {
+        int generation = TextCache.Generation;
+        if (generation != colorTemperatureGeneration || Prefs.TemperatureMode != colorTemperatureMode)
+        {
+            colorTemperatureGeneration = generation;
+            colorTemperatureMode = Prefs.TemperatureMode;
+            colorTemperatureTip = "VUIP.ColorTemperatureTip".Translate(
+                ReadoutDrawer.ComfortMinCelsius.ToStringTemperature("F0"), ReadoutDrawer.ComfortMaxCelsius.ToStringTemperature("F0")).Resolve();
+        }
+
+        return colorTemperatureTip;
+    }
+
+    private static string SpeedText(float value)
+    {
+        int hundredths = Mathf.RoundToInt(value * 100f);
+        if (!SpeedTexts.TryGetValue(hundredths, out string? text))
+        {
+            text = (hundredths / 100f).ToString("0.##");
+            SpeedTexts[hundredths] = text;
+        }
+
+        return text;
     }
 
     public override void DoSettingsWindowContents(Rect inRect)
     {
         Rect view = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(viewHeight, inRect.height));
         Widgets.BeginScrollView(inRect, ref scroll, view);
-        Listing_Standard list = new Listing_Standard
-        {
-            maxOneColumn = true
-        };
+        Listing_Standard list = SettingsList;
         list.Begin(view);
 
         DrawFailedParts(list);
@@ -112,8 +141,11 @@ public class UiPlusMod : Mod
 
             Widgets.Checkbox(switchRect.position, ref mainSwitch, SwitchSize, disabled: switchLocked != null);
             GUI.color = old;
-            string tip = switchTipKey == null ? string.Empty : TextCache.Key(switchTipKey);
-            TooltipHandler.TipRegion(switchRect, switchLocked == null ? tip : tip + "\n\n" + switchLocked);
+            if (Mouse.IsOver(switchRect))
+            {
+                string tip = switchTipKey == null ? string.Empty : TextCache.Key(switchTipKey);
+                TooltipHandler.TipRegion(switchRect, switchLocked == null ? tip : tip + "\n\n" + switchLocked);
+            }
         }
 
         Rect titleRect = new Rect(row.x + 6f, row.y, titleRight - row.x - 6f, row.height);
@@ -176,8 +208,8 @@ public class UiPlusMod : Mod
                 SettingsWidgets.Subheader(list, TextCache.Key("VUIP.PartsFailedSection"));
             }
 
-            SettingsWidgets.StatusLabel(list, "VUIP.PartFailed".Translate(UiParts.Label(part), failure));
-            if (SettingsWidgets.Button(list, "VUIP.PartRestore".Translate(UiParts.Label(part).UncapitalizeFirst())))
+            SettingsWidgets.StatusLabel(list, TextCache.Key("VUIP.PartFailed", UiParts.Label(part), failure));
+            if (SettingsWidgets.Button(list, TextCache.Key("VUIP.PartRestore", UiParts.Label(part).UncapitalizeFirst())))
             {
                 UiParts.Restore(part);
             }
@@ -192,12 +224,12 @@ public class UiPlusMod : Mod
     private void DrawHud(Listing_Standard list)
     {
         string? hudLocked = HudLocked;
-        Settings.hudWidth = Mathf.Round(SettingsWidgets.Slider(list, "VUIP.HudWidth".Translate(Settings.hudWidth.ToString("0")),
+        Settings.hudWidth = Mathf.Round(SettingsWidgets.Slider(list, TextCache.Key("VUIP.HudWidth", ((int)Settings.hudWidth).ToStringCached()),
             Settings.hudWidth, MinHudWidth, MaxHudWidth, TextCache.Key("VUIP.HudWidthTip"), hudLocked));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ReverseOrder"), ref Settings.reverseNotificationOrder, TextCache.Key("VUIP.ReverseOrderTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.StaticLetters"), ref Settings.staticLetters, TextCache.Key("VUIP.StaticLettersTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ColorTemperature"), ref Settings.colorTemperature,
-            "VUIP.ColorTemperatureTip".Translate(ReadoutDrawer.ComfortMinCelsius.ToStringTemperature("F0"), ReadoutDrawer.ComfortMaxCelsius.ToStringTemperature("F0")), hudLocked);
+            ColorTemperatureTip(), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowPreciseTime"), ref Settings.showPreciseTime, TextCache.Key("VUIP.ShowPreciseTimeTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), hudLocked);
 
@@ -210,7 +242,7 @@ public class UiPlusMod : Mod
             TimeSpeedControls.DropUltrafastIfDisabled();
         }
 
-        string eventLabel = "VUIP.EventSpeedSetting".Translate(TimeSpeedControls.EventSpeedLabel(Settings.eventSpeedMode));
+        string eventLabel = TextCache.Key("VUIP.EventSpeedSetting", TimeSpeedControls.EventSpeedLabel(Settings.eventSpeedMode));
         if (hudLocked != null)
         {
             SettingsWidgets.Button(list, eventLabel, hudLocked);
@@ -235,7 +267,7 @@ public class UiPlusMod : Mod
             Settings.speedSuperfast = DrawSpeedSlider(list, "VUIP.SpeedSuperfast", Settings.speedSuperfast, 0.1f, 15f, hudLocked);
             // With ultrafast hidden its key only works in development mode.
             string? ultrafastLocked = hudLocked ?? (Settings.disableUltrafast && !Prefs.DevMode
-                ? ultrafastOffReason ??= "VUIP.RequiresSettingOff".Translate(TextCache.Key("VUIP.DisableUltrafast"))
+                ? TextCache.Key("VUIP.RequiresSettingOff", TextCache.Key("VUIP.DisableUltrafast"))
                 : null);
             Settings.speedUltrafast = DrawSpeedSlider(list, "VUIP.SpeedUltrafast", Settings.speedUltrafast, 0.1f, 150f, ultrafastLocked);
         }
@@ -253,7 +285,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBatteriesLowAlert"), ref Settings.showBatteriesLowAlert, TextCache.Key("VUIP.ShowBatteriesLowAlertTip"));
         string? batteryLocked = Settings.showBatteriesLowAlert ? null : SettingsWidgets.RequiresSetting("VUIP.ShowBatteriesLowAlert");
         Settings.batteryLowPercent = Mathf.Round(SettingsWidgets.Slider(list,
-            "VUIP.BatteryLowPercent".Translate(Settings.batteryLowPercent.ToString("0")),
+            TextCache.Key("VUIP.BatteryLowPercent", ((int)Settings.batteryLowPercent).ToStringCached()),
             Settings.batteryLowPercent, 1f, 99f, TextCache.Key("VUIP.BatteryLowPercentTip"), batteryLocked));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideLockedResearchBenchAlert"), ref Settings.hideLockedResearchBenchAlert, TextCache.Key("VUIP.HideLockedResearchBenchAlertTip"));
 
@@ -283,7 +315,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.InspectListView"), ref Settings.inspectListView, TextCache.Key("VUIP.InspectListViewTip"));
         string? sizeLocked = Settings.inspectListView ? null : SettingsWidgets.RequiresSetting("VUIP.InspectListView");
         Settings.inspectTextSize = Mathf.RoundToInt(SettingsWidgets.Slider(list,
-            "VUIP.InspectTextSize".Translate(Settings.inspectTextSize, ReadoutFont.BaseSize),
+            TextCache.Key("VUIP.InspectTextSize", Settings.inspectTextSize.ToStringCached(), ReadoutFont.BaseSize.ToStringCached()),
             Settings.inspectTextSize, ReadoutFont.MinSize, ReadoutFont.MaxSize, TextCache.Key("VUIP.InspectTextSizeTip"), sizeLocked));
 
         string? conflictLocked = StepAside.Reason(SteppedAsideFeature.PawnPane);
@@ -317,7 +349,7 @@ public class UiPlusMod : Mod
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.QuickDialSection"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.QuickDialEnabled"), ref Settings.quickDial, TextCache.Key("VUIP.QuickDialEnabledTip"), QuickDialCompat.Reason());
-        SettingsWidgets.StatusLabel(list, "VUIP.QuickDialSummary".Translate(Settings.quickDialFavorites.Count));
+        SettingsWidgets.StatusLabel(list, TextCache.Key("VUIP.QuickDialSummary", Settings.quickDialFavorites.Count.ToStringCached()));
         if (SettingsWidgets.Button(list, TextCache.Key("VUIP.QuickDialFavorites"), Settings.quickDial ? null : SettingsWidgets.RequiresSetting("VUIP.QuickDialEnabled")))
         {
             Find.WindowStack.Add(new Dialog_QuickDialFavorites());
@@ -325,8 +357,9 @@ public class UiPlusMod : Mod
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.MapToolsOther"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ResizeFilterTab"), ref Settings.resizeFilterTab, TextCache.Key("VUIP.ResizeFilterTabTip"));
+        bool overlaysWereOn = Settings.placingOverlays;
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.PlacingOverlays"), ref Settings.placingOverlays, TextCache.Key("VUIP.PlacingOverlaysTip"));
-        if (!Settings.placingOverlays)
+        if (overlaysWereOn && !Settings.placingOverlays)
         {
             DesignatorOverlay.RestoreAll();
         }
@@ -361,13 +394,13 @@ public class UiPlusMod : Mod
         }
 
         if (Settings.resourceHidden.Count > 0
-            && SettingsWidgets.Button(list, "VUIP.ShowHiddenResourcesCount".Translate(Settings.resourceHidden.Count)))
+            && SettingsWidgets.Button(list, TextCache.Key("VUIP.ShowHiddenResourcesCount", Settings.resourceHidden.Count.ToStringCached())))
         {
             ResourceReadoutTweaks.ShowAllHidden();
         }
 
         if (Settings.resourceCountAll.Count > 0
-            && SettingsWidgets.Button(list, "VUIP.ClearResourceCountAll".Translate(Settings.resourceCountAll.Count)))
+            && SettingsWidgets.Button(list, TextCache.Key("VUIP.ClearResourceCountAll", Settings.resourceCountAll.Count.ToStringCached())))
         {
             ResourceReadoutTweaks.ClearCountAll();
         }
@@ -395,7 +428,7 @@ public class UiPlusMod : Mod
             }
         }
 
-        SettingsWidgets.StatusLabel(list, "VUIP.MainBarSummary".Translate(dropdown, hidden));
+        SettingsWidgets.StatusLabel(list, TextCache.Key("VUIP.MainBarSummary", dropdown.ToStringCached(), hidden.ToStringCached()));
         if (SettingsWidgets.Button(list, TextCache.Key("VUIP.ConfigureMainBar")))
         {
             Find.WindowStack.Add(new Dialog_MainButtonSettings());
@@ -440,7 +473,7 @@ public class UiPlusMod : Mod
         int worldVisible = PlayButtonFilter.CountVisible(world: true);
         int mapHidden = Mathf.Max(0, PlayButtonFilter.MapButtons.Count - mapVisible);
         int worldHidden = Mathf.Max(0, PlayButtonFilter.WorldButtons.Count - worldVisible);
-        SettingsWidgets.StatusLabel(list, "VUIP.PlayButtonsSummary".Translate(mapHidden, worldHidden));
+        SettingsWidgets.StatusLabel(list, TextCache.Key("VUIP.PlayButtonsSummary", mapHidden.ToStringCached(), worldHidden.ToStringCached()));
         if (SettingsWidgets.Button(list, TextCache.Key("VUIP.ConfigurePlayButtons"), lockedReason))
         {
             Find.WindowStack.Add(new Dialog_PlayButtonSettings());
@@ -450,7 +483,7 @@ public class UiPlusMod : Mod
     // The label key's "Tip" variant is the tooltip; the clear action takes true for the slave default.
     private static void DrawDefaultSetting(Listing_Standard list, string labelKey, ref bool enabled, bool isSet, bool isSlaveSet, string clearKey, string clearSlaveKey, string noneKey, Action<bool> clear)
     {
-        SettingsWidgets.Checkbox(list, TextCache.Key(labelKey), ref enabled, TextCache.Key(labelKey + "Tip"));
+        SettingsWidgets.Checkbox(list, TextCache.Key(labelKey), ref enabled, TextCache.Tip(labelKey));
         string? locked = enabled ? null : SettingsWidgets.RequiresSetting(labelKey);
         if (!isSet && !isSlaveSet)
         {
@@ -472,7 +505,7 @@ public class UiPlusMod : Mod
     // The label key's "Tip" variant is the slider tooltip.
     private static float DrawSpeedSlider(Listing_Standard list, string labelKey, float value, float min, float max, string? lockedReason)
     {
-        value = SettingsWidgets.Slider(list, labelKey.Translate(value.ToString("0.##")), value, min, max, TextCache.Key(labelKey + "Tip"), lockedReason);
+        value = SettingsWidgets.Slider(list, TextCache.Key(labelKey, SpeedText(value)), value, min, max, TextCache.Tip(labelKey), lockedReason);
         return (float)Math.Round(value, 2);
     }
 
@@ -493,6 +526,8 @@ public class UiPlusMod : Mod
         Settings.speedSuperfast = TimeSpeedControls.DefaultSpeedSuperfast;
         Settings.speedUltrafast = TimeSpeedControls.DefaultSpeedUltrafast;
         Settings.showPlayButtons.Clear();
+        Settings.playButtonDefaults.Clear();
+        Settings.playButtonsCollapsed = false;
         PlayButtonFilter.NotifyChanged();
     }
 

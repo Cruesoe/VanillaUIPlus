@@ -118,7 +118,7 @@ public static class MapSearchUi
         Rect button = new Rect(resultsRect.x, resultsRect.yMax - ButtonSpace, ButtonSize, ButtonSize);
         if (AdvancedButton)
         {
-            string tip = (WorldQueryPanel.Open ? "VUIP.WorldQueryClose" : "VUIP.WorldQueryOpen").Translate();
+            string tip = TextCache.Key(WorldQueryPanel.Open ? "VUIP.WorldQueryClose" : "VUIP.WorldQueryOpen");
             if (WorldQueryPanel.IconButton(button, WorldQueryPanel.Open ? TexUI.ArrowTexLeft : TexUI.ArrowTexRight, tip))
             {
                 WorldQueryPanel.Open = !WorldQueryPanel.Open;
@@ -128,7 +128,7 @@ public static class MapSearchUi
         }
 
         button.x = resultsRect.xMax - ButtonSize;
-        if (WorldQueryPanel.IconButton(button, CogIcon, "VUIP.WorldSearchOptions".Translate()))
+        if (WorldQueryPanel.IconButton(button, CogIcon, TextCache.Key("VUIP.WorldSearchOptions")))
         {
             Find.WindowStack.Add(new FloatMenu(OptionsMenu()));
         }
@@ -167,7 +167,7 @@ public static class MapSearchUi
         }
         else
         {
-            status = results.Count == 1 ? "MapSearchResultSingular".Translate() : "MapSearchResults".Translate(results.Count);
+            status = results.Count == 1 ? TextCache.Key("MapSearchResultSingular") : TextCache.Key("MapSearchResults", results.Count.ToStringCached());
         }
 
         GUI.color = ColoredText.SubtleGrayColor;

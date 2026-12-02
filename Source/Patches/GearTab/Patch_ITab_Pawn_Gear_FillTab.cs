@@ -11,7 +11,7 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     {
         if (!GearTab.Enabled)
         {
-            GearTabDrawer.ResetWidth(ref GearTabAccess.Size(__instance));
+            GearTabDrawer.ResetWidth(__instance);
             return true;
         }
 
@@ -23,7 +23,7 @@ public static class Patch_ITab_Pawn_Gear_FillTab
         catch (Exception exception)
         {
             UiParts.Fail(UiPart.GearTab, exception);
-            GearTabDrawer.ResetWidth(ref GearTabAccess.Size(__instance));
+            GearTabDrawer.ResetWidth(__instance);
             return true;
         }
         finally

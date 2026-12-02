@@ -10,10 +10,14 @@ public static class SettingsWidgets
     private static readonly Color LockedSliderOverlay = new Color(
         Widgets.WindowBGFillColor.r, Widgets.WindowBGFillColor.g, Widgets.WindowBGFillColor.b, 0.6f);
 
+    private static string advancedOpen = string.Empty;
+    private static string advancedClosed = string.Empty;
+    private static int advancedGeneration = -1;
+
     /// <summary>The locked reason for an option that needs the checkbox labeled by settingKey.</summary>
     public static string RequiresSetting(string settingKey)
     {
-        return "VUIP.RequiresSetting".Translate(settingKey.Translate());
+        return TextCache.Key("VUIP.RequiresSetting", TextCache.Key(settingKey));
     }
 
     public static void Header(Rect row, string title, string resetLabel, string? resetTip, Action reset)
@@ -53,16 +57,18 @@ public static class SettingsWidgets
     public static void Checkbox(Listing_Standard list, string label, ref bool value, string? tip, string? lockedReason = null)
     {
         bool locked = lockedReason != null;
-        Rect rect = list.GetRect(Text.CalcHeight(label, list.ColumnWidth));
-        string? fullTip = CombineTip(tip, lockedReason);
-        if (!fullTip.NullOrEmpty())
+        Rect rect = list.GetRect(TextCache.WrappedHeight(label, list.ColumnWidth));
+        if (!tip.NullOrEmpty() || locked)
         {
             if (!locked)
             {
                 Widgets.DrawHighlightIfMouseover(rect);
             }
 
-            TooltipHandler.TipRegion(rect, fullTip);
+            if (Mouse.IsOver(rect))
+            {
+                TooltipHandler.TipRegion(rect, CombineTip(tip, lockedReason));
+            }
         }
 
         Color old = GUI.color;
@@ -116,7 +122,11 @@ public static class SettingsWidgets
             Widgets.DrawBoxSolid(sliderRect, LockedSliderOverlay);
         }
 
-        TooltipHandler.TipRegion(rect, CombineTip(tip, lockedReason));
+        if (Mouse.IsOver(rect))
+        {
+            TooltipHandler.TipRegion(rect, CombineTip(tip, lockedReason));
+        }
+
         list.Gap(list.verticalSpacing);
         return value;
     }
@@ -137,13 +147,28 @@ public static class SettingsWidgets
         Color old = GUI.color;
         GUI.color = locked ? Widgets.InactiveColor : UiStyle.Muted;
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(row.ContractedBy(4f, 0f), (expanded ? "▼  " : "▶  ") + "VUIP.Advanced".Translate());
+        Widgets.Label(row.ContractedBy(4f, 0f), AdvancedLabel(expanded));
         Text.Anchor = TextAnchor.UpperLeft;
         GUI.color = old;
         if (!locked && Widgets.ButtonInvisible(row))
         {
             expanded = !expanded;
         }
+    }
+
+    // Rebuilt when the language changes.
+    private static string AdvancedLabel(bool expanded)
+    {
+        int generation = TextCache.Generation;
+        if (generation != advancedGeneration)
+        {
+            advancedGeneration = generation;
+            string advanced = TextCache.Key("VUIP.Advanced");
+            advancedOpen = "▼  " + advanced;
+            advancedClosed = "▶  " + advanced;
+        }
+
+        return expanded ? advancedOpen : advancedClosed;
     }
 
     private static string? CombineTip(string? tip, string? lockedReason)

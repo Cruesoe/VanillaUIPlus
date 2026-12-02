@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace VanillaUIPlus;
 
@@ -31,7 +30,6 @@ public static class PlayButtonFilter
     private static int drawnThisPass;
     private static bool vanillaSeeded;
     public const string SettingsId = "VUIP_Settings";
-    private static string? settingsTip;
 
     public static void Begin(bool world)
     {
@@ -178,7 +176,7 @@ public static class PlayButtonFilter
 
         worldView = world;
         string id = ButtonId(world);
-        settingsTip ??= "VUIP.PlayButtonSettingsTip".Translate();
+        string settingsTip = TextCache.Key("VUIP.PlayButtonSettingsTip");
         Register(id, tex, settingsTip);
         if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
@@ -286,7 +284,7 @@ public static class PlayButtonFilter
         }
 
         worldView = world;
-        Register(ButtonId(world), tex, "VUIP.PlayButtonSettingsTip".Translate());
+        Register(ButtonId(world), tex, TextCache.Key("VUIP.PlayButtonSettingsTip"));
     }
 
     private static string ButtonId(bool world)

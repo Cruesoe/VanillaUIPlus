@@ -6,6 +6,8 @@ namespace VanillaUIPlus;
 
 public sealed partial class Dialog_MainButtonSettings
 {
+    private static readonly Listing_Standard DetailsList = new Listing_Standard { maxOneColumn = true };
+
     private const string NameControl = "VanillaUIPlus.MainBarNameField";
     private const float FieldLabelWidth = 90f;
 
@@ -32,7 +34,7 @@ public sealed partial class Dialog_MainButtonSettings
         MainButtonLayoutEntry entry = selected;
         bool menu = MainButtonLayout.IsMenu(entry);
         MainButtonDef? def = menu ? null : MainButtonLayout.DefOf(entry);
-        Listing_Standard list = new Listing_Standard { maxOneColumn = true };
+        Listing_Standard list = DetailsList;
         list.Begin(inner);
 
         DrawTitle(list.GetRect(40f), entry, def);

@@ -16,8 +16,6 @@ public static class QuickDialCompat
     private static Mod? dubsMod;
     private static AccessTools.FieldRef<Mod, ModSettings>? modSettings;
     private static AccessTools.FieldRef<object, bool>? dubsWheelOnRightClick;
-    private static ModMetaData? lastTaker;
-    private static string? lastReason;
 
     /// <summary>The mod whose own right-click wheel is on, or null.</summary>
     public static ModMetaData? TakenBy()
@@ -48,14 +46,7 @@ public static class QuickDialCompat
     /// <summary>The settings tooltip while another mod's wheel has the right-click, or null.</summary>
     public static string? Reason()
     {
-        ModMetaData? taker = TakenBy();
-        if (taker != lastTaker)
-        {
-            lastTaker = taker;
-            lastReason = taker == null ? null : "VUIP.QuickDialSteppedAside".Translate(taker.Name).Resolve();
-        }
-
-        return lastReason;
+        return TakenBy() is { } taker ? TextCache.Key("VUIP.QuickDialSteppedAside", taker.Name) : null;
     }
 
     private static void Resolve()

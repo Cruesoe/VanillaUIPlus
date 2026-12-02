@@ -46,7 +46,7 @@ public static class CombatExtendedWind
 
     private const string NoDirection = "--";
 
-    private static string? baseTooltip;
+    private static int cachedGeneration = -1;
     private static int cachedBeaufort = int.MinValue;
     private static int cachedIndex = int.MinValue;
     private static string cachedDirection = NoDirection;
@@ -62,9 +62,11 @@ public static class CombatExtendedWind
         // CE omits the direction when the wind is calm, so there is nothing to name.
         int index = beaufort > 0 ? CompassIndex(ReadWindDirection(tracker)) : -1;
 
-        // The strings are rebuilt only when the Beaufort step or compass point changes.
-        if (beaufort != cachedBeaufort || index != cachedIndex)
+        // The strings are rebuilt only when the Beaufort step, compass point or language changes.
+        int generation = TextCache.Generation;
+        if (beaufort != cachedBeaufort || index != cachedIndex || generation != cachedGeneration)
         {
+            cachedGeneration = generation;
             cachedBeaufort = beaufort;
             cachedIndex = index;
             cachedStrength = ("CE_Wind_Beaufort" + beaufort).Translate();
@@ -74,8 +76,7 @@ public static class CombatExtendedWind
             string full = index < 0
                 ? cachedStrength
                 : cachedStrength + ", " + ("CE_Wind_Direction_" + Directions[index]).Translate();
-            baseTooltip ??= "CE_Wind_Tooltip".Translate();
-            cachedTooltip = full + "\n\n" + baseTooltip;
+            cachedTooltip = full + "\n\n" + TextCache.Key("CE_Wind_Tooltip");
         }
 
         ReadoutDrawer.DrawExternalSplitRow(cachedDirection, cachedStrength, cachedTooltip, ref curBaseY);

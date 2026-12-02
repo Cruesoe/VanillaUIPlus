@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -17,15 +16,16 @@ public static class LaptopBatteryReadout
     private static Action? updateValues;
     private static AccessTools.FieldRef<float>? percent;
     private static AccessTools.FieldRef<BatteryStatus>? status;
-    private static FieldInfo? settingsField;
+    private static AccessTools.FieldRef<object?>? settings;
     private static AccessTools.FieldRef<object, float>? warningOn;
     private static AccessTools.FieldRef<object, float>? criticalOn;
     private static AccessTools.FieldRef<object, bool>? greenCharging;
     private static AccessTools.FieldRef<object, bool>? grayFull;
 
-    // Rebuilt when the shown percent or status changes.
+    // Rebuilt when the shown percent, status or language changes.
     private static float lastPercent = float.NaN;
     private static BatteryStatus lastStatus;
+    private static int lastGeneration = -1;
     private static string label = string.Empty;
     private static string tip = string.Empty;
 
@@ -45,12 +45,12 @@ public static class LaptopBatteryReadout
         Action? update = ReflectionGuard.Delegate<Action>(PatchesType, "UpdateValuesIfNeeded", AccessTools.Method(PatchesType + ":UpdateValuesIfNeeded"));
         percent = ReflectionGuard.StaticFieldRef<float>(PatchesType, "cachedBatteryPercent", AccessTools.Field(PatchesType + ":cachedBatteryPercent"));
         status = ReflectionGuard.StaticFieldRef<BatteryStatus>(PatchesType, "cachedBatteryStatus", AccessTools.Field(PatchesType + ":cachedBatteryStatus"));
-        settingsField = AccessTools.Field(ModType + ":Settings");
+        settings = ReflectionGuard.StaticFieldRef<object?>(ModType, "Settings", AccessTools.Field(ModType + ":Settings"));
         warningOn = ReflectionGuard.FieldRef<object, float>(SettingsType, "WarningOn", AccessTools.Field(SettingsType + ":WarningOn"));
         criticalOn = ReflectionGuard.FieldRef<object, float>(SettingsType, "CriticalOn", AccessTools.Field(SettingsType + ":CriticalOn"));
         greenCharging = ReflectionGuard.FieldRef<object, bool>(SettingsType, "GreenCharging", AccessTools.Field(SettingsType + ":GreenCharging"));
         grayFull = ReflectionGuard.FieldRef<object, bool>(SettingsType, "GrayFull", AccessTools.Field(SettingsType + ":GrayFull"));
-        if (update == null || percent == null || status == null || !ReflectionGuard.Found(ModType, "Settings", settingsField)
+        if (update == null || percent == null || status == null || settings == null
             || warningOn == null || criticalOn == null || greenCharging == null || grayFull == null)
         {
             return false;
@@ -62,8 +62,8 @@ public static class LaptopBatteryReadout
 
     public static void Draw(ref float curBaseY)
     {
-        object? settings = settingsField!.GetValue(null);
-        if (settings == null)
+        object? current = settings!();
+        if (current == null)
         {
             return;
         }
@@ -71,8 +71,10 @@ public static class LaptopBatteryReadout
         updateValues!();
         float value = percent!();
         BatteryStatus state = status!();
-        if (value != lastPercent || state != lastStatus)
+        int generation = TextCache.Generation;
+        if (value != lastPercent || state != lastStatus || generation != lastGeneration)
         {
+            lastGeneration = generation;
             lastPercent = value;
             lastStatus = state;
             label = value < 0f ? "BS.NoBattery".Translate().Resolve() : "BS.CurrentPercent".Translate(value.ToStringPercent()).Resolve();
@@ -92,7 +94,7 @@ public static class LaptopBatteryReadout
             }
         }
 
-        GUI.color = TextColor(settings, value, state);
+        GUI.color = TextColor(current, value, state);
         Text.Anchor = TextAnchor.MiddleCenter;
         Widgets.Label(bar, label);
         Text.Anchor = TextAnchor.UpperLeft;

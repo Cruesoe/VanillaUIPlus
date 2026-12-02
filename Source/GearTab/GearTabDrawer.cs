@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -15,6 +16,9 @@ public static class GearTabDrawer
 
     private static UiPlusSettings Settings => UiPlusMod.Settings;
 
+    // Session lifetime: the base game shares one tab instance per type.
+    private static readonly HashSet<ITab_Pawn_Gear> Widened = new HashSet<ITab_Pawn_Gear>();
+
     /// <summary>Draws the doll and returns true, or draws only the view button and returns false for the base game to draw the list.</summary>
     public static bool Draw(ITab_Pawn_Gear tab)
     {
@@ -22,7 +26,7 @@ public static class GearTabDrawer
         ref Vector2 size = ref GearTabAccess.Size(tab);
         if (!GearSnapshot.CanShowDoll(tab, pawn))
         {
-            ResetWidth(ref size);
+            ResetWidth(tab);
             return false;
         }
 
@@ -33,7 +37,7 @@ public static class GearTabDrawer
         DrawViewToggle(doll, buttonRight);
         if (!doll)
         {
-            ResetWidth(ref size);
+            ResetWidth(tab);
             return false;
         }
 
@@ -47,6 +51,7 @@ public static class GearTabDrawer
         {
             Vector2 wanted = GearDollDrawer.WantedSize(snapshot);
             size.x = wanted.x;
+            Widened.Add(tab);
             size.y = Mathf.Min(Mathf.Max(wanted.y, BaseHeight), PawnReadout.MaxTabHeight());
         }
 
@@ -56,9 +61,13 @@ public static class GearTabDrawer
         return true;
     }
 
-    public static void ResetWidth(ref Vector2 size)
+    // Only tabs the doll widened are set back, so mods that size the tab themselves keep their width.
+    public static void ResetWidth(ITab_Pawn_Gear tab)
     {
-        size.x = VanillaWidth;
+        if (Widened.Remove(tab) && GearTabAccess.Available)
+        {
+            GearTabAccess.Size(tab).x = VanillaWidth;
+        }
     }
 
     private static void DrawViewToggle(bool doll, float right)

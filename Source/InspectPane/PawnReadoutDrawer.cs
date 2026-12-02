@@ -45,6 +45,13 @@ public static partial class PawnReadoutDrawer
     private static string? ageWidthText;
     private static float ageWidth;
 
+    // The hovered self-tend button's tip; the pawn is dropped with Forget.
+    private static Pawn? selfTendTipPawn;
+    private static bool selfTendTipDoctor;
+    private static bool selfTendTipOn;
+    private static int selfTendTipGeneration = -1;
+    private static string selfTendTip = string.Empty;
+
     private static readonly Dictionary<SkillDef, string> SkillLabels = new Dictionary<SkillDef, string>();
 
     private static Pawn? footerPawn;
@@ -139,11 +146,22 @@ public static partial class PawnReadoutDrawer
 
     private static string SelfTendTip(Pawn pawn, bool canDoctor, bool on)
     {
+        int generation = TextCache.Generation;
+        if (pawn == selfTendTipPawn && canDoctor == selfTendTipDoctor && on == selfTendTipOn && generation == selfTendTipGeneration)
+        {
+            return selfTendTip;
+        }
+
+        selfTendTipPawn = pawn;
+        selfTendTipDoctor = canDoctor;
+        selfTendTipOn = on;
+        selfTendTipGeneration = generation;
         string state = on ? TextCache.Key("VUIP.PawnPaneSelfTendOn") : TextCache.Key("VUIP.PawnPaneSelfTendOff");
-        return "AllowSelfTend".Translate().CapitalizeFirst().Resolve().AsTipTitle() + ": " + state + "\n\n"
+        selfTendTip = "AllowSelfTend".Translate().CapitalizeFirst().Resolve().AsTipTitle() + ": " + state + "\n\n"
             + (canDoctor
                 ? "AllowSelfTendTip".Translate(Faction.OfPlayer.def.pawnsPlural, 0.7f.ToStringPercent()).CapitalizeFirst().Resolve()
                 : "MessageCannotSelfTendEver".Translate(pawn.LabelShort, pawn).Resolve());
+        return selfTendTip;
     }
 
     // Width of the header's age in the Medium font, measured only when the text changes.
@@ -411,8 +429,8 @@ public static partial class PawnReadoutDrawer
         if (Mouse.IsOver(rect))
         {
             TooltipHandler.TipRegion(rect, lodger
-                ? "QuestRelated_Outfit".Translate().Resolve()
-                : "VUIP.PawnPaneApparelPolicyTip".Translate(policy.label).Resolve());
+                ? TextCache.Key("QuestRelated_Outfit")
+                : TextCache.Key("VUIP.PawnPaneApparelPolicyTip", policy.label));
             if (!lodger)
             {
                 Widgets.DrawBox(rect.ContractedBy(-1f));
@@ -442,7 +460,7 @@ public static partial class PawnReadoutDrawer
         Rect rect = Bar(slot, 1f, label, true, BaseContent.GreyTex);
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, "VUIP.PawnPaneLoadoutTip".Translate(label).Resolve());
+            TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.PawnPaneLoadoutTip", label));
             Widgets.DrawBox(rect.ContractedBy(-1f));
         }
 
@@ -579,6 +597,7 @@ public static partial class PawnReadoutDrawer
         footerPawn = null;
         footerActivity = null;
         footerWeapon = null;
+        selfTendTipPawn = null;
     }
 
     private static void RefreshFooter(Pawn pawn)

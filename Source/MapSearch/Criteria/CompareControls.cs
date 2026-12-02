@@ -31,7 +31,7 @@ public static class CompareControls
             _ => "VUIP.WorldQueryExactly"
         };
         TooltipHandler.TipRegion(modeRect, TextCache.Key("VUIP.WorldQueryCompareTip"));
-        if (Widgets.ButtonText(modeRect, modeKey.Translate()))
+        if (Widgets.ButtonText(modeRect, TextCache.Key(modeKey)))
         {
             mode = mode switch
             {

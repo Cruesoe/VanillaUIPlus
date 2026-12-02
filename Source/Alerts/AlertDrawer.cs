@@ -26,7 +26,6 @@ public static class AlertDrawer
             AccessTools.Method("RimWorld.AlertBounce:CalculateHorizontalOffset"));
 
     private static readonly Dictionary<Color, Color> LetterFillCache = new Dictionary<Color, Color>();
-    private static string? snoozeSuffix;
 
     // The hovered alert's info pane text is rebuilt every few frames rather than every frame.
     private const int PaneRefreshFrames = 15;
@@ -144,11 +143,10 @@ public static class AlertDrawer
         const float paneWidth = 330f;
         if (!ReferenceEquals(alert, paneAlert) || Time.frameCount - paneFrame >= PaneRefreshFrames)
         {
-            snoozeSuffix ??= "\n\n" + "VUIP.SnoozeTip".Translate(SnoozeTracker.SnoozeDays);
             paneAlert = alert;
             paneFrame = Time.frameCount;
             TaggedString explanation = alert.GetExplanation();
-            explanation += snoozeSuffix;
+            explanation += "\n\n" + TextCache.Key("VUIP.SnoozeTip", SnoozeTracker.SnoozeDays.ToStringCached());
             if (alert.GetReport().AnyCulpritValid)
             {
                 explanation += "\n\n(" + alert.GetJumpToTargetsText + ")";

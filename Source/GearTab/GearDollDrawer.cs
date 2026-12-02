@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
@@ -33,6 +32,24 @@ public static class GearDollDrawer
     private static readonly Texture2D LockedTex = ContentFinder<Texture2D>.Get("UI/Overlays/Locked");
 
     private static readonly StringBuilder Tip = new StringBuilder();
+
+    // The hovered item's and covered slot's tips; the thing references are dropped with Forget.
+    private static Thing? itemTipThing;
+    private static bool itemTipLocked;
+    private static bool itemTipForced;
+    private static string? itemTipWarning;
+    private static float itemTipTime = -1f;
+    private static string itemTip = string.Empty;
+    private static Thing? coveredTipThing;
+    private static GearDollSlot coveredTipSlot;
+    private static int coveredTipGeneration = -1;
+    private static string coveredTip = string.Empty;
+
+    public static void Forget()
+    {
+        itemTipThing = null;
+        coveredTipThing = null;
+    }
 
     // Lifetime: the tab; only one Gear tab is open at a time.
     private static Vector2 inventoryScroll;
@@ -75,14 +92,17 @@ public static class GearDollDrawer
         {
             float fraction = snapshot.LoadFraction;
             Color color = fraction > 1f ? UiStyle.LoadBarOver : fraction > 0.8f ? UiStyle.LoadBarHeavy : UiStyle.LoadBar;
-            Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("MassCarriedSimple"), snapshot.LoadText, Color.white, snapshot.LoadTip,
-                bar => UiWidgets.Track(bar, fraction, color));
+            Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("MassCarriedSimple"), snapshot.LoadText, Color.white, snapshot.LoadTip), fraction, color);
         }
 
         if (snapshot.ShowTemperature)
         {
-            Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewComfort"), snapshot.TemperatureText,
-                snapshot.TemperatureOutside ? ColorLibrary.RedReadable : Color.white, snapshot.TemperatureTip, bar => ComfortBar(bar, snapshot));
+            Rect comfort = Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewComfort"), snapshot.TemperatureText,
+                snapshot.TemperatureOutside ? ColorLibrary.RedReadable : Color.white, snapshot.TemperatureTip);
+            if (comfort.width > 0f)
+            {
+                ComfortBar(comfort, snapshot);
+            }
         }
 
         if (snapshot.ShowArmor)
@@ -90,27 +110,23 @@ public static class GearDollDrawer
             y += 4f;
             for (int i = 0; i < 3; i++)
             {
-                float value = snapshot.ArmorValues[i];
-                Row(rect, ref y, labelWidth, valueWidth, snapshot.ArmorLabels[i], snapshot.ArmorTexts[i], Color.white, snapshot.ArmorTips[i],
-                    bar => UiWidgets.Track(bar, value, UiStyle.GaugeBar));
+                Track(Row(rect, ref y, labelWidth, valueWidth, snapshot.ArmorLabels[i], snapshot.ArmorTexts[i], Color.white, snapshot.ArmorTips[i]),
+                    snapshot.ArmorValues[i], UiStyle.GaugeBar);
             }
         }
 
         if (snapshot.ShowWeapon)
         {
             y += 4f;
-            float melee = snapshot.MeleeDps / 20f;
-            Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewMelee"), snapshot.MeleeText, Color.white, snapshot.MeleeTip,
-                bar => UiWidgets.Track(bar, melee, UiStyle.GaugeBar));
+            Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewMelee"), snapshot.MeleeText, Color.white, snapshot.MeleeTip),
+                snapshot.MeleeDps / 20f, UiStyle.GaugeBar);
             if (snapshot.ShowRanged)
             {
                 string tip = snapshot.WeaponTip ?? string.Empty;
-                float ranged = snapshot.RangedDps / 20f;
-                float range = snapshot.Range / 50f;
-                Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewRanged"), snapshot.RangedText,
-                    snapshot.RangedDps < 0f ? UiStyle.Muted : Color.white, tip, bar => UiWidgets.Track(bar, ranged, UiStyle.GaugeBar));
-                Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewRange"), snapshot.RangeText, Color.white, tip,
-                    bar => UiWidgets.Track(bar, range, UiStyle.GaugeBar));
+                Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewRanged"), snapshot.RangedText,
+                    snapshot.RangedDps < 0f ? UiStyle.Muted : Color.white, tip), snapshot.RangedDps / 20f, UiStyle.GaugeBar);
+                Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewRange"), snapshot.RangeText, Color.white, tip),
+                    snapshot.Range / 50f, UiStyle.GaugeBar);
             }
         }
     }
@@ -152,9 +168,16 @@ public static class GearDollDrawer
         valueWidth = Mathf.Max(valueWidth, TextCache.Width(value));
     }
 
-    // Label on the left, value on the right and the bar between, at fixed columns so the bars line up.
-    private static void Row(Rect area, ref float y, float labelWidth, float valueWidth, string label, string value, Color valueColor, string tip,
-        Action<Rect> drawBar)
+    private static void Track(Rect bar, float fraction, Color color)
+    {
+        if (bar.width > 0f)
+        {
+            UiWidgets.Track(bar, fraction, color);
+        }
+    }
+
+    // Label on the left, value on the right, at fixed columns so the bars line up; returns the bar's rect between them, empty when there's no room or nothing to paint.
+    private static Rect Row(Rect area, ref float y, float labelWidth, float valueWidth, string label, string value, Color valueColor, string tip)
     {
         Rect row = new Rect(area.x, y, area.width, RowHeight);
         y += RowHeight;
@@ -170,10 +193,7 @@ public static class GearDollDrawer
         Text.Anchor = TextAnchor.UpperLeft;
         float barX = row.x + 4f + labelWidth + 6f;
         float barWidth = row.xMax - valueWidth - 10f - barX;
-        if (barWidth > 16f && Event.current.type == EventType.Repaint)
-        {
-            drawBar(new Rect(barX, row.center.y - BarHeight / 2f, barWidth, BarHeight));
-        }
+        return barWidth > 16f && Event.current.type == EventType.Repaint ? new Rect(barX, row.center.y - BarHeight / 2f, barWidth, BarHeight) : default;
     }
 
     // A temperature scale: cold and hot shaded either side of the comfortable span, with a tick at today's outdoor temperature.
@@ -268,7 +288,7 @@ public static class GearDollDrawer
             Widgets.DrawHighlightIfMouseover(box);
             if (Mouse.IsOver(box))
             {
-                TooltipHandler.TipRegion(box, "VUIP.GearSlotCoveredBy".Translate(label, cover.LabelCap));
+                TooltipHandler.TipRegion(box, CoveredTip(slot, label, cover));
             }
 
             if (Clicked(box))
@@ -358,7 +378,7 @@ public static class GearDollDrawer
         Widgets.DrawHighlightIfMouseover(box);
         if (Mouse.IsOver(box))
         {
-            TooltipHandler.TipRegion(box, new TipSignal(() => ItemTip(thing, locked, forced, warning), thing.thingIDNumber));
+            TooltipHandler.TipRegion(box, new TipSignal(ItemTip(thing, locked, forced, warning), thing.thingIDNumber));
         }
 
         if (Clicked(box))
@@ -373,7 +393,40 @@ public static class GearDollDrawer
         x += BadgeSize + 1f;
     }
 
+    private static string CoveredTip(GearDollSlot slot, string label, Thing cover)
+    {
+        int generation = TextCache.Generation;
+        if (cover != coveredTipThing || slot != coveredTipSlot || generation != coveredTipGeneration)
+        {
+            coveredTipThing = cover;
+            coveredTipSlot = slot;
+            coveredTipGeneration = generation;
+            coveredTip = "VUIP.GearSlotCoveredBy".Translate(label, cover.LabelCap);
+        }
+
+        return coveredTip;
+    }
+
+    // Rebuilt at most twice a second while the same item is hovered.
     private static string ItemTip(Thing thing, bool locked, bool forced, string? warning)
+    {
+        float now = Time.realtimeSinceStartup;
+        if (thing == itemTipThing && locked == itemTipLocked && forced == itemTipForced && warning == itemTipWarning
+            && now - itemTipTime < 0.5f && now >= itemTipTime)
+        {
+            return itemTip;
+        }
+
+        itemTipThing = thing;
+        itemTipLocked = locked;
+        itemTipForced = forced;
+        itemTipWarning = warning;
+        itemTipTime = now;
+        itemTip = BuildItemTip(thing, locked, forced, warning);
+        return itemTip;
+    }
+
+    private static string BuildItemTip(Thing thing, bool locked, bool forced, string? warning)
     {
         Tip.Clear();
         Tip.Append(thing.GetTooltip().text);

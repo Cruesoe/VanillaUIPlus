@@ -13,9 +13,8 @@ public static class GroupedPawnsListsCompat
     private static readonly AccessTools.FieldRef<PawnTable, PawnTableDef> tableDef = AccessTools.FieldRefAccess<PawnTable, PawnTableDef>("def");
 
     private static bool resolved;
-    private static string? reason;
 
-    public static string Reason => reason ??= "VUIP.SpeciesGroupingOtherMod".Translate(OtherMods.Find(OtherMods.GroupedPawnsLists)?.Name ?? string.Empty);
+    public static string Reason => TextCache.Key("VUIP.SpeciesGroupingOtherMod", OtherMods.Find(OtherMods.GroupedPawnsLists)?.Name ?? string.Empty);
     private static Func<object?>? settings;
     private static FieldInfo? tablesEnabled;
 

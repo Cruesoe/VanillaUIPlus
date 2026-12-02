@@ -26,7 +26,7 @@ public sealed class MainButtonIconPicker : Window
     public override void DoWindowContents(Rect inRect)
     {
         Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 32f), "VUIP.MainBarIconPicker".Translate());
+        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 32f), TextCache.Key("VUIP.MainBarIconPicker"));
         Text.Font = GameFont.Small;
         Rect grid = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f);
         List<string> paths = MainButtonPainter.IconPaths();
@@ -36,8 +36,8 @@ public sealed class MainButtonIconPicker : Window
         int rows = Mathf.CeilToInt(count / (float)cols);
         Rect view = new Rect(0f, 0f, cols * (Cell + Pad), rows * (Cell + Pad));
         Widgets.BeginScrollView(grid, ref scroll, view);
-        DrawChoice(CellRect(view, cols, 0), null, "VUIP.MainBarIconDefault".Translate(), IsDefault());
-        DrawChoice(CellRect(view, cols, 1), MainButtonPainter.NonePath, "VUIP.MainBarIconNone".Translate(), entry.iconPath == MainButtonPainter.NonePath);
+        DrawChoice(CellRect(view, cols, 0), null, TextCache.Key("VUIP.MainBarIconDefault"), IsDefault());
+        DrawChoice(CellRect(view, cols, 1), MainButtonPainter.NonePath, TextCache.Key("VUIP.MainBarIconNone"), entry.iconPath == MainButtonPainter.NonePath);
         for (int i = 0; i < paths.Count; i++)
         {
             string path = paths[i];

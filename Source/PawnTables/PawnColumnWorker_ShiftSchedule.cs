@@ -12,7 +12,6 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
 {
     private const float IconSize = 22f;
 
-    private string? cellTip;
 
     protected static Texture2D ArrowLeftTex => UiIcons.ArrowLeft;
     protected static Texture2D ArrowRightTex => UiIcons.ArrowRight;
@@ -40,7 +39,7 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
             rect.y + (rect.height - IconSize) / 2f,
             IconSize,
             IconSize);
-        if (Widgets.ButtonImage(button, Icon, tooltip: cellTip ??= CellTipKey.Translate()))
+        if (Widgets.ButtonImage(button, Icon, tooltip: TextCache.Key(CellTipKey)))
         {
             Shift(pawn);
             SoundDefOf.Tick_High.PlayOneShotOnCamera();

@@ -29,6 +29,7 @@ public sealed class QuickDialWindow : Window
         public Rect Rect;
         public string? Unavailable;
         public Func<string> Tip = null!;
+        public string? TipText;
     }
 
     private readonly List<Slot> slots;
@@ -234,7 +235,13 @@ public sealed class QuickDialWindow : Window
         return over;
     }
 
+    // Built once per dial, on first hover.
     private static string Tip(Slot slot)
+    {
+        return slot.TipText ??= BuildTip(slot);
+    }
+
+    private static string BuildTip(Slot slot)
     {
         Designator designator = slot.Entry.Designator;
         string tip = designator.LabelCap.AsTipTitle() + "\n" + designator.Desc;

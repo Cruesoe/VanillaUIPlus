@@ -596,7 +596,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.AtmosphereSoilTip>Soil water: {0} of {1} mm</VUIP.AtmosphereSoilTip>
   <VUIP.AtmosphereNoSoilTip>No soil water here.</VUIP.AtmosphereNoSoilTip>
   <VUIP.SectionHud>Bottom-right HUD</VUIP.SectionHud>
-  <VUIP.SectionHudResetTip>Restore the HUD options to their defaults. Shown and hidden play buttons are reset too.</VUIP.SectionHudResetTip>
+  <VUIP.SectionHudResetTip>Restore the HUD options to their defaults. Shown and hidden play buttons and the states they start in for new games are reset too.</VUIP.SectionHudResetTip>
   <VUIP.SectionAlerts>Alerts and letters</VUIP.SectionAlerts>
   <VUIP.SectionAlertsResetTip>Restore alert and letter options to their defaults. Existing snoozes are kept.</VUIP.SectionAlertsResetTip>
   <VUIP.SectionInspect>Inspect pane</VUIP.SectionInspect>

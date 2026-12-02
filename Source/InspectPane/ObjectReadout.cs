@@ -77,7 +77,20 @@ public static partial class ObjectReadout
         ISelectable? candidate = selector.SingleSelectedThing is Thing thing
             ? Handles(thing) ? thing : null
             : selector.SelectedZone is Zone zone && zone.Map != null && zone.Cells.Count > 0 && HandlesZone(zone) ? zone : null;
-        return candidate != null && ViewFor(candidate).Cards.Count > 0 ? candidate : null;
+        return candidate != null && HasCards(candidate) ? candidate : null;
+    }
+
+    private static bool HasCards(ISelectable selectable)
+    {
+        try
+        {
+            return ViewFor(selectable).Cards.Count > 0;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.ObjectPane, exception);
+            return false;
+        }
     }
 
     // Growing zones have their own readout.
@@ -111,10 +124,10 @@ public static partial class ObjectReadout
     // Replaces the base game's inspect text: the cards, then the text they don't cover.
     public static void Draw(ISelectable selectable, Rect rect)
     {
-        View current = ViewFor(selectable);
         bodyWidth = rect.width;
         try
         {
+            View current = ViewFor(selectable);
             float y = PawnReadoutDrawer.DrawCards(rect, rect.y + PawnReadout.SectionGap, current.Cards, 0x5C1C01);
             if (current.Text.Length > 0)
             {

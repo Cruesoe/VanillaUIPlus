@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -48,6 +49,25 @@ public static class WorldQueryPanel
         public readonly List<Rect> ChildScreenRects = new List<Rect>();
     }
 
+    // Reused across frames: zones[i] is always ZonePool[i].
+    private static readonly List<DropZone> ZonePool = new List<DropZone>();
+    private static readonly Action ClearPalette = () => palette = null;
+
+    private static DropZone AddZone(CriterionGroup? group, Rect screenRect)
+    {
+        if (zones.Count == ZonePool.Count)
+        {
+            ZonePool.Add(new DropZone());
+        }
+
+        DropZone zone = ZonePool[zones.Count];
+        zone.Group = group;
+        zone.ScreenRect = screenRect;
+        zone.ChildScreenRects.Clear();
+        zones.Add(zone);
+        return zone;
+    }
+
     public static bool Available => UiPlusMod.Settings.worldSearchAllTiles;
 
     public static bool Active => Available && Open && !Paused && root.children.Count > 0;
@@ -87,34 +107,33 @@ public static class WorldQueryPanel
     {
         Rect header = new Rect(rect.x, rect.y, rect.width, 24f);
         Rect icon = new Rect(header.xMax - IconSize, header.y + 2f, IconSize, IconSize);
-        if (IconButton(icon, TexButton.Search, (Paused ? "VUIP.WorldQueryResume" : "VUIP.WorldQueryPause").Translate(), Paused ? Widgets.InactiveColor : Color.white))
+        if (IconButton(icon, TexButton.Search, TextCache.Key(Paused ? "VUIP.WorldQueryResume" : "VUIP.WorldQueryPause"), Paused ? Widgets.InactiveColor : Color.white))
         {
             Paused = !Paused;
             NotifyChanged();
         }
 
         icon.x -= IconSize + 4f;
-        if (IconButton(icon.ContractedBy(2f), TexButton.CloseXSmall, "VUIP.WorldQueryClear".Translate()) && root.children.Count > 0)
+        if (IconButton(icon.ContractedBy(2f), TexButton.CloseXSmall, TextCache.Key("VUIP.WorldQueryClear")) && root.children.Count > 0)
         {
             root.children.Clear();
             NotifyChanged();
         }
 
         icon.x -= IconSize + 4f;
-        if (IconButton(icon, SavedIcon, "VUIP.WorldQuerySaved".Translate()))
+        if (IconButton(icon, SavedIcon, TextCache.Key("VUIP.WorldQuerySaved")))
         {
             OpenSavedMenu();
         }
 
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(new Rect(header.x, header.y, icon.x - header.x - 4f, header.height), "VUIP.WorldQueryHeader".Translate());
+        Widgets.Label(new Rect(header.x, header.y, icon.x - header.x - 4f, header.height), TextCache.Key("VUIP.WorldQueryHeader"));
         Text.Anchor = TextAnchor.UpperLeft;
 
         Rect outRect = new Rect(rect.x, header.yMax + 4f, rect.width, rect.yMax - header.yMax - 4f);
         Widgets.DrawMenuSection(outRect);
         queryScreenRect = ToScreen(outRect);
-        DropZone rootZone = new DropZone { Group = root, ScreenRect = queryScreenRect };
-        zones.Add(rootZone);
+        DropZone rootZone = AddZone(root, queryScreenRect);
 
         Rect inner = outRect.ContractedBy(Pad);
         float height = ChildrenHeight(root);
@@ -123,7 +142,7 @@ public static class WorldQueryPanel
         Widgets.BeginScrollView(inner, ref queryScroll, view);
         if (root.children.Count == 0)
         {
-            DrawHint(view, "VUIP.WorldQueryEmpty".Translate());
+            DrawHint(view, TextCache.Key("VUIP.WorldQueryEmpty"));
         }
         else
         {
@@ -188,11 +207,10 @@ public static class WorldQueryPanel
         if (criterion is CriterionGroup group)
         {
             Rect area = new Rect(rect.x + GroupIndent, y, rect.width - GroupIndent - Pad, ChildrenHeight(group));
-            DropZone zone = new DropZone { Group = group, ScreenRect = Intersect(ToScreen(area), queryScreenRect) };
-            zones.Add(zone);
+            DropZone zone = AddZone(group, Intersect(ToScreen(area), queryScreenRect));
             if (group.children.Count == 0)
             {
-                DrawHint(area, "VUIP.WorldQueryEmptyGroup".Translate());
+                DrawHint(area, TextCache.Key("VUIP.WorldQueryEmptyGroup"));
             }
             else
             {
@@ -208,16 +226,16 @@ public static class WorldQueryPanel
 
     private static void DrawPaletteColumn(Rect rect)
     {
-        string hint = "VUIP.WorldQueryPaletteHint".Translate();
-        float hintHeight = Text.CalcHeight(hint, rect.width);
+        string hint = TextCache.Key("VUIP.WorldQueryPaletteHint");
+        float hintHeight = TextCache.WrappedHeight(hint, rect.width);
         GUI.color = UiStyle.Muted;
         Widgets.Label(new Rect(rect.x, rect.y, rect.width, hintHeight), hint);
         GUI.color = Color.white;
 
         Rect searchRect = new Rect(rect.x, rect.yMax - QuickSearchWidget.WidgetHeight, rect.width, QuickSearchWidget.WidgetHeight);
-        paletteSearch.OnGUI(searchRect, () => palette = null);
+        paletteSearch.OnGUI(searchRect, ClearPalette);
         Rect outRect = new Rect(rect.x, rect.y + hintHeight + 4f, rect.width, searchRect.y - rect.y - hintHeight - 8f);
-        zones.Add(new DropZone { Group = null, ScreenRect = ToScreen(outRect) });
+        AddZone(null, ToScreen(outRect));
         if (dragging != null && !dragFromPalette && Event.current.type == EventType.Repaint && ToScreen(outRect).Contains(MouseScreen))
         {
             Widgets.DrawBoxSolid(outRect, UiStyle.RemoveTint);
@@ -517,14 +535,14 @@ public static class WorldQueryPanel
     {
         Rect overwrite = new Rect(rect.x, rect.center.y - IconSize / 2f, IconSize, IconSize);
         Rect delete = new Rect(overwrite.xMax + 4f, overwrite.y, IconSize, IconSize);
-        if (IconButton(overwrite, TexButton.Save, "VUIP.WorldQueryOverwrite".Translate(entry.name)) && root.children.Count > 0)
+        if (IconButton(overwrite, TexButton.Save, TextCache.Key("VUIP.WorldQueryOverwrite", entry.name)) && root.children.Count > 0)
         {
             entry.root = (CriterionGroup)root.Copy();
             UiPlusMod.Instance.WriteSettings();
             return true;
         }
 
-        if (IconButton(delete, TexButton.Delete, "VUIP.WorldQueryDelete".Translate(entry.name)))
+        if (IconButton(delete, TexButton.Delete, TextCache.Key("VUIP.WorldQueryDelete", entry.name)))
         {
             UiPlusMod.Settings.savedWorldSearches.Remove(entry);
             UiPlusMod.Instance.WriteSettings();

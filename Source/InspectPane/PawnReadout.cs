@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -189,17 +190,28 @@ public static class PawnReadout
             return PaneHeight;
         }
 
-        if (CardPawn() is Pawn creature)
+        UiPart part = UiPart.PawnPane;
+        try
         {
-            return PawnReadoutDrawer.CreaturePaneHeight(creature);
-        }
+            if (CardPawn() is Pawn creature)
+            {
+                return PawnReadoutDrawer.CreaturePaneHeight(creature);
+            }
 
-        if (GrowingZoneReadout.SelectedZone() is Zone_Growing zone)
+            part = UiPart.GrowingZonePane;
+            if (GrowingZoneReadout.SelectedZone() is Zone_Growing zone)
+            {
+                return GrowingZoneReadout.PaneHeight(zone);
+            }
+
+            part = UiPart.ObjectPane;
+            return ObjectReadout.Selected() is ISelectable selectable ? ObjectReadout.PaneHeight(selectable) : InspectPaneUtility.PaneHeight;
+        }
+        catch (Exception exception)
         {
-            return GrowingZoneReadout.PaneHeight(zone);
+            UiParts.Fail(part, exception);
+            return InspectPaneUtility.PaneHeight;
         }
-
-        return ObjectReadout.Selected() is ISelectable selectable ? ObjectReadout.PaneHeight(selectable) : InspectPaneUtility.PaneHeight;
     }
 
     public static Snapshot For(Pawn pawn)

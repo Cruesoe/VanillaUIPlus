@@ -22,8 +22,6 @@ public static class MainButtonLayout
     private static readonly HashSet<string> KnownNames = new HashSet<string>();
     private static bool merged;
     private static int mergedDefCount;
-    private static string? moreLabel;
-    private static string? menuTip;
 
     // Shipped icon and look per button, applied only when its entry is first created; an empty path keeps the def's icon.
     private static readonly Dictionary<string, (string IconPath, MainButtonLook Look)> DefaultLooks =
@@ -330,23 +328,17 @@ public static class MainButtonLayout
             Widgets.DrawHighlight(rect);
         }
 
-        bool wasOpen = open;
-        MainButtonPainter.Draw(
-            rect,
-            entry,
-            null,
-            MenuLabel(entry),
-            "▾",
-            disabled: false,
-            barPercent: 0f,
-            () => ToggleMenu(entry, rect, wasOpen));
+        if (MainButtonPainter.Draw(rect, entry, null, MenuLabel(entry), "▾", disabled: false, barPercent: 0f))
+        {
+            ToggleMenu(entry, rect, open);
+        }
+
         if (!Mouse.IsOver(rect))
         {
             return;
         }
 
-        menuTip ??= "VUIP.MainBarMoreTip".Translate();
-        TooltipHandler.TipRegion(rect, menuTip);
+        TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.MainBarMoreTip"));
     }
 
     private static void ToggleMenu(MainButtonLayoutEntry entry, Rect rect, bool open)
@@ -430,8 +422,7 @@ public static class MainButtonLayout
             return menu.label;
         }
 
-        moreLabel ??= "VUIP.MainBarMore".Translate();
-        return moreLabel;
+        return TextCache.Key("VUIP.MainBarMore");
     }
 
     private static MainButtonLayoutEntry? FindMenu(string id)
@@ -514,20 +505,6 @@ public static class MainButtonLayout
         Place(target, MainButtonPlacement.Dropdown, menu.defName, null);
         Place(moved, MainButtonPlacement.Dropdown, menu.defName, null);
         return menu;
-    }
-
-    public static void RenameMenu(MainButtonLayoutEntry menu, string name)
-    {
-        menu.label = name;
-        UiPlusMod.Instance.WriteSettings();
-    }
-
-    // The tab's own label clears the custom name, so it follows language changes again
-    public static void RenameTab(MainButtonDef def, MainButtonLayoutEntry tab, string name)
-    {
-        tab.label = name == def.LabelCap.ToString() ? string.Empty : name;
-        MainButtonPainter.ForgetTip(def.defName);
-        UiPlusMod.Instance.WriteSettings();
     }
 
     // Moves the menu's tabs into More.
@@ -629,33 +606,6 @@ public static class MainButtonLayout
 
         entry.CachedDef = DefDatabase<MainButtonDef>.GetNamedSilentFail(entry.defName);
         return entry.CachedDef;
-    }
-
-    private static int InsertIndex(Rect block, float stride, int count)
-    {
-        if (count <= 0)
-        {
-            return 0;
-        }
-
-        int to = Mathf.RoundToInt((Event.current.mousePosition.y - block.y) / stride);
-        return Mathf.Clamp(to, 0, count);
-    }
-
-    private static void Reorder(int from, int to)
-    {
-        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
-        if (from < 0 || from >= entries.Count || to < 0 || to > entries.Count || from == to || from + 1 == to)
-        {
-            return;
-        }
-
-        MainButtonLayoutEntry item = entries[from];
-        entries.Insert(to, item);
-        entries.RemoveAt(from < to ? from : from + 1);
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-        CloseDropdown();
-        UiPlusMod.Instance.WriteSettings();
     }
 
     private static void EnsureMoreEntry()

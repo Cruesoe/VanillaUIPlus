@@ -49,14 +49,9 @@ public static class UiWidgets
         Widgets.DrawBoxSolid(new Rect(card.xMax - 2f, card.yMax - 2f, 1f, 1f), UiStyle.CardBorder);
     }
 
-    /// <summary>The HUD's bar background, in the alert bar color the settings choose.</summary>
     public static void HudBarBackground(Rect rect)
     {
-        Color color = UiStyle.HudBar;
-        if (color.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, color);
-        }
+        Widgets.DrawBoxSolid(rect, UiStyle.HudBar);
     }
 
     /// <summary>A HUD bar with centered text; with rightText it splits at leftWidth (half by default), and leftFill shades the left part.</summary>
