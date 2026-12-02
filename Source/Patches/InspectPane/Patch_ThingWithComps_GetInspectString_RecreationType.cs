@@ -10,7 +10,7 @@ public static class Patch_ThingWithComps_GetInspectString_RecreationType
     public static void Postfix(ThingWithComps __instance, ref string __result)
     {
         JoyKindDef? joyKind = __instance.def.building?.joyKind;
-        if (joyKind == null || !UiPlusMod.Settings.showRecreationType)
+        if (joyKind == null || !UiPlusMod.Settings.objectPanes)
         {
             return;
         }

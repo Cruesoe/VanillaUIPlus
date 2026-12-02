@@ -33,39 +33,54 @@ public static class Patch_GlobalControls_GlobalControlsOnGUI
             return false;
         }
 
-        float leftX = UI.screenWidth - 200f;
-        float curBaseY = UI.screenHeight;
-        curBaseY -= 35f;
-        GenUI.DrawTextWinterShadow(new Rect(UI.screenWidth - 270, UI.screenHeight - 450, 270f, 450f));
-        curBaseY -= 4f;
-        WidgetRow rowVisibility = RowVisibility!(__instance);
-        // Drawn without vanilla's gaps, as one stack.
-        GlobalControlsUtility.DoPlaySettings(rowVisibility, worldView: false, ref curBaseY);
-        GlobalControlsUtility.DoTimespeedControls(leftX, 200f, ref curBaseY);
-        GlobalControlsUtility.DoDate(leftX, 200f, ref curBaseY);
-        Map? map = Find.CurrentMap;
-        if (map != null)
+        UiParts.Enter();
+        try
         {
-            ReadoutDrawer.DrawTemperatureAndWeather(ref curBaseY, showWeather: !map.IsPocketMap);
-            AtmosphereOverhaulReadout.Draw(map, ref curBaseY);
-            ReadoutDrawer.DrawGameConditions(map.gameConditionManager, ref curBaseY);
-        }
+            float leftX = UI.screenWidth - 200f;
+            float curBaseY = UI.screenHeight;
+            curBaseY -= 35f;
+            GenUI.DrawTextWinterShadow(new Rect(UI.screenWidth - 270, UI.screenHeight - 450, 270f, 450f));
+            curBaseY -= 4f;
+            WidgetRow rowVisibility = RowVisibility!(__instance);
+            // Drawn without vanilla's gaps, as one stack.
+            GlobalControlsUtility.DoPlaySettings(rowVisibility, worldView: false, ref curBaseY);
+            GlobalControlsUtility.DoTimespeedControls(leftX, 200f, ref curBaseY);
+            GlobalControlsUtility.DoDate(leftX, 200f, ref curBaseY);
+            Map? map = Find.CurrentMap;
+            if (map != null)
+            {
+                ReadoutDrawer.DrawTemperatureAndWeather(ref curBaseY, showWeather: !map.IsPocketMap);
+                AtmosphereOverhaulReadout.Draw(map, ref curBaseY);
+                ReadoutDrawer.DrawGameConditions(map.gameConditionManager, ref curBaseY);
+            }
 
-        Alert_HostilesPresent.DrawPinned(ref curBaseY);
-        DrawDebugAndClock(leftX, 200f, ref curBaseY);
-        TimedDetectionRaids? timedDetectionRaids = map?.Parent?.GetComponent<TimedDetectionRaids>();
-        if (timedDetectionRaids != null && timedDetectionRaids.NextRaidCountdownActiveAndVisible)
+            Alert_HostilesPresent.DrawPinned(ref curBaseY);
+            DrawDebugAndClock(leftX, 200f, ref curBaseY);
+            TimedDetectionRaids? timedDetectionRaids = map?.Parent?.GetComponent<TimedDetectionRaids>();
+            // Left to the "Raids arriving" alert while it shows the same countdown.
+            if (timedDetectionRaids != null && timedDetectionRaids.NextRaidCountdownActiveAndVisible
+                && !(timedDetectionRaids.alertRaidsArrivingIn && timedDetectionRaids.RaidsSentCount == 0))
+            {
+                Rect timerRect = new Rect(leftX, curBaseY - 26f, 193f, 26f);
+                Text.Anchor = TextAnchor.MiddleRight;
+                DoCountdownTimer!(timerRect, timedDetectionRaids);
+                Text.Anchor = TextAnchor.UpperLeft;
+                curBaseY -= 26f;
+            }
+
+            curBaseY -= 10f;
+            Find.LetterStack.LettersOnGUI(curBaseY);
+            return false;
+        }
+        catch (Exception exception)
         {
-            Rect timerRect = new Rect(leftX, curBaseY - 26f, 193f, 26f);
-            Text.Anchor = TextAnchor.MiddleRight;
-            DoCountdownTimer!(timerRect, timedDetectionRaids);
-            Text.Anchor = TextAnchor.UpperLeft;
-            curBaseY -= 26f;
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
         }
-
-        curBaseY -= 10f;
-        Find.LetterStack.LettersOnGUI(curBaseY);
-        return false;
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 
     internal static void DrawDebugAndClock(float leftX, float width, ref float curBaseY)

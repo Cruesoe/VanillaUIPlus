@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 
@@ -13,9 +14,22 @@ public static class Patch_DoTimespeedControls
             return true;
         }
 
-        TimeSpeedControls.Draw(ref curBaseY);
-        DubsTpsDisplay.Draw(ref curBaseY);
-        FpsAndTpsDisplay.Draw(ref curBaseY);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            TimeSpeedControls.Draw(ref curBaseY);
+            DubsTpsDisplay.Draw(ref curBaseY);
+            FpsAndTpsDisplay.Draw(ref curBaseY);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

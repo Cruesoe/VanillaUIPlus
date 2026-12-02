@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -14,8 +15,21 @@ public static class Patch_DoPlaySettings
             return true;
         }
 
-        TimeSpeedControls.ResetDrewThisGui();
-        ReadoutDrawer.DrawPlaySettings(rowVisibility, worldView, ref curBaseY);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            TimeSpeedControls.ResetDrewThisGui();
+            ReadoutDrawer.DrawPlaySettings(rowVisibility, worldView, ref curBaseY);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

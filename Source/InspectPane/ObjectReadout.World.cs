@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
@@ -9,14 +10,6 @@ namespace VanillaUIPlus;
 
 public static partial class ObjectReadout
 {
-    private static readonly Texture2D PeopleTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/account-multiple-plus");
-    private static readonly Texture2D FoodTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/silverware-fork-knife");
-    private static readonly Texture2D SpeedTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/compass");
-    private static readonly Texture2D VisibilityTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/magnify");
-    private static readonly Texture2D FoundedTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/calendar-month");
-    private static readonly Texture2D WealthTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/bank");
-    private static readonly Texture2D RelationTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/flag-variant");
-
     // The world pane's height without cards (WorldInspectPane uses InspectPaneUtility.PaneSizeFor's fixed height).
     public const float WorldPaneBaseHeight = InspectPaneUtility.PaneHeight;
 
@@ -31,8 +24,8 @@ public static partial class ObjectReadout
         {
             worldFrame = frame;
             worldSelected = null;
-            if (UiPlusMod.Settings.worldPaneEnabled && Find.World != null && Find.WorldSelector is { NumSelectedObjects: 1 } selector
-                && selector.SingleSelectedObject is WorldObject selected && ViewFor(selected).Cards.Count > 0)
+            if (UiPlusMod.Settings.objectPanes && !UiParts.Off(UiPart.ObjectPane) && Find.World != null && Find.WorldSelector is { NumSelectedObjects: 1 } selector
+                && selector.SingleSelectedObject is WorldObject selected && HasCards(selected))
             {
                 worldSelected = selected;
             }
@@ -43,7 +36,15 @@ public static partial class ObjectReadout
 
     public static float WorldPaneExtra()
     {
-        return SelectedWorld() is WorldObject selected ? Mathf.Max(0f, PaneHeight(selected) - WorldPaneBaseHeight) : 0f;
+        try
+        {
+            return SelectedWorld() is WorldObject selected ? Mathf.Max(0f, PaneHeight(selected) - WorldPaneBaseHeight) : 0f;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.ObjectPane, exception);
+            return 0f;
+        }
     }
 
     private static void AddWorldCards(View current, WorldObject worldObject, HashSet<string> covered)
@@ -134,7 +135,7 @@ public static partial class ObjectReadout
         string peopleTitle = TextCache.Key("VUIP.WorldPanePeopleShort");
         current.Cards.Add(new ReadoutCard
         {
-            IconInstance = firstColonist, IconTexture = firstColonist == null ? PeopleTex : null, Caption = peopleTitle, Value = pawns.Count.ToString(),
+            IconInstance = firstColonist, IconTexture = firstColonist == null ? UiIcons.AccountMultiplePlus : null, Caption = peopleTitle, Value = pawns.Count.ToString(),
             Tip = () => Tip(peopleTitle, peopleText)
         });
 
@@ -143,8 +144,8 @@ public static partial class ObjectReadout
         bool plenty = days >= 600f;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = FoodTex, Caption = foodTitle, Value = plenty ? TextCache.Key("VUIP.WorldPaneFoodPlenty") : "VUIP.WorldPaneDays".Translate(days.ToString("0.#")).Resolve(),
-            ValueColor = plenty ? Color.white : days < 1f ? ColorLibrary.RedReadable : days < 3f ? PawnReadoutDrawer.WarningTextColor : Color.white,
+            IconTexture = UiIcons.SilverwareForkKnife, Caption = foodTitle, Value = plenty ? TextCache.Key("VUIP.WorldPaneFoodPlenty") : "VUIP.WorldPaneDays".Translate(days.ToString("0.#")).Resolve(),
+            ValueColor = plenty ? Color.white : days < 1f ? ColorLibrary.RedReadable : days < 3f ? UiStyle.Warning : Color.white,
             Tip = () => Tip(foodTitle, TextCache.Key("VUIP.WorldPaneFoodTip"))
         });
 
@@ -153,7 +154,7 @@ public static partial class ObjectReadout
         float capacity = caravan.MassCapacity;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = MassTex, Caption = massTitle, Value = used.ToString("F0") + " / " + capacity.ToString("F0") + " kg",
+            IconTexture = UiIcons.ScaleBalance, Caption = massTitle, Value = used.ToString("F0") + " / " + capacity.ToString("F0") + " kg",
             ValueColor = used > capacity ? ColorLibrary.RedReadable : Color.white,
             Tip = () => Tip(massTitle, "VUIP.ObjectPaneTransporterMassTip".Translate(used.ToString("F0"), capacity.ToString("F0")).Resolve())
         });
@@ -164,7 +165,7 @@ public static partial class ObjectReadout
         string speedBody = speedExplanation.ToString().TrimEndNewlines();
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = SpeedTex, Caption = speedTitle, Value = "VUIP.WorldPaneTilesPerDay".Translate(tiles.ToString("0.#")).Resolve(),
+            IconTexture = UiIcons.Compass, Caption = speedTitle, Value = "VUIP.WorldPaneTilesPerDay".Translate(tiles.ToString("0.#")).Resolve(),
             ValueColor = tiles <= 0f ? ColorLibrary.RedReadable : Color.white, Tip = () => Tip(speedTitle, speedBody)
         });
 
@@ -174,7 +175,7 @@ public static partial class ObjectReadout
         string visibilityBody = visibilityExplanation.ToString().TrimEndNewlines();
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = VisibilityTex, Caption = visibilityTitle, Value = visibility.ToStringPercent(), Tip = () => Tip(visibilityTitle, visibilityBody)
+            IconTexture = UiIcons.Magnify, Caption = visibilityTitle, Value = visibility.ToStringPercent(), Tip = () => Tip(visibilityTitle, visibilityBody)
         });
     }
 
@@ -188,14 +189,14 @@ public static partial class ObjectReadout
             int colonists = map.mapPawns.FreeColonistsSpawnedCount;
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = PeopleTex, Caption = peopleTitle, Value = colonists.ToString(), Tip = () => Tip(peopleTitle, "VUIP.WorldPaneColonistsTip".Translate(colonists).Resolve())
+                IconTexture = UiIcons.AccountMultiplePlus, Caption = peopleTitle, Value = colonists.ToString(), Tip = () => Tip(peopleTitle, "VUIP.WorldPaneColonistsTip".Translate(colonists).Resolve())
             });
 
             string wealthTitle = TextCache.Key("VUIP.WorldPaneWealthShort");
             float wealth = map.wealthWatcher.WealthTotal;
             current.Cards.Add(new ReadoutCard
             {
-                IconTexture = WealthTex, Caption = wealthTitle, Value = wealth.ToStringMoney("F0"), Tip = () => Tip(wealthTitle, TextCache.Key("VUIP.WorldPaneWealthTip"))
+                IconTexture = UiIcons.Bank, Caption = wealthTitle, Value = wealth.ToStringMoney("F0"), Tip = () => Tip(wealthTitle, TextCache.Key("VUIP.WorldPaneWealthTip"))
             });
         }
 
@@ -203,7 +204,7 @@ public static partial class ObjectReadout
         int ticksAgo = Find.TickManager.TicksGame - settlement.creationGameTicks;
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = FoundedTex, Caption = foundedTitle, Value = ticksAgo.ToStringTicksToPeriodVague(),
+            IconTexture = UiIcons.CalendarMonth, Caption = foundedTitle, Value = ticksAgo.ToStringTicksToPeriodVague(),
             Tip = () => Tip(foundedTitle, settled.Joined.TrimEndNewlines())
         });
     }
@@ -228,8 +229,8 @@ public static partial class ObjectReadout
         covered.Add(relationValue);
         current.Cards.Add(new ReadoutCard
         {
-            IconTexture = RelationTex, Caption = relationTitle, Value = relationValue,
-            ValueColor = kind == FactionRelationKind.Hostile ? ColorLibrary.RedReadable : kind == FactionRelationKind.Ally ? PawnReadoutDrawer.GoodColor : Color.white,
+            IconTexture = UiIcons.FlagVariant, Caption = relationTitle, Value = relationValue,
+            ValueColor = kind == FactionRelationKind.Hostile ? ColorLibrary.RedReadable : kind == FactionRelationKind.Ally ? UiStyle.Good : Color.white,
             Tip = () => Tip(relationTitle, relationValue)
         });
     }

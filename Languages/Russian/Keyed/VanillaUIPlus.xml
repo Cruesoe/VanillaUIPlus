@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VUIP.SettingsCategory>Vanilla UI+</VUIP.SettingsCategory>
+  <VUIP.ObjectPaneHitPointsShort>Состояние</VUIP.ObjectPaneHitPointsShort>
+  <VUIP.ObjectPanePenetrationShort>Пробитие</VUIP.ObjectPanePenetrationShort>
+  <VUIP.ObjectPaneHitPointsTip>{0} из {1} состояния ({2}).</VUIP.ObjectPaneHitPointsTip>
+  <VUIP.ObjectPaneRangedDpsNoShooter>Не учитываются время прицеливания стрелка, перезарядка и точность.</VUIP.ObjectPaneRangedDpsNoShooter>
+  <VUIP.ObjectPaneLinkedShort>Связать</VUIP.ObjectPaneLinkedShort>
+  <VUIP.ObjectPaneLinkedNone>Не связан с каким-либо строением.</VUIP.ObjectPaneLinkedNone>
+  <VUIP.ObjectPaneLinkedTip>Связано со {0} строением:</VUIP.ObjectPaneLinkedTip>
+  <VUIP.ObjectPaneTargetShort>Цель</VUIP.ObjectPaneTargetShort>
+  <VUIP.ObjectPaneResearchClick>Нажмите, чтобы открыть вкладку «Исследования».</VUIP.ObjectPaneResearchClick>
+  <VUIP.ObjectPaneNoResearch>Ни один исследовательский проект не выбран.</VUIP.ObjectPaneNoResearch>
+  <VUIP.ObjectPaneResearcherShort>Исследователь</VUIP.ObjectPaneResearcherShort>
+  <VUIP.ObjectPaneProgressShort>Прогресс</VUIP.ObjectPaneProgressShort>
+  <VUIP.ObjectPaneNoResearcherTip>Никто не занимается исследованиями.</VUIP.ObjectPaneNoResearcherTip>
+  <VUIP.ObjectPaneSpeedShort>Скорость</VUIP.ObjectPaneSpeedShort>
+  <VUIP.ObjectPaneBedForShort>Для</VUIP.ObjectPaneBedForShort>
+  <VUIP.ObjectPaneBedPeople>Люди</VUIP.ObjectPaneBedPeople>
+  <VUIP.ObjectPaneBedAnimals>Животные</VUIP.ObjectPaneBedAnimals>
+  <VUIP.ObjectPaneBedColonists>Колонисты</VUIP.ObjectPaneBedColonists>
+  <VUIP.ObjectPaneBedPrisoners>Заключенные</VUIP.ObjectPaneBedPrisoners>
+  <VUIP.ObjectPaneBedSlaves>Рабы</VUIP.ObjectPaneBedSlaves>
+  <VUIP.ObjectPaneBedMedical>Медицинский</VUIP.ObjectPaneBedMedical>
+  <VUIP.ObjectPaneOwnerShort>Владелец</VUIP.ObjectPaneOwnerShort>
+  <VUIP.ObjectPaneRestShort>Отдых</VUIP.ObjectPaneRestShort>
+  <VUIP.ObjectPaneDoorShort>Дверь</VUIP.ObjectPaneDoorShort>
+  <VUIP.ObjectPaneDoorOpen>Открыт</VUIP.ObjectPaneDoorOpen>
+  <VUIP.ObjectPaneDoorClosed>Закрыт</VUIP.ObjectPaneDoorClosed>
+  <VUIP.ObjectPaneDoorHeldOpen>Открыто</VUIP.ObjectPaneDoorHeldOpen>
+  <VUIP.ObjectPaneDoorTip>Открытая дверь пропускает тепло, газ и врагов. Нажмите кнопку удержания в открытом положении ниже, чтобы изменить это.</VUIP.ObjectPaneDoorTip>
+  <VUIP.ObjectPaneOpenTimeShort>Проход</VUIP.ObjectPaneOpenTimeShort>
+  <VUIP.ObjectPaneOpenTimeTip>На открытие двери для проходящего человека уходит {0} секунд. На это влияют материал, питание и состояние двери.</VUIP.ObjectPaneOpenTimeTip>
+  <VUIP.ObjectPaneRangeShort>Диапазон</VUIP.ObjectPaneRangeShort>
+  <VUIP.ObjectPaneRangeTip>Стреляет по целям, находящимся на расстоянии до {0} клеток.</VUIP.ObjectPaneRangeTip>
+  <VUIP.ObjectPaneTurretIdle>Нечего</VUIP.ObjectPaneTurretIdle>
+  <VUIP.ObjectPaneTurretInactive>Неактивный</VUIP.ObjectPaneTurretInactive>
+  <VUIP.ObjectPaneTurretIdleTip>Не стрелять ни в что.</VUIP.ObjectPaneTurretIdleTip>
+  <VUIP.ObjectPaneTurretInactiveTip>Турель сейчас не может стрелять: у неё нет питания, она находится в неактивном состоянии или была взломана.</VUIP.ObjectPaneTurretInactiveTip>
+  <VUIP.ObjectPaneShellShort>Снаряд</VUIP.ObjectPaneShellShort>
+  <VUIP.ObjectPaneTurretDpsTitle>Урон в секунду при попадании каждого выстрела</VUIP.ObjectPaneTurretDpsTitle>
+  <VUIP.ObjectPaneTurretDpsNote>Использует собственные показатели разогрева и времени восстановления турели. Точность, укрытие и размер цели не учитываются.</VUIP.ObjectPaneTurretDpsNote>
+  <VUIP.ObjectPaneAverageGrowth>Средний рост растений в этой местности: {0}.</VUIP.ObjectPaneAverageGrowth>
+  <VUIP.ObjectPaneSeasonNow>Сейчас</VUIP.ObjectPaneSeasonNow>
+  <VUIP.ObjectPaneSeasonNotNow>Не Сейчас</VUIP.ObjectPaneSeasonNotNow>
+  <VUIP.ObjectPaneGrowerFertilityTip>Растения здесь растут на почве с плодородностью {0}.</VUIP.ObjectPaneGrowerFertilityTip>
+  <VUIP.ObjectPaneBuriedShort>Похороненный</VUIP.ObjectPaneBuriedShort>
+  <VUIP.ObjectPaneReservedShort>Предназначено для</VUIP.ObjectPaneReservedShort>
+  <VUIP.ObjectPaneOccupantShort>Владелец</VUIP.ObjectPaneOccupantShort>
+  <VUIP.ObjectPaneTransporterMassTip>Загружено {0} kg при {1} kg вместимости.</VUIP.ObjectPaneTransporterMassTip>
+  <VUIP.ObjectPaneBuildsShort>Строительство</VUIP.ObjectPaneBuildsShort>
+  <VUIP.ObjectPaneWorkDoneShort>Прогресс проекта</VUIP.ObjectPaneWorkDoneShort>
+  <VUIP.ObjectPaneMaterialsShort>Материалы</VUIP.ObjectPaneMaterialsShort>
+  <VUIP.ObjectPaneArtShort>Искусство</VUIP.ObjectPaneArtShort>
+  <VUIP.ObjectPaneArtClick>Нажмите, чтобы открыть информационную карточку с описанием произведения искусства.</VUIP.ObjectPaneArtClick>
+  <VUIP.ObjectPaneCells>{0} клетки</VUIP.ObjectPaneCells>
+  <VUIP.ObjectPaneFishOwnedShort>Рыба в колонии</VUIP.ObjectPaneFishOwnedShort>
+  <VUIP.ObjectPaneFishOwnedTip>Количество рыбы, имеющейся в колонии в данный момент. Используется для сравнения с целевым количеством рыбы для этой зоны.</VUIP.ObjectPaneFishOwnedTip>
+  <VUIP.ObjectPaneFishingShort>Рыбаловство</VUIP.ObjectPaneFishingShort>
+  <VUIP.ObjectPaneFishingNow>Активна</VUIP.ObjectPaneFishingNow>
+  <VUIP.ObjectPaneFishingStopped>Остановлено</VUIP.ObjectPaneFishingStopped>
+  <VUIP.ObjectPaneFishingNowTip>Рыбаки будут ловить рыбу здесь.</VUIP.ObjectPaneFishingNowTip>
+  <VUIP.WorldPanePeopleShort>Люди</VUIP.WorldPanePeopleShort>
+  <VUIP.WorldPaneFoodShort>Еда</VUIP.WorldPaneFoodShort>
+  <VUIP.WorldPaneFoodPlenty>Изобелии</VUIP.WorldPaneFoodPlenty>
+  <VUIP.WorldPaneDays>{0} дней</VUIP.WorldPaneDays>
+  <VUIP.WorldPaneFoodTip>Примерно на сколько дней хватит провианта у каравана, учитывая то, что он везет с собой и что сможет добыть на месте.</VUIP.WorldPaneFoodTip>
+  <VUIP.WorldPaneSpeedShort>Скорость</VUIP.WorldPaneSpeedShort>
+  <VUIP.WorldPaneTilesPerDay>{0} клеток/день</VUIP.WorldPaneTilesPerDay>
+  <VUIP.WorldPaneVisibilityShort>Видимость</VUIP.WorldPaneVisibilityShort>
+  <VUIP.WorldPaneColonistsTip>{0} колонистов на этом карте.</VUIP.WorldPaneColonistsTip>
+  <VUIP.WorldPaneWealthTip>Общее богатство этой карты: предметы, постройки и персонажи. От него зависит сила рейдов.</VUIP.WorldPaneWealthTip>
+  <VUIP.WorldPaneColonistsShort>Колонисты</VUIP.WorldPaneColonistsShort>
+  <VUIP.WorldPaneWealthShort>Богатство</VUIP.WorldPaneWealthShort>
+  <VUIP.WorldPaneFoundedShort>Основание</VUIP.WorldPaneFoundedShort>
+  <VUIP.WorldPaneRelationShort>Репутация</VUIP.WorldPaneRelationShort>
+  <VUIP.ObjectPaneDeconstructShort>Разборка</VUIP.ObjectPaneDeconstructShort>
+  <VUIP.ObjectPaneDeconstructTip>При разборке получите:</VUIP.ObjectPaneDeconstructTip>
+  <VUIP.ObjectPaneMineShort>Ископаемое</VUIP.ObjectPaneMineShort>
+  <VUIP.ObjectPaneMineTip>Результат {0} {1} до учета доходности майнера и доходности майнинга с учетом сложности.</VUIP.ObjectPaneMineTip>
+  <VUIP.ObjectPaneCoverShort>Укрытие</VUIP.ObjectPaneCoverShort>
+  <VUIP.ObjectPaneRateShort>Плодородность</VUIP.ObjectPaneRateShort>
+  <VUIP.ObjectPaneHarvestShort>Урожай</VUIP.ObjectPaneHarvestShort>
+  <VUIP.ObjectPaneWoodShort>Древесина</VUIP.ObjectPaneWoodShort>
+  <VUIP.ObjectPaneNotReady>Не готово</VUIP.ObjectPaneNotReady>
+  <VUIP.ObjectPaneNotReadyTip>{0} не может собиратся до {1} роста.</VUIP.ObjectPaneNotReadyTip>
+  <VUIP.ObjectPaneHarvestTip>При сборе урожая вы получите {0} {1} .</VUIP.ObjectPaneHarvestTip>
+  <VUIP.ObjectPaneCoverTip>Занимает {0} её клеток, которая определяет степень защиты от выстрелов.</VUIP.ObjectPaneCoverTip>
+  <VUIP.ObjectPanePowerUseShort>Потребление </VUIP.ObjectPanePowerUseShort>
+  <VUIP.ObjectPaneBillsTip>Сейчас можно выполнять {0} и {1} заданий.</VUIP.ObjectPaneBillsTip>
+  <VUIP.ObjectPaneNoBills>Нет заданий.</VUIP.ObjectPaneNoBills>
+  <VUIP.ObjectPaneBillsClick>Нажмите, чтобы открыть вкладку «Задания».</VUIP.ObjectPaneBillsClick>
+  <VUIP.ObjectPaneWorkerShort>Работник</VUIP.ObjectPaneWorkerShort>
+  <VUIP.ObjectPaneNoWorker>Никто</VUIP.ObjectPaneNoWorker>
+  <VUIP.ObjectPaneNoWorkerTip>Никто не работает тут.</VUIP.ObjectPaneNoWorkerTip>
+  <VUIP.ObjectPaneWorkerClick>Нажмите, чтобы выбрать их.</VUIP.ObjectPaneWorkerClick>
+  <VUIP.ObjectPanePowerShort>Энергия</VUIP.ObjectPanePowerShort>
+  <VUIP.ObjectPanePowerOff>Выкл</VUIP.ObjectPanePowerOff>
+  <VUIP.ObjectPaneUnpowered>Без энергии</VUIP.ObjectPaneUnpowered>
+  <VUIP.ObjectPaneBatteryShort>Аккумулятор</VUIP.ObjectPaneBatteryShort>
+  <VUIP.ObjectPaneGridShort>Сеть</VUIP.ObjectPaneGridShort>
+  <VUIP.ObjectPaneNoGrid>Нет</VUIP.ObjectPaneNoGrid>
+  <VUIP.ObjectPaneGridTip>Электроэнергия, произведенная в этой сети, за вычетом потребленной электроэнергии и энергии, накопленной в аккумуляторах.</VUIP.ObjectPaneGridTip>
+  <VUIP.ObjectPaneStackShort>Стопка</VUIP.ObjectPaneStackShort>
+  <VUIP.ObjectPaneStackTip>{0} в стаке размером не более {1}.</VUIP.ObjectPaneStackTip>
+  <VUIP.ObjectPaneStackTotal>{0} по {1} каждый: {2}</VUIP.ObjectPaneStackTotal>
+  <VUIP.ObjectPaneFreshnessShort>Свежесть</VUIP.ObjectPaneFreshnessShort>
+  <VUIP.ObjectPaneDecayTip>При таких темпах он разрушается за {0}.</VUIP.ObjectPaneDecayTip>
+  <VUIP.ObjectPaneSpaceShort>Место</VUIP.ObjectPaneSpaceShort>
+  <VUIP.ObjectPaneSpaceTip>{0} из {1} использования стаков, на {2} клеток.</VUIP.ObjectPaneSpaceTip>
+  <VUIP.ObjectPaneEmpty>Пусто</VUIP.ObjectPaneEmpty>
+  <VUIP.ObjectPaneEmptyTip>Здесь ничего не хранится.</VUIP.ObjectPaneEmptyTip>
+  <VUIP.ObjectPaneContentsTip>{0} вещей из {1} стаков.</VUIP.ObjectPaneContentsTip>
+  <VUIP.ObjectPaneContentsMore>и ещё {0} видов</VUIP.ObjectPaneContentsMore>
+  <VUIP.ObjectPaneStorageValueTip>Общая рыночная стоимость всего, что здесь хранится.</VUIP.ObjectPaneStorageValueTip>
+  <VUIP.ObjectPanePriorityTip>Перевозчики сначала доставляют грузы на склады с более высоким приоритетом.</VUIP.ObjectPanePriorityTip>
+  <VUIP.ObjectPanePriorityClick>Нажмите, чтобы изменить.</VUIP.ObjectPanePriorityClick>
+  <VUIP.ObjectPaneFilterTip>{0} из {1} допускается хранение следующих видов товаров.</VUIP.ObjectPaneFilterTip>
+  <VUIP.ObjectPaneFilterClick>Нажмите, чтобы открыть настройки хранилища.</VUIP.ObjectPaneFilterClick>
+  <VUIP.ZonePaneGrowthShort>Рост</VUIP.ZonePaneGrowthShort>
+  <VUIP.ZonePaneReadyShort>Созрело</VUIP.ZonePaneReadyShort>
+  <VUIP.ZonePaneSeasonShort>Сезон</VUIP.ZonePaneSeasonShort>
+  <VUIP.ZonePaneYieldShort>Урожай</VUIP.ZonePaneYieldShort>
+  <VUIP.ZonePaneFeedsShort>Еда</VUIP.ZonePaneFeedsShort>
+  <VUIP.ZonePaneFeedsValue>{0} людей</VUIP.ZonePaneFeedsValue>
+  <VUIP.ZonePaneFeedsValueOne>1 человек</VUIP.ZonePaneFeedsValueOne>
+  <VUIP.ZonePanePlantedTip>{0} {1} занимает {2} клеток.</VUIP.ZonePanePlantedTip>
+  <VUIP.ZonePaneNoPlants>Пока не посажено {0} .</VUIP.ZonePaneNoPlants>
+  <VUIP.ZonePaneReadyTip>Растения, которые можно собирать сейчас: {0}.\n\n{1} можно собрать один раз после того, как оно вырастет до {2} .Садоводы собирают его самостоятельно, как только оно полностью созреет.</VUIP.ZonePaneReadyTip>
+  <VUIP.ZonePaneNotHarvestable>{0} не даёт урожая.</VUIP.ZonePaneNotHarvestable>
+  <VUIP.ZonePaneIndoors>в Помещении</VUIP.ZonePaneIndoors>
+  <VUIP.ZonePaneIndoorsTip>В этой зоне учитывается температура в помещении, а не сезонные изменения на улице, поэтому растения растут всякий раз, когда в помещении достаточно тепло.</VUIP.ZonePaneIndoorsTip>
+  <VUIP.ZonePaneGrowingPeriodTip>В тот период года, когда средняя температура на улице составляет от {1} и {2} , {0} лучше растет.</VUIP.ZonePaneGrowingPeriodTip>
+  <VUIP.ZonePaneBlightTip>Пораженные болезни растения в этой зоне: {0}.</VUIP.ZonePaneBlightTip>
+  <VUIP.ZonePaneFertilityTip>Средняя плодородность клеток зоны: {0}.\nnСкорость роста растения {1} с учётом плодородности: {2}.</VUIP.ZonePaneFertilityTip>
+  <VUIP.ZonePaneFeedsTip>Если засадить все клетки зоны и приготовить весь урожай в виде блюда {1}, его хватит на {0} человек.</VUIP.ZonePaneFeedsTip>
+  <VUIP.ZonePaneHarvestLine>Урожай: {0} {1} занимает {2} клеток, {3} дней для созревания</VUIP.ZonePaneHarvestLine>
+  <VUIP.ZonePaneIdealTemperature>Растение {0} не успеет созреть при ожидаемой погоде, поэтому расчёт производится исходя из идеальной температуры.</VUIP.ZonePaneIdealTemperature>
+  <VUIP.ZonePaneNutritionLine>Питательность: {0} за урожай</VUIP.ZonePaneNutritionLine>
+  <VUIP.ZonePaneMealsLine>Производит {0} {1} в день, по {2} {3} за порцию</VUIP.ZonePaneMealsLine>
+  <VUIP.ZonePaneNeedLine>Человек потребляет {0} {1} в день</VUIP.ZonePaneNeedLine>
+  <VUIP.ZonePanePerDayLine>{0} {1} в день</VUIP.ZonePanePerDayLine>
+  <VUIP.ZonePaneHarvestAssumptions>Работает так же, как в меню «Nice Plants»: клеток, слишком неплодородные для данной культуры, исключаются; рост моделируется с учетом температуры на ближайшие дни (идеальная температура в помещении) при средней плодородности зоны, а количество накормленных людей округляется до ближайшей половины..</VUIP.ZonePaneHarvestAssumptions>
+  <VUIP.EditResourceReadout>Изменить показания ресурса</VUIP.EditResourceReadout>
+  <VUIP.EditResourceReadoutTip>Чтобы переместить строку в списке ресурсов в левом верхнем углу, перетащите её; в режиме категорий её также можно перетащить в другую открытую категорию или на верхний уровень. Щелкните строку правой кнопкой мыши, чтобы открыть меню, в котором доступны такие опции, как возвращение строки на прежнее место, подсчёт всех объектов на карте и скрытие строки. Простой и категорийный режимы запоминают свой собственный порядок, а категории хранения не изменяются. Пока эта функция включена, щелчок правой кнопкой мыши по списку больше не передаёт событие на карту, расположенную под ним.</VUIP.EditResourceReadoutTip>
+  <VUIP.Advanced>Продвинутый</VUIP.Advanced>
+  <VUIP.RequiresSetting>Требуется "{0}" быть в.</VUIP.RequiresSetting>
+  <VUIP.DefaultPawnSettingsSection>Настройки по умолчанию для новых колонистов</VUIP.DefaultPawnSettingsSection>
+  <VUIP.DefaultNewGameSettingsSection>Рассказчик и глобальные настройки по умолчанию</VUIP.DefaultNewGameSettingsSection>
+  <VUIP.DefaultQuestRewardSettingsSection>Награды за выполнение квестов</VUIP.DefaultQuestRewardSettingsSection>
+  <VUIP.QuestRewardDefaultsNone>Настройки по наградам за квесты пока не сохранены. Воспользуйтесь пунктом «Установить по умолчанию» в окне настроек наград за квесты.</VUIP.QuestRewardDefaultsNone>
+  <VUIP.HudTimeSpeed>Ускорение</VUIP.HudTimeSpeed>
+  <VUIP.HudPlayButtons>Кнопки показа</VUIP.HudPlayButtons>
+  <VUIP.PlayButtonsSummary>{0} колони и {1} кнопки мира скрыта</VUIP.PlayButtonsSummary>
+  <VUIP.ConfigurePlayButtons>Настройка кнопок воспроизведения...</VUIP.ConfigurePlayButtons>
+  <VUIP.ShowBleedingOutAlert>Истекание кровью</VUIP.ShowBleedingOutAlert>
+  <VUIP.ShowBleedingOutAlertTip>Критическое предупреждение, когда колонист или заключённый вскоре умрёт от кровопотери (менее чем примерно через 18 часов при текущей скорости кровопотери). Появляется в списке предупреждений.</VUIP.ShowBleedingOutAlertTip>
+  <VUIP.ShowHostilesPresentAlert>Обнаружение врагов</VUIP.ShowHostilesPresentAlert>
+  <VUIP.ShowHostilesPresentAlertTip>Критическое предупреждение, когда враги находятся на карте вместе с вашими колонистами. Отображается над буквами при включенном настраиваемом HUD, в противном случае — в обычном списке предупреждений.</VUIP.ShowHostilesPresentAlertTip>
+  <VUIP.HideTutorialButton>Скрыть кнопку обучения</VUIP.HideTutorialButton>
+  <VUIP.HideTutorialButtonTip>Удаляет кнопку «Обучение» с экрана заставки. Вы можете в любой момент вернуть её здесь.</VUIP.HideTutorialButtonTip>
+  <VUIP.ShowContinueButton>Показывать кнопку Продолжить</VUIP.ShowContinueButton>
+  <VUIP.ShowContinueButtonTip>Добавляет кнопку «Продолжить» на экран заставки, если имеется сохраненная игра. При этом загружается самое последнее обновленное сохранение с использованием стандартной проверки версии RimWorld и списка модификаций.</VUIP.ShowContinueButtonTip>
+  <VUIP.MainBarSummary>{0} вкладки в меню и {1} скрытое.</VUIP.MainBarSummary>
+  <VUIP.ConfigureMainBar>Настройка главной панели...</VUIP.ConfigureMainBar>
+  <VUIP.Continue>Продолжить</VUIP.Continue>
+  <VUIP.NoSavedGamesFound>Сохранения не найдены.</VUIP.NoSavedGamesFound>
+  <VUIP.ContinueLoading>Загрузка {0}</VUIP.ContinueLoading>
+  <VUIP.InspectListView>Вид панели</VUIP.InspectListView>
+  <VUIP.InspectListViewTip>Отображает подробную информацию в панели просмотра для пешек, существ, зданий, предметов, растений, зон и карты мира в виде строк, состоящих из метки и значения, как в списках базовой версии игры, с небольшими значками. Если эта функция отключена, они отображаются в виде таблиц.</VUIP.InspectListViewTip>
+  <VUIP.InspectTextSize>Размер текста списка: {0}px (нормальный {1}px)</VUIP.InspectTextSize>
+  <VUIP.InspectTextSizeTip>Размер текста в режиме просмотра списка. При уменьшении размера текста строки становятся короче, поэтому панель занимает меньше места.</VUIP.InspectTextSizeTip>
+  <VUIP.PawnPaneEnabled>Улучшенная панель проверки</VUIP.PawnPaneEnabled>
+  <VUIP.PawnPaneEnabledTip>Заменяет панель просмотра колонистов, рабов и заключённых на более высокую двухколонную панель: слева — карты брони, скорости и урона, а также здоровье; справа — навыки; а ниже — текущее занятие и оружие. Индикаторы здоровья, настроения, расписания и зоны из базовой игры остаются в верхней части экрана.</VUIP.PawnPaneEnabledTip>
+  <VUIP.PawnPaneOtherPawns>Также показывать для врагов, посетителей и торговцев</VUIP.PawnPaneOtherPawns>
+  <VUIP.PawnPaneOtherPawnsTip>Также отображается информация о врагах, посетителях и торговцах: их броня, скорость, наносимый урон, навыки, здоровье и оружие. Потребности отображаются только для ваших собственных персонажей.</VUIP.PawnPaneOtherPawnsTip>
+  <VUIP.SkillTipStats>Состояние действий</VUIP.SkillTipStats>
+  <VUIP.SkillTipExpertise>Экспертиза</VUIP.SkillTipExpertise>
+  <VUIP.PawnPaneSelfTendOn>Вкл</VUIP.PawnPaneSelfTendOn>
+  <VUIP.PawnPaneSelfTendOff>Выкл</VUIP.PawnPaneSelfTendOff>
+  <VUIP.PawnPaneApparelPolicyTip>Политика одежды: {0}\n\nНажмите, чтобы изменить.</VUIP.PawnPaneApparelPolicyTip>
+  <VUIP.PawnPaneLoadoutTip>Комплект: {0}\n\nНажмите, чтобы изменить.</VUIP.PawnPaneLoadoutTip>
+  <VUIP.PawnPaneArmor>Броня</VUIP.PawnPaneArmor>
+  <VUIP.PawnPaneStats>Статы</VUIP.PawnPaneStats>
+  <VUIP.PawnPaneArmorSharpShort>Проникающий</VUIP.PawnPaneArmorSharpShort>
+  <VUIP.PawnPaneArmorBluntShort>Дробящее</VUIP.PawnPaneArmorBluntShort>
+  <VUIP.PawnPaneArmorHeatShort>Тепловой</VUIP.PawnPaneArmorHeatShort>
+  <VUIP.PawnPaneRevengeShort>Месть</VUIP.PawnPaneRevengeShort>
+  <VUIP.PawnPaneYieldTip>До учёта эффективности разделки.</VUIP.PawnPaneYieldTip>
+  <VUIP.PawnPaneDurabilityTipTitle>Прочность брони</VUIP.PawnPaneDurabilityTipTitle>
+  <VUIP.PawnPaneDurabilityValue>{0} / {1} ({2})</VUIP.PawnPaneDurabilityValue>
+  <VUIP.PawnPaneDurabilityTip>Естественная броня из «Combat Extended» изнашивается при получении урона, и её показатели защиты снижаются вместе с её прочностью.</VUIP.PawnPaneDurabilityTip>
+  <VUIP.PawnPaneArmorTip>Проникающее / Дробящее / Тепловое — с учетом того, какую часть тела покрывает каждый предмет одежды. Доспехи, покрывающие более 100 % тела, отображаются полностью.</VUIP.PawnPaneArmorTip>
+  <VUIP.PawnPaneArmorTipCombatExtended>Боевая броня «Extended»: среднее значение по внешним частям корпуса, взвешенное с учетом их размера, как на вкладке «Gear». Показатели прочности на пробивание — в мм RHA, а на удар — в МПа (на карточках указаны только цифры); тепловая защита — в процентах.</VUIP.PawnPaneArmorTipCombatExtended>
+  <VUIP.PawnPaneArmorCombatExtended>Не показано: эту версию «Combat Extended» не удалось прочитать. См. вкладку «Оборудование».</VUIP.PawnPaneArmorCombatExtended>
+  <VUIP.PawnPaneMovementShort>Движение</VUIP.PawnPaneMovementShort>
+  <VUIP.PawnPaneWorkSpeedShort>Работа</VUIP.PawnPaneWorkSpeedShort>
+  <VUIP.PawnPaneMeleeDpsShort>Ближний бой</VUIP.PawnPaneMeleeDpsShort>
+  <VUIP.PawnPaneRangedDpsShort>Дальнобой</VUIP.PawnPaneRangedDpsShort>
+  <VUIP.PawnPaneHitTipTitle>Шанс попадания на расстоянии {0} клеток</VUIP.PawnPaneHitTipTitle>
+  <VUIP.PawnPaneRangedDpsTipTitle>Урон в секунду при попадании каждого выстрела</VUIP.PawnPaneRangedDpsTipTitle>
+  <VUIP.PawnPaneRangedDpsDamage>Урон: {0} x {1} выстрела</VUIP.PawnPaneRangedDpsDamage>
+  <VUIP.PawnPaneRangedDpsCycle>Цикл: {0}s (Прицел {1}s, Перезарядка {2}s, Очередь {3}s)</VUIP.PawnPaneRangedDpsCycle>
+  <VUIP.PawnPaneRangedDpsExpected>Ожидается в {0} ячейки: {1}</VUIP.PawnPaneRangedDpsExpected>
+  <VUIP.PawnPaneRangedDpsShooterHit>Точность стрелка: x{0}</VUIP.PawnPaneRangedDpsShooterHit>
+  <VUIP.PawnPaneRangedDpsWeaponHit>Точность оружия: x{0}</VUIP.PawnPaneRangedDpsWeaponHit>
+  <VUIP.PawnPaneRangedDpsNote>Средняя дальность стрельбы или дальность стрельбы данного оружия, если она меньше. Укрытие, погодные условия, освещение и размер цели не учитываются.</VUIP.PawnPaneRangedDpsNote>
+  <VUIP.PawnPaneRangedDpsUnknown>Это оружие не стреляет стандартными снарядами, поэтому его урон в секунду рассчитать невозможно.</VUIP.PawnPaneRangedDpsUnknown>
+  <VUIP.PawnPaneRangedDpsCombatExtended>Каждый выстрел считался попаданием при использовании заряженных патронов. Точность в режиме «Combat Extended» зависит от отдачи, колебаний и цели, поэтому она не учитывается.</VUIP.PawnPaneRangedDpsCombatExtended>
+  <VUIP.PawnPaneBleeding>Кровотечение</VUIP.PawnPaneBleeding>
+  <VUIP.PawnPaneBleedingRate>{0}/День</VUIP.PawnPaneBleedingRate>
+  <VUIP.PawnPaneBleedingValue>Смерть через {0}</VUIP.PawnPaneBleedingValue>
+  <VUIP.PawnPaneNeedsTending>Требует ухода</VUIP.PawnPaneNeedsTending>
+  <VUIP.PawnPaneNeedsTendingTip>Неконтролируемые условия</VUIP.PawnPaneNeedsTendingTip>
+  <VUIP.PawnPanePain>Боль</VUIP.PawnPanePain>
+  <VUIP.PawnPaneShowNeeds>Показать потребности</VUIP.PawnPaneShowNeeds>
+  <VUIP.PawnPaneShowStats>Показать статистику</VUIP.PawnPaneShowStats>
+  <VUIP.GearTabEnabledTip>Изменяет расположение элементов на вкладке «Снаряжение»: в верхней части отображаются вес ноши, комфортная температура, броня и урон; ниже — ряд слотов для экипировки, в которых показано, чего не хватает; а также привычный список предметов с полосками здоровья, предупреждениями и кнопками для перемещения снаряжения в инвентарь и из него. Щелкните по слоту, чтобы выбрать экипировку для него.</VUIP.GearTabEnabledTip>
+  <VUIP.GearLoadValue>{0} / {1} кг</VUIP.GearLoadValue>
+  <VUIP.GearOutdoorTemperature>Сейчас на улице: {0}</VUIP.GearOutdoorTemperature>
+  <VUIP.GearArmorNatural>Естественная: {0}</VUIP.GearArmorNatural>
+  <VUIP.GearArmorTip>С учетом того, какую часть тела покрывает каждый предмет одежды, как на вкладке «Экипировка» в основной игре.</VUIP.GearArmorTip>
+  <VUIP.GearSlotHead>Голова</VUIP.GearSlotHead>
+  <VUIP.GearSlotHeadTip>Шляпы и шлема</VUIP.GearSlotHeadTip>
+  <VUIP.GearSlotShirt>Рубашка</VUIP.GearSlotShirt>
+  <VUIP.GearSlotShirtTip>Торс, надевается на тело</VUIP.GearSlotShirtTip>
+  <VUIP.GearSlotMiddle>Тело</VUIP.GearSlotMiddle>
+  <VUIP.GearSlotMiddleTip>Торс, средний слой: жилеты и бронежилеты</VUIP.GearSlotMiddleTip>
+  <VUIP.GearSlotOuter>Верх</VUIP.GearSlotOuter>
+  <VUIP.GearSlotOuterTip>Торс, верхний слой: куртки, плащи и доспехи</VUIP.GearSlotOuterTip>
+  <VUIP.GearSlotLegs>Ноги</VUIP.GearSlotLegs>
+  <VUIP.GearSlotLegsTip>Брюки и другая одежда для ног, надеваемая прямо на кожу</VUIP.GearSlotLegsTip>
+  <VUIP.GearSlotFeet>Ступни</VUIP.GearSlotFeet>
+  <VUIP.GearSlotFeetTip>Обувь</VUIP.GearSlotFeetTip>
+  <VUIP.GearSlotHands>Руки</VUIP.GearSlotHands>
+  <VUIP.GearSlotHandsTip>Перчатки</VUIP.GearSlotHandsTip>
+  <VUIP.GearSlotUtility>Пояс</VUIP.GearSlotUtility>
+  <VUIP.GearSlotUtilityTip>Пояса и рюкзаки</VUIP.GearSlotUtilityTip>
+  <VUIP.GearSlotEmpty>Пусто</VUIP.GearSlotEmpty>
+  <VUIP.GearSlotClickTip>Нажмите, чтобы выбрать одежду для этого места.</VUIP.GearSlotClickTip>
+  <VUIP.GearSlotNudity>{0} ({1} настроение)</VUIP.GearSlotNudity>
+  <VUIP.GearSlotRequired>Требуется {0}: {1}</VUIP.GearSlotRequired>
+  <VUIP.GearWarnTorn>Разорван: уровень здоровья ниже половины.</VUIP.GearWarnTorn>
+  <VUIP.GearWarnPolicy>Это запрещено правилами ношения одежды "{0}", поэтому одежду придется снять.</VUIP.GearWarnPolicy>
+  <VUIP.GearWarnShield>Из оружия дальнего боя нельзя стрелять, если вы носите щит, защищающий от выстрелов из оружия дальнего боя.</VUIP.GearWarnShield>
+  <VUIP.GearWarnBiocoded>Он зашифрован для другого пользователя, поэтому его нельзя использовать.</VUIP.GearWarnBiocoded>
+  <VUIP.GearCannotWear>Эту фигуру нельзя поставить.</VUIP.GearCannotWear>
+  <VUIP.GearForceTip>Обязательно: пешка должна носить это, независимо от того, что предусмотрено правилами относительно одежды.</VUIP.GearForceTip>
+  <VUIP.GearRemoveTip>Добавьте {0} в инвентарь.</VUIP.GearRemoveTip>
+  <VUIP.GearWearTip>Наденьте {0} из инвентаря. Все, что оно заменяет, попадает в инвентарь.</VUIP.GearWearTip>
+  <VUIP.GearUnequipTip>Убрать {0} в инвентарь.</VUIP.GearUnequipTip>
+  <VUIP.GearEquipTip>Оденьте {0} из инвентаря. Текущее оружие попадает в инвентарь.</VUIP.GearEquipTip>
+  <VUIP.GearFillTitle>{0} слот</VUIP.GearFillTitle>
+  <VUIP.GearFillNothing>Одежда для {0} клеток в инвентаре или на карте.</VUIP.GearFillNothing>
+  <VUIP.GearFillFromInventory>{0} (инвентарь)</VUIP.GearFillFromInventory>
+  <VUIP.GearFillReplaces>(заменяет {0})</VUIP.GearFillReplaces>
+  <VUIP.AutoHuntSettingsTip>Открыть настройки Авто Охоты</VUIP.AutoHuntSettingsTip>
+  <VUIP.AutoTameSettings>Настройки автоматического приручения</VUIP.AutoTameSettings>
+  <VUIP.AutoTameSettingsTip>Открыть список видов, поддающихся автоматическому приручению</VUIP.AutoTameSettingsTip>
+  <VUIP.WildYieldButchering>Разделка: {0}</VUIP.WildYieldButchering>
+  <VUIP.WildYieldShearing>Стрижка: {0} {1} каждые {2} дней</VUIP.WildYieldShearing>
+  <VUIP.ResizeFilterTab>Вкладка «Фильтры хранилища» (больший размер)</VUIP.ResizeFilterTab>
+  <VUIP.ResizeFilterTabTip>Открывает вкладку «Фильтр хранилища» с фиксированным размером вместо тесного стандартного варианта, благодаря чему без прокрутки отображается больше категорий.</VUIP.ResizeFilterTabTip>
+  <VUIP.WorldSearchAdvanced>Расширенный поиск по всему миру</VUIP.WorldSearchAdvanced>
+  <VUIP.WorldSearchHighlight>Выделить результаты по планете</VUIP.WorldSearchHighlight>
+  <VUIP.WorldSearchHighlightTip>Окрашивает плитки, найденные в ходе глобального поиска на планете, пока поиск не завершился.</VUIP.WorldSearchHighlightTip>
+  <VUIP.MapSearchMinified>не установлено</VUIP.MapSearchMinified>
+  <VUIP.MapSearchOccupied>занято</VUIP.MapSearchOccupied>
+  <VUIP.MapSearchEmpty>свободно</VUIP.MapSearchEmpty>
+  <VUIP.WorldSearchOptions>Параметры поиска</VUIP.WorldSearchOptions>
+  <VUIP.WorldSearchSourcePlaces>Искать названия поселений</VUIP.WorldSearchSourcePlaces>
+  <VUIP.WorldSearchSourceLandmarks>Искать достопримечательности</VUIP.WorldSearchSourceLandmarks>
+  <VUIP.WorldSearchSourceFeatures>Искать особенности клетки</VUIP.WorldSearchSourceFeatures>
+  <VUIP.WorldSearchSourceBiomes>Искать биомы</VUIP.WorldSearchSourceBiomes>
+  <VUIP.WorldSearchSourceTerrain>Искать типы местности</VUIP.WorldSearchSourceTerrain>
+  <VUIP.WorldSearchSourceRoadsRivers>Искать дороги и реки</VUIP.WorldSearchSourceRoadsRivers>
+  <VUIP.WorldSearchSourceStone>Искать виды камня</VUIP.WorldSearchSourceStone>
+  <VUIP.WorldSearchResetSources>Сбросить параметры поиска по тексту</VUIP.WorldSearchResetSources>
+  <VUIP.WorldSearchLimitRange>Искать только в пределах заданного радиуса</VUIP.WorldSearchLimitRange>
+  <VUIP.WorldSearchLimitRangeUnavailable>Доступно только при выборе места назначения, для которого отображается окружность радиуса действия.</VUIP.WorldSearchLimitRangeUnavailable>
+  <VUIP.WorldQueryOpen>Открыть расширенный поиск</VUIP.WorldQueryOpen>
+  <VUIP.WorldQueryClose>Закрыть расширенный поиск</VUIP.WorldQueryClose>
+  <VUIP.WorldQueryPause>Приостановить расширенный поиск; текстовый поиск продолжит работать самостоятельно</VUIP.WorldQueryPause>
+  <VUIP.WorldQueryResume>Возобновить расширенный поиск</VUIP.WorldQueryResume>
+  <VUIP.WorldQueryClear>Удалить все условия</VUIP.WorldQueryClear>
+  <VUIP.WorldQuerySaved>Сохранить или загрузить поиск</VUIP.WorldQuerySaved>
+  <VUIP.WorldQueryHeader>Клетки, соответствующие всем условиям:</VUIP.WorldQueryHeader>
+  <VUIP.WorldQueryEmpty>Перетащите условия сюда</VUIP.WorldQueryEmpty>
+  <VUIP.WorldQueryEmptyGroup>Перетащите условия сюда</VUIP.WorldQueryEmptyGroup>
+  <VUIP.WorldQueryDragTip>Перетащите, чтобы переместить, или перетащите на список условий, чтобы удалить.</VUIP.WorldQueryDragTip>
+  <VUIP.WorldQueryPaletteHint>Перетащите условия в поиск или нажмите на одно из них, чтобы добавить. Введённый текст дополнительно сузит результаты.</VUIP.WorldQueryPaletteHint>
+  <VUIP.WorldQueryPaletteTip>Перетащите условие в поиск или группу либо нажмите на него, чтобы добавить в конец списка.</VUIP.WorldQueryPaletteTip>
+  <VUIP.WorldQuerySaveAs>Сохранить этот поиск...</VUIP.WorldQuerySaveAs>
+  <VUIP.WorldQuerySaveEmpty>Сначала добавьте условие.</VUIP.WorldQuerySaveEmpty>
+  <VUIP.WorldQueryOverwrite>Заменить поиск "{0}" этим поиском</VUIP.WorldQueryOverwrite>
+  <VUIP.WorldQueryDelete>Удалить "{0}"</VUIP.WorldQueryDelete>
+  <VUIP.WorldQueryDefaultName>Поиск {0}</VUIP.WorldQueryDefaultName>
+  <VUIP.WorldQueryNamePrompt>Введите название этого поиска:</VUIP.WorldQueryNamePrompt>
+  <VUIP.WorldQueryReplace>Заменить</VUIP.WorldQueryReplace>
+  <VUIP.WorldQueryAllOf>Все условия</VUIP.WorldQueryAllOf>
+  <VUIP.WorldQueryAnyOf>Любое из условий</VUIP.WorldQueryAnyOf>
+  <VUIP.WorldQueryNoneOf>Ни одно из условий</VUIP.WorldQueryNoneOf>
+  <VUIP.WorldQueryAtMost>Не более</VUIP.WorldQueryAtMost>
+  <VUIP.WorldQueryAtLeast>Не менее</VUIP.WorldQueryAtLeast>
+  <VUIP.WorldQueryExactly>Ровно</VUIP.WorldQueryExactly>
+  <VUIP.WorldQueryCompareTip>Нажмите, чтобы переключаться между значениями «Не более», «Не менее» и (если доступно) «Ровно».</VUIP.WorldQueryCompareTip>
+  <VUIP.WorldQueryPollution>Загрязнение</VUIP.WorldQueryPollution>
+  <VUIP.WorldQueryNearbyPollution>Загрязнение поблизости</VUIP.WorldQueryNearbyPollution>
+  <VUIP.WorldQueryLatitude>Широта</VUIP.WorldQueryLatitude>
+  <VUIP.WorldQueryLongitude>Долгота</VUIP.WorldQueryLongitude>
+  <VUIP.WorldQueryNorth>N</VUIP.WorldQueryNorth>
+  <VUIP.WorldQuerySouth>S</VUIP.WorldQuerySouth>
+  <VUIP.WorldQueryEast>E</VUIP.WorldQueryEast>
+  <VUIP.WorldQueryWest>W</VUIP.WorldQueryWest>
+  <VUIP.WorldQueryRequiresBiotech>Требуется дополнение Biotech.</VUIP.WorldQueryRequiresBiotech>
+  <VUIP.WorldQueryRequiresOdyssey>Требуется дополнение Odyssey.</VUIP.WorldQueryRequiresOdyssey>
+  <VUIP.WorldQueryCanSettle>Пригодно для основания поселения</VUIP.WorldQueryCanSettle>
+  <VUIP.WorldQueryCanLandGravship>Можно посадить гравикорабль</VUIP.WorldQueryCanLandGravship>
+  <VUIP.WorldQueryHasSettlement>Есть поселение</VUIP.WorldQueryHasSettlement>
+  <VUIP.WorldQuerySettlementDistance>Расстояние до поселения</VUIP.WorldQuerySettlementDistance>
+  <VUIP.WorldQueryTiles>{0} клеток</VUIP.WorldQueryTiles>
+  <VUIP.WorldQueryFactionAny>Любая фракция</VUIP.WorldQueryFactionAny>
+  <VUIP.WorldQueryFactionNotPlayer>Не принадлежит игроку</VUIP.WorldQueryFactionNotPlayer>
+  <VUIP.WorldQueryFactionNotHostile>Не враждебный</VUIP.WorldQueryFactionNotHostile>
+  <VUIP.WorldQueryFactionHostile>Враждебный</VUIP.WorldQueryFactionHostile>
+  <VUIP.WorldQueryFactionNotPermanentEnemy>Не является постоянным врагом</VUIP.WorldQueryFactionNotPermanentEnemy>
+  <VUIP.WorldQueryFactionPermanentEnemy>Постоянный враг</VUIP.WorldQueryFactionPermanentEnemy>
+  <VUIP.WorldQueryStone>Камень</VUIP.WorldQueryStone>
+  <VUIP.WorldQueryLandmark>Достопримечательность</VUIP.WorldQueryLandmark>
+  <VUIP.WorldQueryFeature>Особенность</VUIP.WorldQueryFeature>
+  <VUIP.WorldQueryAnyAnimal>Любое животное</VUIP.WorldQueryAnyAnimal>
+  <VUIP.ResourceReadoutSection>Отображение ресурсов (вверху слева)</VUIP.ResourceReadoutSection>
+  <VUIP.ShowZeroResources>Показать ресурсы с количеством, равным нулю</VUIP.ShowZeroResources>
+  <VUIP.ShowZeroResourcesTip>В списке перечислены все ресурсы, которые могут храниться в колонии, даже те, которых у вас нет. Категории, в которых никогда не может быть ничего, остаются скрытыми.</VUIP.ShowZeroResourcesTip>
+  <VUIP.ResourceCountAllOnMap>Подсчитать всё на карте</VUIP.ResourceCountAllOnMap>
+  <VUIP.ResourceCountAllOnMapTip>Учитываются все объекты, расположенные на карте (за исключением тех, что находятся в зоне тумана), а не только те, что хранятся в складе. В случае категории это относится ко всему, что входит в её состав.</VUIP.ResourceCountAllOnMapTip>
+  <VUIP.ResourceCountAllInherited>указать категорию</VUIP.ResourceCountAllInherited>
+  <VUIP.ResourceCountingAllTip>Учитывать всё, что есть на карте, а не только то, что находится на складе.</VUIP.ResourceCountingAllTip>
+  <VUIP.ReturnResourceToGroup>Вернуться в исходную группу</VUIP.ReturnResourceToGroup>
+  <VUIP.ResourceMoveIntoItself>Категорию нельзя переместить внутри самой себя.</VUIP.ResourceMoveIntoItself>
+  <VUIP.ResetResourceOrder>Сбросить порядок ресурсов</VUIP.ResetResourceOrder>
+  <VUIP.HideResource>Скрыть</VUIP.HideResource>
+  <VUIP.UnhideResources>Показать... ({0})</VUIP.UnhideResources>
+  <VUIP.ShowAllHiddenResources>Показать всё скрытое</VUIP.ShowAllHiddenResources>
+  <VUIP.ShowHiddenResourcesCount>Показать скрытые ресурсы ({0})</VUIP.ShowHiddenResourcesCount>
+  <VUIP.ClearResourceCountAll>Прекратить подсчёт всех объектов на карте ({0})</VUIP.ClearResourceCountAll>
+  <VUIP.GroupAnimalsBySpecies>Сгруппировать животных по видам</VUIP.GroupAnimalsBySpecies>
+  <VUIP.SpeciesGroupingOtherMod>Отключено, пока мод {0} группирует содержимое этой вкладки.</VUIP.SpeciesGroupingOtherMod>
+  <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
+  <VUIP.AnimalGroupCollapseTip>Нажмите, чтобы скрыть информацию об этом виде.</VUIP.AnimalGroupCollapseTip>
+  <VUIP.AnimalGroupExpandTip>Нажмите, чтобы развернуть информацию об этом виде.</VUIP.AnimalGroupExpandTip>
+  <VUIP.AnimalGroupApplyTip>Устанавливает это для всех {0} животные этого вида, которые могут его переносить.</VUIP.AnimalGroupApplyTip>
+  <VUIP.AnimalGroupMixed>(смешанная группа)</VUIP.AnimalGroupMixed>
+  <VUIP.AnimalGroupMixedShort>?</VUIP.AnimalGroupMixedShort>
+  <VUIP.AnimalGroupMasterSome>может управлять {0} из  {1}</VUIP.AnimalGroupMasterSome>
+  <VUIP.ShiftScheduleEarlierTip>Сдвинуть это расписание на час назад.</VUIP.ShiftScheduleEarlierTip>
+  <VUIP.ShiftScheduleLaterTip>Сдвинуть это расписание на час вперёд.</VUIP.ShiftScheduleLaterTip>
+  <VUIP.ShiftAllSchedulesEarlierTip>Сдвинуть все расписания в этом списке на час назад.</VUIP.ShiftAllSchedulesEarlierTip>
+  <VUIP.ShiftAllSchedulesLaterTip>Сдвинуть все расписания в этом списке на час вперёд.</VUIP.ShiftAllSchedulesLaterTip>
+  <VUIP.ApplyDefaultSchedule>Расписание по умолчанию для новых колонистов</VUIP.ApplyDefaultSchedule>
+  <VUIP.ApplyDefaultScheduleTip>Добавляет кнопку «По умолчанию» слева от кнопок «Копировать» и «Вставить» для каждого персонажа на вкладке «Расписание». Нажмите её, чтобы сохранить расписание персонажа как расписание по умолчанию или применить к нему сохранённое расписание. Все персонажи, которые впоследствии присоединятся к вашей колонии, будут получать это расписание. Для рабов можно задать отдельное расписание по умолчанию с помощью кнопки в строке раба. Если отдельное расписание не задано, раб будет использовать расписание по умолчанию для колонистов. Расписания по умолчанию являются общими для всех ваших колоний.</VUIP.ApplyDefaultScheduleTip>
+  <VUIP.DefaultScheduleNone>Расписание по умолчанию ещё не задано. Используйте соответствующую кнопку на вкладке «Расписание».</VUIP.DefaultScheduleNone>
+  <VUIP.ClearDefaultSchedule>Сбросить расписание по умолчанию</VUIP.ClearDefaultSchedule>
+  <VUIP.DefaultScheduleTip>Расписание по умолчанию для персонажей, присоединяющихся к колонии. Нажмите, чтобы сохранить расписание этого персонажа как расписание по умолчанию, применить сохранённое расписание к персонажу или сбросить его.</VUIP.DefaultScheduleTip>
+  <VUIP.DefaultScheduleSet>Расписание персонажа {0}'s теперь является расписанием по умолчанию для категории {1}.</VUIP.DefaultScheduleSet>
+  <VUIP.DefaultScheduleLoaded>Для персонажа {0} установлено расписание по умолчанию.</VUIP.DefaultScheduleLoaded>
+  <VUIP.ApplyDefaultWorkPriorities>Стандартные рабочие приоритеты для новых колонистов</VUIP.ApplyDefaultWorkPriorities>
+  <VUIP.ApplyDefaultWorkPrioritiesTip>Добавляет кнопку «По умолчанию» слева от кнопок «Копировать» и «Вставить» для каждого пеонка на вкладке «Работа». Используйте её, чтобы установить приоритеты работы пеонка в качестве значений по умолчанию или загрузить настройки по умолчанию для пеонка; каждый колонист или раб, присоединившийся к вашей колонии впоследствии, будет начинать с этих настроек. Начинающие колонисты сохраняют распределение работы по навыкам, заданное в игре. Работы, которые не может выполнять персонаж по умолчанию, остаются без изменений. Для рабов можно установить отдельные настройки по умолчанию в строке раба; рабы, у которых они не указаны, получают настройки по умолчанию для колонистов. Настройки по умолчанию действуют во всех ваших колониях.</VUIP.ApplyDefaultWorkPrioritiesTip>
+  <VUIP.DefaultWorkPrioritiesNone>Приоритеты задач по умолчанию пока не заданы. Воспользуйтесь кнопкой «По умолчанию» на вкладке «Работа».</VUIP.DefaultWorkPrioritiesNone>
+  <VUIP.ClearDefaultWorkPriorities>Уточнить приоритеты работы по умолчанию</VUIP.ClearDefaultWorkPriorities>
+  <VUIP.DefaultWorkPrioritiesTip>Приоритеты работы по умолчанию для персонажей, присоединяющихся к колонии. Нажмите, чтобы установить приоритеты работы этого персонажа в качестве приоритетов по умолчанию, применить настройки по умолчанию к этому персонажу или сбросить их.</VUIP.DefaultWorkPrioritiesTip>
+  <VUIP.DefaultWorkPrioritiesSet>{0}'s рабочие приоритеты теперь установлены по умолчанию для {1}.</VUIP.DefaultWorkPrioritiesSet>
+  <VUIP.DefaultWorkPrioritiesLoaded>Для персонажа {0} установлены рабочие приоритеты по умолчанию.</VUIP.DefaultWorkPrioritiesLoaded>
+  <VUIP.ApplyDefaultAssignments>Настройки по умолчанию для новых колонистов</VUIP.ApplyDefaultAssignments>
+  <VUIP.ApplyDefaultAssignmentsTip>Добавляет кнопку «По умолчанию» слева на вкладке «Назначить». Используйте её, чтобы установить значения по умолчанию для всех параметров в строке пешки или загрузить настройки по умолчанию для пешки: реакцию на враждебность, медицинское обслуживание, одежду, питание, политику в отношении наркотиков и чтения, а также то, что они носят с собой (включая столбцы, добавляемые другими модами, например, боеприпасы из мода «Progression: Ammunition»). Каждый колонист или раб, присоединяющийся к вашей колонии впоследствии, начинает с этих настроек. Политики сопоставляются по названию, поэтому колония, не имеющая политики с таким названием, сохраняет для неё значения по умолчанию, заданные в игре. Для рабов можно установить отдельные настройки по умолчанию в строке раба; рабы, у которых они отсутствуют, получают настройки по умолчанию для колонистов. Настройки по умолчанию являются общими для всех ваших колоний.</VUIP.ApplyDefaultAssignmentsTip>
+  <VUIP.DefaultAssignmentsNone>Пока не задано никаких настроек по умолчанию. Воспользуйтесь кнопкой «По умолчанию» на вкладке «Назначить»..</VUIP.DefaultAssignmentsNone>
+  <VUIP.ClearDefaultAssignments>Очистить назначения по умолчанию</VUIP.ClearDefaultAssignments>
+  <VUIP.DefaultAssignmentsTip>Настройки по умолчанию (реакция на враждебность, медицинская помощь, правила и имеющиеся предметы) для персонажей, присоединяющихся к колонии. Нажмите, чтобы установить настройки этого персонажа в качестве настроек по умолчанию, применить настройки по умолчанию к этому персонажу или сбросить их.</VUIP.DefaultAssignmentsTip>
+  <VUIP.DefaultAssignmentsSet>{0}'s задания теперь являются значением по умолчанию для {1}.</VUIP.DefaultAssignmentsSet>
+  <VUIP.DefaultAssignmentsLoaded>{0} теперь содержит назначения по умолчанию.</VUIP.DefaultAssignmentsLoaded>
+  <VUIP.DefaultMatchesTip>Эта пешка соответствует значению по умолчанию.</VUIP.DefaultMatchesTip>
+  <VUIP.DefaultMenuSet>Установить по умолчанию</VUIP.DefaultMenuSet>
+  <VUIP.DefaultMenuLoad>Загрузить настройки по умолчанию</VUIP.DefaultMenuLoad>
+  <VUIP.DefaultMenuClear>Очистить настройки по умолчанию</VUIP.DefaultMenuClear>
+  <VUIP.DefaultMenuLoadAll>Загрузить настройки по умолчанию для всех колонистов</VUIP.DefaultMenuLoadAll>
+  <VUIP.DefaultMenuSetSlave>Установить в качестве подчиненного по умолчанию</VUIP.DefaultMenuSetSlave>
+  <VUIP.DefaultMenuLoadSlave>Загрузить значения по умолчанию для подчиненного устройства</VUIP.DefaultMenuLoadSlave>
+  <VUIP.DefaultMenuLoadAllSlave>Загрузить настройки по умолчанию для подчиненных серверов на все подчиненные серверы</VUIP.DefaultMenuLoadAllSlave>
+  <VUIP.DefaultMenuClearSlave>Сбросить настройки по умолчанию для подчиненного устройства</VUIP.DefaultMenuClearSlave>
+  <VUIP.DefaultAllMatch>Все уже совпадают</VUIP.DefaultAllMatch>
+  <VUIP.DefaultLoadedAll>Загрузить настройки по умолчанию в {0} пешек на этой линии.</VUIP.DefaultLoadedAll>
+  <VUIP.DefaultForColonists>Новые поселенцы</VUIP.DefaultForColonists>
+  <VUIP.DefaultForSlaves>Новые рабы</VUIP.DefaultForSlaves>
+  <VUIP.DefaultSlaveTip>У подчиненных есть собственные настройки по умолчанию, поэтому это меню позволяет установить и загрузить настройки по умолчанию для подчиненных. Подчиненные, присоединившиеся к системе в тот момент, когда настройки по умолчанию для подчиненных не установлены, получают настройки по умолчанию для колонистов.</VUIP.DefaultSlaveTip>
+  <VUIP.ClearDefaultScheduleSlave>Очистить расписание по умолчанию для подчиненного устройства</VUIP.ClearDefaultScheduleSlave>
+  <VUIP.ClearDefaultWorkPrioritiesSlave>Очистить приоритеты задач подчиненного по умолчанию</VUIP.ClearDefaultWorkPrioritiesSlave>
+  <VUIP.ClearDefaultAssignmentsSlave>Очистить настройки по умолчанию для подчиненных устройств</VUIP.ClearDefaultAssignmentsSlave>
+  <VUIP.DefaultAlreadyMatches>Уже соответствует настройкам по умолчанию</VUIP.DefaultAlreadyMatches>
+  <VUIP.DefaultNotSet>Настройки по умолчанию не заданы</VUIP.DefaultNotSet>
+  <VUIP.EnableNewGameDefaults>"Сохранить" на страницах Рассказчика и Мира</VUIP.EnableNewGameDefaults>
+  <VUIP.EnableNewGameDefaultsTip>Добавляет кнопку «Установить по умолчанию» на страницы «Рассказчик» и «Генерация мира» при запуске новой игры. Сохраненные настройки будут загружены при следующем создании колонии. Семя мира никогда не сохраняется.</VUIP.EnableNewGameDefaultsTip>
+  <VUIP.ClearStorytellerDefault>Очистить настройки «Рассказчика» по умолчанию</VUIP.ClearStorytellerDefault>
+  <VUIP.ClearWorldDefault>Очистить настройки мира по умолчанию</VUIP.ClearWorldDefault>
+  <VUIP.SetAsDefault>Сохранить</VUIP.SetAsDefault>
+  <VUIP.SetStorytellerDefaultTip>Сохраняет рассказчика, сложность (включая пользовательские настройки сложности) и стиль сохранений или режима обятельств в качестве настроек по умолчанию для новой игры.</VUIP.SetStorytellerDefaultTip>
+  <VUIP.SetWorldDefaultTip>Сохраняет все желаемые измененные настройки для новых игр. Зерно также будет меняться. Фракции, добавленные модами позже, отображаются при открытие страницы мира.</VUIP.SetWorldDefaultTip>
+  <VUIP.ChooseDifficultyFirst>Выберите уровень сложности, прежде чем установить его по умолчанию.</VUIP.ChooseDifficultyFirst>
+  <VUIP.NewGameDefaultsSaved>Сохранен для дальнейших игр.</VUIP.NewGameDefaultsSaved>
+  <VUIP.NewFactionsTitle>Новые фракции</VUIP.NewFactionsTitle>
+  <VUIP.NewFactionsIntro>Эти фракции были добавлены в игру после того, как вы сохранили настройки мира по умолчанию. Фракции, отмеченные галочкой, добавляются в этот мир и в ваш мир по умолчанию. Фракции, не отмеченные галочкой, больше не будут предлагаться.</VUIP.NewFactionsIntro>
+  <VUIP.NewFactionsLegacy>Ваши настройки мира по умолчанию были сохранены в более старой версии, которая не учитывала доступные на тот момент фракции. Здесь перечислены все фракции, которые не включены в настройки по умолчанию. Отметьте галочкой те, которые хотите добавить в этот мир и в настройки по умолчанию. Фракции, оставшиеся без галочки, больше не будут предлагаться к выбору..</VUIP.NewFactionsLegacy>
+  <VUIP.NewFactionReplaces>заменить {0}</VUIP.NewFactionReplaces>
+  <VUIP.NewFactionsLimit>В мире может быть не более {0} фракций. Сначала снимите отметку с другой фракции.</VUIP.NewFactionsLimit>
+  <VUIP.NewFactionsAdd>Добавить {0} по умолчанию</VUIP.NewFactionsAdd>
+  <VUIP.NewFactionsSkip>Не добавляйте ничего</VUIP.NewFactionsSkip>
+  <VUIP.NewFactionsLater>Спроси меня в следующий раз</VUIP.NewFactionsLater>
+  <VUIP.NewFactionsAdded>В этот мир и в ваш мир по умолчанию добавлены новые фракции.</VUIP.NewFactionsAdded>
+  <VUIP.SetQuestRewardDefaultsTip>Сохранить текущие настройки «Принять добрую волю» и «Принять честь» по типу фракции и применять их при создании фракций в будущих играх.</VUIP.SetQuestRewardDefaultsTip>
+  <VUIP.QuestRewardDefaultsSaved>Настройки наград за прохождение квестов сохранены в качестве значений по умолчанию для будущих игр.</VUIP.QuestRewardDefaultsSaved>
+  <VUIP.ClearQuestRewardDefaults>Очистить настройки по умолчанию для наград за квесты</VUIP.ClearQuestRewardDefaults>
+  <VUIP.UnforbidAllDone>Разрешено предметов {0} .</VUIP.UnforbidAllDone>
+  <VUIP.UnforbidAllNone>Запрещённых предметов не найдено.</VUIP.UnforbidAllNone>
+  <VUIP.MainBarIconPicker>Выбрать значок</VUIP.MainBarIconPicker>
+  <VUIP.MainBarIconDefault>По умолчанию</VUIP.MainBarIconDefault>
+  <VUIP.MainBarIconNone>Нет</VUIP.MainBarIconNone>
+  <VUIP.MainBarOnBarTip>Оставить эту вкладку на главной панели.</VUIP.MainBarOnBarTip>
+  <VUIP.MainBarDropdownTip>Поместить эту вкладку в выпадающее меню: выберите существующее или создайте новое.</VUIP.MainBarDropdownTip>
+  <VUIP.MainBarHiddenTip>Скрыть эту вкладку с панели. Её горячая клавиша продолжит работать.</VUIP.MainBarHiddenTip>
+  <VUIP.MainBarMore>Ещё</VUIP.MainBarMore>
+  <VUIP.MainBarMoreTip>Вкладки перемещены за пределы главной панели.</VUIP.MainBarMoreTip>
+  <VUIP.MainBarNewMenu>Новое меню...</VUIP.MainBarNewMenu>
+  <VUIP.MainBarMenuNamePrompt>Название меню:</VUIP.MainBarMenuNamePrompt>
+  <VUIP.MainBarMenuDefaultName>Меню  {0}</VUIP.MainBarMenuDefaultName>
+  <VUIP.MainBarMenuDelete>Удалить</VUIP.MainBarMenuDelete>
+  <VUIP.MainBarMenuDeleteTip>Удалите это меню. Его вкладки перемещаются в раздел «Ещё».</VUIP.MainBarMenuDeleteTip>
+  <VUIP.MainBarMenuDeleteMoreTip>«Ещё» удалить нельзя: в нём хранятся вкладки из модов, добавленных позже.</VUIP.MainBarMenuDeleteMoreTip>
+  <VUIP.Enabled>Включить кастомный HUD</VUIP.Enabled>
+  <VUIP.EnabledTip>В отключенном состоянии правая часть HUD (оповещения, буквы, дата, погода, элементы управления скоростью и кнопки воспроизведения) отображается в стандартном стиле, чтобы вы могли сравнить. Это не приводит к отключению всего мода. Пользовательские уведомления, нижняя панель главного меню и другие настройки Vanilla UI+ по-прежнему действуют. Информация о врагах возвращается в обычный стек оповещений, а не фиксируется. Перезапуск не требуется.</VUIP.EnabledTip>
+  <VUIP.HideLockedResearchBenchAlert>Скрыть уведомление об исследовательском столе до тех пор, пока он не будет разблокирован</VUIP.HideLockedResearchBenchAlert>
+  <VUIP.HideLockedResearchBenchAlertTip>Vanilla выдает предупреждение о том, что у вас нет исследовательского стола, даже если в рамках исследований его ещё не сделали доступным для строительства. Это предупреждение скрывается до тех пор, пока не будет разблокирован хотя бы один исследовательский стол. Без модов, которые связывают доступ к столу с прохождением исследований, это ничего не меняет, поскольку для простого исследовательского стола не требуется прохождение исследований.</VUIP.HideLockedResearchBenchAlertTip>
+  <VUIP.EnableSnooze>Включить откладывание уведомлений</VUIP.EnableSnooze>
+  <VUIP.RaidLetterStrategy>Показывать тактику рейда</VUIP.RaidLetterStrategy>
+  <VUIP.RaidLetterStrategyTip>Добавляет «Подготовка» к названию письма о рейде, когда участники рейда собираются или готовят осаду перед атакой, и «Немедленно», когда они сразу же приступают к атаке.</VUIP.RaidLetterStrategyTip>
+  <VUIP.RaidLetterPreparing>Подготовка</VUIP.RaidLetterPreparing>
+  <VUIP.RaidLetterImmediate>Немедленная атака</VUIP.RaidLetterImmediate>
+  <VUIP.ThreatPoints>Очки угрозы: {0}</VUIP.ThreatPoints>
+  <VUIP.ReverseOrder>Обратное оповещение и порядок букв</VUIP.ReverseOrder>
+  <VUIP.ReverseOrderTip>Размещает письма над оповещениями и переворачивает оба списка. Самые новые письма оказываются вверху, а критические оповещения — ближе к HUD.</VUIP.ReverseOrderTip>
+  <VUIP.HudWidth>HUD ширина: {0}px</VUIP.HudWidth>
+  <VUIP.HudWidthTip>Какова ширина правых полос HUD (предупреждения, буквы, скорость, время, дата, температура).</VUIP.HudWidthTip>
+  <VUIP.ShowPreciseTime>Отображать минуты на игровом таймере</VUIP.ShowPreciseTime>
+  <VUIP.ShowPreciseTimeTip>Отображает текущее игровое время с точностью до минуты, а не только до часа.</VUIP.ShowPreciseTimeTip>
+  <VUIP.ColonyDay>День {0}</VUIP.ColonyDay>
+  <VUIP.ShowColonyWealth>Отображать богатство колонии</VUIP.ShowColonyWealth>
+  <VUIP.ShowColonyWealthTip>Добавляет строку с указанием богатства под датой (или под «Днём колонии», если он отображается). Использует общую сумму богатства текущей карты.</VUIP.ShowColonyWealthTip>
+  <VUIP.ColonyWealth>Богатство {0}</VUIP.ColonyWealth>
+  <VUIP.WorldThreat>Угроза {0} / {1}</VUIP.WorldThreat>
+  <VUIP.WorldThreatWithStage>Угроза {0} / {1} · {2}</VUIP.WorldThreatWithStage>
+  <VUIP.WorldThreatEarly>Ранняя</VUIP.WorldThreatEarly>
+  <VUIP.WorldThreatMid>Средняя</VUIP.WorldThreatMid>
+  <VUIP.WorldThreatLate>Поздняя</VUIP.WorldThreatLate>
+  <VUIP.ColonyWealthTip>Богатство колонии: {0}\nВещи: {1}\nСтроения: {2}\nПешки: {3}</VUIP.ColonyWealthTip>
+  <VUIP.DisableUltrafast>Скрыть ультра скорость</VUIP.DisableUltrafast>
+  <VUIP.DisableUltrafastTip>Удаляет четвертую кнопку скорости и соответствующую ей клавишу, как в исходной версии. В режиме разработки по-прежнему можно использовать клавишу ультрафаст.</VUIP.DisableUltrafastTip>
+  <VUIP.EventSpeedSetting>Скорость Эвентов: {0}</VUIP.EventSpeedSetting>
+  <VUIP.EventSpeedTip>Когда рейд или другое событие вызывает замедление, этот параметр определяет, с какой скоростью будет продолжать работать игра. Щелкните правой кнопкой мыши по кнопкам регулировки скорости, чтобы открыть то же меню.</VUIP.EventSpeedTip>
+  <VUIP.EventSpeedMenu>Скорость Эвента</VUIP.EventSpeedMenu>
+  <VUIP.EventSpeedSlow>Медленно (половина 1x)</VUIP.EventSpeedSlow>
+  <VUIP.EventSpeedNormal>Нормальная (1x)</VUIP.EventSpeedNormal>
+  <VUIP.EventSpeedFast>Быстро (2x)</VUIP.EventSpeedFast>
+  <VUIP.EventSpeedHalf>Половина текущей скорости</VUIP.EventSpeedHalf>
+  <VUIP.EventSpeedIgnore>Игнорировать (сохранить текущую скорость)</VUIP.EventSpeedIgnore>
+  <VUIP.SpeedNormal>1x Скорость: {0}x</VUIP.SpeedNormal>
+  <VUIP.SpeedNormalTip>Коэффициент тика при нормальной скорости.</VUIP.SpeedNormalTip>
+  <VUIP.SpeedFast>2x Скорость: {0}x</VUIP.SpeedFast>
+  <VUIP.SpeedFastTip>Коэффициент тиков для второй кнопки скорости.</VUIP.SpeedFastTip>
+  <VUIP.SpeedSuperfast>3x Скорость: {0}x</VUIP.SpeedSuperfast>
+  <VUIP.SpeedSuperfastTip>Коэффициент тика для кнопки третьей скорости.</VUIP.SpeedSuperfastTip>
+  <VUIP.SpeedUltrafast>4x Скорость: {0}x</VUIP.SpeedUltrafast>
+  <VUIP.SpeedUltrafastTip>Коэффициент тиков для режима Ультра-скорости. Доступен без режима разработки, если режим Ультра-скорости не скрыт.</VUIP.SpeedUltrafastTip>
+  <VUIP.PlayButtonsMap>Колония</VUIP.PlayButtonsMap>
+  <VUIP.PlayButtonsWorld>Мир</VUIP.PlayButtonsWorld>
+  <VUIP.PlayButtonDefaultsUseCurrent>Использовать текущие настройки</VUIP.PlayButtonDefaultsUseCurrent>
+  <VUIP.PlayButtonDefaultsNoGame>Загрузите игру, чтобы скопировать её текущие настройки.</VUIP.PlayButtonDefaultsNoGame>
+  <VUIP.PlayButtonDefaultOn>В новых играх: вкл</VUIP.PlayButtonDefaultOn>
+  <VUIP.PlayButtonDefaultOff>В новых играх: выкл</VUIP.PlayButtonDefaultOff>
+  <VUIP.PlayButtonsShowAll>Показать все</VUIP.PlayButtonsShowAll>
+  <VUIP.PlayButtonsHideAll>Скрыть все</VUIP.PlayButtonsHideAll>
+  <VUIP.PlayButtonSettingsTip>Настройки Vanilla UI+.</VUIP.PlayButtonSettingsTip>
+  <VUIP.ClearSnoozes>Очистить дремоту</VUIP.ClearSnoozes>
+  <VUIP.ClearSnoozesDone>Сброшено отложенных уведомлений {0} .</VUIP.ClearSnoozesDone>
+  <VUIP.ClearSnoozesNeedGame>Загрузите сохранение, чтобы сбросить отложенные уведомления.</VUIP.ClearSnoozesNeedGame>
+  <VUIP.SnoozeTip>Щёлкните правой кнопкой мыши, чтобы отложить уведомления этого типа на {0} дней.</VUIP.SnoozeTip>
+  <VUIP.BleedingOut>Истекают кровью</VUIP.BleedingOut>
+  <VUIP.BleedingOutDesc>Эти персонажи погибнут от потери крови, если кровотечение не остановить:\n\n{0}</VUIP.BleedingOutDesc>
+  <VUIP.HostilesPresent>Обнаружены враги</VUIP.HostilesPresent>
+  <VUIP.HostilesPresentDesc>На одной карте с вашими персонажами находятся следующие враждебные существа:\n\n{0}</VUIP.HostilesPresentDesc>
+  <VUIP.ShowTraderPresentAlert>Присутствие торговца</VUIP.ShowTraderPresentAlert>
+  <VUIP.ShowTraderPresentAlertTip>Получите уведомление, пока торговый караван или орбитальный торговый корабль еще доступны. Орбитальные корабли отображаются в списке только при наличии исправной консоли связи. В базовой версии игры при прибытии отправляется лишь письмо, которое прокручивается, а торговец остается ждать. Нажмите, чтобы перейти к торговцу или к консоли связи для связи с орбитальным кораблем.</VUIP.ShowTraderPresentAlertTip>
+  <VUIP.ShowBatteriesLowAlert>Низкий заряд батарей</VUIP.ShowBatteriesLowAlert>
+  <VUIP.BatteryLowPercent>Предупреждение о недозаряде: {0}%</VUIP.BatteryLowPercent>
+  <VUIP.BatteryLowPercentTip>Выдавать предупреждение, когда заряд батареи в сети разрядки составляет менее указанной доли от общей емкости батареи.</VUIP.BatteryLowPercentTip>
+  <VUIP.BatteriesLow>Низкий заряд батарей</VUIP.BatteriesLow>
+  <VUIP.BatteriesLowDesc>Эти энергосети разряжают свои аккумуляторы:\n\n{0}</VUIP.BatteriesLowDesc>
+  <VUIP.BatteriesLowLine>{0}% Заряд, {1} осталось</VUIP.BatteriesLowLine>
+  <VUIP.TraderPresent>Торговцы на месте</VUIP.TraderPresent>
+  <VUIP.TraderPresentDesc>Сейчас здесь находятся следующие торговцы. Со временем они покинут поселение:\n\n{0}</VUIP.TraderPresentDesc>
+  <VUIP.TraderPresentOrbital>{0}, на орбите (торговля через консоль связи)</VUIP.TraderPresentOrbital>
+  <VUIP.AtmospherePressureTip>Атмосферное давление: {0} hPa</VUIP.AtmospherePressureTip>
+  <VUIP.AtmosphereWindTip>Ветер дует со стороны {0}, {1} m/s. Стрелка указывает направление движения воздуха.</VUIP.AtmosphereWindTip>
+  <VUIP.AtmosphereCalmTip>Безветренно.</VUIP.AtmosphereCalmTip>
+  <VUIP.AtmosphereHumidityTip>Относительная влажность: {0}%</VUIP.AtmosphereHumidityTip>
+  <VUIP.AtmosphereOxygenTip>Кислород: {0}%</VUIP.AtmosphereOxygenTip>
+  <VUIP.AtmosphereSoilTip>Вода в почве: {0} of {1} mm</VUIP.AtmosphereSoilTip>
+  <VUIP.AtmosphereNoSoilTip>В почве нет воды.</VUIP.AtmosphereNoSoilTip>
+  <VUIP.HideSpeedButtons>Скрыть кнопки скорости</VUIP.HideSpeedButtons>
+  <VUIP.HideSpeedButtonsTip>Скрывает кнопки паузы и регулировки скорости. Клавиша пробела и клавиши скорости (1–4) по-прежнему работают.</VUIP.HideSpeedButtonsTip>
+</LanguageData>

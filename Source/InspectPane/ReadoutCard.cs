@@ -10,7 +10,7 @@ public sealed class ReadoutCard
     public string Value = string.Empty;
     public Color ValueColor = Color.white;
     // Stat icon from the readout atlas; used when no texture, thing or def is set.
-    public int Icon = -1;
+    public ReadoutIcon Icon = ReadoutIcon.None;
     public Texture2D? IconTexture;
     public Thing? IconInstance;
     public ThingDef? IconThing;

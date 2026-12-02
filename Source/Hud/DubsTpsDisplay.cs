@@ -22,6 +22,10 @@ public static class DubsTpsDisplay
     private static readonly Func<bool>? CurrentlyProfiling;
     private static readonly bool CanUpdate;
     private static readonly CounterBarLabels Labels = new CounterBarLabels();
+    private static readonly object[] PrefixArgs = new object[3];
+
+    /// <summary>True while the fallback calls Dubs' own drawing, which the patch otherwise blocks.</summary>
+    public static bool DrawingOwn;
 
     static DubsTpsDisplay()
     {
@@ -147,11 +151,22 @@ public static class DubsTpsDisplay
 
         if (!hideCounter)
         {
-            AlertDrawer.DrawBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - 52f, AlertDrawer.BarWidth, 52f));
+            UiWidgets.HudBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - 52f, AlertDrawer.BarWidth, 52f));
         }
 
-        object[] args = { UI.screenWidth - AlertDrawer.BarWidth, AlertDrawer.BarWidth, curBaseY };
-        PrefixMethod.Invoke(null, args);
-        curBaseY = (float)args[2];
+        PrefixArgs[0] = UI.screenWidth - AlertDrawer.BarWidth;
+        PrefixArgs[1] = AlertDrawer.BarWidth;
+        PrefixArgs[2] = curBaseY;
+        DrawingOwn = true;
+        try
+        {
+            PrefixMethod.Invoke(null, PrefixArgs);
+        }
+        finally
+        {
+            DrawingOwn = false;
+        }
+
+        curBaseY = (float)PrefixArgs[2];
     }
 }

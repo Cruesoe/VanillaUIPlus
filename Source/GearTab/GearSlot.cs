@@ -7,6 +7,7 @@ namespace VanillaUIPlus;
 /// <summary>Body part groups plus layers; slots no loaded apparel can fill are left out.</summary>
 public sealed class GearSlot
 {
+    public readonly string Key;
     public readonly string Label;
     public readonly string Tip;
 
@@ -22,6 +23,7 @@ public sealed class GearSlot
 
     private GearSlot(string key, List<BodyPartGroupDef>? groups, List<ApparelLayerDef>? layers, BodyPartGroupDef? nudityGroup)
     {
+        Key = key;
         Label = key.Translate();
         Tip = (key + "Tip").Translate();
         Groups = groups;

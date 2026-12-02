@@ -16,8 +16,6 @@ public static class CharacterTabSize
     // Space under the first section when the column overflows, which Progression Education always triggers.
     private const float FirstSectionGap = 22f;
     private const float Margin = 1f;
-    // Room left for the bottom bar, tab row and inspect pane, which the tab sits on top of.
-    private static float ReservedScreenHeight => PawnReadout.CurrentPaneHeight() + 75f;
 
     private static readonly Dictionary<int, float> ExtraByPawn = new Dictionary<int, float>();
     // Reads one section's rect height straight from the game's List<LeftRectSection>, without boxing the struct.
@@ -36,7 +34,7 @@ public static class CharacterTabSize
     {
         if (pawn != null && ExtraByPawn.TryGetValue(pawn.thingIDNumber, out float extra))
         {
-            size.y += Mathf.Min(extra, Mathf.Max(0f, UI.screenHeight - ReservedScreenHeight - size.y));
+            size.y += Mathf.Min(extra, Mathf.Max(0f, PawnReadout.MaxTabHeight() - size.y));
         }
 
         return size;

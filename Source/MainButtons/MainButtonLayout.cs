@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -19,18 +20,8 @@ public static class MainButtonLayout
     private static readonly List<MainButtonLayoutEntry> BarSlots = new List<MainButtonLayoutEntry>();
     private static readonly List<bool> BarCompact = new List<bool>();
     private static readonly HashSet<string> KnownNames = new HashSet<string>();
-    private static readonly List<MainButtonLayoutEntry> SettingsRows = new List<MainButtonLayoutEntry>();
-    private static readonly Color SelectedFill = new Color(0.22f, 0.50f, 0.82f, 0.95f);
-    private static readonly Color RowAlt = new Color(1f, 1f, 1f, 0.04f);
-    private static readonly Color DropLine = new Color(0.45f, 0.78f, 1f, 1f);
     private static bool merged;
     private static int mergedDefCount;
-    private static int dragFrom = -1;
-    private static string? moreLabel;
-    private static string? menuTip;
-
-    private const float SettingsRowH = 28f;
-    private const float SettingsRowGap = 6f;
 
     // Shipped icon and look per button, applied only when its entry is first created; an empty path keeps the def's icon.
     private static readonly Dictionary<string, (string IconPath, MainButtonLook Look)> DefaultLooks =
@@ -178,46 +169,7 @@ public static class MainButtonLayout
             return;
         }
 
-        EnsureInitialized();
-        CountMenuTabs();
-
-        BarSlots.Clear();
-        BarCompact.Clear();
-        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
-        float weight = 0f;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            MainButtonLayoutEntry entry = entries[i];
-            if (IsMenu(entry))
-            {
-                if (MenuCounts.TryGetValue(entry.defName, out int tabs) && tabs > 0)
-                {
-                    bool menuCompact = MainButtonPainter.Compact(null, entry);
-                    BarSlots.Add(entry);
-                    BarCompact.Add(menuCompact);
-                    weight += menuCompact ? 0.5f : 1f;
-                }
-
-                continue;
-            }
-
-            if (entry.placement != MainButtonPlacement.Bar)
-            {
-                continue;
-            }
-
-            MainButtonDef? def = DefOf(entry);
-            if (def == null || !ShouldDraw(def, entry))
-            {
-                continue;
-            }
-
-            bool compact = MainButtonPainter.Compact(def, entry);
-            BarSlots.Add(entry);
-            BarCompact.Add(compact);
-            weight += compact ? 0.5f : 1f;
-        }
-
+        float weight = CollectBarSlots(BarSlots, BarCompact);
         if (weight <= 0f)
         {
             return;
@@ -252,339 +204,119 @@ public static class MainButtonLayout
         }
     }
 
-    public static void DrawSettings(Listing_Standard list)
+    /// <summary>Fills the bar's buttons in order with whether each is half width, and returns the bar's width in full-width buttons.</summary>
+    public static float CollectBarSlots(List<MainButtonLayoutEntry> slots, List<bool> compact)
     {
         EnsureInitialized();
-        EnsureMoreEntry();
-        Text.Font = GameFont.Small;
-        list.Label("VUIP.MainBarTip".Translate());
-        list.Gap(4f);
-
-        // Snapshot: row actions such as deleting a menu change the list while it is drawn.
-        List<MainButtonLayoutEntry> entries = SettingsRows;
-        entries.Clear();
-        entries.AddRange(UiPlusMod.Settings.mainButtons);
-        int count = entries.Count;
-        const float stride = SettingsRowH + SettingsRowGap;
-        Rect block = list.GetRect(Mathf.Max(0f, count * stride));
-        if (dragFrom >= 0)
+        CountMenuTabs();
+        slots.Clear();
+        compact.Clear();
+        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
+        float weight = 0f;
+        for (int i = 0; i < entries.Count; i++)
         {
-            if (Event.current.rawType == EventType.MouseUp || Event.current.type == EventType.MouseUp)
+            MainButtonLayoutEntry entry = entries[i];
+            MainButtonDef? def = null;
+            if (IsMenu(entry))
             {
-                Reorder(dragFrom, InsertIndex(block, stride, count));
-                dragFrom = -1;
-                if (Event.current.type != EventType.Used)
+                if (!MenuCounts.TryGetValue(entry.defName, out int tabs) || tabs == 0)
                 {
-                    Event.current.Use();
+                    continue;
                 }
             }
-        }
-
-        int insertAt = dragFrom >= 0 ? InsertIndex(block, stride, count) : -1;
-        for (int i = 0; i < count; i++)
-        {
-            Rect row = new Rect(block.x, block.y + i * stride, block.width, SettingsRowH);
-            DrawRow(row, entries[i], i);
-        }
-
-        if (dragFrom >= 0 && insertAt >= 0 && Event.current.type == EventType.Repaint)
-        {
-            float y = block.y + insertAt * stride - SettingsRowGap / 2f;
-            if (insertAt == 0)
+            else if (entry.placement != MainButtonPlacement.Bar || (def = DefOf(entry)) == null || !ShownNow(def, entry))
             {
-                y = block.y;
+                continue;
             }
 
-            Widgets.DrawBoxSolid(new Rect(block.x, y - 1.5f, block.width, 3f), DropLine);
+            bool half = MainButtonPainter.Compact(def, entry);
+            slots.Add(entry);
+            compact.Add(half);
+            weight += half ? 0.5f : 1f;
         }
 
-        list.Gap(6f);
-        string newMenu = "VUIP.MainBarNewMenu".Translate();
-        Rect button = list.GetRect(30f);
-        button.width = Mathf.Max(160f, Text.CalcSize(newMenu).x + 24f);
-        TooltipHandler.TipRegion(button, "VUIP.MainBarNewMenuTip".Translate());
-        if (dragFrom < 0 && Widgets.ButtonText(button, newMenu))
-        {
-            PromptNewMenu(null);
-        }
+        return weight;
     }
 
-    private static void DrawRow(Rect row, MainButtonLayoutEntry entry, int index)
+    public static string Label(MainButtonLayoutEntry entry)
     {
-        bool menu = IsMenu(entry);
-        MainButtonDef? def = menu ? null : DefOf(entry);
-        if (!menu && def == null)
+        return IsMenu(entry) ? MenuLabel(entry) : DefOf(entry) is { } def ? MainButtonPainter.TabLabel(def, entry) : entry.defName;
+    }
+
+    /// <summary>Whether a tab is hidden only because its mod hides it; it appears in its place when the mod shows it.</summary>
+    public static bool HiddenByMod(MainButtonLayoutEntry entry)
+    {
+        return !IsMenu(entry) && entry.followsMod && DefOf(entry) is { buttonVisible: false };
+    }
+
+    /// <summary>Puts a tab on the bar, in a menu or among the hidden tabs, before another entry or at the end of that place; menus only move along the bar.</summary>
+    public static void Place(MainButtonLayoutEntry entry, MainButtonPlacement placement, string menuId, MainButtonLayoutEntry? before)
+    {
+        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
+        int from = entries.IndexOf(entry);
+        if (from < 0)
         {
             return;
         }
 
-        if (index % 2 == 1)
+        if (IsMenu(entry))
         {
-            Widgets.DrawBoxSolid(row, RowAlt);
-        }
-
-        if (dragFrom == index)
-        {
-            Widgets.DrawBoxSolid(row, new Color(0.45f, 0.78f, 1f, 0.18f));
-        }
-        else if (dragFrom < 0)
-        {
-            Widgets.DrawHighlightIfMouseover(row);
-        }
-
-        const float gripW = 14f;
-        const float iconW = 24f;
-        const float chipH = 22f;
-        float lookW = SegmentGroupWidth(126f, LookKeys);
-        float placeW = PlaceGroupWidth();
-        const float groupGap = 6f;
-        float chipY = row.y + (row.height - chipH) / 2f;
-        Rect place = new Rect(row.xMax - placeW, chipY, placeW, chipH);
-        Rect look = new Rect(place.x - lookW - groupGap, chipY, lookW, chipH);
-        Rect grip = new Rect(row.x + 2f, chipY, gripW, chipH);
-        Rect icon = new Rect(grip.xMax + 4f, row.y + (row.height - iconW) / 2f, iconW, iconW);
-        Rect label = new Rect(icon.xMax + 6f, row.y, Mathf.Max(24f, look.x - 8f - (icon.xMax + 6f)), row.height);
-
-        DrawGrip(grip);
-        DrawIconButton(icon, def, entry);
-
-        Color old = GUI.color;
-        if (!menu && (entry.placement == MainButtonPlacement.Hidden || entry.followsMod && !def!.buttonVisible))
-        {
-            GUI.color = new Color(1f, 1f, 1f, 0.45f);
-        }
-
-        Text.Anchor = TextAnchor.MiddleLeft;
-        Text.WordWrap = false;
-        Widgets.Label(label, menu ? MenuLabel(entry) : MainButtonPainter.TabLabel(def!, entry));
-        Text.WordWrap = true;
-        Text.Anchor = TextAnchor.UpperLeft;
-        GUI.color = old;
-
-        if (menu)
-        {
-            TooltipHandler.TipRegion(label, (IsMore(entry) ? "VUIP.MainBarMoreRowTip" : "VUIP.MainBarMenuRowTip").Translate());
-        }
-        else if (Mouse.IsOver(label))
-        {
-            string renameTip = "VUIP.MainBarTabRenameTip".Translate(def!.LabelCap);
-            TooltipHandler.TipRegion(label, def.description.NullOrEmpty() ? renameTip : def.description + "\n\n" + renameTip);
-        }
-
-        DrawLookChoices(look, entry);
-        if (menu)
-        {
-            DrawMenuActions(place, entry);
+            placement = MainButtonPlacement.Bar;
         }
         else
         {
-            DrawPlaceChoices(place, entry);
-        }
-
-        if (dragFrom < 0)
-        {
-            Rect gripHit = new Rect(grip.x, row.y, grip.width + 2f, row.height);
-            Widgets.DraggableResult labelResult = Widgets.DraggableResult.Idle;
-            if (Widgets.ButtonInvisibleDraggable(gripHit) == Widgets.DraggableResult.Dragged
-                || (labelResult = Widgets.ButtonInvisibleDraggable(label)) == Widgets.DraggableResult.Dragged)
+            // Showing a tab its mod has hidden forces it on.
+            if (entry.placement == MainButtonPlacement.Hidden && placement != MainButtonPlacement.Hidden && DefOf(entry) is { buttonVisible: false })
             {
-                dragFrom = index;
+                entry.followsMod = false;
             }
-            // Clicking a tab's name without dragging renames it
-            else if (!menu && labelResult == Widgets.DraggableResult.Pressed)
+
+            entry.placement = placement;
+            if (placement == MainButtonPlacement.Dropdown)
             {
-                Find.WindowStack.Add(new Dialog_NameMainButton(MainButtonPainter.TabLabel(def!, entry), "VUIP.MainBarTabNamePrompt", name => RenameTab(def!, entry, name)));
-            }
-        }
-    }
-
-    private static readonly string[] LookKeys = { "VUIP.MainBarLookIcon", "VUIP.MainBarLookBoth", "VUIP.MainBarLookText" };
-    private static readonly string[] PlaceSideKeys = { "VUIP.MainBarOnBar", "VUIP.MainBarHidden", "VUIP.MainBarShow" };
-    private const string MenuArrow = " ▾";
-    private const float MaxMenuSegmentWidth = 200f;
-
-    // Bar and Hide/Show fit their labels; the menu segment fits the longest menu name with its arrow.
-    private static float PlaceSideWidth()
-    {
-        float widest = 0f;
-        foreach (string key in PlaceSideKeys)
-        {
-            widest = Mathf.Max(widest, TextCache.Width(TextCache.Key(key)));
-        }
-
-        return Mathf.Max(50f, widest + 16f);
-    }
-
-    private static float MenuSegmentWidth()
-    {
-        float widest = TextCache.Width(TextCache.Key("VUIP.MainBarDropdown") + MenuArrow);
-        foreach (MainButtonLayoutEntry entry in UiPlusMod.Settings.mainButtons)
-        {
-            if (IsMenu(entry))
-            {
-                widest = Mathf.Max(widest, TextCache.Width(MenuLabel(entry) + MenuArrow));
+                entry.menu = menuId == MoreId ? string.Empty : menuId;
             }
         }
 
-        return Mathf.Min(MaxMenuSegmentWidth, widest + 16f);
+        entries.RemoveAt(from);
+        int at = ReferenceEquals(before, entry) ? from : before != null ? entries.IndexOf(before) : -1;
+        if (at < 0)
+        {
+            at = EndOf(entries, placement, menuId);
+        }
+
+        entries.Insert(Mathf.Clamp(at, 0, entries.Count), entry);
+        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+        CloseDropdown();
+        UiPlusMod.Instance.WriteSettings();
     }
 
-    private static float PlaceGroupWidth()
+    // The index just after the last entry in that place: bar buttons and menus, a menu's tabs (or the menu itself), or the hidden tabs.
+    private static int EndOf(List<MainButtonLayoutEntry> entries, MainButtonPlacement placement, string menuId)
     {
-        return Mathf.Max(150f, PlaceSideWidth() * 2f + MenuSegmentWidth());
+        int last = -1;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            MainButtonLayoutEntry e = entries[i];
+            bool inPlace = placement switch
+            {
+                MainButtonPlacement.Bar => IsMenu(e) || e.placement == MainButtonPlacement.Bar,
+                MainButtonPlacement.Dropdown => IsMenu(e) ? e.defName == menuId : e.placement == MainButtonPlacement.Dropdown && MenuKey(e) == menuId,
+                _ => !IsMenu(e) && e.placement == MainButtonPlacement.Hidden,
+            };
+            if (inPlace)
+            {
+                last = i;
+            }
+        }
+
+        return last < 0 ? entries.Count : last + 1;
     }
 
-    // Three equal segments wide enough for the widest label in the normal font, and never narrower than the default width.
-    private static float SegmentGroupWidth(float minWidth, string[] keys)
+    // Outside a game, a tab's worker can't be asked, so only its mod's own hiding counts.
+    private static bool ShownNow(MainButtonDef def, MainButtonLayoutEntry entry)
     {
-        float widest = 0f;
-        foreach (string key in keys)
-        {
-            widest = Mathf.Max(widest, TextCache.Width(TextCache.Key(key)));
-        }
-
-        return Mathf.Max(minWidth, 3f * (widest + 12f));
-    }
-
-    private static void DrawGrip(Rect rect)
-    {
-        Color old = GUI.color;
-        GUI.color = new Color(1f, 1f, 1f, 0.4f);
-        float cx = rect.center.x;
-        float cy = rect.center.y;
-        for (int i = -1; i <= 1; i++)
-        {
-            Widgets.DrawLineHorizontal(cx - 4f, cy + i * 3.5f, 8f);
-        }
-
-        GUI.color = old;
-        TooltipHandler.TipRegion(rect, "VUIP.MainBarDragTip".Translate());
-    }
-
-    private static void DrawLookChoices(Rect rect, MainButtonLayoutEntry entry)
-    {
-        MainButtonLook look = entry.look;
-        DrawSegment(
-            new Rect(rect.x, rect.y, rect.width / 3f, rect.height),
-            "VUIP.MainBarLookIcon".Translate(),
-            "VUIP.MainBarLookIconTip".Translate(),
-            look == MainButtonLook.IconOnly,
-            () => SetLook(entry, MainButtonLook.IconOnly));
-        DrawSegment(
-            new Rect(rect.x + rect.width / 3f, rect.y, rect.width / 3f, rect.height),
-            "VUIP.MainBarLookBoth".Translate(),
-            "VUIP.MainBarLookBothTip".Translate(),
-            look == MainButtonLook.TextAndIcon,
-            () => SetLook(entry, MainButtonLook.TextAndIcon));
-        DrawSegment(
-            new Rect(rect.x + rect.width * 2f / 3f, rect.y, rect.width - rect.width * 2f / 3f, rect.height),
-            "VUIP.MainBarLookText".Translate(),
-            "VUIP.MainBarLookTextTip".Translate(),
-            look == MainButtonLook.TextOnly,
-            () => SetLook(entry, MainButtonLook.TextOnly));
-        Widgets.DrawBox(rect);
-    }
-
-    private static void DrawPlaceChoices(Rect rect, MainButtonLayoutEntry entry)
-    {
-        float side = PlaceSideWidth();
-        float middle = rect.width - side * 2f;
-        DrawSegment(
-            new Rect(rect.x, rect.y, side, rect.height),
-            "VUIP.MainBarOnBar".Translate(),
-            "VUIP.MainBarOnBarTip".Translate(),
-            entry.placement == MainButtonPlacement.Bar,
-            () => SetPlacement(entry, MainButtonPlacement.Bar));
-        bool inMenu = entry.placement == MainButtonPlacement.Dropdown;
-        string menuName = inMenu ? MenuLabel(FindMenu(MenuKey(entry))) : "VUIP.MainBarDropdown".Translate().ToString();
-        DrawSegment(
-            new Rect(rect.x + side, rect.y, middle, rect.height),
-            TextCache.Truncate(menuName, middle - 12f - TextCache.Width(MenuArrow)) + MenuArrow,
-            "VUIP.MainBarDropdownTip".Translate(),
-            inMenu,
-            () => OpenMenuPicker(entry));
-        bool hidden = entry.placement == MainButtonPlacement.Hidden;
-        DrawSegment(
-            new Rect(rect.x + side + middle, rect.y, rect.width - side - middle, rect.height),
-            hidden ? "VUIP.MainBarShow".Translate() : "VUIP.MainBarHidden".Translate(),
-            hidden ? "VUIP.MainBarShowTip".Translate() : "VUIP.MainBarHiddenTip".Translate(),
-            hidden,
-            () => ToggleHidden(entry, hidden));
-        Widgets.DrawBox(rect);
-    }
-
-    // Rename and Delete for a menu row; More can be renamed but not deleted.
-    private static void DrawMenuActions(Rect rect, MainButtonLayoutEntry entry)
-    {
-        float w = rect.width / 2f;
-        DrawSegment(
-            new Rect(rect.x, rect.y, w, rect.height),
-            "VUIP.MainBarMenuRename".Translate(),
-            "VUIP.MainBarMenuRenameTip".Translate(),
-            false,
-            () => Find.WindowStack.Add(new Dialog_NameMainButton(MenuLabel(entry), "VUIP.MainBarMenuNamePrompt", name => RenameMenu(entry, name))));
-        bool more = IsMore(entry);
-        DrawSegment(
-            new Rect(rect.x + w, rect.y, rect.width - w, rect.height),
-            "VUIP.MainBarMenuDelete".Translate(),
-            (more ? "VUIP.MainBarMenuDeleteMoreTip" : "VUIP.MainBarMenuDeleteTip").Translate(),
-            false,
-            () => DeleteMenu(entry),
-            active: !more);
-        Widgets.DrawBox(rect);
-    }
-
-    private static void DrawSegment(Rect rect, string label, string tip, bool selected, System.Action onClick, bool active = true)
-    {
-        if (selected)
-        {
-            Widgets.DrawBoxSolid(rect, SelectedFill);
-        }
-
-        Color old = GUI.color;
-        if (active)
-        {
-            Widgets.DrawHighlightIfMouseover(rect);
-        }
-        else
-        {
-            GUI.color = new Color(1f, 1f, 1f, 0.45f);
-        }
-
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(rect, label);
-        Text.Anchor = TextAnchor.UpperLeft;
-        GUI.color = old;
-        TooltipHandler.TipRegion(rect, tip);
-        if (active && dragFrom < 0 && Widgets.ButtonInvisible(rect))
-        {
-            onClick();
-        }
-    }
-
-    private static void DrawIconButton(Rect rect, MainButtonDef? def, MainButtonLayoutEntry entry)
-    {
-        Texture2D? tex = MainButtonPainter.ResolveIcon(def, entry);
-        Widgets.DrawBox(rect);
-        if (tex != null)
-        {
-            GUI.DrawTexture(rect.ContractedBy(2f), tex);
-        }
-        else
-        {
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Text.Font = GameFont.Small;
-            Widgets.Label(rect, "▾");
-            Text.Anchor = TextAnchor.UpperLeft;
-        }
-
-        Widgets.DrawHighlightIfMouseover(rect);
-        TooltipHandler.TipRegion(rect, "VUIP.MainBarIconTip".Translate());
-        if (dragFrom < 0 && Widgets.ButtonInvisible(rect))
-        {
-            Find.WindowStack.Add(new MainButtonIconPicker(entry));
-        }
+        return Current.ProgramState == ProgramState.Playing ? ShouldDraw(def, entry) : def.buttonVisible || !entry.followsMod;
     }
 
     private static void DrawMenuButton(MainButtonLayoutEntry entry, Rect rect)
@@ -596,23 +328,17 @@ public static class MainButtonLayout
             Widgets.DrawHighlight(rect);
         }
 
-        bool wasOpen = open;
-        MainButtonPainter.Draw(
-            rect,
-            entry,
-            null,
-            MenuLabel(entry),
-            "▾",
-            disabled: false,
-            barPercent: 0f,
-            () => ToggleMenu(entry, rect, wasOpen));
+        if (MainButtonPainter.Draw(rect, entry, null, MenuLabel(entry), "▾", disabled: false, barPercent: 0f))
+        {
+            ToggleMenu(entry, rect, open);
+        }
+
         if (!Mouse.IsOver(rect))
         {
             return;
         }
 
-        menuTip ??= "VUIP.MainBarMoreTip".Translate();
-        TooltipHandler.TipRegion(rect, menuTip);
+        TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.MainBarMoreTip"));
     }
 
     private static void ToggleMenu(MainButtonLayoutEntry entry, Rect rect, bool open)
@@ -684,20 +410,19 @@ public static class MainButtonLayout
         return def != null && ShouldDraw(def, entry);
     }
 
-    private static string MenuKey(MainButtonLayoutEntry entry)
+    public static string MenuKey(MainButtonLayoutEntry entry)
     {
         return entry.menu.NullOrEmpty() ? MoreId : entry.menu;
     }
 
-    private static string MenuLabel(MainButtonLayoutEntry? menu)
+    public static string MenuLabel(MainButtonLayoutEntry? menu)
     {
         if (menu != null && !menu.label.NullOrEmpty())
         {
             return menu.label;
         }
 
-        moreLabel ??= "VUIP.MainBarMore".Translate();
-        return moreLabel;
+        return TextCache.Key("VUIP.MainBarMore");
     }
 
     private static MainButtonLayoutEntry? FindMenu(string id)
@@ -714,7 +439,7 @@ public static class MainButtonLayout
         return null;
     }
 
-    private static void OpenMenuPicker(MainButtonLayoutEntry tab)
+    public static void OpenMenuPicker(MainButtonLayoutEntry tab)
     {
         List<FloatMenuOption> options = new List<FloatMenuOption>();
         List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
@@ -733,15 +458,11 @@ public static class MainButtonLayout
 
     private static void SetMenu(MainButtonLayoutEntry tab, string menuId)
     {
-        tab.placement = MainButtonPlacement.Dropdown;
-        tab.menu = menuId == MoreId ? string.Empty : menuId;
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-        CloseDropdown();
-        UiPlusMod.Instance.WriteSettings();
+        Place(tab, MainButtonPlacement.Dropdown, menuId, null);
     }
 
     // Names a new menu; made from a tab's row, the menu takes that tab's place and the tab moves into it.
-    private static void PromptNewMenu(MainButtonLayoutEntry? tab)
+    public static void PromptNewMenu(MainButtonLayoutEntry? tab, Action<MainButtonLayoutEntry>? created = null)
     {
         Find.WindowStack.Add(new Dialog_NameMainButton(UniqueMenuName(), "VUIP.MainBarMenuNamePrompt", name =>
         {
@@ -756,6 +477,7 @@ public static class MainButtonLayout
             };
             int at = tab == null ? -1 : entries.IndexOf(tab);
             entries.Insert(at < 0 ? entries.Count : at, menu);
+            created?.Invoke(menu);
             if (tab != null)
             {
                 SetMenu(tab, menu.defName);
@@ -767,22 +489,26 @@ public static class MainButtonLayout
         }));
     }
 
-    private static void RenameMenu(MainButtonLayoutEntry menu, string name)
+    // A new menu in the target tab's place, named after it, holding the target and then the moved tab.
+    public static MainButtonLayoutEntry GroupIntoNewMenu(MainButtonLayoutEntry target, MainButtonLayoutEntry moved)
     {
-        menu.label = name;
-        UiPlusMod.Instance.WriteSettings();
-    }
-
-    // The tab's own label clears the custom name, so it follows language changes again
-    private static void RenameTab(MainButtonDef def, MainButtonLayoutEntry tab, string name)
-    {
-        tab.label = name == def.LabelCap.ToString() ? string.Empty : name;
-        MainButtonPainter.ForgetTip(def.defName);
-        UiPlusMod.Instance.WriteSettings();
+        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
+        MainButtonLayoutEntry menu = new MainButtonLayoutEntry
+        {
+            defName = UniqueMenuId(),
+            placement = MainButtonPlacement.Bar,
+            look = MainButtonLook.TextAndIcon,
+            iconPath = NewMenuIcon,
+            label = Label(target)
+        };
+        entries.Insert(Mathf.Max(0, entries.IndexOf(target)), menu);
+        Place(target, MainButtonPlacement.Dropdown, menu.defName, null);
+        Place(moved, MainButtonPlacement.Dropdown, menu.defName, null);
+        return menu;
     }
 
     // Moves the menu's tabs into More.
-    private static void DeleteMenu(MainButtonLayoutEntry menu)
+    public static void DeleteMenu(MainButtonLayoutEntry menu)
     {
         List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
         for (int i = 0; i < entries.Count; i++)
@@ -858,31 +584,7 @@ public static class MainButtonLayout
         return !def.buttonVisible && !entry.followsMod && entry.placement != MainButtonPlacement.Hidden;
     }
 
-    // Showing a tab its mod has hidden forces it on; one its mod already shows keeps following the mod.
-    private static void ToggleHidden(MainButtonLayoutEntry entry, bool hidden)
-    {
-        if (hidden && DefOf(entry) is { buttonVisible: false })
-        {
-            entry.followsMod = false;
-        }
-
-        SetPlacement(entry, hidden ? MainButtonPlacement.Bar : MainButtonPlacement.Hidden);
-    }
-
-    private static void SetPlacement(MainButtonLayoutEntry entry, MainButtonPlacement placement)
-    {
-        if (entry.placement == placement)
-        {
-            return;
-        }
-
-        entry.placement = placement;
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-        CloseDropdown();
-        UiPlusMod.Instance.WriteSettings();
-    }
-
-    private static void SetLook(MainButtonLayoutEntry entry, MainButtonLook look)
+    public static void SetLook(MainButtonLayoutEntry entry, MainButtonLook look)
     {
         if (entry.look == look)
         {
@@ -895,7 +597,7 @@ public static class MainButtonLayout
         UiPlusMod.Instance.WriteSettings();
     }
 
-    private static MainButtonDef? DefOf(MainButtonLayoutEntry entry)
+    public static MainButtonDef? DefOf(MainButtonLayoutEntry entry)
     {
         if (entry.CachedDef != null)
         {
@@ -904,33 +606,6 @@ public static class MainButtonLayout
 
         entry.CachedDef = DefDatabase<MainButtonDef>.GetNamedSilentFail(entry.defName);
         return entry.CachedDef;
-    }
-
-    private static int InsertIndex(Rect block, float stride, int count)
-    {
-        if (count <= 0)
-        {
-            return 0;
-        }
-
-        int to = Mathf.RoundToInt((Event.current.mousePosition.y - block.y) / stride);
-        return Mathf.Clamp(to, 0, count);
-    }
-
-    private static void Reorder(int from, int to)
-    {
-        List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
-        if (from < 0 || from >= entries.Count || to < 0 || to > entries.Count || from == to || from + 1 == to)
-        {
-            return;
-        }
-
-        MainButtonLayoutEntry item = entries[from];
-        entries.Insert(to, item);
-        entries.RemoveAt(from < to ? from : from + 1);
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-        CloseDropdown();
-        UiPlusMod.Instance.WriteSettings();
     }
 
     private static void EnsureMoreEntry()
@@ -958,7 +633,7 @@ public static class MainButtonLayout
         entries.Add(more);
     }
 
-    private static bool IsMore(MainButtonLayoutEntry entry)
+    public static bool IsMore(MainButtonLayoutEntry entry)
     {
         return entry.defName == MoreId;
     }

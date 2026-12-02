@@ -21,7 +21,6 @@ public sealed class Dialog_PlayButtonSettings : Dialog_ListingSettings
 
     protected override void DrawContents(Listing_Standard list, float width)
     {
-        PlayButtonFilter.DrawSettings(list, width);
-        PlayButtonDefaults.DrawSettings(list);
+        PlayButtonSettingsGrid.Draw(list);
     }
 }

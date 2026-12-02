@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 
@@ -10,10 +11,24 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     {
         if (!GearTab.Enabled)
         {
+            GearTabDrawer.ResetWidth(__instance);
             return true;
         }
 
-        GearTabDrawer.Draw(__instance);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            return !GearTabDrawer.Draw(__instance);
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.GearTab, exception);
+            GearTabDrawer.ResetWidth(__instance);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

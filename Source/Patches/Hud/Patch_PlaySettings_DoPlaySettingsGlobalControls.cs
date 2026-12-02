@@ -7,7 +7,9 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
 public static class Patch_PlaySettings_DoPlaySettingsGlobalControls
 {
-    public static void Prefix(bool worldView)
+    // Runs before every other mod's prefix so the collapse button always takes the bottom-right slot.
+    [HarmonyPriority(int.MaxValue)]
+    public static void Prefix(WidgetRow row, bool worldView)
     {
         if (!UiPlusMod.Enabled)
         {
@@ -15,6 +17,7 @@ public static class Patch_PlaySettings_DoPlaySettingsGlobalControls
         }
 
         PlayButtonFilter.Begin(worldView);
+        PlayButtonFilter.DrawCollapseButton(row);
     }
 
     public static void Postfix(WidgetRow row, bool worldView)

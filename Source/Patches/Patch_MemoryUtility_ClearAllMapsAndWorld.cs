@@ -16,6 +16,7 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         ObjectReadout.Forget();
         PlayButtonDefaults.Forget();
         GearSnapshot.Forget();
+        GearDollDrawer.Forget();
         WildAnimalYields.Forget();
         AlertDrawer.Forget();
         Alert_HostilesPresent.Forget();
@@ -27,5 +28,7 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         AreaAllowedTable.Current = null;
         MapSearchUi.Forget();
         MainButtonPainter.Forget();
+        QuickDialFavorites.Forget();
+        ReadoutDrawer.Forget();
     }
 }

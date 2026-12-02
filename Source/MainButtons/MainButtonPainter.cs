@@ -10,12 +10,12 @@ namespace VanillaUIPlus;
 public static class MainButtonPainter
 {
     public const string NonePath = "none";
-    public const string ExtraIconFolder = "UI/Icons/MainButtons";
     // Shared main button icon folder, used by Bradson's Main Button Icons for buttons of mods that may not be active.
     private const string ModIconFolder = "UI/Buttons/MainButtons";
     private const float IconSize = 32f;
     private static readonly Dictionary<string, Texture2D?> Cache = new Dictionary<string, Texture2D?>();
     private static readonly Dictionary<string, string> TipCache = new Dictionary<string, string>();
+    private static int tipGeneration = -1;
     private static readonly Dictionary<Type, bool> OwnDoButton = new Dictionary<Type, bool>();
     private static List<string>? iconPaths;
     // Windows opened by the last main button click; the next click closes them, so only one is open at a time like vanilla tabs.
@@ -141,7 +141,6 @@ public static class MainButtonPainter
             renamed ? entry.label : def.ShortenedLabelCap,
             def.Worker.Disabled,
             def.Worker.ButtonBarPercent,
-            null,
             def);
         if (Find.MainTabsRoot.OpenTab != def && !Find.WindowStack.NonImmediateDialogWindowOpen)
         {
@@ -150,6 +149,12 @@ public static class MainButtonPainter
 
         if (Mouse.IsOver(rect) && !def.description.NullOrEmpty())
         {
+            if (TextCache.Generation != tipGeneration)
+            {
+                tipGeneration = TextCache.Generation;
+                TipCache.Clear();
+            }
+
             if (!TipCache.TryGetValue(def.defName, out string? tip))
             {
                 tip = TabLabel(def, entry).Colorize(ColorLibrary.Yellow) + "\n\n" + def.description;
@@ -174,7 +179,8 @@ public static class MainButtonPainter
         return overrides;
     }
 
-    public static void Draw(
+    /// <summary>True when clicked and there is no tab to activate.</summary>
+    public static bool Draw(
         Rect rect,
         MainButtonLayoutEntry entry,
         MainButtonDef? def,
@@ -182,7 +188,6 @@ public static class MainButtonPainter
         string shortened,
         bool disabled,
         float barPercent,
-        Action? onClick,
         MainButtonDef? activate = null)
     {
         Text.Font = GameFont.Small;
@@ -198,7 +203,7 @@ public static class MainButtonPainter
                 Event.current.Use();
             }
 
-            return;
+            return false;
         }
 
         string drawnLabel = "";
@@ -239,6 +244,7 @@ public static class MainButtonPainter
             }
         }
 
+        bool clicked = false;
         if (Widgets.ButtonTextSubtle(rect, drawnLabel, barPercent, textLeft, SoundDefOf.Mouseover_Category))
         {
             if (activate != null)
@@ -247,13 +253,13 @@ public static class MainButtonPainter
             }
             else
             {
-                onClick?.Invoke();
+                clicked = true;
             }
         }
 
         if (!showIcon)
         {
-            return;
+            return clicked;
         }
 
         Vector2 pos = rect.center - new Vector2(IconSize / 2f, IconSize / 2f);
@@ -268,6 +274,7 @@ public static class MainButtonPainter
         }
 
         GUI.DrawTexture(new Rect(pos.x, pos.y, IconSize, IconSize), icon);
+        return clicked;
     }
 
     public static List<string> IconPaths()
@@ -291,7 +298,7 @@ public static class MainButtonPainter
             iconPaths.Add(path);
         }
 
-        AddFolder(ExtraIconFolder, seen, iconPaths);
+        AddFolder(UiIcons.IconFolder, seen, iconPaths);
         AddFolder(ModIconFolder, seen, iconPaths);
         return iconPaths;
     }

@@ -11,7 +11,6 @@ namespace VanillaUIPlus;
 /// <summary>Without Atmosphere Overhaul, nothing is drawn.</summary>
 public static class AtmosphereOverhaulReadout
 {
-    private const string PackageId = "acutus.AtmosphereOverhaul.release";
     private const string ControlsType = "AtmosphereOverhaul.Patches.GlobalControlsPatch";
     private const string WeatherType = "AtmosphereOverhaul.Patches.GlobalMapWeather";
     private const string NotificationsType = "AtmosphereOverhaul.Patches.ModernNotificationsCompat";
@@ -36,10 +35,6 @@ public static class AtmosphereOverhaulReadout
     private static string humidPrefix = string.Empty;
     private static string soilPrefix = string.Empty;
 
-    private static Texture2D? pressureTex;
-    private static Texture2D? windTex;
-    private static Texture2D? humidityTex;
-    private static Texture2D? soilTex;
 
     private static readonly Regex Number = new Regex(@"-?\d+(?:[.,]\d+)?", RegexOptions.Compiled);
     private static readonly Regex Fraction = new Regex(@"(\d+)\s*/\s*(\d+)", RegexOptions.Compiled);
@@ -75,7 +70,7 @@ public static class AtmosphereOverhaulReadout
         }
 
         resolved = true;
-        if (ModLister.GetActiveModWithIdentifier(PackageId, ignorePostfix: true) == null)
+        if (!OtherMods.IsActive(OtherMods.AtmosphereOverhaul))
         {
             return false;
         }
@@ -90,20 +85,16 @@ public static class AtmosphereOverhaulReadout
         feelsPrefix = KeyPrefix("AO_FeelsLike");
         humidPrefix = KeyPrefix("AO_ReadoutHumid");
         soilPrefix = KeyPrefix("AO_ReadoutSoil");
-        pressureTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-pressure");
-        windTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-wind");
-        humidityTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-humidity");
-        soilTex = ContentFinder<Texture2D>.Get("UI/Icons/Hud/atmosphere-soil");
         for (int i = 0; i < Cells; i++)
         {
             Strip[i] = new Cell();
         }
 
-        Strip[0].Icon = pressureTex;
-        Strip[1].Icon = windTex;
-        Strip[2].Icon = humidityTex;
+        Strip[0].Icon = UiIcons.AtmospherePressure;
+        Strip[1].Icon = UiIcons.AtmosphereWind;
+        Strip[2].Icon = UiIcons.AtmosphereHumidity;
         Strip[3].Label = "O2";
-        Strip[4].Icon = soilTex;
+        Strip[4].Icon = UiIcons.AtmosphereSoil;
         return buildReadout != null;
     }
 
@@ -327,7 +318,7 @@ public static class AtmosphereOverhaulReadout
     {
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        AlertDrawer.DrawBarBackground(bar);
+        UiWidgets.HudBarBackground(bar);
         float width = bar.width / count;
         for (int i = 0; i < count; i++)
         {
@@ -348,12 +339,12 @@ public static class AtmosphereOverhaulReadout
             }
         }
 
-        Color tint = cell.Known ? Color.white : PawnReadoutDrawer.MutedColor;
+        Color tint = cell.Known ? Color.white : UiStyle.Muted;
         float x = rect.x + Mathf.Max(2f, (rect.width - cell.ContentWidth) / 2f);
         if (cell.Icon != null)
         {
             Rect icon = new Rect(x, rect.center.y - IconSize / 2f, IconSize, IconSize);
-            GUI.color = cell.Known ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            GUI.color = cell.Known ? Color.white : UiStyle.Faded;
             if (cell.Rotate)
             {
                 Widgets.DrawTextureRotated(icon, cell.Icon, cell.Angle);
@@ -367,7 +358,7 @@ public static class AtmosphereOverhaulReadout
         }
         else
         {
-            GUI.color = PawnReadoutDrawer.MutedColor;
+            GUI.color = UiStyle.Muted;
             float labelWidth = Text.CalcSize(cell.Label).x;
             Widgets.Label(new Rect(x, rect.y, labelWidth, rect.height), cell.Label);
             x += labelWidth + IconGap;

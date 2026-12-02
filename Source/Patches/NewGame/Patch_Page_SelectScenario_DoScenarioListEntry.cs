@@ -19,7 +19,7 @@ public static class Patch_Page_SelectScenario_DoScenarioListEntry
 
     public static void Prefix(ref Rect rect)
     {
-        if (!UiPlusMod.Settings.colorScenarioListByTechLevel)
+        if (!UiPlusMod.Settings.sortScenarioListByTechLevel)
         {
             return;
         }
@@ -30,7 +30,7 @@ public static class Patch_Page_SelectScenario_DoScenarioListEntry
 
     public static void Postfix(Rect rect, Scenario scen)
     {
-        if (!UiPlusMod.Settings.colorScenarioListByTechLevel)
+        if (!UiPlusMod.Settings.sortScenarioListByTechLevel)
         {
             return;
         }

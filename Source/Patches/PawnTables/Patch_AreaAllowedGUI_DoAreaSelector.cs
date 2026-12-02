@@ -12,8 +12,7 @@ public static class Patch_AreaAllowedGUI_DoAreaSelector
 {
     public static void Prefix(Rect rect, Area area)
     {
-        if (!UiPlusMod.Settings.shiftClickAssignAreaToAll
-            || !Event.current.shift
+        if (!Event.current.shift
             || Event.current.type != EventType.MouseDown
             || Event.current.button != 0
             || !Mouse.IsOver(rect.ContractedBy(1f)))

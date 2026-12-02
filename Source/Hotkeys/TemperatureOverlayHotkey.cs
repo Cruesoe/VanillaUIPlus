@@ -8,11 +8,6 @@ public static class TemperatureOverlayHotkey
 {
     public static void HandleKeys()
     {
-        if (!UiPlusMod.Settings.enableTemperatureOverlayHotkey)
-        {
-            return;
-        }
-
         if (Find.CurrentMap == null || !WorldRendererUtility.DrawingMap || Event.current.type != EventType.KeyDown || !Pressed(VUIPDefOf.VUIP_ToggleTemperatureOverlay) || HotkeyGuard.TypingInWindow)
         {
             return;

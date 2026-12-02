@@ -10,7 +10,6 @@ namespace VanillaUIPlus;
 public class Alert_HostilesPresent : Alert_Critical
 {
     private const int RecalcFrameInterval = 20;
-    private static readonly Color DarkRed = new Color(0.42f, 0.08f, 0.08f, 0.85f);
 
     private readonly List<Thing> hostiles = new List<Thing>();
     private readonly StringBuilder explanation = new StringBuilder();
@@ -33,7 +32,7 @@ public class Alert_HostilesPresent : Alert_Critical
 
     protected override bool DoMessage => false;
 
-    protected override Color BGColor => DarkRed;
+    protected override Color BGColor => UiStyle.HostileFill;
 
     private List<Thing> Hostiles
     {

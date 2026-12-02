@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,12 +10,9 @@ namespace VanillaUIPlus;
 
 public static class PawnReadout
 {
-    public const string RimHudPackageId = "jaxe.rimhud";
-    public const string BetterInspectPanePackageId = "assssssqwww.betterinspectpane";
-    public const string CombatExtendedPackageId = "ceteam.combatextended";
-    public const float MinPaneWidth = 432f;
-    public const float MaxPaneWidth = 720f;
-    public const float DefaultPaneWidth = 560f;
+    private const float PaneWidthWanted = 560f;
+    // Needs below this fraction are listed with the stats.
+    public const float NeedThreshold = 0.3f;
     public const float TopBarHeight = 21f;
     public const float CardRowHeight = 22f;
     public const float ArmorCardHeight = 42f;
@@ -33,9 +31,6 @@ public static class PawnReadout
     private const int RefreshTicks = 60;
     private const float RefreshSeconds = 1f;
 
-    private static string? conflictingMod;
-    private static bool conflictChecked;
-    private static bool? combatExtendedActive;
     private static List<SkillDef>? skillsInOrder;
     private static LoadedLanguage? skillsLanguage;
     private static Snapshot? snapshot;
@@ -44,28 +39,11 @@ public static class PawnReadout
     private static int cardFrame = -1;
     private static Pawn? cardPawn;
 
-    public static bool CombatExtendedActive => combatExtendedActive ??= ModLister.GetActiveModWithIdentifier(CombatExtendedPackageId, ignorePostfix: true) != null;
+    public static bool CombatExtendedActive => OtherMods.IsActive(OtherMods.CombatExtended);
 
     /// <summary>Combat Extended is active but its armor methods couldn't be found, so the armor cards can't be shown.</summary>
     public static bool ArmorUnavailable => CombatExtendedActive && !CombatExtendedArmor.Available;
-    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && ConflictingMod == null;
-
-    /// <summary>Name of an active mod that replaces the same pane (RimHUD, Better Inspect Pane), or null.</summary>
-    public static string? ConflictingMod
-    {
-        get
-        {
-            if (!conflictChecked)
-            {
-                conflictChecked = true;
-                ModMetaData? mod = ModLister.GetActiveModWithIdentifier(RimHudPackageId, ignorePostfix: true)
-                    ?? ModLister.GetActiveModWithIdentifier(BetterInspectPanePackageId, ignorePostfix: true);
-                conflictingMod = mod?.Name;
-            }
-
-            return conflictingMod;
-        }
-    }
+    public static bool Enabled => UiPlusMod.Settings.pawnPaneEnabled && !StepAside.Active(SteppedAsideFeature.PawnPane) && !UiParts.Off(UiPart.PawnPane);
 
     // Rebuilt when play data reloads (a language switch reloads every def), so it never holds stale SkillDefs.
     public static List<SkillDef> SkillsInOrder
@@ -89,7 +67,6 @@ public static class PawnReadout
     {
         get
         {
-            UiPlusSettings settings = UiPlusMod.Settings;
             Pawn? pawn = SelectedPawn();
             float contentHeight;
             if (pawn != null && ShowingNeeds(pawn))
@@ -105,12 +82,11 @@ public static class PawnReadout
                     rows += current.HealthRows.Count + current.NeedRows.Count;
                 }
 
-                contentHeight = rows * RowHeight + (settings.pawnPaneShowArmor ? (ArmorUnavailable ? RowHeight : StatLineHeight) : 0f)
-                    + (settings.pawnPaneShowSpeed || settings.pawnPaneShowDps ? StatLineHeight : 0f);
+                contentHeight = rows * RowHeight + (ArmorUnavailable ? RowHeight : StatLineHeight) + StatLineHeight;
             }
 
             float height = Mathf.Max(StatRows * RowHeight, contentHeight);
-            return settings.pawnPaneShowSkills ? Mathf.Max(height, SkillRows * RowHeight) : height;
+            return Mathf.Max(height, SkillRows * RowHeight);
         }
     }
 
@@ -165,7 +141,7 @@ public static class PawnReadout
 
     private static Pawn? FindCardPawn()
     {
-        if (!Enabled || !UiPlusMod.Settings.pawnPaneShowArmor || ArmorUnavailable || Find.Selector == null || Find.Selector.NumSelected != 1)
+        if (!Enabled || ArmorUnavailable || Find.Selector == null || Find.Selector.NumSelected != 1)
         {
             return null;
         }
@@ -185,9 +161,7 @@ public static class PawnReadout
 
     public static float PaneWidth(float vanillaWidth)
     {
-        bool skills = UiPlusMod.Settings.pawnPaneShowSkills;
-        float width = skills ? Mathf.Max(vanillaWidth, UiPlusMod.Settings.pawnPaneWidth) : Mathf.Max(vanillaWidth, MinPaneWidth);
-        return Mathf.Max(width, PawnReadoutDrawer.MinPaneWidth(skills));
+        return Mathf.Max(vanillaWidth, PaneWidthWanted, PawnReadoutDrawer.MinPaneWidth());
     }
 
     // Drops the cached pawn and snapshot so an unloaded game isn't kept in memory.
@@ -199,6 +173,9 @@ public static class PawnReadout
         cardPawn = null;
         cardFrame = -1;
     }
+
+    /// <summary>The tallest an inspect tab can stand over the current pane, capped as the base game caps its tabs.</summary>
+    public static float MaxTabHeight() => UI.screenHeight - 35f - CurrentPaneHeight() - 30f;
 
     /// <summary>Height of the base game's pane, or of ours while a readout pawn is selected, with a card row while a creature is, with the readout while a growing zone is, or with cards while a building, item or stockpile is.</summary>
     public static float CurrentPaneHeight()
@@ -213,17 +190,28 @@ public static class PawnReadout
             return PaneHeight;
         }
 
-        if (CardPawn() is Pawn creature)
+        UiPart part = UiPart.PawnPane;
+        try
         {
-            return PawnReadoutDrawer.CreaturePaneHeight(creature);
-        }
+            if (CardPawn() is Pawn creature)
+            {
+                return PawnReadoutDrawer.CreaturePaneHeight(creature);
+            }
 
-        if (GrowingZoneReadout.SelectedZone() is Zone_Growing zone)
+            part = UiPart.GrowingZonePane;
+            if (GrowingZoneReadout.SelectedZone() is Zone_Growing zone)
+            {
+                return GrowingZoneReadout.PaneHeight(zone);
+            }
+
+            part = UiPart.ObjectPane;
+            return ObjectReadout.Selected() is ISelectable selectable ? ObjectReadout.PaneHeight(selectable) : InspectPaneUtility.PaneHeight;
+        }
+        catch (Exception exception)
         {
-            return GrowingZoneReadout.PaneHeight(zone);
+            UiParts.Fail(part, exception);
+            return InspectPaneUtility.PaneHeight;
         }
-
-        return ObjectReadout.Selected() is ISelectable selectable ? ObjectReadout.PaneHeight(selectable) : InspectPaneUtility.PaneHeight;
     }
 
     public static Snapshot For(Pawn pawn)
@@ -347,7 +335,7 @@ public static class PawnReadout
             BleedRate = pawn.health.hediffSet.BleedRateTotal;
             TicksToBleedOut = BleedRate > 0f ? HealthUtility.TicksUntilDeathDueToBloodLoss(pawn) : int.MaxValue;
 
-            float threshold = UiPlusMod.Settings.pawnPaneNeedThreshold / 100f;
+            const float threshold = NeedThreshold;
             if (pawn.needs != null && IsOwn(pawn))
             {
                 foreach (Need need in pawn.needs.AllNeeds)
@@ -368,7 +356,7 @@ public static class PawnReadout
                     NeedTexts.Add(level.ToStringPercent());
                     if (level < threshold)
                     {
-                        NeedRows.Add(new HealthRow(PawnReadoutDrawer.NeedIcon, need.LabelCap, NeedTexts[NeedTexts.Count - 1],
+                        NeedRows.Add(new HealthRow(ReadoutIcon.Needs, need.LabelCap, NeedTexts[NeedTexts.Count - 1],
                             level < threshold / 2f ? HealthLevel.Critical : HealthLevel.Warning, need.GetTipString, level));
                     }
                 }
@@ -439,7 +427,7 @@ public static class PawnReadout
             // Bleeding fills towards death from blood loss, with the time left as its value.
             if (BleedRate > 0f)
             {
-                HealthRows.Insert(0, new HealthRow(7, "VUIP.PawnPaneBleeding".Translate(), BleedingText, HealthLevel.Critical,
+                HealthRows.Insert(0, new HealthRow(ReadoutIcon.Bleeding, "VUIP.PawnPaneBleeding".Translate(), BleedingText, HealthLevel.Critical,
                     () => BleedingText, bloodLoss != null ? LethalProgress(bloodLoss) : 0f));
             }
 
@@ -447,7 +435,7 @@ public static class PawnReadout
             {
                 Hediff shown = threat;
                 string value = shown.CurStage?.label is string stage && !stage.NullOrEmpty() ? stage.CapitalizeFirst() : threatProgress.ToStringPercent();
-                HealthRows.Add(new HealthRow(9, shown.LabelBaseCap, value,
+                HealthRows.Add(new HealthRow(ReadoutIcon.Lethal, shown.LabelBaseCap, value,
                     shown.IsCurrentlyLifeThreatening || threatProgress >= 0.5f ? HealthLevel.Critical : HealthLevel.Warning,
                     () => shown.GetTooltip(pawn, false), threatProgress));
             }
@@ -458,12 +446,12 @@ public static class PawnReadout
                 Hediff shown = hediff;
                 string remaining = (hediff as HediffWithComps)?.TryGetComp<HediffComp_Disappears>() is { Props.showRemainingTime: true } disappears
                     ? disappears.CompLabelInBracketsExtra : string.Empty;
-                HealthRows.Add(new HealthRow(8, shown.LabelBaseCap, remaining, HealthLevel.Warning, () => shown.GetTooltip(pawn, false)));
+                HealthRows.Add(new HealthRow(ReadoutIcon.Disease, shown.LabelBaseCap, remaining, HealthLevel.Warning, () => shown.GetTooltip(pawn, false)));
             }
 
             if (tendable.Count > 0)
             {
-                HealthRows.Add(new HealthRow(10, "VUIP.PawnPaneNeedsTending".Translate(), tendable.Count.ToString(), HealthLevel.Warning,
+                HealthRows.Add(new HealthRow(ReadoutIcon.Tending, "VUIP.PawnPaneNeedsTending".Translate(), tendable.Count.ToString(), HealthLevel.Warning,
                     () => TendingTip(tendable)));
             }
 
@@ -472,7 +460,7 @@ public static class PawnReadout
             if (pain >= 0.15f)
             {
                 float shock = Mathf.Clamp01(pain / Mathf.Max(0.01f, pawn.GetStatValue(StatDefOf.PainShockThreshold)));
-                HealthRows.Add(new HealthRow(11, "VUIP.PawnPanePain".Translate(), pain.ToStringPercent(),
+                HealthRows.Add(new HealthRow(ReadoutIcon.Pain, "VUIP.PawnPanePain".Translate(), pain.ToStringPercent(),
                     shock >= 0.8f ? HealthLevel.Critical : HealthLevel.Warning, () => HealthCardUtility.GetPainTip(pawn), shock));
             }
 
@@ -481,7 +469,7 @@ public static class PawnReadout
             {
                 float duration = Mathf.Max(0.01f, inspiration.def.baseDurationDays);
                 float daysLeft = Mathf.Max(0f, duration - inspiration.AgeDays);
-                HealthRows.Insert(0, new HealthRow(-1, inspiration.def.LabelCap, ((int)(daysLeft * GenDate.TicksPerDay)).ToStringTicksToPeriod(),
+                HealthRows.Insert(0, new HealthRow(ReadoutIcon.None, inspiration.def.LabelCap, ((int)(daysLeft * GenDate.TicksPerDay)).ToStringTicksToPeriod(),
                     HealthLevel.Good, () => inspiration.InspectLine, daysLeft / duration));
             }
         }
@@ -517,14 +505,14 @@ public static class PawnReadout
             float severity = hediff.IsLethal ? LethalProgress(hediff) : Mathf.Clamp01(hediff.Severity);
             if (!hediff.def.PossibleToDevelopImmunityNaturally())
             {
-                return new HealthRow(8, hediff.LabelBaseCap, severity.ToStringPercent(), hediff.IsLethal ? HealthLevel.Critical : HealthLevel.Warning,
+                return new HealthRow(ReadoutIcon.Disease, hediff.LabelBaseCap, severity.ToStringPercent(), hediff.IsLethal ? HealthLevel.Critical : HealthLevel.Warning,
                     () => hediff.GetTooltip(hediff.pawn, false), severity);
             }
 
             float immunity = immunizable.Immunity;
             // Immunity minus severity: positive while immunity is ahead, negative while the disease is.
             float margin = immunity - severity;
-            return new HealthRow(8, hediff.LabelBaseCap, margin.ToStringPercent("+0;-0;0"),
+            return new HealthRow(ReadoutIcon.Disease, hediff.LabelBaseCap, margin.ToStringPercent("+0;-0;0"),
                 margin <= 0f ? HealthLevel.Critical : HealthLevel.Good, () => hediff.GetTooltip(hediff.pawn, false), severity, immunity);
         }
 
@@ -558,13 +546,13 @@ public static class PawnReadout
         public readonly string Value;
         public readonly HealthLevel Level;
         public readonly System.Func<string> Tip;
-        public readonly int Icon;
+        public readonly ReadoutIcon Icon;
 
         // How far the row's bar is filled, and an optional second bar beneath it (a disease's immunity).
         public readonly float? Bar;
         public readonly float? SecondBar;
 
-        public HealthRow(int icon, string label, string value, HealthLevel level, System.Func<string> tip, float? bar = null, float? secondBar = null)
+        public HealthRow(ReadoutIcon icon, string label, string value, HealthLevel level, System.Func<string> tip, float? bar = null, float? secondBar = null)
         {
             Icon = icon;
             Label = label;

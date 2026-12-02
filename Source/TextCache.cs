@@ -17,9 +17,23 @@ public static class TextCache
 
     private static readonly Dictionary<string, float> Widths = new Dictionary<string, float>();
     private static readonly Dictionary<string, string> Translations = new Dictionary<string, string>();
+    private static readonly Dictionary<(string Key, string Argument), string> Formatted = new Dictionary<(string, string), string>();
+    private static readonly Dictionary<(string Key, string First, string Second), string> Formatted2 = new Dictionary<(string, string, string), string>();
+    private static readonly Dictionary<string, string> Tips = new Dictionary<string, string>();
 
     private static float cachedScale = -1f;
     private static LoadedLanguage? cachedLanguage;
+    private static int generation;
+
+    /// <summary>Changes whenever the UI scale or language does, so callers can drop their own cached text.</summary>
+    public static int Generation
+    {
+        get
+        {
+            EnsureFresh();
+            return generation;
+        }
+    }
 
     public static float Width(string text)
     {
@@ -50,6 +64,57 @@ public static class TextCache
         {
             cached = key.Translate();
             Translations[key] = cached;
+        }
+
+        return cached;
+    }
+
+    // A keyed string with one argument, translated once per language and argument.
+    public static string Key(string key, string argument)
+    {
+        EnsureFresh();
+        (string, string) entry = (key, argument);
+        if (!Formatted.TryGetValue(entry, out string? cached))
+        {
+            cached = key.Translate(argument).Resolve();
+            if (Formatted.Count >= MaxEntries)
+            {
+                Formatted.Clear();
+            }
+
+            Formatted[entry] = cached;
+        }
+
+        return cached;
+    }
+
+    // A keyed string with two arguments, translated once per language and arguments.
+    public static string Key(string key, string first, string second)
+    {
+        EnsureFresh();
+        (string, string, string) entry = (key, first, second);
+        if (!Formatted2.TryGetValue(entry, out string? cached))
+        {
+            cached = key.Translate(first, second).Resolve();
+            if (Formatted2.Count >= MaxEntries)
+            {
+                Formatted2.Clear();
+            }
+
+            Formatted2[entry] = cached;
+        }
+
+        return cached;
+    }
+
+    // The tooltip keyed as the label key plus "Tip".
+    public static string Tip(string labelKey)
+    {
+        EnsureFresh();
+        if (!Tips.TryGetValue(labelKey, out string? cached))
+        {
+            cached = (labelKey + "Tip").Translate();
+            Tips[labelKey] = cached;
         }
 
         return cached;
@@ -121,9 +186,13 @@ public static class TextCache
 
         cachedScale = scale;
         cachedLanguage = language;
+        generation++;
         Truncated.Clear();
         WrappedHeights.Clear();
         Widths.Clear();
         Translations.Clear();
+        Formatted.Clear();
+        Formatted2.Clear();
+        Tips.Clear();
     }
 }

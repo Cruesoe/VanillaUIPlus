@@ -17,7 +17,7 @@ public class CriterionTerrain : WorldCriterion
         this.hilliness = hilliness;
     }
 
-    public override string Label => Titled("Terrain".Translate(), hilliness.GetLabelCap());
+    public override string Label => Titled(TextCache.Key("Terrain"), hilliness.GetLabelCap());
 
     public override bool Matches(Tile tile)
     {

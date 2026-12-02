@@ -12,14 +12,9 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
 {
     private const float IconSize = 22f;
 
-    // Loaded on first draw, on the main thread, like the default button's texture.
-    private static Texture2D? arrowLeftTex;
-    private static Texture2D? arrowRightTex;
 
-    private string? cellTip;
-
-    protected static Texture2D ArrowLeftTex => arrowLeftTex ??= ContentFinder<Texture2D>.Get("UI/Widgets/ArrowLeft");
-    protected static Texture2D ArrowRightTex => arrowRightTex ??= ContentFinder<Texture2D>.Get("UI/Widgets/ArrowRight");
+    protected static Texture2D ArrowLeftTex => UiIcons.ArrowLeft;
+    protected static Texture2D ArrowRightTex => UiIcons.ArrowRight;
 
     protected abstract Texture2D Icon { get; }
 
@@ -30,7 +25,7 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
     protected abstract void Rotate(List<TimeAssignmentDef> times);
 
     public override bool VisibleCurrently =>
-        UiPlusMod.Settings.showShiftScheduleArrows && base.VisibleCurrently;
+        UiPlusMod.Settings.scheduleTools && base.VisibleCurrently;
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
@@ -44,7 +39,7 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
             rect.y + (rect.height - IconSize) / 2f,
             IconSize,
             IconSize);
-        if (Widgets.ButtonImage(button, Icon, tooltip: cellTip ??= CellTipKey.Translate()))
+        if (Widgets.ButtonImage(button, Icon, tooltip: TextCache.Key(CellTipKey)))
         {
             Shift(pawn);
             SoundDefOf.Tick_High.PlayOneShotOnCamera();

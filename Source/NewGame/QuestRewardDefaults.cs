@@ -74,7 +74,7 @@ public static class QuestRewardDefaults
     public static void DrawSaveButton(Rect inRect)
     {
         Rect button = new Rect(inRect.xMax - ButtonWidth, inRect.y + 4f, ButtonWidth, ButtonHeight);
-        TooltipHandler.TipRegion(button, "VUIP.SetQuestRewardDefaultsTip".Translate());
+        TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetQuestRewardDefaultsTip"));
         if (Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
         {
             SaveCurrent();

@@ -10,12 +10,11 @@ namespace VanillaUIPlus;
 /// <summary>Tables Grouped Pawns Lists groups are left to it, since it sorts each group through PrimarySortFunction.</summary>
 public static class GroupedPawnsListsCompat
 {
-    public const string PackageId = "name.krypt.rimworld.pawntablegrouped";
-    public const string ModName = "Grouped Pawns Lists";
-
     private static readonly AccessTools.FieldRef<PawnTable, PawnTableDef> tableDef = AccessTools.FieldRefAccess<PawnTable, PawnTableDef>("def");
 
     private static bool resolved;
+
+    public static string Reason => TextCache.Key("VUIP.SpeciesGroupingOtherMod", OtherMods.Find(OtherMods.GroupedPawnsLists)?.Name ?? string.Empty);
     private static Func<object?>? settings;
     private static FieldInfo? tablesEnabled;
 
@@ -40,7 +39,7 @@ public static class GroupedPawnsListsCompat
         }
 
         resolved = true;
-        if (!ModsConfig.IsActive(PackageId))
+        if (!OtherMods.IsActive(OtherMods.GroupedPawnsLists))
         {
             return;
         }

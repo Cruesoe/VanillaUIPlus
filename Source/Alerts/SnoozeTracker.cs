@@ -11,6 +11,8 @@ namespace VanillaUIPlus;
 
 public class SnoozeTracker : WorldComponent
 {
+    public const int SnoozeDays = 3;
+
     private static readonly AccessTools.FieldRef<AlertsReadout, List<Alert>>? ActiveAlerts =
         ReflectionGuard.FieldRef<AlertsReadout, List<Alert>>(nameof(AlertsReadout), "activeAlerts", AccessTools.Field(typeof(AlertsReadout), "activeAlerts"));
 
@@ -125,9 +127,8 @@ public class SnoozeTracker : WorldComponent
             return;
         }
 
-        int days = Mathf.Clamp(UiPlusMod.Settings.snoozeDays, 1, 15);
-        tracker.snoozedUntilTick[KeyFor(alert)] = Find.TickManager.TicksGame + days * GenDate.TicksPerDay;
-        RemoveFromReadout(alert);
+        tracker.snoozedUntilTick[KeyFor(alert)] = Find.TickManager.TicksGame + SnoozeDays * GenDate.TicksPerDay;
+        UiParts.Later(() => RemoveFromReadout(alert));
         SoundDefOf.Click.PlayOneShotOnCamera();
     }
 

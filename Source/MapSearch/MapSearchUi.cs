@@ -21,19 +21,16 @@ public static class MapSearchUi
     private static SearchResultList<Thing>? mapList;
     private static Dialog_WorldSearch? worldDialog;
     private static SearchResultList<WorldSearchElement>? worldList;
-    private static Texture2D? cogIcon;
 
     // The dialog whose results this mod last drew, and when; while vanilla draws them, vanilla's height is kept.
     private static Window? drawnDialog;
     private static int drawnFrame;
 
-    private static Texture2D CogIcon => cogIcon ??= ContentFinder<Texture2D>.Get(MainButtonPainter.ExtraIconFolder + "/cog", reportFailure: false)
-        ?? TexButton.OpenInspectSettings;
+    private static Texture2D CogIcon => UiIcons.Cog;
 
-    public static bool MapReady => UiPlusMod.Settings.groupSearchResults && SearchDialogAccess<Thing>.Ready && SetInitialSizeAndPosition != null;
+    public static bool MapReady => SearchDialogAccess<Thing>.Ready && SetInitialSizeAndPosition != null;
 
-    public static bool WorldReady => SearchDialogAccess<WorldSearchElement>.Ready && SetInitialSizeAndPosition != null
-        && (UiPlusMod.Settings.groupSearchResults || UiPlusMod.Settings.worldSearchAllTiles || UiPlusMod.Settings.worldSearchHighlight);
+    public static bool WorldReady => SearchDialogAccess<WorldSearchElement>.Ready && SetInitialSizeAndPosition != null;
 
     private static bool AdvancedButton => WorldQueryPanel.Available;
 
@@ -86,7 +83,7 @@ public static class MapSearchUi
         if (mapDialog != dialog || mapList == null)
         {
             mapDialog = dialog;
-            mapList = new SearchResultList<Thing>(MapKey, MapGroupLabel, () => true);
+            mapList = new SearchResultList<Thing>(MapKey, MapGroupLabel);
         }
 
         bool hasQuery = dialog.CommonSearchWidget.filter.Text.Length > 0;
@@ -99,8 +96,7 @@ public static class MapSearchUi
         if (opened)
         {
             worldDialog = dialog;
-            worldList = new SearchResultList<WorldSearchElement>(WorldKey, WorldGroupLabel, () => UiPlusMod.Settings.groupSearchResults,
-                WorldSearchTiles.CoordinateLabel);
+            worldList = new SearchResultList<WorldSearchElement>(WorldKey, WorldGroupLabel, WorldSearchTiles.CoordinateLabel);
         }
 
         Rect resultsRect = inRect;
@@ -122,7 +118,7 @@ public static class MapSearchUi
         Rect button = new Rect(resultsRect.x, resultsRect.yMax - ButtonSpace, ButtonSize, ButtonSize);
         if (AdvancedButton)
         {
-            string tip = (WorldQueryPanel.Open ? "VUIP.WorldQueryClose" : "VUIP.WorldQueryOpen").Translate();
+            string tip = TextCache.Key(WorldQueryPanel.Open ? "VUIP.WorldQueryClose" : "VUIP.WorldQueryOpen");
             if (WorldQueryPanel.IconButton(button, WorldQueryPanel.Open ? TexUI.ArrowTexLeft : TexUI.ArrowTexRight, tip))
             {
                 WorldQueryPanel.Open = !WorldQueryPanel.Open;
@@ -132,7 +128,7 @@ public static class MapSearchUi
         }
 
         button.x = resultsRect.xMax - ButtonSize;
-        if (WorldQueryPanel.IconButton(button, CogIcon, "VUIP.WorldSearchOptions".Translate()))
+        if (WorldQueryPanel.IconButton(button, CogIcon, TextCache.Key("VUIP.WorldSearchOptions")))
         {
             Find.WindowStack.Add(new FloatMenu(OptionsMenu()));
         }
@@ -171,7 +167,7 @@ public static class MapSearchUi
         }
         else
         {
-            status = results.Count == 1 ? "MapSearchResultSingular".Translate() : "MapSearchResults".Translate(results.Count);
+            status = results.Count == 1 ? TextCache.Key("MapSearchResultSingular") : TextCache.Key("MapSearchResults", results.Count.ToStringCached());
         }
 
         GUI.color = ColoredText.SubtleGrayColor;
@@ -342,7 +338,7 @@ public static class MapSearchUi
     private static List<FloatMenuOption> OptionsMenu()
     {
         UiPlusSettings s = UiPlusMod.Settings;
-        string? sourcesLocked = s.worldSearchAllTiles ? null : SettingsWidgets.RequiresSetting("VUIP.WorldSearchAllTiles");
+        string? sourcesLocked = s.worldSearchAllTiles ? null : SettingsWidgets.RequiresSetting("VUIP.WorldSearchAdvanced");
         List<FloatMenuOption> options = new List<FloatMenuOption>
         {
             Toggle("VUIP.WorldSearchSourcePlaces", () => s.worldSearchPlaces, v => s.worldSearchPlaces = v, sourcesLocked),

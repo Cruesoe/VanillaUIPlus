@@ -8,14 +8,6 @@ namespace VanillaUIPlus;
 
 public static partial class PawnReadoutDrawer
 {
-    internal static readonly Texture2D GrowthTex = ContentFinder<Texture2D>.Get("UI/Commands/SetPlantToGrow");
-    internal static readonly Texture2D HarvestTex = ContentFinder<Texture2D>.Get("UI/Designators/Harvest");
-    internal static readonly Texture2D FertilityTex = ContentFinder<Texture2D>.Get("UI/Buttons/ShowFertilityOverlay");
-    internal static readonly Texture2D SeasonTex = ContentFinder<Texture2D>.Get("UI/Icons/DrugPolicy/Schedule");
-
-    internal static Color MutedColor => LabelColor;
-    internal static Color GoodColor => TemperatureGreen;
-    internal static Color WarningTextColor => WarningColor;
 
     // Width of the zone's body at the last draw, for measuring its text; kept for the session.
     private static float zoneBodyWidth = 408f;
@@ -46,7 +38,7 @@ public static partial class PawnReadoutDrawer
         }
         catch (Exception exception)
         {
-            Log.ErrorOnce($"[Vanilla UI+] Error drawing growing zone readout for {zone}: {exception}", 0x5C1B7E);
+            UiParts.Fail(UiPart.GrowingZonePane, exception);
         }
         finally
         {

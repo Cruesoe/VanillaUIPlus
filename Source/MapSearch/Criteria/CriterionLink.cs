@@ -17,7 +17,7 @@ public class CriterionLink : WorldCriterion
         this.river = river;
     }
 
-    public override string Label => (river ? "River" : "Road").Translate();
+    public override string Label => TextCache.Key(river ? "River" : "Road");
 
     public override bool Matches(Tile tile)
     {

@@ -64,7 +64,7 @@ public class CriterionNumber : WorldCriterion
         [TileStat.NearbyPollution] = new Spec("VUIP.WorldQueryNearbyPollution", 0f, 0f, 40f, 0.5f, CompareMode.AtMost,
             t => WorldPollutionUtility.CalculateNearbyPollutionScore(t.tile), v => v.ToString("0.##"), biotech: true),
         [TileStat.DiseaseFrequency] = new Spec("AverageDiseaseFrequency", 1f, 0f, 5f, 0.1f, CompareMode.AtMost,
-            t => 60f / t.PrimaryBiome.diseaseMtbDays, v => v.ToString("F1") + " " + "PerYear".Translate()),
+            t => 60f / t.PrimaryBiome.diseaseMtbDays, v => v.ToString("F1") + " " + TextCache.Key("PerYear")),
         [TileStat.TimeZone] = new Spec("TimeZone", 0f, -12f, 12f, 1f, CompareMode.Exactly,
             t => GenDate.TimeZoneAt(Find.WorldGrid.LongLatOf(t.tile).x), v => Mathf.RoundToInt(v).ToStringWithSign(), allowExactly: true),
         [TileStat.Latitude] = new Spec("VUIP.WorldQueryLatitude", 0f, -90f, 90f, 5f, CompareMode.AtMost,
@@ -89,7 +89,7 @@ public class CriterionNumber : WorldCriterion
 
     public override string Label => TextCache.Key(StatSpec.LabelKey);
 
-    public override string? LockedReason => StatSpec.Biotech && !ModsConfig.BiotechActive ? "VUIP.WorldQueryRequiresBiotech".Translate().ToString() : null;
+    public override string? LockedReason => StatSpec.Biotech && !ModsConfig.BiotechActive ? TextCache.Key("VUIP.WorldQueryRequiresBiotech") : null;
 
     public override float ControlsHeight => ControlRowHeight;
 
@@ -128,9 +128,9 @@ public class CriterionNumber : WorldCriterion
         int rounded = Mathf.RoundToInt(days);
         if (rounded <= 0)
         {
-            return "NoGrowingPeriod".Translate();
+            return TextCache.Key("NoGrowingPeriod");
         }
 
-        return rounded >= 60 ? "GrowYearRound".Translate() : "PeriodDays".Translate(rounded + "/60");
+        return rounded >= 60 ? TextCache.Key("GrowYearRound") : TextCache.Key("PeriodDays", rounded.ToStringCached() + "/60");
     }
 }

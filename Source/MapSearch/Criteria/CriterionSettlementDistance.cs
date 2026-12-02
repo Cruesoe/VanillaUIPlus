@@ -20,23 +20,26 @@ public class CriterionSettlementDistance : WorldCriterion
     private List<PlanetTile>? targets;
     private PlanetLayer? targetsLayer;
     private int targetsFrame = -1;
+    private System.Action<FactionMatch, int, string?>? setFaction;
 
-    public override string Label => "VUIP.WorldQuerySettlementDistance".Translate();
+    public override string Label => TextCache.Key("VUIP.WorldQuerySettlementDistance");
 
     public override float ControlsHeight => ControlRowHeight * 2f;
 
     public override void DrawControls(Rect rect, ref bool changed)
     {
-        FactionFilter.Draw(rect.TopHalf(), faction, factionId, factionName, (match, id, name) =>
-        {
-            faction = match;
-            factionId = id;
-            factionName = name;
-            targetsFrame = -1;
-            WorldQueryPanel.NotifyChanged();
-        });
+        FactionFilter.Draw(rect.TopHalf(), faction, factionId, factionName, setFaction ??= SetFaction);
         CompareControls.Draw(rect.BottomHalf(), ref value, ref mode, 1f, 50f, Step, allowExactly: false,
-            v => "VUIP.WorldQueryTiles".Translate(v.ToString("F0")), ref changed);
+            v => TextCache.Key("VUIP.WorldQueryTiles", Mathf.RoundToInt(v).ToStringCached()), ref changed);
+    }
+
+    private void SetFaction(FactionMatch match, int id, string? name)
+    {
+        faction = match;
+        factionId = id;
+        factionName = name;
+        targetsFrame = -1;
+        WorldQueryPanel.NotifyChanged();
     }
 
     public override bool Matches(Tile tile)

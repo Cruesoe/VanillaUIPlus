@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -9,12 +10,25 @@ public static class Patch_Alert_DrawAt
 {
     public static bool Prefix(Alert __instance, float topY, ref Rect __result)
     {
-        if (!UiPlusMod.Enabled)
+        if (!UiPlusMod.Enabled || UiParts.Off(UiPart.Alerts))
         {
             return true;
         }
 
-        __result = AlertDrawer.DrawAt(__instance, topY);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            __result = AlertDrawer.DrawAt(__instance, topY);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Alerts, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }
