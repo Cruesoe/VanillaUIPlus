@@ -20,10 +20,11 @@ public static class ReadoutDrawer
     private static int dateMinute = int.MinValue;
     private static int dateDay = int.MinValue;
     private static float dateLongLatX = float.NaN;
-    private static bool dateShowDay;
     private static bool dateTwelveHour;
     private static bool dateShowPreciseTime;
     private static Season dateSeason;
+    private static bool dateSeasonVisible;
+    private static LoadedLanguage? dateLanguage;
     private static string dateHourLabel = string.Empty;
     private static string dateDateLabel = string.Empty;
     private static string dateSeasonLabel = string.Empty;
@@ -35,12 +36,14 @@ public static class ReadoutDrawer
     private static int wealthRounded = int.MinValue;
     private static string wealthLabel = string.Empty;
     private static string wealthTip = string.Empty;
-    private static IntVec3 tempCell = IntVec3.Invalid;
-    private static int tempTick = -1;
-    private static float tempCached;
     private static int tempLabelRounded = int.MinValue;
     private static TemperatureDisplayMode tempLabelMode;
     private static string tempLabel = string.Empty;
+    // Rebuilt at most once a second while hovered; the map reference is dropped with Forget.
+    private static Map? tempTipMap;
+    private static bool tempTipWeather;
+    private static float tempTipTime = -1f;
+    private static string? tempTip;
     private static int clockMinute = -1;
     private static int clockHour = -1;
     private static bool clockTwelveHour;
@@ -51,8 +54,12 @@ public static class ReadoutDrawer
     private static bool valueColumnTwelveHour;
     private static bool valueColumnPrecise;
     private static LoadedLanguage? valueColumnLanguage;
-    private static readonly Color NightFill = Color.HSVToRGB(0.63f, 0.62f, 0.36f);
-    private static readonly Color DayFill = Color.HSVToRGB(0.11f, 0.70f, 0.42f);
+
+    public static void Forget()
+    {
+        tempTipMap = null;
+        tempTip = null;
+    }
 
     public static void ResetPlaySettingsHeight()
     {
@@ -74,7 +81,7 @@ public static class ReadoutDrawer
 
         float height = Mathf.Max(EstimatePlaySettingsHeight(worldView, pad, gridWidth), cachedPlaySettingsHeight);
         float y = bottom - height;
-        AlertDrawer.DrawBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, y, AlertDrawer.BarWidth, height));
+        UiWidgets.HudBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, y, AlertDrawer.BarWidth, height));
 
         // The epsilon stops a full row wrapping early on float rounding.
         rowVisibility.Init(UI.screenWidth - sidePad, bottom - pad - icon, UIDirection.LeftThenUp, gridWidth + 0.1f);
@@ -91,17 +98,18 @@ public static class ReadoutDrawer
         int hour = GenDate.HourInteger(ticksAbs, longLat.x);
         int minute = MinuteOfHour(ticksAbs, longLat.x);
         Season season = GenDate.Season(ticksAbs, longLat);
-        bool showDay = UiPlusMod.Settings.showColonyDay;
         bool showWealth = UiPlusMod.Settings.showColonyWealth && CurrentWealthMap() != null;
         bool showThreat = WorldDominationThreat.Visible;
         int colonyDay = GenDate.DaysPassed + 1;
         bool twelveHour = Prefs.TwelveHourClockMode;
         bool showPreciseTime = UiPlusMod.Settings.showPreciseTime;
+        bool seasonVisible = SeasonLabelVisible;
         if (hour != dateHour
             || (showPreciseTime && minute != dateMinute)
             || colonyDay != dateDay
             || season != dateSeason
-            || showDay != dateShowDay
+            || seasonVisible != dateSeasonVisible
+            || LanguageDatabase.activeLanguage != dateLanguage
             || twelveHour != dateTwelveHour
             || showPreciseTime != dateShowPreciseTime
             || longLat.x != dateLongLatX
@@ -111,15 +119,16 @@ public static class ReadoutDrawer
             dateMinute = minute;
             dateDay = colonyDay;
             dateSeason = season;
-            dateShowDay = showDay;
+            dateSeasonVisible = seasonVisible;
+            dateLanguage = LanguageDatabase.activeLanguage;
             dateTwelveHour = twelveHour;
             dateShowPreciseTime = showPreciseTime;
             dateLongLatX = longLat.x;
             dateLongLatY = longLat.y;
             dateHourLabel = HourLabel(hour, minute, showPreciseTime);
             dateDateLabel = GenDate.DateReadoutStringAt(ticksAbs, longLat);
-            dateSeasonLabel = SeasonLabelVisible ? ShortSeason(season).LabelCap() + (season.IsPermanent() ? " ∞" : string.Empty) : string.Empty;
-            dateDayLabel = showDay ? "VUIP.ColonyDay".Translate(colonyDay).ToString() : string.Empty;
+            dateSeasonLabel = seasonVisible ? ShortSeason(season).LabelCap() + (season.IsPermanent() ? " ∞" : string.Empty) : string.Empty;
+            dateDayLabel = "VUIP.ColonyDay".Translate(colonyDay);
 
             // The tooltip only changes with the date, so it is rebuilt here rather than on hover.
             StringBuilder tip = new StringBuilder();
@@ -140,21 +149,17 @@ public static class ReadoutDrawer
 
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
-        int lines = 2 + (showDay ? 1 : 0) + (showWealth ? 1 : 0) + (showThreat ? 1 : 0);
+        int lines = 3 + (showWealth ? 1 : 0) + (showThreat ? 1 : 0);
         float totalHeight = lineHeight * lines;
         float y = curBaseY - totalHeight;
         float x = UI.screenWidth - AlertDrawer.BarWidth;
-        Rect dateBlock = new Rect(x, y, AlertDrawer.BarWidth, lineHeight * (2 + (showDay ? 1 : 0)));
+        Rect dateBlock = new Rect(x, y, AlertDrawer.BarWidth, lineHeight * 3f);
 
-        Color hourFill = UiPlusMod.Settings.colorDayNight ? DayNightFill() : default;
-        DrawSplitBar(new Rect(x, y, AlertDrawer.BarWidth, lineHeight), dateHourLabel, dateSeasonLabel, ValueColumnWidth(AlertDrawer.BarWidth), leftFill: hourFill);
-        DrawBar(new Rect(x, y + lineHeight, AlertDrawer.BarWidth, lineHeight), dateDateLabel);
-        float nextY = y + lineHeight * 2f;
-        if (showDay)
-        {
-            DrawBar(new Rect(x, nextY, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
-            nextY += lineHeight;
-        }
+        Color hourFill = UiPlusMod.Settings.colorTemperature ? DayNightFill() : default;
+        UiWidgets.HudBar(new Rect(x, y, AlertDrawer.BarWidth, lineHeight), dateHourLabel, dateSeasonLabel, ValueColumnWidth(AlertDrawer.BarWidth), leftFill: hourFill);
+        UiWidgets.HudBar(new Rect(x, y + lineHeight, AlertDrawer.BarWidth, lineHeight), dateDateLabel);
+        UiWidgets.HudBar(new Rect(x, y + lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), dateDayLabel);
+        float nextY = y + lineHeight * 3f;
 
         if (showWealth)
         {
@@ -200,7 +205,7 @@ public static class ReadoutDrawer
                 watcher.WealthPawns.ToStringMoney());
         }
 
-        DrawBar(rect, wealthLabel);
+        UiWidgets.HudBar(rect, wealthLabel);
         TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
     }
 
@@ -225,7 +230,7 @@ public static class ReadoutDrawer
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
         // The label is rebuilt only when the shown whole degree or the display mode changes, as vanilla does.
-        float celsius = CurrentTemperature();
+        float celsius = Find.CurrentMap.mapTemperature.OutdoorTemp;
         int rounded = Mathf.RoundToInt(GenTemperature.CelsiusTo(celsius, Prefs.TemperatureMode));
         if (rounded != tempLabelRounded || Prefs.TemperatureMode != tempLabelMode)
         {
@@ -237,16 +242,24 @@ public static class ReadoutDrawer
         string temperature = tempLabel;
         string weather = showWeather ? AtmosphereOverhaulReadout.WeatherLabel(Find.CurrentMap, Find.CurrentMap.weatherManager.CurWeatherPerceived) : string.Empty;
         Color tempFill = UiPlusMod.Settings.colorTemperature ? TemperatureFill(celsius) : default;
-        DrawSplitBar(bar, temperature, weather, ValueColumnWidth(bar.width), leftFill: tempFill);
+        UiWidgets.HudBar(bar, temperature, weather, ValueColumnWidth(bar.width), leftFill: tempFill);
 
         if (Mouse.IsOver(bar))
         {
-            string weatherTip = showWeather ? Find.CurrentMap.weatherManager.CurWeatherPerceived.description : string.Empty;
-            string atmosphereTip = AtmosphereOverhaulReadout.TemperatureTip(Find.CurrentMap);
-            string tip = atmosphereTip.Length == 0 ? weatherTip : weatherTip.NullOrEmpty() ? atmosphereTip : atmosphereTip + "\n\n" + weatherTip;
-            if (!tip.NullOrEmpty())
+            float now = Time.realtimeSinceStartup;
+            if (Find.CurrentMap != tempTipMap || showWeather != tempTipWeather || now - tempTipTime >= 1f || now < tempTipTime)
             {
-                TooltipHandler.TipRegion(bar, tip);
+                tempTipMap = Find.CurrentMap;
+                tempTipWeather = showWeather;
+                tempTipTime = now;
+                string weatherTip = showWeather ? Find.CurrentMap.weatherManager.CurWeatherPerceived.description : string.Empty;
+                string atmosphereTip = AtmosphereOverhaulReadout.TemperatureTip(Find.CurrentMap);
+                tempTip = atmosphereTip.Length == 0 ? weatherTip : weatherTip.NullOrEmpty() ? atmosphereTip : atmosphereTip + "\n\n" + weatherTip;
+            }
+
+            if (!tempTip.NullOrEmpty())
+            {
+                TooltipHandler.TipRegion(bar, tempTip);
             }
         }
 
@@ -268,7 +281,7 @@ public static class ReadoutDrawer
         {
             GameCondition condition = VisibleConditions[i];
             Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-            DrawBar(bar, condition.LabelCap, ConditionBarColor(condition));
+            UiWidgets.HudBar(bar, condition.LabelCap, fill: ConditionBarColor(condition));
 
             // TooltipString allocates, so it is only built while hovered.
             if (Mouse.IsOver(bar))
@@ -318,49 +331,6 @@ public static class ReadoutDrawer
         }
     }
 
-    internal static void DrawSplitBar(Rect rect, string leftText, string rightText, float leftWidth = -1f, Color fill = default, Color leftFill = default)
-    {
-        if (leftWidth < 0f)
-        {
-            leftWidth = rect.width / 2f;
-        }
-
-        Rect left = new Rect(rect.x, rect.y, leftWidth, rect.height);
-        Rect right = new Rect(rect.x + leftWidth, rect.y, rect.width - leftWidth, rect.height);
-
-        if (fill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, fill);
-        }
-        else
-        {
-            AlertDrawer.DrawBarBackground(rect);
-        }
-
-        if (leftFill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(left, leftFill);
-        }
-
-        if (Mouse.IsOver(rect))
-        {
-            Widgets.DrawHighlight(rect);
-        }
-
-        Text.Font = GameFont.Small;
-        bool oldWrap = Text.WordWrap;
-        Text.WordWrap = false;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(left, TextCache.Truncate(leftText, left.width));
-        if (!rightText.NullOrEmpty())
-        {
-            Widgets.Label(right, TextCache.Truncate(rightText, right.width));
-        }
-
-        Text.WordWrap = oldWrap;
-        Text.Anchor = TextAnchor.UpperLeft;
-    }
-
     private static Color ConditionBarColor(GameCondition condition)
     {
         LetterDef? letter = condition.def?.letterDef;
@@ -379,11 +349,8 @@ public static class ReadoutDrawer
         return color;
     }
 
-    internal static float InfoFillAlpha => Mathf.Clamp(Mathf.Max(UiPlusMod.Settings.barBackgroundOpacity, 0.55f), 0.55f, 0.9f);
+    internal const float InfoFillAlpha = 0.78f;
 
-    private static readonly Color TempCold = new Color(0.16f, 0.34f, 0.78f);
-    private static readonly Color TempComfort = new Color(0.12f, 0.50f, 0.18f);
-    private static readonly Color TempHot = new Color(0.78f, 0.14f, 0.12f);
     public const float ComfortMinCelsius = 16f;
     public const float ComfortMaxCelsius = 26f;
 
@@ -392,15 +359,15 @@ public static class ReadoutDrawer
         Color rgb;
         if (celsius < ComfortMinCelsius)
         {
-            rgb = Color.Lerp(TempCold, TempComfort, Mathf.InverseLerp(0f, ComfortMinCelsius, celsius));
+            rgb = Color.Lerp(UiStyle.ColdFill, UiStyle.ComfortFill, Mathf.InverseLerp(0f, ComfortMinCelsius, celsius));
         }
         else if (celsius <= ComfortMaxCelsius)
         {
-            rgb = TempComfort;
+            rgb = UiStyle.ComfortFill;
         }
         else
         {
-            rgb = Color.Lerp(TempComfort, TempHot, Mathf.InverseLerp(ComfortMaxCelsius, 40f, celsius));
+            rgb = Color.Lerp(UiStyle.ComfortFill, UiStyle.HotFill, Mathf.InverseLerp(ComfortMaxCelsius, 40f, celsius));
         }
 
         rgb.a = InfoFillAlpha;
@@ -409,7 +376,7 @@ public static class ReadoutDrawer
 
     private static Color DayNightFill()
     {
-        Color color = Color.Lerp(NightFill, DayFill, Mathf.Clamp01(CurrentSunGlow()));
+        Color color = Color.Lerp(UiStyle.NightFill, UiStyle.DayFill, Mathf.Clamp01(CurrentSunGlow()));
         color.a = InfoFillAlpha;
         return color;
     }
@@ -455,7 +422,7 @@ public static class ReadoutDrawer
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        DrawBar(bar, clockLabel);
+        UiWidgets.HudBar(bar, clockLabel);
         curBaseY -= lineHeight;
     }
 
@@ -468,13 +435,13 @@ public static class ReadoutDrawer
         float halfText = AlertDrawer.BarWidth / 2f - CounterPad * 2f;
         if (TextCache.Width(WidestTpsLabel) <= halfText && TextCache.Width(fpsLabel) <= halfText && TextCache.Width(tpsLabel) <= halfText)
         {
-            DrawSplitBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), fpsLabel, tpsLabel);
+            UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), fpsLabel, tpsLabel);
             curBaseY -= lineHeight;
             return;
         }
 
-        DrawBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), tpsLabel);
-        DrawBar(new Rect(x, curBaseY - lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), fpsLabel);
+        UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight), tpsLabel);
+        UiWidgets.HudBar(new Rect(x, curBaseY - lineHeight * 2f, AlertDrawer.BarWidth, lineHeight), fpsLabel);
         curBaseY -= lineHeight * 2f;
     }
 
@@ -484,38 +451,13 @@ public static class ReadoutDrawer
         Text.Font = GameFont.Small;
         float lineHeight = Text.LineHeight;
         Rect bar = new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - lineHeight, AlertDrawer.BarWidth, lineHeight);
-        DrawSplitBar(bar, leftText, rightText, ValueColumnWidth(AlertDrawer.BarWidth));
+        UiWidgets.HudBar(bar, leftText, rightText, ValueColumnWidth(AlertDrawer.BarWidth));
         if (!tooltip.NullOrEmpty())
         {
             TooltipHandler.TipRegion(bar, tooltip);
         }
 
         curBaseY -= lineHeight;
-    }
-
-    internal static void DrawBar(Rect rect, string text, Color fill = default)
-    {
-        if (fill.a > 0.001f)
-        {
-            Widgets.DrawBoxSolid(rect, fill);
-        }
-        else
-        {
-            AlertDrawer.DrawBarBackground(rect);
-        }
-
-        if (Mouse.IsOver(rect))
-        {
-            Widgets.DrawHighlight(rect);
-        }
-
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        bool oldWrap = Text.WordWrap;
-        Text.WordWrap = false;
-        Widgets.Label(rect, TextCache.Truncate(text, rect.width));
-        Text.WordWrap = oldWrap;
-        Text.Anchor = TextAnchor.UpperLeft;
     }
 
     private static int MinuteOfHour(long ticksAbs, float longitude)
@@ -635,53 +577,5 @@ public static class ReadoutDrawer
         }
 
         return default;
-    }
-
-    private static float CurrentTemperature()
-    {
-        Map map = Find.CurrentMap;
-        if (UiPlusMod.Settings.outdoorTemperature)
-        {
-            return map.mapTemperature.OutdoorTemp;
-        }
-
-        IntVec3 cell = UI.MouseCell();
-        int tick = Find.TickManager.TicksGame;
-        if (tempTick == tick && tempCell == cell)
-        {
-            return tempCached;
-        }
-
-        tempTick = tick;
-        tempCell = cell;
-        IntVec3 usefulCell = cell;
-        Room? room = cell.GetRoom(map);
-        if (room == null)
-        {
-            for (int i = 0; i < 9; i++)
-            {
-                IntVec3 neighbor = cell + GenAdj.AdjacentCellsAndInside[i];
-                if (!neighbor.InBounds(map))
-                {
-                    continue;
-                }
-
-                Room? neighborRoom = neighbor.GetRoom(map);
-                if (neighborRoom != null && ((!neighborRoom.PsychologicallyOutdoors && !neighborRoom.UsesOutdoorTemperature) || (!neighborRoom.PsychologicallyOutdoors && (room == null || room.PsychologicallyOutdoors)) || (neighborRoom.PsychologicallyOutdoors && room == null)))
-                {
-                    usefulCell = neighbor;
-                    room = neighborRoom;
-                }
-            }
-        }
-
-        if (room == null || usefulCell.Fogged(map))
-        {
-            tempCached = map.mapTemperature.OutdoorTemp;
-            return tempCached;
-        }
-
-        tempCached = room.Temperature;
-        return tempCached;
     }
 }

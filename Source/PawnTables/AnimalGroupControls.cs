@@ -21,8 +21,8 @@ public static class AnimalGroupControls
 
     private static readonly Texture2D[] careTextures =
     {
-        ContentFinder<Texture2D>.Get("UI/Icons/Medical/NoCare"),
-        ContentFinder<Texture2D>.Get("UI/Icons/Medical/NoMeds"),
+        UiIcons.NoCare,
+        UiIcons.NoMeds,
         ThingDefOf.MedicineHerbal.uiIcon,
         ThingDefOf.MedicineIndustrial.uiIcon,
         ThingDefOf.MedicineUltratech.uiIcon,
@@ -30,6 +30,8 @@ public static class AnimalGroupControls
 
     private static readonly List<Pawn> eligible = new List<Pawn>();
     private static readonly List<Area?> areaOptions = new List<Area?>();
+    private static string noneLabel = string.Empty;
+    private static int noneGeneration = -1;
 
     // Set while a header checkbox applies to the rest of a species, after the first animal's messages.
     public static bool SuppressMessages { get; private set; }
@@ -118,7 +120,13 @@ public static class AnimalGroupControls
             }
         }
 
-        bool? value = GroupCheckbox(rect, column, eligible, pawn => getValue!(worker, pawn));
+        int on = 0;
+        foreach (Pawn pawn in eligible)
+        {
+            on += getValue!(worker, pawn) ? 1 : 0;
+        }
+
+        bool? value = GroupCheckbox(rect, column, eligible.Count, on);
         if (value == null)
         {
             return;
@@ -155,7 +163,13 @@ public static class AnimalGroupControls
             }
         }
 
-        bool? value = GroupCheckbox(rect, column, eligible, pawn => pawn.training.GetWanted(trainable));
+        int on = 0;
+        foreach (Pawn pawn in eligible)
+        {
+            on += pawn.training.GetWanted(trainable) ? 1 : 0;
+        }
+
+        bool? value = GroupCheckbox(rect, column, eligible.Count, on);
         if (value == null)
         {
             return;
@@ -179,7 +193,13 @@ public static class AnimalGroupControls
             }
         }
 
-        bool? value = GroupCheckbox(rect, column, eligible, WantsAllSpecial);
+        int on = 0;
+        foreach (Pawn pawn in eligible)
+        {
+            on += WantsAllSpecial(pawn) ? 1 : 0;
+        }
+
+        bool? value = GroupCheckbox(rect, column, eligible.Count, on);
         if (value == null)
         {
             return;
@@ -220,28 +240,19 @@ public static class AnimalGroupControls
         return true;
     }
 
-    // Draws an on, off or mixed checkbox for the eligible animals; returns the value to give them all when clicked.
-    private static bool? GroupCheckbox(Rect rect, PawnColumnDef column, List<Pawn> pawns, System.Func<Pawn, bool> isOn)
+    // Draws an on, off or mixed checkbox for the eligible animals, of which on are ticked; returns the value to give them all when clicked.
+    private static bool? GroupCheckbox(Rect rect, PawnColumnDef column, int count, int on)
     {
-        if (pawns.Count == 0)
+        if (count == 0)
         {
             return null;
         }
 
-        int on = 0;
-        foreach (Pawn pawn in pawns)
-        {
-            if (isOn(pawn))
-            {
-                on++;
-            }
-        }
-
-        MultiCheckboxState state = on == pawns.Count ? MultiCheckboxState.On : on == 0 ? MultiCheckboxState.Off : MultiCheckboxState.Partial;
+        MultiCheckboxState state = on == count ? MultiCheckboxState.On : on == 0 ? MultiCheckboxState.Off : MultiCheckboxState.Partial;
         Rect box = new Rect(rect.x + (int)((rect.width - 24f) / 2f), rect.y + (int)((rect.height - 24f) / 2f), 24f, 24f);
         if (Mouse.IsOver(box))
         {
-            TooltipHandler.TipRegion(box, ApplyTip(column, pawns.Count));
+            TooltipHandler.TipRegion(box, ApplyTip(column, count));
         }
 
         if (Widgets.CheckboxMulti(box, state) == state)
@@ -255,7 +266,7 @@ public static class AnimalGroupControls
     private static string ApplyTip(PawnColumnDef column, int count)
     {
         string label = column.headerTip.NullOrEmpty() ? column.LabelCap.ToString() : column.headerTip;
-        return label + "\n\n" + "VUIP.AnimalGroupApplyTip".Translate(count);
+        return label + "\n\n" + TextCache.Key("VUIP.AnimalGroupApplyTip", count.ToStringCached());
     }
 
     private static void DrawMaster(Rect rect, List<Pawn> pawns)
@@ -282,12 +293,12 @@ public static class AnimalGroupControls
         }
 
         string label = sameMaster
-            ? master == null ? "(" + "NoneLower".Translate() + ")" : master.LabelShort
-            : "VUIP.AnimalGroupMixed".Translate().ToString();
+            ? master == null ? NoneLabel() : master.LabelShort
+            : TextCache.Key("VUIP.AnimalGroupMixed");
         Rect button = rect.ContractedBy(2f);
         if (Mouse.IsOver(button))
         {
-            TooltipHandler.TipRegion(button, "Master".Translate() + "\n\n" + "VUIP.AnimalGroupApplyTip".Translate(eligible.Count));
+            TooltipHandler.TipRegion(button, TextCache.Key("Master") + "\n\n" + TextCache.Key("VUIP.AnimalGroupApplyTip", eligible.Count.ToStringCached()));
         }
 
         if (!Widgets.ButtonText(button, TextCache.Truncate(label, button.width)))
@@ -298,7 +309,7 @@ public static class AnimalGroupControls
         List<Pawn> animals = eligible.ToList();
         List<FloatMenuOption> options = new List<FloatMenuOption>
         {
-            new FloatMenuOption("(" + "NoneLower".Translate() + ")", () => animals.ForEach(p => p.playerSettings.Master = null)),
+            new FloatMenuOption(NoneLabel(), () => animals.ForEach(p => p.playerSettings.Master = null)),
         };
         foreach (Pawn colonist in PawnsFinder.AllMaps_FreeColonistsSpawned)
         {
@@ -347,12 +358,12 @@ public static class AnimalGroupControls
         }
 
         bool clicked = mixed
-            ? Widgets.ButtonText(rect, "VUIP.AnimalGroupMixedShort".Translate())
+            ? Widgets.ButtonText(rect, TextCache.Key("VUIP.AnimalGroupMixedShort"))
             : Widgets.ButtonImage(rect, careTextures[(int)care]);
         if (Mouse.IsOver(rect))
         {
-            string tip = "VUIP.AnimalGroupApplyTip".Translate(eligible.Count);
-            TooltipHandler.TipRegion(rect, (mixed ? "VUIP.AnimalGroupMixed".Translate().ToString() : care.GetLabel().CapitalizeFirst()) + "\n\n" + tip);
+            string tip = TextCache.Key("VUIP.AnimalGroupApplyTip", eligible.Count.ToStringCached());
+            TooltipHandler.TipRegion(rect, (mixed ? TextCache.Key("VUIP.AnimalGroupMixed") : care.GetLabel().CapitalizeFirst()) + "\n\n" + tip);
         }
 
         if (!clicked)
@@ -424,7 +435,7 @@ public static class AnimalGroupControls
 
             if (Mouse.IsOver(selector))
             {
-                TooltipHandler.TipRegion(selector, label + "\n\n" + "VUIP.AnimalGroupApplyTip".Translate(eligible.Count));
+                TooltipHandler.TipRegion(selector, label + "\n\n" + TextCache.Key("VUIP.AnimalGroupApplyTip", eligible.Count.ToStringCached()));
             }
 
             if (Widgets.ButtonInvisible(selector, doMouseoverSound: false))
@@ -439,6 +450,18 @@ public static class AnimalGroupControls
         }
 
         Text.WordWrap = true;
+    }
+
+    private static string NoneLabel()
+    {
+        int generation = TextCache.Generation;
+        if (generation != noneGeneration)
+        {
+            noneGeneration = generation;
+            noneLabel = "(" + "NoneLower".Translate() + ")";
+        }
+
+        return noneLabel;
     }
 
     private static bool AllRestrictedTo(Area? area)

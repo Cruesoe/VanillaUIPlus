@@ -8,7 +8,7 @@ public static class Patch_Alert_Height
 {
     public static bool Prefix(Alert __instance, ref float __result)
     {
-        if (!UiPlusMod.Enabled)
+        if (!UiPlusMod.Enabled || UiParts.Off(UiPart.Alerts))
         {
             return true;
         }

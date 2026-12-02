@@ -22,7 +22,7 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
     {
     }
 
-    protected override string Title => "VUIP.WorldQueryFeature".Translate();
+    protected override string Title => TextCache.Key("VUIP.WorldQueryFeature");
 
     private bool IsHabitat => Defs.Any(d => d.Worker is TileMutatorWorker_AnimalHabitat);
 
@@ -37,7 +37,7 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
     {
         PawnKindDef? current = animal == null ? null : DefDatabase<PawnKindDef>.GetNamedSilentFail(animal);
         Rect button = new Rect(rect.x, rect.y + 2f, rect.width, rect.height - 4f);
-        string label = current?.LabelCap ?? "VUIP.WorldQueryAnyAnimal".Translate();
+        string label = current?.LabelCap ?? TextCache.Key("VUIP.WorldQueryAnyAnimal");
         if (!Widgets.ButtonText(button, TextCache.Truncate(label, button.width - 12f)))
         {
             return;

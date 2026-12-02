@@ -10,20 +10,23 @@ public class CriterionSettlement : WorldCriterion
     public FactionMatch faction;
     public int factionId = -1;
     public string? factionName;
+    private System.Action<FactionMatch, int, string?>? setFaction;
 
-    public override string Label => "VUIP.WorldQueryHasSettlement".Translate();
+    public override string Label => TextCache.Key("VUIP.WorldQueryHasSettlement");
 
     public override float ControlsHeight => ControlRowHeight;
 
     public override void DrawControls(Rect rect, ref bool changed)
     {
-        FactionFilter.Draw(rect, faction, factionId, factionName, (match, id, name) =>
-        {
-            faction = match;
-            factionId = id;
-            factionName = name;
-            WorldQueryPanel.NotifyChanged();
-        });
+        FactionFilter.Draw(rect, faction, factionId, factionName, setFaction ??= SetFaction);
+    }
+
+    private void SetFaction(FactionMatch match, int id, string? name)
+    {
+        faction = match;
+        factionId = id;
+        factionName = name;
+        WorldQueryPanel.NotifyChanged();
     }
 
     public override bool Matches(Tile tile)

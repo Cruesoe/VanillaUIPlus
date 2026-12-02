@@ -17,9 +17,9 @@ public class CriterionCanSettle : WorldCriterion
         this.gravship = gravship;
     }
 
-    public override string Label => (gravship ? "VUIP.WorldQueryCanLandGravship" : "VUIP.WorldQueryCanSettle").Translate();
+    public override string Label => TextCache.Key(gravship ? "VUIP.WorldQueryCanLandGravship" : "VUIP.WorldQueryCanSettle");
 
-    public override string? LockedReason => gravship && !ModsConfig.OdysseyActive ? "VUIP.WorldQueryRequiresOdyssey".Translate().ToString() : null;
+    public override string? LockedReason => gravship && !ModsConfig.OdysseyActive ? TextCache.Key("VUIP.WorldQueryRequiresOdyssey") : null;
 
     public override bool Matches(Tile tile)
     {

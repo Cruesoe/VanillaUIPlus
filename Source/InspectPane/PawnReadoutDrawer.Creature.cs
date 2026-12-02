@@ -22,7 +22,7 @@ public static partial class PawnReadoutDrawer
         public string Caption = string.Empty;
         public string Value = string.Empty;
         public Color ValueColor = Color.white;
-        public int Icon = -1;
+        public ReadoutIcon Icon = ReadoutIcon.None;
         public ThingDef? IconThing;
         public Texture2D? IconTexture;
         public Func<PawnReadout.Snapshot, string> Tip = _ => string.Empty;
@@ -115,15 +115,15 @@ public static partial class PawnReadoutDrawer
     {
         PawnReadout.Snapshot snapshot = view.Snapshot;
         UiPlusSettings settings = UiPlusMod.Settings;
-        view.Cards.Add(new CreatureCard { Icon = 0, Caption = TextCache.Key("VUIP.PawnPaneArmorSharpShort"), Value = snapshot.ArmorSharpText, Tip = ArmorTip, TipId = 0x5C1A21, Line = CreatureLine.Armor });
-        view.Cards.Add(new CreatureCard { Icon = 1, Caption = TextCache.Key("VUIP.PawnPaneArmorBluntShort"), Value = snapshot.ArmorBluntText, Tip = ArmorTip, TipId = 0x5C1A22, Line = CreatureLine.Armor });
-        view.Cards.Add(new CreatureCard { Icon = 2, Caption = TextCache.Key("VUIP.PawnPaneArmorHeatShort"), Value = snapshot.ArmorHeatText, Tip = ArmorTip, TipId = 0x5C1A23, Line = CreatureLine.Armor });
+        view.Cards.Add(new CreatureCard { Icon = ReadoutIcon.Sharp, Caption = TextCache.Key("VUIP.PawnPaneArmorSharpShort"), Value = snapshot.ArmorSharpText, Tip = ArmorTip, TipId = 0x5C1A21, Line = CreatureLine.Armor });
+        view.Cards.Add(new CreatureCard { Icon = ReadoutIcon.Blunt, Caption = TextCache.Key("VUIP.PawnPaneArmorBluntShort"), Value = snapshot.ArmorBluntText, Tip = ArmorTip, TipId = 0x5C1A22, Line = CreatureLine.Armor });
+        view.Cards.Add(new CreatureCard { Icon = ReadoutIcon.Heat, Caption = TextCache.Key("VUIP.PawnPaneArmorHeatShort"), Value = snapshot.ArmorHeatText, Tip = ArmorTip, TipId = 0x5C1A23, Line = CreatureLine.Armor });
         if (snapshot.HasDurability)
         {
-            Color color = snapshot.DurabilityPercent < 0.25f ? ColorLibrary.RedReadable : snapshot.DurabilityPercent < 0.5f ? WarningColor : Color.white;
+            Color color = snapshot.DurabilityPercent < 0.25f ? ColorLibrary.RedReadable : snapshot.DurabilityPercent < 0.5f ? UiStyle.Warning : Color.white;
             view.Cards.Add(new CreatureCard
             {
-                IconTexture = ArmorDurabilityTex, Value = snapshot.DurabilityText, ValueColor = color, Tip = DurabilityTip, TipId = 0x5C1A24,
+                IconTexture = UiIcons.ArmorDurability, Value = snapshot.DurabilityText, ValueColor = color, Tip = DurabilityTip, TipId = 0x5C1A24,
                 ListCaption = TextCache.Key("VUIP.PawnPaneDurabilityTipTitle")
             });
         }
@@ -135,28 +135,22 @@ public static partial class PawnReadoutDrawer
             string revenge = PawnUtility.GetManhunterOnDamageChance(pawn).ToStringPercent();
             view.Cards.Add(new CreatureCard
             {
-                Icon = 9, Caption = TextCache.Key("VUIP.PawnPaneRevengeShort"), Value = revenge, TipId = 0x5C1A27,
+                Icon = ReadoutIcon.Lethal, Caption = TextCache.Key("VUIP.PawnPaneRevengeShort"), Value = revenge, TipId = 0x5C1A27,
                 Tip = _ => "HarmedRevengeChance".Translate().Resolve().AsTipTitle() + "\n\n" + "HarmedRevengeChanceExplanation".Translate()
             });
         }
 
-        if (settings.pawnPaneShowSpeed)
+        view.Cards.Add(new CreatureCard
         {
-            view.Cards.Add(new CreatureCard
-            {
-                Icon = 4, Caption = TextCache.Key("VUIP.PawnPaneMovementShort"), Value = snapshot.MoveText, TipId = 0x5C1A03, Line = CreatureLine.Stats,
-                Tip = s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed)
-            });
-        }
+            Icon = ReadoutIcon.Movement, Caption = TextCache.Key("VUIP.PawnPaneMovementShort"), Value = snapshot.MoveText, TipId = 0x5C1A03, Line = CreatureLine.Stats,
+            Tip = s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed)
+        });
 
-        if (settings.pawnPaneShowDps)
+        view.Cards.Add(new CreatureCard
         {
-            view.Cards.Add(new CreatureCard
-            {
-                Icon = 6, Caption = TextCache.Key(snapshot.Ranged ? "VUIP.PawnPaneRangedDpsShort" : "VUIP.PawnPaneMeleeDpsShort"), Value = snapshot.DpsText,
-                ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? LabelColor : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
-            });
-        }
+            Icon = ReadoutIcon.Damage, Caption = TextCache.Key(snapshot.Ranged ? "VUIP.PawnPaneRangedDpsShort" : "VUIP.PawnPaneMeleeDpsShort"), Value = snapshot.DpsText,
+            ValueColor = snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white, Tip = CombatTip, TipId = 0x5C1A04, Line = CreatureLine.Stats
+        });
     }
 
     // Meat or leather: the product's icon and name, with the amount a butcher gets before efficiency.

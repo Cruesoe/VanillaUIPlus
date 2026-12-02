@@ -11,8 +11,6 @@ namespace VanillaUIPlus;
 
 public static class SkillTooltip
 {
-    public const string SkillsExpandedPackageId = "vanillaexpanded.skills";
-
     // Stats whose skillNeedFactors or skillNeedOffsets name the skill, so modded skill stats are included.
     private static Dictionary<SkillDef, List<StatDef>>? statsBySkill;
     private static int statDefCount = -1;
@@ -25,21 +23,17 @@ public static class SkillTooltip
     private static FieldInfo? expertiseSkill;
     private static MethodInfo? expertiseEffects;
 
-    public static bool SkillsExpandedActive => skillsExpandedActive ??= ModsConfig.IsActive(SkillsExpandedPackageId);
-
-    // The mod list only changes with a restart.
-    private static bool? skillsExpandedActive;
+    public static bool SkillsExpandedActive => OtherMods.IsActive(OtherMods.SkillsExpanded);
 
     public static string Append(string baseText, SkillRecord skill)
     {
-        UiPlusSettings settings = UiPlusMod.Settings;
         StringBuilder builder = new StringBuilder(baseText.TrimEnd());
-        if (settings.pawnPaneSkillExpertise && SkillsExpandedActive)
+        if (SkillsExpandedActive)
         {
             AppendExpertise(builder, skill);
         }
 
-        if (settings.pawnPaneSkillStats && !skill.TotallyDisabled)
+        if (!skill.TotallyDisabled)
         {
             AppendStats(builder, skill);
         }

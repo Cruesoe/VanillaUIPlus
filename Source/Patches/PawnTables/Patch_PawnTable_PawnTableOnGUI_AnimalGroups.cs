@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -19,21 +20,34 @@ public static class Patch_PawnTable_PawnTableOnGUI_AnimalGroups
             return true;
         }
 
-        // Recaches when the setting changed since the table was last built.
-        bool applies = AnimalGroups.Applies(__instance);
-        if (applies != (AnimalGroups.Get(__instance) != null))
+        UiParts.Enter();
+        try
         {
-            __instance.SetDirty();
-        }
+            // Recaches when the setting changed since the table was last built.
+            bool applies = AnimalGroups.Applies(__instance);
+            if (applies != (AnimalGroups.Get(__instance) != null))
+            {
+                __instance.SetDirty();
+            }
 
-        _ = __instance.Size;
-        if (!applies || AnimalGroups.Get(__instance) is not { } groups)
+            _ = __instance.Size;
+            if (!applies || AnimalGroups.Get(__instance) is not { } groups)
+            {
+                return true;
+            }
+
+            AnimalGroups.Draw(__instance, groups, position, ref ___scrollPosition, ___cachedSize, ___cachedColumnWidths, ___cachedRowHeights,
+                ___cachedPawns, ___cachedLookTargets, ___cachedHeaderHeight, ___cachedHeightNoScrollbar);
+            return false;
+        }
+        catch (Exception exception)
         {
+            UiParts.Fail(UiPart.AnimalGroups, exception);
             return true;
         }
-
-        AnimalGroups.Draw(__instance, groups, position, ref ___scrollPosition, ___cachedSize, ___cachedColumnWidths, ___cachedRowHeights,
-            ___cachedPawns, ___cachedLookTargets, ___cachedHeaderHeight, ___cachedHeightNoScrollbar);
-        return false;
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

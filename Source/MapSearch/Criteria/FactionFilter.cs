@@ -34,13 +34,13 @@ public static class FactionFilter
     {
         return match switch
         {
-            FactionMatch.NotPlayer => "VUIP.WorldQueryFactionNotPlayer".Translate(),
-            FactionMatch.NotHostile => "VUIP.WorldQueryFactionNotHostile".Translate(),
-            FactionMatch.Hostile => "VUIP.WorldQueryFactionHostile".Translate(),
-            FactionMatch.NotPermanentEnemy => "VUIP.WorldQueryFactionNotPermanentEnemy".Translate(),
-            FactionMatch.PermanentEnemy => "VUIP.WorldQueryFactionPermanentEnemy".Translate(),
+            FactionMatch.NotPlayer => TextCache.Key("VUIP.WorldQueryFactionNotPlayer"),
+            FactionMatch.NotHostile => TextCache.Key("VUIP.WorldQueryFactionNotHostile"),
+            FactionMatch.Hostile => TextCache.Key("VUIP.WorldQueryFactionHostile"),
+            FactionMatch.NotPermanentEnemy => TextCache.Key("VUIP.WorldQueryFactionNotPermanentEnemy"),
+            FactionMatch.PermanentEnemy => TextCache.Key("VUIP.WorldQueryFactionPermanentEnemy"),
             FactionMatch.Specific when Specific(factionId, factionName) is { } faction => faction.Name,
-            _ => "VUIP.WorldQueryFactionAny".Translate()
+            _ => TextCache.Key("VUIP.WorldQueryFactionAny")
         };
     }
 

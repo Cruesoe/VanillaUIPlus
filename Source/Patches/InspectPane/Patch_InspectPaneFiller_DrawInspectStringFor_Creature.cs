@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -16,7 +17,20 @@ public static class Patch_InspectPaneFiller_DrawInspectStringFor_Creature
             return true;
         }
 
-        PawnReadoutDrawer.DrawCreatureBody(pawn, rect);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            PawnReadoutDrawer.DrawCreatureBody(pawn, rect);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.PawnPane, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

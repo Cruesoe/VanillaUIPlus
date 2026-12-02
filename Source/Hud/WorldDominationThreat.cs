@@ -102,7 +102,7 @@ public static class WorldDominationThreat
             fill.a = ReadoutDrawer.InfoFillAlpha;
         }
 
-        ReadoutDrawer.DrawBar(rect, label, fill);
+        UiWidgets.HudBar(rect, label, fill: fill);
         if (Mouse.IsOver(rect))
         {
             AlertDrawer.DrawInfoPane(alert);

@@ -23,9 +23,9 @@ public class CriterionGroup : WorldCriterion
 
     public override string Label => mode switch
     {
-        CriterionGroupMode.Any => "VUIP.WorldQueryAnyOf".Translate(),
-        CriterionGroupMode.None => "VUIP.WorldQueryNoneOf".Translate(),
-        _ => "VUIP.WorldQueryAllOf".Translate()
+        CriterionGroupMode.Any => TextCache.Key("VUIP.WorldQueryAnyOf"),
+        CriterionGroupMode.None => TextCache.Key("VUIP.WorldQueryNoneOf"),
+        _ => TextCache.Key("VUIP.WorldQueryAllOf")
     };
 
     public override bool Matches(Tile tile)

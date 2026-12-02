@@ -13,8 +13,6 @@ public static class AnimalGroups
 {
     public const int HeaderHeight = 28;
 
-    private static readonly Color BorderColor = new Color(1f, 1f, 1f, 0.2f);
-
     private static readonly ConditionalWeakTable<PawnTable, List<AnimalGroup>> tableGroups = new ConditionalWeakTable<PawnTable, List<AnimalGroup>>();
 
     // Every species starts collapsed each time a pawn table tab opens.
@@ -39,13 +37,7 @@ public static class AnimalGroups
 
     public static bool Applies(PawnTable table)
     {
-        bool enabled = table switch
-        {
-            PawnTable_Animals => UiPlusMod.Settings.groupAnimalsBySpecies,
-            PawnTable_Wildlife => UiPlusMod.Settings.groupWildlifeBySpecies,
-            _ => false,
-        };
-        return enabled && !GroupedPawnsListsCompat.Handles(table);
+        return table is PawnTable_Animals or PawnTable_Wildlife && UiPlusMod.Settings.groupAnimalsBySpecies && !UiParts.Off(UiPart.AnimalGroups) && !GroupedPawnsListsCompat.Handles(table);
     }
 
     public static List<AnimalGroup>? Get(PawnTable table)
@@ -129,7 +121,7 @@ public static class AnimalGroups
         Widgets.EndScrollView();
         if (toggled != null)
         {
-            Toggle(toggled, table);
+            Toggle(toggled, groups, table, Event.current.shift);
         }
     }
 
@@ -143,9 +135,7 @@ public static class AnimalGroups
     private static bool DrawHeader(Rect rect, AnimalGroup group, PawnTable table, List<PawnColumnDef> columns, List<float> columnWidths, float availableWidth)
     {
         bool isCollapsed = !expanded.Contains(group.Race);
-        GUI.color = BorderColor;
-        Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width);
-        GUI.color = Color.white;
+        UiWidgets.LineHorizontal(rect.x, rect.y, rect.width, UiStyle.Border);
         Widgets.DrawLightHighlight(rect);
         if (Mouse.IsOver(rect))
         {
@@ -198,9 +188,7 @@ public static class AnimalGroups
             int y = top;
             for (int k = group.Start; k < group.End; k++)
             {
-                GUI.color = BorderColor;
-                Widgets.DrawLineHorizontal(x, y, width);
-                GUI.color = Color.white;
+                UiWidgets.LineHorizontal(x, y, width, UiStyle.Border);
                 Rect cell = new Rect(x, y, width, (int)rowHeights[k]);
                 Pawn pawn = pawns[k];
                 bool merged = false;
@@ -222,10 +210,8 @@ public static class AnimalGroups
                     column.Worker.DoCell(cell, pawn, table);
                     if (merged)
                     {
-                        GUI.color = BorderColor;
-                        Widgets.DrawLineVertical(cell.xMin, cell.yMin, cell.height);
-                        Widgets.DrawLineVertical(cell.xMax, cell.yMin, cell.height);
-                        GUI.color = Color.white;
+                        UiWidgets.LineVertical(cell.xMin, cell.yMin, cell.height, UiStyle.Border);
+                        UiWidgets.LineVertical(cell.xMax, cell.yMin, cell.height, UiStyle.Border);
                     }
                 }
 
@@ -264,17 +250,34 @@ public static class AnimalGroups
         return rowY;
     }
 
-    private static void Toggle(ThingDef race, PawnTable table)
+    // Shift applies the clicked species' change to every species.
+    private static void Toggle(ThingDef race, List<AnimalGroup> groups, PawnTable table, bool all)
     {
-        if (expanded.Add(race))
+        bool expand = !expanded.Contains(race);
+        if (all)
         {
-            SoundDefOf.TabOpen.PlayOneShotOnCamera();
+            foreach (AnimalGroup group in groups)
+            {
+                if (expand)
+                {
+                    expanded.Add(group.Race);
+                }
+                else
+                {
+                    expanded.Remove(group.Race);
+                }
+            }
+        }
+        else if (expand)
+        {
+            expanded.Add(race);
         }
         else
         {
             expanded.Remove(race);
-            SoundDefOf.TabClose.PlayOneShotOnCamera();
         }
+
+        (expand ? SoundDefOf.TabOpen : SoundDefOf.TabClose).PlayOneShotOnCamera();
 
         // Notify_PawnsChanged also resizes the tab to the new table height.
         table.SetDirty();

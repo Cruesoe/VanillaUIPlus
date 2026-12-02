@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using Verse;
 
@@ -8,12 +9,25 @@ public static class Patch_LetterStack_LettersOnGUI
 {
     public static bool Prefix(LetterStack __instance, float baseY)
     {
-        if (!UiPlusMod.Enabled)
+        if (!UiPlusMod.Enabled || UiParts.Off(UiPart.Letters))
         {
             return true;
         }
 
-        LetterDrawer.DrawLetters(__instance, baseY);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            LetterDrawer.DrawLetters(__instance, baseY);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Letters, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

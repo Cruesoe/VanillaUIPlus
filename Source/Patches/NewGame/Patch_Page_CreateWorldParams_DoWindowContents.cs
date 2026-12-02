@@ -29,7 +29,7 @@ public static class Patch_Page_CreateWorldParams_DoWindowContents
         NewFactionOffer.OpenPending();
 
         Rect button = NewGameDefaults.ButtonRect(rect);
-        TooltipHandler.TipRegion(button, "VUIP.SetWorldDefaultTip".Translate());
+        TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetWorldDefaultTip"));
         if (!Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
         {
             return;

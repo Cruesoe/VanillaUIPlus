@@ -9,7 +9,7 @@ public static class Patch_WidgetRow_ButtonIcon
 {
     public static bool Prefix(Texture2D tex, string tooltip, ref bool __result)
     {
-        if (!PlayButtonFilter.Filtering || PlayButtonFilter.Allow(tex, tooltip))
+        if (!PlayButtonFilter.Filtering || PlayButtonFilter.DrawingOwn || PlayButtonFilter.Allow(tex, tooltip))
         {
             return true;
         }

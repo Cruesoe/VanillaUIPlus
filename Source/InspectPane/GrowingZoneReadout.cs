@@ -23,7 +23,7 @@ public static class GrowingZoneReadout
         if (frame != selectedFrame)
         {
             selectedFrame = frame;
-            selectedZone = UiPlusMod.Settings.growingZonePaneEnabled && Find.Selector is { NumSelected: 1 } selector
+            selectedZone = UiPlusMod.Settings.objectPanes && !UiParts.Off(UiPart.GrowingZonePane) && Find.Selector is { NumSelected: 1 } selector
                 && selector.SelectedZone is Zone_Growing zone && zone.Map != null && zone.Cells.Count > 0 ? zone : null;
         }
 
@@ -151,19 +151,19 @@ public static class GrowingZoneReadout
             });
             Cards.Add(new ReadoutCard
             {
-                IconTexture = PawnReadoutDrawer.GrowthTex, Caption = TextCache.Key("VUIP.ZonePaneGrowthShort"),
-                Value = Plants > 0 ? AverageGrowth.ToStringPercent() : "-", ValueColor = Plants > 0 ? Color.white : PawnReadoutDrawer.MutedColor, Tip = GrowthTip
+                IconTexture = UiIcons.PlantToGrow, Caption = TextCache.Key("VUIP.ZonePaneGrowthShort"),
+                Value = Plants > 0 ? AverageGrowth.ToStringPercent() : "-", ValueColor = Plants > 0 ? Color.white : UiStyle.Muted, Tip = GrowthTip
             });
             Cards.Add(new ReadoutCard
             {
-                IconTexture = PawnReadoutDrawer.HarvestTex, Caption = TextCache.Key("VUIP.ZonePaneReadyShort"), Value = Harvestable ? Ready.ToString() : "-",
-                ValueColor = !Harvestable ? PawnReadoutDrawer.MutedColor : Ready > 0 ? PawnReadoutDrawer.GoodColor : Color.white, Tip = ReadyTip
+                IconTexture = UiIcons.Harvest, Caption = TextCache.Key("VUIP.ZonePaneReadyShort"), Value = Harvestable ? Ready.ToString() : "-",
+                ValueColor = !Harvestable ? UiStyle.Muted : Ready > 0 ? UiStyle.Good : Color.white, Tip = ReadyTip
             });
             Cards.Add(GrowingPeriodCard(map, cells[0], crop));
             Cards.Add(new ReadoutCard
             {
-                IconTexture = PawnReadoutDrawer.FertilityTex, Caption = "Fertility".Translate().Resolve(), Value = averageFertility.ToStringPercent(),
-                ValueColor = averageFactor >= 0.99f ? Color.white : PawnReadoutDrawer.WarningTextColor,
+                IconTexture = UiIcons.FertilityOverlay, Caption = "Fertility".Translate().Resolve(), Value = averageFertility.ToStringPercent(),
+                ValueColor = averageFactor >= 0.99f ? Color.white : UiStyle.Warning,
                 Tip = () => "Fertility".Translate().Resolve().AsTipTitle() + "\n\n"
                     + "VUIP.ZonePaneFertilityTip".Translate(averageFertility.ToStringPercent(), crop.label, averageFactor.ToStringPercent()).Resolve()
             });
@@ -177,7 +177,7 @@ public static class GrowingZoneReadout
             {
                 string label = "Blighted".Translate().Resolve();
                 int count = blighted;
-                Rows.Add(new PawnReadout.HealthRow(-1, label, count.ToString(), PawnReadout.HealthLevel.Critical,
+                Rows.Add(new PawnReadout.HealthRow(ReadoutIcon.None, label, count.ToString(), PawnReadout.HealthLevel.Critical,
                     () => label.AsTipTitle() + "\n\n" + "VUIP.ZonePaneBlightTip".Translate(count).Resolve(), Plants > 0 ? Mathf.Clamp01((float)count / Plants) : 1f));
             }
         }
@@ -244,8 +244,8 @@ public static class GrowingZoneReadout
             string status = StatusText;
             ReadoutCard card = new ReadoutCard
             {
-                IconTexture = PawnReadoutDrawer.SeasonTex, Caption = TextCache.Key("VUIP.ZonePaneSeasonShort"),
-                ValueColor = GrowingNow ? PawnReadoutDrawer.GoodColor : ColorLibrary.RedReadable
+                IconTexture = UiIcons.DrugSchedule, Caption = TextCache.Key("VUIP.ZonePaneSeasonShort"),
+                ValueColor = GrowingNow ? UiStyle.Good : ColorLibrary.RedReadable
             };
             float min = crop.plant.minOptimalGrowthTemperature;
             float max = crop.plant.maxOptimalGrowthTemperature;
@@ -281,7 +281,7 @@ public static class GrowingZoneReadout
             {
                 return new ReadoutCard
                 {
-                    IconTexture = PawnReadoutDrawer.HarvestTex, Caption = TextCache.Key("VUIP.ZonePaneYieldShort"), Value = "-", ValueColor = PawnReadoutDrawer.MutedColor,
+                    IconTexture = UiIcons.Harvest, Caption = TextCache.Key("VUIP.ZonePaneYieldShort"), Value = "-", ValueColor = UiStyle.Muted,
                     Tip = () => TextCache.Key("VUIP.ZonePaneYieldShort").AsTipTitle() + "\n\n" + "VUIP.ZonePaneNotHarvestable".Translate(crop.label).Resolve()
                 };
             }
@@ -308,7 +308,7 @@ public static class GrowingZoneReadout
                 return new ReadoutCard
                 {
                     IconThing = meal, Caption = feedsTitle, Value = estimate.Days <= 0 ? "-" : estimate.People == 1f ? TextCache.Key("VUIP.ZonePaneFeedsValueOne") : "VUIP.ZonePaneFeedsValue".Translate(people).Resolve(),
-                    ValueColor = estimate.Days <= 0 ? PawnReadoutDrawer.MutedColor : estimate.People >= 1f ? Color.white : PawnReadoutDrawer.WarningTextColor,
+                    ValueColor = estimate.Days <= 0 ? UiStyle.Muted : estimate.People >= 1f ? Color.white : UiStyle.Warning,
                     Tip = () => feedsTitle.AsTipTitle() + "\n\n" + feedsText
                 };
             }

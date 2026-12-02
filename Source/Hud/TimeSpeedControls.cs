@@ -29,8 +29,6 @@ public static class TimeSpeedControls
         ReflectionGuard.Delegate<Func<TickManager, bool>>(nameof(TickManager), "NothingHappeningInGame",
             AccessTools.Method(typeof(TickManager), "NothingHappeningInGame"));
 
-    private const string UltrafastTexPath = "UI/VanillaUIPlus/TimeSpeedButton_Ultrafast";
-    private static Texture2D? ultrafastTex;
     private static int handledKeyFrame = -1;
     private static KeyCode handledKeyCode;
     private static int rateFrame = -1;
@@ -60,7 +58,7 @@ public static class TimeSpeedControls
         float height = buttonSize.y + pad * 2f;
         float x = UI.screenWidth - AlertDrawer.BarWidth;
         float y = curBaseY - height;
-        AlertDrawer.DrawBarBackground(new Rect(x, y, AlertDrawer.BarWidth, height));
+        UiWidgets.HudBarBackground(new Rect(x, y, AlertDrawer.BarWidth, height));
         DrawButtons(new Rect(x + pad, y + pad, AlertDrawer.BarWidth - pad * 2f, buttonSize.y));
         curBaseY -= height;
     }
@@ -206,11 +204,11 @@ public static class TimeSpeedControls
     {
         return mode switch
         {
-            EventSpeedMode.Slow => "VUIP.EventSpeedSlow".Translate(),
-            EventSpeedMode.Fast => "VUIP.EventSpeedFast".Translate(),
-            EventSpeedMode.Half => "VUIP.EventSpeedHalf".Translate(),
-            EventSpeedMode.Ignore => "VUIP.EventSpeedIgnore".Translate(),
-            _ => "VUIP.EventSpeedNormal".Translate()
+            EventSpeedMode.Slow => TextCache.Key("VUIP.EventSpeedSlow"),
+            EventSpeedMode.Fast => TextCache.Key("VUIP.EventSpeedFast"),
+            EventSpeedMode.Half => TextCache.Key("VUIP.EventSpeedHalf"),
+            EventSpeedMode.Ignore => TextCache.Key("VUIP.EventSpeedIgnore"),
+            _ => TextCache.Key("VUIP.EventSpeedNormal")
         };
     }
 
@@ -298,20 +296,36 @@ public static class TimeSpeedControls
     {
         if (speed == TimeSpeed.Ultrafast)
         {
-            ultrafastTex ??= ContentFinder<Texture2D>.Get(UltrafastTexPath, reportFailure: false) ?? TexButton.SpeedButtonTextures[(uint)speed];
-            return ultrafastTex;
+            return UiIcons.Ultrafast;
         }
 
         return TexButton.SpeedButtonTextures[(uint)speed];
     }
 
+    // Rebuilt only when the bound key or the language changes.
     private static string SpeedTip(TimeSpeed speed)
     {
-        return string.Format(
-            "{0}: {1}",
-            "HotKeyTip".Translate(),
-            KeyPrefs.KeyPrefsData.GetBoundKeyCode(KeyBindingFor(speed), KeyPrefs.BindingSlot.A).ToStringReadable());
+        int index = (int)speed;
+        KeyCode key = KeyPrefs.KeyPrefsData.GetBoundKeyCode(KeyBindingFor(speed), KeyPrefs.BindingSlot.A);
+        int generation = TextCache.Generation;
+        if (SpeedTips[index] == null || SpeedTipKeys[index] != key || generation != speedTipGeneration)
+        {
+            if (generation != speedTipGeneration)
+            {
+                speedTipGeneration = generation;
+                Array.Clear(SpeedTips, 0, SpeedTips.Length);
+            }
+
+            SpeedTipKeys[index] = key;
+            SpeedTips[index] = TextCache.Key("HotKeyTip") + ": " + key.ToStringReadable();
+        }
+
+        return SpeedTips[index]!;
     }
+
+    private static readonly string?[] SpeedTips = new string?[Enum.GetValues(typeof(TimeSpeed)).Length];
+    private static readonly KeyCode[] SpeedTipKeys = new KeyCode[SpeedTips.Length];
+    private static int speedTipGeneration = -1;
 
     private static void TryOpenEventSpeedMenu(Rect row)
     {

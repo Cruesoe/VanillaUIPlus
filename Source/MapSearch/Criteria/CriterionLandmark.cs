@@ -15,7 +15,7 @@ public class CriterionLandmark : CriterionDefSet<LandmarkDef>
     {
     }
 
-    protected override string Title => "VUIP.WorldQueryLandmark".Translate();
+    protected override string Title => TextCache.Key("VUIP.WorldQueryLandmark");
 
     public override bool Matches(Tile tile)
     {

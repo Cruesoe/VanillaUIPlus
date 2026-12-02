@@ -18,6 +18,6 @@ public static class Patch_Analyzer_GUIElement_TPS
 
     public static bool Prefix()
     {
-        return !UiPlusMod.Enabled;
+        return !UiPlusMod.Enabled || DubsTpsDisplay.DrawingOwn;
     }
 }

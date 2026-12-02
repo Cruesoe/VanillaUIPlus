@@ -12,10 +12,7 @@ public static class Patch_MainTabWindow_Inspect_DoInspectPaneButtons
     {
         if (PawnReadout.CardPawn() is Pawn creature)
         {
-            if (UiPlusMod.Settings.pawnPaneShowIdentity)
-            {
-                PawnReadoutDrawer.DrawIdentityIcons(creature, rect, ref lineEndWidth);
-            }
+            PawnReadoutDrawer.DrawIdentityIcons(creature, rect, ref lineEndWidth);
 
             return;
         }
@@ -26,19 +23,10 @@ public static class Patch_MainTabWindow_Inspect_DoInspectPaneButtons
         }
 
         PawnReadoutDrawer.DrawNeedsViewButton(pawn, rect, ref lineEndWidth);
-        if (UiPlusMod.Settings.pawnPaneShowSelfTend)
-        {
-            PawnReadoutDrawer.DrawSelfTendButton(pawn, rect, ref lineEndWidth);
-        }
+        PawnReadoutDrawer.DrawSelfTendButton(pawn, rect, ref lineEndWidth);
 
-        if (UiPlusMod.Settings.pawnPaneShowRename)
-        {
-            PawnReadoutDrawer.DrawRenameButton(pawn, rect, ref lineEndWidth);
-        }
+        PawnReadoutDrawer.DrawRenameButton(pawn, rect, ref lineEndWidth);
 
-        if (UiPlusMod.Settings.pawnPaneShowIdentity)
-        {
-            PawnReadoutDrawer.DrawIdentityIcons(pawn, rect, ref lineEndWidth);
-        }
+        PawnReadoutDrawer.DrawIdentityIcons(pawn, rect, ref lineEndWidth);
     }
 }

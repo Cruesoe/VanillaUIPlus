@@ -8,13 +8,13 @@ namespace VanillaUIPlus;
 public sealed class DesignatorOverlay
 {
     public static readonly DesignatorOverlay GrowingZoneFertility = new DesignatorOverlay(
-        () => UiPlusMod.Settings.autoGrowingZoneFertility,
+        () => UiPlusMod.Settings.placingOverlays,
         designator => designator is Designator_ZoneAdd_Growing,
         settings => settings.showFertilityOverlay,
         (settings, value) => settings.showFertilityOverlay = value);
 
     public static readonly DesignatorOverlay BuildTerrainAffordance = new DesignatorOverlay(
-        () => UiPlusMod.Settings.autoBuildTerrainAffordance,
+        () => UiPlusMod.Settings.placingOverlays,
         designator => designator is Designator_Build { PlacingDef: ThingDef { category: ThingCategory.Building, terrainAffordanceNeeded: not null } },
         settings => settings.showTerrainAffordanceOverlay,
         (settings, value) => settings.showTerrainAffordanceOverlay = value);

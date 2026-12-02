@@ -5,23 +5,11 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Inactive while Keyz' Allow Utilities or Allow Tool, which have their own, is loaded.
 public static class UnforbidAllHotkey
 {
-    private const string KeyzAllowUtilitiesPackageId = "keyz182.KeyzAllowUtilities";
-    private const string AllowToolPackageId = "unlimitedhugs.allowtool";
-
-    // The active mod list cannot change without a restart, so these are resolved once.
-    private static bool? keyzAllowUtilitiesActive;
-    private static bool? allowToolActive;
-
-    public static bool KeyzAllowUtilitiesActive => keyzAllowUtilitiesActive ??= ModsConfig.IsActive(KeyzAllowUtilitiesPackageId);
-    public static bool AllowToolActive => allowToolActive ??= ModsConfig.IsActive(AllowToolPackageId);
-    public static bool HandledByOtherMod => KeyzAllowUtilitiesActive || AllowToolActive;
-
     public static void HandleKeys()
     {
-        if (!UiPlusMod.Settings.enableUnforbidAllHotkey || HandledByOtherMod)
+        if (StepAside.Active(SteppedAsideFeature.UnforbidAllHotkey))
         {
             return;
         }

@@ -25,12 +25,6 @@ public static partial class PawnReadoutDrawer
     // The activity and weapon labels are rebuilt this often rather than every frame.
     private const float FooterRefreshSeconds = 0.25f;
 
-    private static readonly Color WarningColor = new Color(1f, 0.8f, 0.35f);
-    private static readonly Color LabelColor = SettingsWidgets.MutedColor;
-
-    private static readonly Color DividerColor = new Color(1f, 1f, 1f, 0.15f);
-    private static readonly Color DisabledSkillColor = new Color(1f, 1f, 1f, 0.5f);
-
     // Same textures as the base game's inspect pane bars (InspectPaneFiller).
     private static readonly Texture2D BarBGTex = SolidColorMaterials.NewSolidColorTexture(new ColorInt(10, 10, 10).ToColor);
     private static readonly Texture2D HealthTex = SolidColorMaterials.NewSolidColorTexture(new ColorInt(35, 35, 35).ToColor);
@@ -41,14 +35,7 @@ public static partial class PawnReadoutDrawer
     private static readonly Func<SkillRecord, string>? SkillDescription = ReflectionGuard.Delegate<Func<SkillRecord, string>>(
         nameof(SkillUI), "GetSkillDescription", AccessTools.Method(typeof(SkillUI), "GetSkillDescription"));
 
-    private static readonly Texture2D SelfTendTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/SelfTend");
-    private static readonly Texture2D SelfTendOffTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/SelfTendOff");
-    private static readonly Color SelfTendOffColor = new Color(1f, 1f, 1f, 0.3f);
-    private static readonly Texture2D NeedsViewTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/NeedsView");
-    private static readonly Texture2D ArmorDurabilityTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/ArmorDurability");
 
-    private static readonly Texture2D MenuArrowTex = ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/DropdownArrow");
-    private static readonly Color MenuArrowColor = new Color(1f, 1f, 1f, 0.6f);
     private const float MenuArrowSize = 10f;
 
     // Header line: gap holding the divider between the buttons and the pawn's details.
@@ -57,6 +44,13 @@ public static partial class PawnReadoutDrawer
     // Last age text measured for the header and its width; kept for the session (a short string only).
     private static string? ageWidthText;
     private static float ageWidth;
+
+    // The hovered self-tend button's tip; the pawn is dropped with Forget.
+    private static Pawn? selfTendTipPawn;
+    private static bool selfTendTipDoctor;
+    private static bool selfTendTipOn;
+    private static int selfTendTipGeneration = -1;
+    private static string selfTendTip = string.Empty;
 
     private static readonly Dictionary<SkillDef, string> SkillLabels = new Dictionary<SkillDef, string>();
 
@@ -84,13 +78,13 @@ public static partial class PawnReadoutDrawer
 
         if (!canDoctor)
         {
-            GUI.color = SelfTendOffColor;
-            GUI.DrawTexture(button.ContractedBy(3f), SelfTendOffTex);
+            GUI.color = UiStyle.Faded;
+            GUI.DrawTexture(button.ContractedBy(3f), UiIcons.SelfTendOff);
             GUI.color = Color.white;
             return;
         }
 
-        if (Widgets.ButtonImage(button.ContractedBy(3f), on ? SelfTendTex : SelfTendOffTex, Color.white, GenUI.MouseoverColor))
+        if (Widgets.ButtonImage(button.ContractedBy(3f), on ? UiIcons.SelfTend : UiIcons.SelfTendOff, Color.white, GenUI.MouseoverColor))
         {
             pawn.playerSettings.selfTend = !on;
             if (!on)
@@ -125,7 +119,7 @@ public static partial class PawnReadoutDrawer
         }
 
         TooltipHandler.TipRegion(button, on ? TextCache.Key("VUIP.PawnPaneShowStats") : TextCache.Key("VUIP.PawnPaneShowNeeds"));
-        if (Widgets.ButtonImage(button.ContractedBy(2f), NeedsViewTex, Color.white, GenUI.MouseoverColor))
+        if (Widgets.ButtonImage(button.ContractedBy(2f), UiIcons.NeedsView, Color.white, GenUI.MouseoverColor))
         {
             UiPlusMod.Settings.pawnPaneNeedsView = !on;
             UiPlusMod.Instance.WriteSettings();
@@ -152,11 +146,22 @@ public static partial class PawnReadoutDrawer
 
     private static string SelfTendTip(Pawn pawn, bool canDoctor, bool on)
     {
+        int generation = TextCache.Generation;
+        if (pawn == selfTendTipPawn && canDoctor == selfTendTipDoctor && on == selfTendTipOn && generation == selfTendTipGeneration)
+        {
+            return selfTendTip;
+        }
+
+        selfTendTipPawn = pawn;
+        selfTendTipDoctor = canDoctor;
+        selfTendTipOn = on;
+        selfTendTipGeneration = generation;
         string state = on ? TextCache.Key("VUIP.PawnPaneSelfTendOn") : TextCache.Key("VUIP.PawnPaneSelfTendOff");
-        return "AllowSelfTend".Translate().CapitalizeFirst().Resolve().AsTipTitle() + ": " + state + "\n\n"
+        selfTendTip = "AllowSelfTend".Translate().CapitalizeFirst().Resolve().AsTipTitle() + ": " + state + "\n\n"
             + (canDoctor
                 ? "AllowSelfTendTip".Translate(Faction.OfPlayer.def.pawnsPlural, 0.7f.ToStringPercent()).CapitalizeFirst().Resolve()
                 : "MessageCannotSelfTendEver".Translate(pawn.LabelShort, pawn).Resolve());
+        return selfTendTip;
     }
 
     // Width of the header's age in the Medium font, measured only when the text changes.
@@ -200,9 +205,7 @@ public static partial class PawnReadoutDrawer
             return;
         }
 
-        GUI.color = DividerColor;
-        Widgets.DrawLineVertical(paneRect.width - lineEndWidth - IdentityDividerGap / 2f, 4f, 16f);
-        GUI.color = Color.white;
+        UiWidgets.LineVertical(paneRect.width - lineEndWidth - IdentityDividerGap / 2f, 4f, 16f, UiStyle.Divider);
         lineEndWidth += IdentityDividerGap;
 
         // Same conditions, tooltip and click as the Bio tab's ideoligion plate (IdeoUIUtility.DrawIdeoPlate).
@@ -278,16 +281,11 @@ public static partial class PawnReadoutDrawer
             PawnReadout.Snapshot snapshot = PawnReadout.For(pawn);
             Rect body = new Rect(0f, PawnReadout.TopBarHeight + PawnReadout.SectionGap, rect.width, PawnReadout.BodyHeight);
             Rect stats = body;
-            if (UiPlusMod.Settings.pawnPaneShowSkills)
-            {
-                float skillsWidth = SkillsColumnWidth(body.width);
-                Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
-                stats.xMax = skills.x - ColumnGap;
-                GUI.color = DividerColor;
-                Widgets.DrawLineVertical(skills.x - ColumnGap / 2f, body.y, body.height);
-                GUI.color = Color.white;
-                DrawSkills(pawn, skills);
-            }
+            float skillsWidth = SkillsColumnWidth(body.width);
+            Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
+            stats.xMax = skills.x - ColumnGap;
+            UiWidgets.LineVertical(skills.x - ColumnGap / 2f, body.y, body.height, UiStyle.Divider);
+            DrawSkills(pawn, skills);
 
             if (PawnReadout.ShowingNeeds(pawn))
             {
@@ -299,14 +297,12 @@ public static partial class PawnReadoutDrawer
             }
 
             Rect footer = new Rect(0f, body.yMax + PawnReadout.SectionGap, rect.width, PawnReadout.FooterHeight);
-            GUI.color = DividerColor;
-            Widgets.DrawLineHorizontal(0f, footer.y - PawnReadout.SectionGap / 2f, rect.width);
-            GUI.color = Color.white;
+            UiWidgets.LineHorizontal(0f, footer.y - PawnReadout.SectionGap / 2f, rect.width, UiStyle.Divider);
             DrawFooter(pawn, footer);
         }
         catch (Exception exception)
         {
-            Log.ErrorOnce($"[Vanilla UI+] Error drawing pawn readout for {pawn}: {exception}", 0x5C1A7E);
+            UiParts.Fail(UiPart.PawnPane, exception);
         }
         finally
         {
@@ -323,19 +319,19 @@ public static partial class PawnReadoutDrawer
         return Mathf.Min(SkillsWidth, width * 0.55f);
     }
 
-    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots over the stat cards and skills; without the skills column it is split into equal halves.
+    // The base game's first row (InspectPaneFiller.DoPaneContentsFor) in fixed slots over the stat cards and skills.
     private static void DrawTopBar(Pawn pawn, float width)
     {
-        float rightWidth = UiPlusMod.Settings.pawnPaneShowSkills ? SkillsColumnWidth(width) : (width - ColumnGap) / 2f;
+        float rightWidth = SkillsColumnWidth(width);
         Rect left = new Rect(0f, TopBarY, width - rightWidth - ColumnGap, BarHeight);
         Rect right = new Rect(width - rightWidth, TopBarY, rightWidth, BarHeight);
 
         Bar(BarSlot(left, 0), pawn.health.summaryHealth.SummaryHealthPercent, HealthUtility.GetGeneralConditionLabel(pawn, shortVersion: true), false,
-            UiPlusMod.Settings.pawnPaneColorHealthBar ? StatusBarColors.HealthTexture(pawn) : HealthTex, BarBGTex);
+            StatusBarColors.HealthTexture(pawn), BarBGTex);
 
         if (pawn.needs?.mood != null)
         {
-            Texture2D moodTex = UiPlusMod.Settings.pawnPaneColorMoodBar && pawn.mindState?.mentalBreaker != null ? StatusBarColors.MoodTexture(pawn) : MoodTex;
+            Texture2D moodTex = pawn.mindState?.mentalBreaker != null ? StatusBarColors.MoodTexture(pawn) : MoodTex;
             Bar(BarSlot(left, 1), pawn.needs.mood.CurLevelPercentage, pawn.needs.mood.MoodString.CapitalizeFirst(), false, moodTex, BarBGTex);
         }
 
@@ -414,8 +410,8 @@ public static partial class PawnReadoutDrawer
     private static void DrawMenuArrow(Rect bar)
     {
         Rect arrow = new Rect(bar.xMax - MenuArrowSize - 2f, bar.y + (bar.height - MenuArrowSize) / 2f, MenuArrowSize, MenuArrowSize);
-        GUI.color = Mouse.IsOver(bar) ? Color.white : MenuArrowColor;
-        GUI.DrawTexture(arrow, MenuArrowTex);
+        GUI.color = Mouse.IsOver(bar) ? Color.white : UiStyle.Soft;
+        GUI.DrawTexture(arrow, UiIcons.DropdownArrow);
         GUI.color = Color.white;
     }
 
@@ -433,8 +429,8 @@ public static partial class PawnReadoutDrawer
         if (Mouse.IsOver(rect))
         {
             TooltipHandler.TipRegion(rect, lodger
-                ? "QuestRelated_Outfit".Translate().Resolve()
-                : "VUIP.PawnPaneApparelPolicyTip".Translate(policy.label).Resolve());
+                ? TextCache.Key("QuestRelated_Outfit")
+                : TextCache.Key("VUIP.PawnPaneApparelPolicyTip", policy.label));
             if (!lodger)
             {
                 Widgets.DrawBox(rect.ContractedBy(-1f));
@@ -464,7 +460,7 @@ public static partial class PawnReadoutDrawer
         Rect rect = Bar(slot, 1f, label, true, BaseContent.GreyTex);
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, "VUIP.PawnPaneLoadoutTip".Translate(label).Resolve());
+            TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.PawnPaneLoadoutTip", label));
             Widgets.DrawBox(rect.ContractedBy(-1f));
         }
 
@@ -506,7 +502,7 @@ public static partial class PawnReadoutDrawer
         float cellWidth = (rect.width - SkillGap) / 2f;
         float rowHeight = PawnReadout.RowHeight;
         float skillsHeight = Mathf.Min(rect.height, PawnReadout.SkillRows * rowHeight);
-        Widgets.DrawBoxSolid(new Rect(rect.x + cellWidth + SkillGap / 2f, rect.y, 1f, skillsHeight), DividerColor);
+        UiWidgets.LineVertical(rect.x + cellWidth + SkillGap / 2f, rect.y, skillsHeight, UiStyle.Divider);
         for (int i = 0; i < skills.Count; i++)
         {
             SkillRecord? skill = pawn.skills.GetSkill(skills[i]);
@@ -529,16 +525,16 @@ public static partial class PawnReadoutDrawer
     private static void DrawSkill(SkillRecord skill, Rect cell)
     {
         Widgets.DrawHighlightIfMouseover(cell);
-        Widgets.DrawBoxSolid(new Rect(cell.x, cell.yMax - 1f, cell.width, 1f), DividerColor * new Color(1f, 1f, 1f, 0.65f));
+        UiWidgets.LineHorizontal(cell.x, cell.yMax - 1f, cell.width, UiStyle.DividerSoft);
         int level = skill.GetLevel();
         bool disabled = skill.TotallyDisabled;
         if (!disabled && (ModsConfig.BiotechActive || ModsConfig.AnomalyActive) && skill.Aptitude != 0)
         {
             Widgets.DrawBoxSolid(new Rect(cell.x, cell.y + 5f, 2f, cell.height - 10f),
-                skill.Aptitude > 0 ? TemperatureGreen : TemperatureRed);
+                skill.Aptitude > 0 ? UiStyle.Good : UiStyle.Bad);
         }
 
-        Color color = disabled ? DisabledSkillColor : Color.white;
+        Color color = disabled ? UiStyle.Disabled : Color.white;
         float passionSize = ReadoutFont.ListView ? Mathf.Min(PassionSize, ReadoutFont.IconSize) : PassionSize;
         Rect labelRect = new Rect(cell.x + 4f, cell.y, cell.width - LevelWidth - passionSize - 8f, cell.height);
         ReadoutFont.Label(labelRect, SkillLabel(skill.def), color);
@@ -601,6 +597,7 @@ public static partial class PawnReadoutDrawer
         footerPawn = null;
         footerActivity = null;
         footerWeapon = null;
+        selfTendTipPawn = null;
     }
 
     private static void RefreshFooter(Pawn pawn)

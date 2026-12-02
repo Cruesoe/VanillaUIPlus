@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace VanillaUIPlus;
 
@@ -18,6 +17,8 @@ public static class PlayButtonFilter
     private static readonly Dictionary<Texture2D, string> WorldIdByTex = new Dictionary<Texture2D, string>();
 
     public static bool Filtering;
+    // Set while the collapse button draws, so the filter lets it through.
+    public static bool DrawingOwn;
     public static int LastDrawnMap;
     public static int LastDrawnWorld;
     public static bool DidDrawMap;
@@ -29,8 +30,6 @@ public static class PlayButtonFilter
     private static int drawnThisPass;
     private static bool vanillaSeeded;
     public const string SettingsId = "VUIP_Settings";
-    private static Texture2D? settingsIcon;
-    private static string? settingsTip;
 
     public static void Begin(bool world)
     {
@@ -81,13 +80,40 @@ public static class PlayButtonFilter
 
         string id = MakeId(tex);
         Register(id, tex, tooltip ?? string.Empty);
-        if (!UiPlusMod.Settings.IsPlayButtonShown(id))
+        if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
             return false;
         }
 
         drawnThisPass++;
         return true;
+    }
+
+    private static bool Collapsed => UiPlusMod.Settings.playButtonsCollapsed;
+
+    // Hidden icons only skip drawing: the base game still checks their keybinds while drawing the row.
+    public static void DrawCollapseButton(WidgetRow row)
+    {
+        bool collapsed = Collapsed;
+        string tip = TextCache.Key(collapsed ? "VUIP.PlayButtonsExpand" : "VUIP.PlayButtonsCollapse");
+        DrawingOwn = true;
+        bool clicked;
+        try
+        {
+            clicked = row.ButtonIcon(collapsed ? TexButton.Reveal : TexButton.Collapse, tip, doMouseoverSound: true);
+        }
+        finally
+        {
+            DrawingOwn = false;
+        }
+
+        drawnThisPass++;
+        if (clicked)
+        {
+            UiPlusMod.Settings.playButtonsCollapsed = !collapsed;
+            NotifyChanged();
+            UiPlusMod.Instance?.WriteSettings();
+        }
     }
 
     // The id of a toggle in the row being drawn, marking it as a toggle; Allow has registered it.
@@ -116,7 +142,13 @@ public static class PlayButtonFilter
     {
         EnsureVanillaSeeded();
         List<PlayButtonEntry> buttons = world ? WorldButtons : MapButtons;
-        int count = 0;
+        if (Collapsed)
+        {
+            return 1;
+        }
+
+        // The collapse button.
+        int count = 1;
         for (int i = 0; i < buttons.Count; i++)
         {
             if (UiPlusMod.Settings.IsPlayButtonShown(buttons[i].Id))
@@ -136,7 +168,7 @@ public static class PlayButtonFilter
     public static void DrawSettingsButton(WidgetRow row, bool world)
     {
         EnsureVanillaSeeded();
-        Texture2D? tex = SettingsIcon();
+        Texture2D tex = UiIcons.Cog;
         if (tex == null)
         {
             return;
@@ -144,9 +176,9 @@ public static class PlayButtonFilter
 
         worldView = world;
         string id = ButtonId(world);
-        settingsTip ??= "VUIP.PlayButtonSettingsTip".Translate();
+        string settingsTip = TextCache.Key("VUIP.PlayButtonSettingsTip");
         Register(id, tex, settingsTip);
-        if (!UiPlusMod.Settings.IsPlayButtonShown(id))
+        if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
             return;
         }
@@ -163,115 +195,6 @@ public static class PlayButtonFilter
         {
             drawnThisPass++;
         }
-    }
-
-    public static void DrawSettings(Listing_Standard list, float width)
-    {
-        EnsureVanillaSeeded();
-        Text.Font = GameFont.Small;
-        list.Label("VUIP.PlayButtonsTip".Translate());
-        list.Gap(6f);
-
-        float gridHeight = Mathf.Max(GridHeight(MapButtons), GridHeight(WorldButtons));
-        Rect row = list.GetRect(32f + 8f + gridHeight + 28f);
-        Rect left = row.LeftHalf().ContractedBy(4f);
-        Rect right = row.RightHalf().ContractedBy(4f);
-        DrawColumn(left, "VUIP.PlayButtonsMap".Translate(), MapButtons);
-        DrawColumn(right, "VUIP.PlayButtonsWorld".Translate(), WorldButtons);
-        list.Gap(6f);
-    }
-
-    private static void DrawColumn(Rect rect, string title, List<PlayButtonEntry> buttons)
-    {
-        Listing_Standard column = new Listing_Standard();
-        column.Begin(rect);
-        Text.Anchor = TextAnchor.MiddleCenter;
-        column.Label(title);
-        Text.Anchor = TextAnchor.UpperLeft;
-        DrawGrid(column, buttons);
-        Rect buttonsRect = column.GetRect(24f);
-        Rect showRect = new Rect(buttonsRect.x, buttonsRect.y, (buttonsRect.width - 4f) / 2f, 24f);
-        Rect hideRect = new Rect(showRect.xMax + 4f, buttonsRect.y, showRect.width, 24f);
-        if (Widgets.ButtonText(showRect, "VUIP.PlayButtonsShowAll".Translate()))
-        {
-            SetAll(buttons, true);
-        }
-
-        if (Widgets.ButtonText(hideRect, "VUIP.PlayButtonsHideAll".Translate()))
-        {
-            SetAll(buttons, false);
-        }
-
-        column.End();
-    }
-
-    private static void DrawGrid(Listing_Standard list, List<PlayButtonEntry> buttons)
-    {
-        const int cols = 6;
-        const float size = 24f;
-        const float gap = 4f;
-        int count = buttons.Count;
-        int rows = Mathf.Max(1, Mathf.CeilToInt(count / (float)cols));
-        Rect grid = list.GetRect(rows * size + (rows - 1) * gap);
-        float gridWidth = cols * size + (cols - 1) * gap;
-        float x0 = grid.x + Mathf.Max(0f, (grid.width - gridWidth) / 2f);
-        for (int i = 0; i < count; i++)
-        {
-            PlayButtonEntry entry = buttons[i];
-            int col = i % cols;
-            int row = i / cols;
-            Rect cell = new Rect(x0 + col * (size + gap), grid.y + row * (size + gap), size, size);
-            bool shown = UiPlusMod.Settings.IsPlayButtonShown(entry.Id);
-            Color old = GUI.color;
-            if (!shown)
-            {
-                GUI.color = new Color(1f, 1f, 1f, 0.28f);
-            }
-
-            if (entry.Texture != null)
-            {
-                IconFit.Draw(cell, entry.Texture);
-            }
-
-            GUI.color = old;
-            Widgets.DrawHighlightIfMouseover(cell);
-            if (!shown)
-            {
-                Widgets.DrawBox(cell);
-            }
-
-            if (!entry.Tooltip.NullOrEmpty())
-            {
-                TooltipHandler.TipRegion(cell, entry.Tooltip);
-            }
-
-            if (Widgets.ButtonInvisible(cell))
-            {
-                UiPlusMod.Settings.SetPlayButtonShown(entry.Id, !shown);
-                SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-            }
-        }
-
-        list.Gap(4f);
-    }
-
-    private static float GridHeight(List<PlayButtonEntry> buttons)
-    {
-        const int cols = 6;
-        const float size = 24f;
-        const float gap = 4f;
-        int rows = Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(buttons.Count, 1) / (float)cols));
-        return rows * size + (rows - 1) * gap;
-    }
-
-    private static void SetAll(List<PlayButtonEntry> buttons, bool shown)
-    {
-        foreach (PlayButtonEntry entry in buttons)
-        {
-            UiPlusMod.Settings.SetPlayButtonShown(entry.Id, shown);
-        }
-
-        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
     }
 
     private static string MakeId(Texture2D tex)
@@ -294,9 +217,10 @@ public static class PlayButtonFilter
         if (byId.TryGetValue(id, out PlayButtonEntry? existing))
         {
             existing.Texture = tex;
-            if (!tooltip.NullOrEmpty())
+            if (!tooltip.NullOrEmpty() && tooltip != existing.Tooltip)
             {
                 existing.Tooltip = tooltip;
+                existing.TipText = null;
             }
 
             return;
@@ -353,31 +277,19 @@ public static class PlayButtonFilter
 
     private static void SeedSettings(bool world)
     {
-        Texture2D? tex = SettingsIcon();
+        Texture2D tex = UiIcons.Cog;
         if (tex == null)
         {
             return;
         }
 
         worldView = world;
-        Register(ButtonId(world), tex, "VUIP.PlayButtonSettingsTip".Translate());
+        Register(ButtonId(world), tex, TextCache.Key("VUIP.PlayButtonSettingsTip"));
     }
 
     private static string ButtonId(bool world)
     {
         return (world ? "world:" : "map:") + SettingsId;
-    }
-
-    private static Texture2D? SettingsIcon()
-    {
-        if (settingsIcon != null)
-        {
-            return settingsIcon;
-        }
-
-        settingsIcon = ContentFinder<Texture2D>.Get(MainButtonPainter.ExtraIconFolder + "/cog", reportFailure: false)
-            ?? TexButton.OpenInspectSettings;
-        return settingsIcon;
     }
 
     private static void Seed(bool world, Texture2D tex, string tooltipKey, bool toggle = true)

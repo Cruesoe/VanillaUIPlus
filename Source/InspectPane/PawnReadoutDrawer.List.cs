@@ -23,7 +23,7 @@ public static partial class PawnReadoutDrawer
         return new Rect(row.x + 4f, row.y + (row.height - size) / 2f, size, size);
     }
 
-    private static void DrawIcon(Rect rect, int icon, Texture2D? texture, ThingDef? thing, Thing? instance)
+    private static void DrawIcon(Rect rect, ReadoutIcon icon, Texture2D? texture, ThingDef? thing, Thing? instance)
     {
         if (texture != null)
         {
@@ -38,14 +38,14 @@ public static partial class PawnReadoutDrawer
         {
             Widgets.ThingIcon(rect, thing);
         }
-        else if (icon >= 0)
+        else if (icon != ReadoutIcon.None)
         {
             DrawStatIcon(rect, icon);
         }
     }
 
     // One stat in a shared row: the value right-aligned in a fixed-width column, with its icon just before that column so icons line up between rows.
-    private static void ListCell(Rect cell, int icon, Texture2D? texture, ThingDef? thing, string value, Color valueColor)
+    private static void ListCell(Rect cell, ReadoutIcon icon, Texture2D? texture, ThingDef? thing, string value, Color valueColor)
     {
         float size = ReadoutFont.IconSize;
         float valueWidth = Mathf.Min(Mathf.Max(SharedValueWidth, ReadoutFont.Width(value) + 2f), cell.width - size - 4f);
@@ -68,26 +68,23 @@ public static partial class PawnReadoutDrawer
 
     private static void SharedRowLabel(Rect row, Texture2D icon, string label)
     {
-        GUI.color = SharedRowIconColor;
+        GUI.color = UiStyle.IconTint;
         GUI.DrawTexture(RowIconRect(row), icon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
-        ReadoutFont.Label(new Rect(row.x + RowIconSpace, row.y, Mathf.Min(StatLabelWidth, row.width * 0.45f) - RowIconSpace, row.height), label, LabelColor);
+        ReadoutFont.Label(new Rect(row.x + RowIconSpace, row.y, Mathf.Min(StatLabelWidth, row.width * 0.45f) - RowIconSpace, row.height), label, UiStyle.Muted);
     }
 
-    private static readonly Color SharedRowIconColor = new Color(0.8f, 0.8f, 0.8f);
-    private static readonly Texture2D ArmorRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/shield");
-    private static readonly Texture2D StatsRowTex = ContentFinder<Texture2D>.Get("UI/Icons/MainButtons/clipboard-pulse");
 
     private static void ArmorListRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
         Rect row = NextStatRow(area, ref y);
-        SharedRowLabel(row, ArmorRowTex, TextCache.Key("VUIP.PawnPaneArmor"));
-        ArmorCell(SharedCell(row, 0), 0, snapshot.ArmorSharpText, snapshot, 0x5C1A21);
-        ArmorCell(SharedCell(row, 1), 1, snapshot.ArmorBluntText, snapshot, 0x5C1A22);
-        ArmorCell(SharedCell(row, 2), 2, snapshot.ArmorHeatText, snapshot, 0x5C1A23);
+        SharedRowLabel(row, UiIcons.Shield, TextCache.Key("VUIP.PawnPaneArmor"));
+        ArmorCell(SharedCell(row, 0), ReadoutIcon.Sharp, snapshot.ArmorSharpText, snapshot, 0x5C1A21);
+        ArmorCell(SharedCell(row, 1), ReadoutIcon.Blunt, snapshot.ArmorBluntText, snapshot, 0x5C1A22);
+        ArmorCell(SharedCell(row, 2), ReadoutIcon.Heat, snapshot.ArmorHeatText, snapshot, 0x5C1A23);
     }
 
-    private static void ArmorCell(Rect cell, int icon, string value, PawnReadout.Snapshot snapshot, int tipId)
+    private static void ArmorCell(Rect cell, ReadoutIcon icon, string value, PawnReadout.Snapshot snapshot, int tipId)
     {
         ListCell(cell, icon, null, null, value, Color.white);
         Tip(cell, snapshot, ArmorTip, tipId);
@@ -95,32 +92,25 @@ public static partial class PawnReadoutDrawer
 
     private static void StatListRow(Rect area, ref float y, PawnReadout.Snapshot snapshot)
     {
-        UiPlusSettings settings = UiPlusMod.Settings;
         Rect row = NextStatRow(area, ref y);
-        SharedRowLabel(row, StatsRowTex, TextCache.Key("VUIP.PawnPaneStats"));
+        SharedRowLabel(row, UiIcons.ClipboardPulse, TextCache.Key("VUIP.PawnPaneStats"));
         int slot = 0;
-        if (settings.pawnPaneShowSpeed)
-        {
-            Rect move = SharedCell(row, slot++);
-            ListCell(move, 4, null, null, snapshot.MoveText, Color.white);
-            Tip(move, snapshot, s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
-            Rect work = SharedCell(row, slot++);
-            ListCell(work, 5, null, null, snapshot.WorkText, Color.white);
-            Tip(work, snapshot, s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
-        }
+        Rect move = SharedCell(row, slot++);
+        ListCell(move, ReadoutIcon.Movement, null, null, snapshot.MoveText, Color.white);
+        Tip(move, snapshot, s => StatTip(s.Pawn, StatDefOf.MoveSpeed, s.MoveSpeed), 0x5C1A03);
+        Rect work = SharedCell(row, slot++);
+        ListCell(work, ReadoutIcon.WorkSpeed, null, null, snapshot.WorkText, Color.white);
+        Tip(work, snapshot, s => StatTip(s.Pawn, StatDefOf.WorkSpeedGlobal, s.WorkSpeed), 0x5C1A09);
 
-        if (settings.pawnPaneShowDps)
-        {
-            Rect dps = SharedCell(row, slot);
-            ListCell(dps, 6, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? LabelColor : Color.white);
-            Tip(dps, snapshot, CombatTip, 0x5C1A04);
-        }
+        Rect dps = SharedCell(row, slot);
+        ListCell(dps, ReadoutIcon.Damage, null, null, snapshot.DpsText, snapshot.Ranged && snapshot.Dps < 0f ? UiStyle.Muted : Color.white);
+        Tip(dps, snapshot, CombatTip, 0x5C1A04);
     }
 
     // One row: icon, label, and the value right-aligned at valueRight (the row's right edge when 0); the value gives way to the label only past half the row.
-    private static void ListRow(Rect row, int icon, Texture2D? texture, ThingDef? thing, Thing? instance, string caption, string value, Color valueColor, float valueRight = 0f)
+    private static void ListRow(Rect row, ReadoutIcon icon, Texture2D? texture, ThingDef? thing, Thing? instance, string caption, string value, Color valueColor, float valueRight = 0f)
     {
-        bool hasIcon = icon >= 0 || texture != null || thing != null || instance != null;
+        bool hasIcon = icon != ReadoutIcon.None || texture != null || thing != null || instance != null;
         if (hasIcon)
         {
             DrawIcon(RowIconRect(row), icon, texture, thing, instance);
@@ -133,7 +123,7 @@ public static partial class PawnReadoutDrawer
         float captionWidth = Mathf.Min(ReadoutFont.Width(caption) + 4f, available);
         float valueWidth = Mathf.Min(ReadoutFont.Width(value) + 2f, Mathf.Max(available - captionWidth - ListCellGap, available / 2f));
         ReadoutFont.Label(new Rect(right - 4f - valueWidth, row.y, valueWidth, row.height), value, valueColor, TextAnchor.MiddleRight);
-        ReadoutFont.Label(new Rect(x, row.y, Mathf.Min(captionWidth, available - valueWidth - ListCellGap), row.height), caption, LabelColor);
+        ReadoutFont.Label(new Rect(x, row.y, Mathf.Min(captionWidth, available - valueWidth - ListCellGap), row.height), caption, UiStyle.Muted);
     }
 
     internal static float CardListHeight(List<ReadoutCard> cards)
@@ -243,7 +233,7 @@ public static partial class PawnReadoutDrawer
         if (statCount > 0)
         {
             Rect statRow = NextStatRow(rect, ref y);
-            SharedRowLabel(statRow, StatsRowTex, TextCache.Key("VUIP.PawnPaneStats"));
+            SharedRowLabel(statRow, UiIcons.ClipboardPulse, TextCache.Key("VUIP.PawnPaneStats"));
             int slot = 0;
             for (int i = 0; i < view.Cards.Count && slot < 3; i++)
             {
@@ -281,7 +271,7 @@ public static partial class PawnReadoutDrawer
             if (card.Line == CreatureLine.Text)
             {
                 Rect row = NextStatRow(rect, ref y);
-                ListRow(row, -1, null, null, null, card.Caption, card.Value, card.ValueColor, RowValueRight(rect, column, card.Caption, card.Value));
+                ListRow(row, ReadoutIcon.None, null, null, null, card.Caption, card.Value, card.ValueColor, RowValueRight(rect, column, card.Caption, card.Value));
                 Tip(row, view.Snapshot, card.Tip, 0x5C1A80 + i);
             }
         }

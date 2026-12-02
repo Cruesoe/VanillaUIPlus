@@ -15,7 +15,7 @@ public class CriterionStone : CriterionDefSet<ThingDef>
     {
     }
 
-    protected override string Title => "VUIP.WorldQueryStone".Translate();
+    protected override string Title => TextCache.Key("VUIP.WorldQueryStone");
 
     public override bool Matches(Tile tile)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -19,49 +20,62 @@ public static class Patch_ResourceReadout_DoReadoutSimple
 
     public static bool Prefix(ResourceReadout __instance, Rect rect, float outRectHeight)
     {
-        if (ScrollPosition == null || LastDrawnHeight == null)
+        if (ScrollPosition == null || LastDrawnHeight == null || UiParts.Off(UiPart.ResourceReadout))
         {
             return true;
         }
 
-        ResourceCounter counter = Find.CurrentMap.resourceCounter;
-        Vector2 scroll = ScrollPosition(__instance);
-        List<Def> all = ResourceReadoutTweaks.Simple(counter.AllCountedAmounts);
-
-        Widgets.BeginGroup(rect);
-        Text.Anchor = TextAnchor.MiddleLeft;
-        ResourceReadoutTweaks.BeginSimple(all);
-        float y = 0f;
+        UiParts.Enter();
         try
         {
-            foreach (Def def in all)
+            ResourceCounter counter = Find.CurrentMap.resourceCounter;
+            Vector2 scroll = ScrollPosition(__instance);
+            List<Def> all = ResourceReadoutTweaks.Simple(counter.AllCountedAmounts);
+
+            Widgets.BeginGroup(rect);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            ResourceReadoutTweaks.BeginSimple(all);
+            float y = 0f;
+            try
             {
-                ThingDef thing = (ThingDef)def;
-                int count = ResourceReadoutTweaks.Count(counter, thing);
-                if (!ResourceReadoutTweaks.ShowSimple(count, thing))
+                foreach (Def def in all)
                 {
-                    continue;
-                }
+                    ThingDef thing = (ThingDef)def;
+                    int count = ResourceReadoutTweaks.Count(counter, thing);
+                    if (!ResourceReadoutTweaks.ShowSimple(count, thing))
+                    {
+                        continue;
+                    }
 
-                Rect row = new Rect(0f, y, rect.width, ResourceReadoutTweaks.SimpleRowHeight);
-                if (row.yMax >= scroll.y && row.y <= scroll.y + outRectHeight)
-                {
-                    DrawRow(row, thing, count);
-                }
+                    Rect row = new Rect(0f, y, rect.width, ResourceReadoutTweaks.SimpleRowHeight);
+                    if (row.yMax >= scroll.y && row.y <= scroll.y + outRectHeight)
+                    {
+                        DrawRow(row, thing, count);
+                    }
 
-                ResourceReadoutTweaks.SimpleRow(row, thing);
-                y += ResourceReadoutTweaks.SimpleRowHeight;
+                    ResourceReadoutTweaks.SimpleRow(row, thing);
+                    y += ResourceReadoutTweaks.SimpleRowHeight;
+                }
             }
+            finally
+            {
+                ResourceReadoutTweaks.EndSimple();
+                Text.Anchor = TextAnchor.UpperLeft;
+                Widgets.EndGroup();
+            }
+
+            LastDrawnHeight(__instance) = y;
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.ResourceReadout, exception);
+            return true;
         }
         finally
         {
-            ResourceReadoutTweaks.EndSimple();
-            Text.Anchor = TextAnchor.UpperLeft;
-            Widgets.EndGroup();
+            UiParts.Exit();
         }
-
-        LastDrawnHeight(__instance) = y;
-        return false;
     }
 
     // Vanilla's DrawResourceSimple, with the count passed in.
@@ -71,11 +85,19 @@ public static class Patch_ResourceReadout_DoReadoutSimple
         Color color = GUI.color;
         Widgets.ThingIcon(icon, def);
         GUI.color = color;
-        if (Mouse.IsOver(icon))
+        if (ResourceReadoutTweaks.Improved)
+        {
+            if (Mouse.IsOver(row))
+            {
+                ResourceReadoutTweaks.ThingTip(row, default, def);
+            }
+        }
+        else if (Mouse.IsOver(icon))
         {
             TooltipHandler.TipRegion(icon, def.LabelCap + ": " + def.description.CapitalizeFirst());
         }
 
         Widgets.Label(new Rect(34f, row.y + 2f, row.width - 34f, row.height), count.ToStringCached());
+        ResourceReadoutTweaks.DrawSimpleName(row, def, count);
     }
 }

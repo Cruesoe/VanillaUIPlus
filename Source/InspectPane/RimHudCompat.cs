@@ -8,8 +8,6 @@ namespace VanillaUIPlus;
 /// <summary>While RimHUD draws the inspect pane, its height and position win over ours.</summary>
 public static class RimHudCompat
 {
-    private const string PackageId = "Jaxe.RimHUD";
-
     private static bool resolved;
     private static Func<bool>? modifyPane;
     private static Func<float>? paneHeight;
@@ -34,7 +32,7 @@ public static class RimHudCompat
         }
 
         resolved = true;
-        if (!ModsConfig.IsActive(PackageId) && !ModsConfig.IsActive(PawnReadout.RimHudFixPackageId))
+        if (!OtherMods.IsActive(OtherMods.RimHud) && !OtherMods.IsActive(OtherMods.RimHudFix))
         {
             return;
         }

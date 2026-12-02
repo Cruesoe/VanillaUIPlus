@@ -11,9 +11,6 @@ namespace VanillaUIPlus;
 [StaticConstructorOnStartup]
 public static class AutoHuntControls
 {
-    private const string AutoHuntPackageId = "Snues.AutoHunt";
-    private const string AutoTamePackageId = "ceramic.autotame";
-    private const string NumbersPackageId = "Mehni.Numbers";
     private const string NumbersTableDefName = "Numbers_WildAnimals";
 
     // Auto Hunt's own toggle on its Wildlife tab (AutoHunt.WildlifeTabWithToggle.DoWindowContents).
@@ -40,7 +37,6 @@ public static class AutoHuntControls
     private static Type? autoTameDialogType;
     private static Type? numbersWindowType;
     private static AccessTools.FieldRef<object, PawnTableDef>? numbersTableDef;
-    private static Texture2D? settingsIcon;
 
     private static bool? initialized;
 
@@ -61,7 +57,7 @@ public static class AutoHuntControls
 
     private static bool Resolve()
     {
-        if (ModLister.GetActiveModWithIdentifier(AutoHuntPackageId, ignorePostfix: true) != null)
+        if (OtherMods.IsActive(OtherMods.AutoHunt))
         {
             Type? modType = AccessTools.TypeByName("AutoHunt.AutoHuntMod");
             Type? settingsType = AccessTools.TypeByName("AutoHunt.Settings");
@@ -84,7 +80,7 @@ public static class AutoHuntControls
             }
         }
 
-        if (ModLister.GetActiveModWithIdentifier(NumbersPackageId, ignorePostfix: true) != null)
+        if (OtherMods.IsActive(OtherMods.Numbers))
         {
             Type? windowType = AccessTools.TypeByName("Numbers.MainTabWindow_Numbers");
             FieldInfo? tableDefField = windowType == null ? null : AccessTools.Field(windowType, "pawnTableDef");
@@ -94,7 +90,7 @@ public static class AutoHuntControls
                 numbersTableDef = ReflectionGuard.FieldRef<object, PawnTableDef>("Numbers.MainTabWindow_Numbers", "pawnTableDef", tableDefField);
             }
 
-            if (ModLister.GetActiveModWithIdentifier(AutoTamePackageId, ignorePostfix: true) != null)
+            if (OtherMods.IsActive(OtherMods.AutoTame))
             {
                 Type? dialogType = AccessTools.TypeByName("AutoTame.Dialog_AutoTameSettings");
                 if (ReflectionGuard.Found("AutoTame", "Dialog_AutoTameSettings", dialogType))
@@ -188,8 +184,7 @@ public static class AutoHuntControls
 
     private static void DrawSettingsButton(Rect rect)
     {
-        settingsIcon ??= ContentFinder<Texture2D>.Get("UI/VanillaUIPlus/AutoHuntSettings");
-        if (Widgets.ButtonImage(rect, settingsIcon) && AutoHuntMod() is { } mod)
+        if (Widgets.ButtonImage(rect, UiIcons.AutoHuntSettings) && AutoHuntMod() is { } mod)
         {
             Find.WindowStack.Add(new Dialog_ModSettings(mod));
         }
@@ -206,7 +201,7 @@ public static class AutoHuntControls
 
         foreach (Mod mod in LoadedModManager.ModHandles)
         {
-            if (mod?.Content != null && string.Equals(mod.Content.PackageIdPlayerFacing, AutoHuntPackageId, StringComparison.OrdinalIgnoreCase))
+            if (mod?.Content != null && string.Equals(mod.Content.PackageIdPlayerFacing, OtherMods.AutoHunt, StringComparison.OrdinalIgnoreCase))
             {
                 autoHuntMod = mod;
                 break;
