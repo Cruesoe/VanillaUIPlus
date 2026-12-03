@@ -27,13 +27,14 @@ public static class SkillTooltip
 
     public static string Append(string baseText, SkillRecord skill)
     {
+        UiPlusSettings settings = UiPlusMod.Settings;
         StringBuilder builder = new StringBuilder(baseText.TrimEnd());
-        if (SkillsExpandedActive)
+        if (settings.pawnPaneSkillExpertise && SkillsExpandedActive)
         {
             AppendExpertise(builder, skill);
         }
 
-        if (!skill.TotallyDisabled)
+        if (settings.pawnPaneSkillStats && !skill.TotallyDisabled)
         {
             AppendStats(builder, skill);
         }

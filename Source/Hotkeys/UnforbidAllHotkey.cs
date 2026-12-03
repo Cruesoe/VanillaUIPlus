@@ -9,7 +9,7 @@ public static class UnforbidAllHotkey
 {
     public static void HandleKeys()
     {
-        if (StepAside.Active(SteppedAsideFeature.UnforbidAllHotkey))
+        if (!UiPlusMod.Settings.enableUnforbidAllHotkey || StepAside.Active(SteppedAsideFeature.UnforbidAllHotkey))
         {
             return;
         }

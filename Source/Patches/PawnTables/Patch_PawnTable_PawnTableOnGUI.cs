@@ -15,7 +15,7 @@ public static class Patch_PawnTable_PawnTableOnGUI
         List<float> ___cachedColumnWidths, Vector2 ___scrollPosition)
     {
         Map? map = Find.CurrentMap;
-        if (!UiPlusMod.Settings.scheduleTools || StepAside.Active(SteppedAsideFeature.ScheduleTimeLine)
+        if (!UiPlusMod.Settings.showScheduleTimeLine || StepAside.Active(SteppedAsideFeature.ScheduleTimeLine)
             || map == null || Event.current.type != EventType.Repaint)
         {
             return;

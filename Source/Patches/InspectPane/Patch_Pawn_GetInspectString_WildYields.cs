@@ -8,7 +8,7 @@ public static class Patch_Pawn_GetInspectString_WildYields
 {
     public static void Postfix(Pawn __instance, ref string __result)
     {
-        if (!UiPlusMod.Settings.objectPanes || __instance.Dead || !__instance.RaceProps.Animal || __instance.Faction != null)
+        if (!UiPlusMod.Settings.showWildAnimalYields || __instance.Dead || !__instance.RaceProps.Animal || __instance.Faction != null)
         {
             return;
         }

@@ -51,15 +51,21 @@ public static class Patch_ITab_Storage_FillTab
         return codes;
     }
 
-    private static readonly Vector2 BiggerWinSize = new Vector2(460f, 560f);
-
     public static void Prefix(ITab_Storage __instance)
     {
-        CurrentWinSize = UiPlusMod.Settings.resizeFilterTab ? BiggerWinSize : VanillaWinSize;
+        StorageTabSelection.OnStorageTabDrawn(__instance);
+        CurrentWinSize = UiPlusMod.Settings.resizeFilterTab
+            ? new Vector2(UiPlusMod.Settings.filterTabWidth, UiPlusMod.Settings.filterTabHeight)
+            : VanillaWinSize;
 
         if (Size != null)
         {
             Size(__instance) = CurrentWinSize;
         }
+    }
+
+    public static void Postfix(ITab_Storage __instance)
+    {
+        StorageTabSelection.AfterStorageTabDrawn(__instance);
     }
 }

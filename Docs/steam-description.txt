@@ -15,23 +15,25 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [*][b]Pawn tables:[/b] The Animals and Wildlife tabs group by species (shift-click a header to expand or collapse them all), schedules shift an hour at a time, and schedules, work priorities and assignments can be saved as defaults for new colonists.
 [*][b]Resources:[/b] The resource readout shows each resource's name beside its count, with tooltips for what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. It can be reordered, regrouped and filtered, and can count everything on the map. With Resource Readout+ active, it takes over the readout, with its own settings.
 [*][b]Search:[/b] Map and world search results are grouped by kind, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
-[*][b]New games:[/b] Your storyteller, difficulty and world settings are remembered, and scenarios are sorted by tech level.
-[*][b]Small touches:[/b] The title screen gets a Continue button, overlays turn on while you place zones and buildings, item filters can be resized, and there are three keyboard shortcuts.
+[*][b]New games:[/b] Your storyteller (optional), difficulty and world settings are remembered, and scenarios are sorted by tech level.
+[*][b]Small touches:[/b] The title screen gets a Continue button, overlays turn on while you place zones and buildings, item filters can be resized, and there are three optional keyboard shortcuts.
 [/list]
 
 [h2]Settings[/h2]
-Open the settings from the cog beside the play controls. They are one page of folding sections, in the order the parts appear on screen, each with its own reset button.
+Open the settings from the cog beside the play controls. They are one page of folding sections, in the order the parts appear on screen, each with its own reset button. Options that depend on another sit indented beneath it.
 [list]
-[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width, the alert and letter order, static letters, the temperature and time tints, the clock and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
-[*][b]Alerts and letters[/b]: Turns each new alert and snoozing on or off, sets the low battery warning and covers the raid letter additions.
-[*][b]Inspect pane[/b]: List or cards, text size, the pawn pane and the details for selected objects.
+[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width and background opacity, the alert and letter order, static letters, wrapping and the most letters shown, outdoor or room temperature, the temperature and time tints, the clock, colony day and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
+[*][b]Alerts and letters[/b]: Turns each new alert on or off, sets the low battery warning, snoozing and how long a snooze lasts, and where raid letters show threat points.
+[*][b]Inspect pane[/b]: List or cards, text size, and which selected objects get the detailed pane: workbenches, power, storage, other buildings, items, plants, growing zones, world objects, wild animal yields and recreation types.
+[*][b]Pawn inspect pane[/b]: Turns it on or off and chooses what it shows: armor, speed, damage, low needs, skills and their tooltips, its width, colored health and mood bars, and the self-tend, rename and identity buttons.
 [*][b]Gear tab[/b]: Turns the paper doll on or off.
-[*][b]Pawn tables[/b]: Schedule tools, grouping by species and the defaults for new colonists.
-[*][b]Map tools[/b]: The resource readout, the quick dial, the larger item filter, overlays while placing and the advanced world search.
+[*][b]Pawn tables[/b]: Schedule arrows and time line, shift-click areas, grouping animals and wildlife by species, the leather column and the defaults for new colonists.
+[*][b]Map tools[/b]: The resource readout, the item filter's size, search box and folded categories, overlays while placing, the quick dial and map and world search.
+[*][b]Hotkeys and development mode[/b]: Turns each of the three keyboard shortcuts on or off, and moves the colonist bar below the development mode toolbar.
 [*][b]Main bar[/b]: Opens the main bar layout.
-[*][b]Title screen and new games[/b]: The Continue and Tutorial buttons, the scenario list and remembered new-game settings.
+[*][b]Title screen and new games[/b]: The Continue and Tutorial buttons, sorting and coloring the scenario list and remembered new-game settings.
 [/list]
-The three keyboard shortcuts are set in the game's own keyboard settings; unbind one there to turn it off.
+The keys for the three shortcuts are set in the game's own keyboard settings.
 
 [h2]Compatibility[/h2]
 Safe to add to an existing save.
