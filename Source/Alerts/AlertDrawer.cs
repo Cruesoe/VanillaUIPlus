@@ -26,6 +26,8 @@ public static class AlertDrawer
             AccessTools.Method("RimWorld.AlertBounce:CalculateHorizontalOffset"));
 
     private static readonly Dictionary<Color, Color> LetterFillCache = new Dictionary<Color, Color>();
+    private static int barColorFrame = -1;
+    private static Color barColorCached;
 
     // The hovered alert's info pane text is rebuilt every few frames rather than every frame.
     private const int PaneRefreshFrames = 15;
@@ -61,9 +63,30 @@ public static class AlertDrawer
         return fill;
     }
 
+    public static Color BarColor
+    {
+        get
+        {
+            if (barColorFrame != Time.frameCount)
+            {
+                barColorFrame = Time.frameCount;
+                barColorCached = UiStyle.HudBar;
+                barColorCached.a = UiPlusMod.Settings.barBackgroundOpacity;
+            }
+
+            return barColorCached;
+        }
+    }
+
+    // Wrapped heights are cached by label; unwrapped rows are one line high.
     public static float HeightFor(Alert alert)
     {
         Text.Font = GameFont.Small;
+        if (UiPlusMod.Settings.wrapText)
+        {
+            return TextCache.WrappedHeight(alert.Label, TextWidth);
+        }
+
         return Text.LineHeight;
     }
 
@@ -88,8 +111,10 @@ public static class AlertDrawer
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
         bool oldWrap = Text.WordWrap;
-        Text.WordWrap = false;
-        Widgets.Label(new Rect(HorizontalPad, 0f, TextWidth, height), TextCache.Truncate(alert.Label ?? string.Empty, TextWidth));
+        bool wrap = UiPlusMod.Settings.wrapText;
+        Text.WordWrap = wrap;
+        string label = alert.Label ?? string.Empty;
+        Widgets.Label(new Rect(HorizontalPad, 0f, TextWidth, height), wrap ? label : TextCache.Truncate(label, TextWidth));
         Text.WordWrap = oldWrap;
         Text.Anchor = TextAnchor.UpperLeft;
         Widgets.EndGroup();
@@ -146,7 +171,7 @@ public static class AlertDrawer
             paneAlert = alert;
             paneFrame = Time.frameCount;
             TaggedString explanation = alert.GetExplanation();
-            explanation += "\n\n" + TextCache.Key("VUIP.SnoozeTip", SnoozeTracker.SnoozeDays.ToStringCached());
+            explanation += "\n\n" + TextCache.Key("VUIP.SnoozeTip", Mathf.Clamp(UiPlusMod.Settings.snoozeDays, 1, 15).ToStringCached());
             if (alert.GetReport().AnyCulpritValid)
             {
                 explanation += "\n\n(" + alert.GetJumpToTargetsText + ")";

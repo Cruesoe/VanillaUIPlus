@@ -9,7 +9,7 @@ public class PawnColumnWorker_Leather : PawnColumnWorker_Text
 {
     private const int LabelPadding = 8;
 
-    public override bool VisibleCurrently => base.VisibleCurrently;
+    public override bool VisibleCurrently => UiPlusMod.Settings.showLeatherColumn && base.VisibleCurrently;
 
     protected override string GetTextFor(Pawn pawn)
     {

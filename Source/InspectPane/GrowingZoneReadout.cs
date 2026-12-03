@@ -23,7 +23,7 @@ public static class GrowingZoneReadout
         if (frame != selectedFrame)
         {
             selectedFrame = frame;
-            selectedZone = UiPlusMod.Settings.objectPanes && !UiParts.Off(UiPart.GrowingZonePane) && Find.Selector is { NumSelected: 1 } selector
+            selectedZone = UiPlusMod.Settings.growingZonePaneEnabled && !UiParts.Off(UiPart.GrowingZonePane) && Find.Selector is { NumSelected: 1 } selector
                 && selector.SelectedZone is Zone_Growing zone && zone.Map != null && zone.Cells.Count > 0 ? zone : null;
         }
 

@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <VUIP.SettingsCategory>Vanilla UI+</VUIP.SettingsCategory>
+  <VUIP.ObjectPaneSection>Интерфейс</VUIP.ObjectPaneSection>
+  <VUIP.ShowRecreationType>Показать тип отдыха</VUIP.ShowRecreationType>
+  <VUIP.ShowRecreationTypeTip>При выборе здания для досуга в панели, а также на его информационной карточке отображается тип досуга, например «игры на ловкость».</VUIP.ShowRecreationTypeTip>
+  <VUIP.GrowingZonePaneEnabled>Интерфейс урожая</VUIP.GrowingZonePaneEnabled>
+  <VUIP.GrowingZonePaneEnabledTip>Заменяет на новые таблички урожая, содержающего информацию о выращиваемой культуре, росте, растениях, готовых к сбору урожая, периоде вегетации, плодородии и количестве людей, которых можно накормить полным урожаем, а также строку с информацией о возможных болезнях. Интерфейс сезона отображается зелёным цветом в период вегетации и красным — вне его. Строки, добавляемые другими модами в текст описания зоны выращивания, скрываются при включении этой функции.</VUIP.GrowingZonePaneEnabledTip>
+  <VUIP.WorkbenchPaneEnabled>Интерфейс верстака и рабочих мест</VUIP.WorkbenchPaneEnabled>
+  <VUIP.WorkbenchPaneEnabledTip>Отображает карточки над текстом описания верстака, где указаны заготовки, над которыми можно работать прямо сейчас (щелкните, чтобы открыть вкладку «Заготовки»), кто там работает (щелкните, чтобы выбрать этих персонажей) и скорость работы. На исследовательских столах отображается текущий проект и его ход выполнения (щелкните, чтобы открыть вкладку «Исследования»), кто там занимается исследованиями и скорость исследований на столе. Такие объекты, как шкафы для инструментов, показывают, что они добавляют, и с какими зданиями они связаны.</VUIP.WorkbenchPaneEnabledTip>
+  <VUIP.PowerPaneEnabled>Интерфейс энергии, топлива и температуры</VUIP.PowerPaneEnabled>
+  <VUIP.PowerPaneEnabledTip>Отображает таблички под текстом «Проверить» строения, в которых указаны: потребляемая или вырабатываемая им мощность, запас энергии (если это аккумулятор), избыток энергии в сети, запас топлива, а также заданная температура и потребляемая мощность нагревателя или охладителя. Строки, которые они заменяют, перемещаются в всплывающие подсказки.</VUIP.PowerPaneEnabledTip>
+  <VUIP.ItemPaneEnabled>Интерфейс Вещей</VUIP.ItemPaneEnabled>
+  <VUIP.ItemPaneEnabledTip>Отображает таблички под текстом описания предмета, где указаны его качество или размер стопки (нажмите, чтобы открыть табличку с информацией), рыночная стоимость, очки здоровья, урон в секунду для оружия или защита для одежды, питательная ценность, срок годности и скорость порчи.</VUIP.ItemPaneEnabledTip>
   <VUIP.ObjectPaneHitPointsShort>Состояние</VUIP.ObjectPaneHitPointsShort>
   <VUIP.ObjectPanePenetrationShort>Пробитие</VUIP.ObjectPanePenetrationShort>
   <VUIP.ObjectPaneHitPointsTip>{0} из {1} состояния ({2}).</VUIP.ObjectPaneHitPointsTip>
@@ -15,6 +26,8 @@
   <VUIP.ObjectPaneProgressShort>Прогресс</VUIP.ObjectPaneProgressShort>
   <VUIP.ObjectPaneNoResearcherTip>Никто не занимается исследованиями.</VUIP.ObjectPaneNoResearcherTip>
   <VUIP.ObjectPaneSpeedShort>Скорость</VUIP.ObjectPaneSpeedShort>
+  <VUIP.BuildingPaneEnabled>Другие строения и зоны таблиц</VUIP.BuildingPaneEnabled>
+  <VUIP.BuildingPaneEnabledTip>Таблица для кроватей, дверей, турелей, гидропоники и цветочных горшков, бродильных бочек, могил, гробов, транспортных капсул, строительных каркасов, глубоких буровых установок, занятых машин, предметов искусства, а также зон, отличных от зон выращивания и складов. Строения, на которые не выкладываются другие таблицы, такие как стены, древний хлам и скалы, отображают своё качество, рыночную стоимость, эстетическую ценность, степень укрытия, а также то, что можно получить при их демонтаже или добыче.</VUIP.BuildingPaneEnabledTip>
   <VUIP.ObjectPaneBedForShort>Для</VUIP.ObjectPaneBedForShort>
   <VUIP.ObjectPaneBedPeople>Люди</VUIP.ObjectPaneBedPeople>
   <VUIP.ObjectPaneBedAnimals>Животные</VUIP.ObjectPaneBedAnimals>
@@ -60,6 +73,8 @@
   <VUIP.ObjectPaneFishingNow>Активна</VUIP.ObjectPaneFishingNow>
   <VUIP.ObjectPaneFishingStopped>Остановлено</VUIP.ObjectPaneFishingStopped>
   <VUIP.ObjectPaneFishingNowTip>Рыбаки будут ловить рыбу здесь.</VUIP.ObjectPaneFishingNowTip>
+  <VUIP.WorldPaneEnabled>Интерфейс карта мира</VUIP.WorldPaneEnabled>
+  <VUIP.WorldPaneEnabledTip>На карте мира для караванов отображаются количество людей, запас еды в днях, масса, скорость и дальность обзора. Для ваших поселений отображаются количество колонистов, богатство и дата основания. Для поселений и объектов других фракций отображаются название фракции и её отношения с вами.</VUIP.WorldPaneEnabledTip>
   <VUIP.WorldPanePeopleShort>Люди</VUIP.WorldPanePeopleShort>
   <VUIP.WorldPaneFoodShort>Еда</VUIP.WorldPaneFoodShort>
   <VUIP.WorldPaneFoodPlenty>Изобелии</VUIP.WorldPaneFoodPlenty>
@@ -79,6 +94,8 @@
   <VUIP.ObjectPaneMineShort>Ископаемое</VUIP.ObjectPaneMineShort>
   <VUIP.ObjectPaneMineTip>Результат {0} {1} до учета доходности майнера и доходности майнинга с учетом сложности.</VUIP.ObjectPaneMineTip>
   <VUIP.ObjectPaneCoverShort>Укрытие</VUIP.ObjectPaneCoverShort>
+  <VUIP.PlantPaneEnabled>Информация о растений</VUIP.PlantPaneEnabled>
+  <VUIP.PlantPaneEnabledTip>Растения отображают информацию о своём росте, скорости роста (с указанием причин замедления в всплывающей подсказке) и о том, что можно получить при сборе урожая или срубке в данный момент. Предупреждения о том, что растение умирает, отображаются в виде текста.</VUIP.PlantPaneEnabledTip>
   <VUIP.ObjectPaneRateShort>Плодородность</VUIP.ObjectPaneRateShort>
   <VUIP.ObjectPaneHarvestShort>Урожай</VUIP.ObjectPaneHarvestShort>
   <VUIP.ObjectPaneWoodShort>Древесина</VUIP.ObjectPaneWoodShort>
@@ -87,6 +104,8 @@
   <VUIP.ObjectPaneHarvestTip>При сборе урожая вы получите {0} {1} .</VUIP.ObjectPaneHarvestTip>
   <VUIP.ObjectPaneCoverTip>Занимает {0} её клеток, которая определяет степень защиты от выстрелов.</VUIP.ObjectPaneCoverTip>
   <VUIP.ObjectPanePowerUseShort>Потребление </VUIP.ObjectPanePowerUseShort>
+  <VUIP.StoragePaneEnabled>Информация о складе</VUIP.StoragePaneEnabled>
+  <VUIP.StoragePaneEnabledTip>Показывает таблички складских зон и хранилищ: занятое место, содержимое, общую стоимость, приоритет (нажмите, чтобы изменить его) и количество типов предметов, разрешённых фильтром (нажмите, чтобы открыть настройки хранения).</VUIP.StoragePaneEnabledTip>
   <VUIP.ObjectPaneBillsTip>Сейчас можно выполнять {0} и {1} заданий.</VUIP.ObjectPaneBillsTip>
   <VUIP.ObjectPaneNoBills>Нет заданий.</VUIP.ObjectPaneNoBills>
   <VUIP.ObjectPaneBillsClick>Нажмите, чтобы открыть вкладку «Задания».</VUIP.ObjectPaneBillsClick>
@@ -141,6 +160,12 @@
   <VUIP.ZonePaneNeedLine>Человек потребляет {0} {1} в день</VUIP.ZonePaneNeedLine>
   <VUIP.ZonePanePerDayLine>{0} {1} в день</VUIP.ZonePanePerDayLine>
   <VUIP.ZonePaneHarvestAssumptions>Работает так же, как в меню «Nice Plants»: клеток, слишком неплодородные для данной культуры, исключаются; рост моделируется с учетом температуры на ближайшие дни (идеальная температура в помещении) при средней плодородности зоны, а количество накормленных людей округляется до ближайшей половины..</VUIP.ZonePaneHarvestAssumptions>
+  <VUIP.OverlaysSection>Overlays</VUIP.OverlaysSection>
+  <VUIP.AutoGrowingZoneFertility>Отображение плодородности при нанесении зон выращивания</VUIP.AutoGrowingZoneFertility>
+  <VUIP.AutoGrowingZoneFertilityTip>При выборе инструмента «Зона выращивания» включите наложение плодородия. При отмене действия или смене инструмента восстановите предыдущее состояние.</VUIP.AutoGrowingZoneFertilityTip>
+  <VUIP.AutoBuildTerrainAffordance>Отображать возможности местности при размещении зданий</VUIP.AutoBuildTerrainAffordance>
+  <VUIP.AutoBuildTerrainAffordanceTip>При выборе здания, для которого необходимо указать тип рельефа, включайте наложение информации о рельефе, чтобы неподходящая поверхность была отмечена. При отмене действия или смене инструмента восстанавливайте предыдущее состояние.</VUIP.AutoBuildTerrainAffordanceTip>
+  <VUIP.LettersSection>Письма</VUIP.LettersSection>
   <VUIP.EditResourceReadout>Изменить показания ресурса</VUIP.EditResourceReadout>
   <VUIP.EditResourceReadoutTip>Чтобы переместить строку в списке ресурсов в левом верхнем углу, перетащите её; в режиме категорий её также можно перетащить в другую открытую категорию или на верхний уровень. Щелкните строку правой кнопкой мыши, чтобы открыть меню, в котором доступны такие опции, как возвращение строки на прежнее место, подсчёт всех объектов на карте и скрытие строки. Простой и категорийный режимы запоминают свой собственный порядок, а категории хранения не изменяются. Пока эта функция включена, щелчок правой кнопкой мыши по списку больше не передаёт событие на карту, расположенную под ним.</VUIP.EditResourceReadoutTip>
   <VUIP.Advanced>Продвинутый</VUIP.Advanced>
@@ -149,14 +174,19 @@
   <VUIP.DefaultNewGameSettingsSection>Рассказчик и глобальные настройки по умолчанию</VUIP.DefaultNewGameSettingsSection>
   <VUIP.DefaultQuestRewardSettingsSection>Награды за выполнение квестов</VUIP.DefaultQuestRewardSettingsSection>
   <VUIP.QuestRewardDefaultsNone>Настройки по наградам за квесты пока не сохранены. Воспользуйтесь пунктом «Установить по умолчанию» в окне настроек наград за квесты.</VUIP.QuestRewardDefaultsNone>
+  <VUIP.HudGeneral>Главное</VUIP.HudGeneral>
+  <VUIP.HudAlerts>Предупреждения и письма</VUIP.HudAlerts>
+  <VUIP.HudDateTemp>Дата и температура</VUIP.HudDateTemp>
   <VUIP.HudTimeSpeed>Ускорение</VUIP.HudTimeSpeed>
   <VUIP.HudPlayButtons>Кнопки показа</VUIP.HudPlayButtons>
   <VUIP.PlayButtonsSummary>{0} колони и {1} кнопки мира скрыта</VUIP.PlayButtonsSummary>
   <VUIP.ConfigurePlayButtons>Настройка кнопок воспроизведения...</VUIP.ConfigurePlayButtons>
+  <VUIP.NotificationsAdded>Добавление оповещения</VUIP.NotificationsAdded>
   <VUIP.ShowBleedingOutAlert>Истекание кровью</VUIP.ShowBleedingOutAlert>
   <VUIP.ShowBleedingOutAlertTip>Критическое предупреждение, когда колонист или заключённый вскоре умрёт от кровопотери (менее чем примерно через 18 часов при текущей скорости кровопотери). Появляется в списке предупреждений.</VUIP.ShowBleedingOutAlertTip>
   <VUIP.ShowHostilesPresentAlert>Обнаружение врагов</VUIP.ShowHostilesPresentAlert>
   <VUIP.ShowHostilesPresentAlertTip>Критическое предупреждение, когда враги находятся на карте вместе с вашими колонистами. Отображается над буквами при включенном настраиваемом HUD, в противном случае — в обычном списке предупреждений.</VUIP.ShowHostilesPresentAlertTip>
+  <VUIP.TitleScreenSection>Экран заставки</VUIP.TitleScreenSection>
   <VUIP.HideTutorialButton>Скрыть кнопку обучения</VUIP.HideTutorialButton>
   <VUIP.HideTutorialButtonTip>Удаляет кнопку «Обучение» с экрана заставки. Вы можете в любой момент вернуть её здесь.</VUIP.HideTutorialButtonTip>
   <VUIP.ShowContinueButton>Показывать кнопку Продолжить</VUIP.ShowContinueButton>
@@ -166,20 +196,53 @@
   <VUIP.Continue>Продолжить</VUIP.Continue>
   <VUIP.NoSavedGamesFound>Сохранения не найдены.</VUIP.NoSavedGamesFound>
   <VUIP.ContinueLoading>Загрузка {0}</VUIP.ContinueLoading>
+  <VUIP.ColonistBarSection>Бар колонистов</VUIP.ColonistBarSection>
+  <VUIP.ShiftColonistBarInDevMode>Перейти вниз в режиме разработки</VUIP.ShiftColonistBarInDevMode>
+  <VUIP.ShiftColonistBarInDevModeTip>Панель инструментов режима развития расположена в верхней части экрана на том же месте, что и панель колонистов, и закрывает первый ряд портретов. При этом панель колонистов сдвигается вниз настолько, что становится видимой. Действует только при включенном режиме развития.</VUIP.ShiftColonistBarInDevModeTip>
+  <VUIP.ColonistBarDevOffset>Перейти вниз на: {0}px</VUIP.ColonistBarDevOffset>
+  <VUIP.ColonistBarDevOffsetTip>Насколько нужно сдвинуть вниз полоску колонистов при включенном режиме развития.</VUIP.ColonistBarDevOffsetTip>
+  <VUIP.InspectLayoutSection>Проверка расположение панелей </VUIP.InspectLayoutSection>
   <VUIP.InspectListView>Вид панели</VUIP.InspectListView>
   <VUIP.InspectListViewTip>Отображает подробную информацию в панели просмотра для пешек, существ, зданий, предметов, растений, зон и карты мира в виде строк, состоящих из метки и значения, как в списках базовой версии игры, с небольшими значками. Если эта функция отключена, они отображаются в виде таблиц.</VUIP.InspectListViewTip>
   <VUIP.InspectTextSize>Размер текста списка: {0}px (нормальный {1}px)</VUIP.InspectTextSize>
   <VUIP.InspectTextSizeTip>Размер текста в режиме просмотра списка. При уменьшении размера текста строки становятся короче, поэтому панель занимает меньше места.</VUIP.InspectTextSizeTip>
   <VUIP.PawnPaneEnabled>Улучшенная панель проверки</VUIP.PawnPaneEnabled>
   <VUIP.PawnPaneEnabledTip>Заменяет панель просмотра колонистов, рабов и заключённых на более высокую двухколонную панель: слева — карты брони, скорости и урона, а также здоровье; справа — навыки; а ниже — текущее занятие и оружие. Индикаторы здоровья, настроения, расписания и зоны из базовой игры остаются в верхней части экрана.</VUIP.PawnPaneEnabledTip>
+  <VUIP.PawnPaneShowArmor>Показать доспехи</VUIP.PawnPaneShowArmor>
+  <VUIP.PawnPaneShowArmorTip>Общая защита от острых, тупых ударов и огня рассчитывается так же, как и на вкладке «Снаряжение». Животные, насекомые и другие существа получают те же карты вместо текста из основной игры, с учетом показателей естественной прочности брони, мяса и кожи, шанса на месть и боевых характеристик из дополнения Combat Extended.</VUIP.PawnPaneShowArmorTip>
   <VUIP.PawnPaneOtherPawns>Также показывать для врагов, посетителей и торговцев</VUIP.PawnPaneOtherPawns>
   <VUIP.PawnPaneOtherPawnsTip>Также отображается информация о врагах, посетителях и торговцах: их броня, скорость, наносимый урон, навыки, здоровье и оружие. Потребности отображаются только для ваших собственных персонажей.</VUIP.PawnPaneOtherPawnsTip>
+  <VUIP.PawnPaneShowSpeed>Показать скорость движения и работы</VUIP.PawnPaneShowSpeed>
+  <VUIP.PawnPaneShowSpeedTip>Скорость движения в клетках в секунду и общая скорость работы, как карты под доспехами.</VUIP.PawnPaneShowSpeedTip>
+  <VUIP.PawnPaneShowDps>Показать урон и шанс попадания</VUIP.PawnPaneShowDps>
+  <VUIP.PawnPaneShowDpsTip>Урон в секунду в качестве карты под броней: урон экипированного дальнобойного оружия, если каждый выстрел попадает в цель, в противном случае — урон ближнего боя. Наведите курсор, чтобы увидеть шанс попадания, ожидаемый урон на средней дистанции и полную разбивку.</VUIP.PawnPaneShowDpsTip>
+  <VUIP.PawnPaneShowSkills>Показать навыки</VUIP.PawnPaneShowSkills>
+  <VUIP.PawnPaneShowSkillsTip>В правой части панели отображаются навыки и увлечения. Если эта функция отключена, ширина панели соответствует ширине базовой игры.</VUIP.PawnPaneShowSkillsTip>
+  <VUIP.PawnPaneSkillStats>Отображать статистику в всплывающих подсказках по навыкам</VUIP.PawnPaneSkillStats>
+  <VUIP.PawnPaneSkillStatsTip>В подсказке к умению приводится список характеристик, на которые влияет каждое умение, с указанием текущих значений у пешки. Включает характеристики, связанные с умениями, добавленные другими модами.</VUIP.PawnPaneSkillStatsTip>
+  <VUIP.PawnPaneSkillExpertise>Отображать информацию о навыках в всплывающих подсказках</VUIP.PawnPaneSkillExpertise>
+  <VUIP.PawnPaneSkillExpertiseTip>Отображает расширенную информацию о навыках «Ванилла» пешки для каждого навыка, включая его уровень и эффекты, в подсказке к навыку.</VUIP.PawnPaneSkillExpertiseTip>
+  <VUIP.PawnPaneSkillExpertiseMissing>Требуется дополнение «Vanilla Skills Expanded».</VUIP.PawnPaneSkillExpertiseMissing>
   <VUIP.SkillTipStats>Состояние действий</VUIP.SkillTipStats>
   <VUIP.SkillTipExpertise>Экспертиза</VUIP.SkillTipExpertise>
+  <VUIP.PawnPaneShowSelfTend>Показать кнопку «Самообслуживание»</VUIP.PawnPaneShowSelfTend>
+  <VUIP.PawnPaneShowSelfTendTip>Добавляет значок «первая помощь» рядом с кнопкой информации, которая включает и выключает функцию «Самолечение» — этот параметр соответствует флажку на вкладке «Здоровье». Значок закрашен, когда функция включена; обведён контуром — когда выключена; отображается серым цветом для персонажей, не умеющих оказывать медицинскую помощь..</VUIP.PawnPaneShowSelfTendTip>
+  <VUIP.PawnPaneShowRename>Показать кнопку Переименовать</VUIP.PawnPaneShowRename>
+  <VUIP.PawnPaneShowRenameTip>Добавляет в верхнюю панель кнопку «Переименовать» из вкладки «Биография», которая открывает диалоговое окно для ввода имени, прозвища и титула персонажа.</VUIP.PawnPaneShowRenameTip>
+  <VUIP.PawnPaneShowIdentity>Показать идеологию, ксенотип, пол и возраст</VUIP.PawnPaneShowIdentity>
+  <VUIP.PawnPaneShowIdentityTip>Добавляет значок идеологии пешки, значок ксенотипа, символ пола и возраст рядом с кнопками в верхней части экрана. Нажмите на значок идеологии, чтобы открыть подробную информацию, или на значок ксенотипа, чтобы открыть вкладку «Гены».</VUIP.PawnPaneShowIdentityTip>
+  <VUIP.PawnPaneColorHealthBar>Индикатор здоровья с цветовой кодировкой</VUIP.PawnPaneColorHealthBar>
+  <VUIP.PawnPaneColorHealthBarTip>Заполняет полоску здоровья цветом, соответствующим состоянию персонажа: зеленым — когда он здоров, желтым — когда испытывает боль, оранжевым — когда ранен, красным — когда сбит с ног, находится в состоянии болевого шока или без сознания. Используются те же цвета, что и на полоске настроения с цветовой кодировкой.</VUIP.PawnPaneColorHealthBarTip>
+  <VUIP.PawnPaneColorMoodBar>Индикатор настроения с цветовой кодировкой</VUIP.PawnPaneColorMoodBar>
+  <VUIP.PawnPaneColorMoodBarTip>Заполняет полосу настроения цветом, соответствующим уровню настроения пешки: от красного, когда она близка к полному срыву, до зеленого, когда она счастлива. Использует цвета из мода «Color Coded Mood Bar», включая выбранные вами цвета, если этот мод активен.</VUIP.PawnPaneColorMoodBarTip>
   <VUIP.PawnPaneSelfTendOn>Вкл</VUIP.PawnPaneSelfTendOn>
   <VUIP.PawnPaneSelfTendOff>Выкл</VUIP.PawnPaneSelfTendOff>
   <VUIP.PawnPaneApparelPolicyTip>Политика одежды: {0}\n\nНажмите, чтобы изменить.</VUIP.PawnPaneApparelPolicyTip>
   <VUIP.PawnPaneLoadoutTip>Комплект: {0}\n\nНажмите, чтобы изменить.</VUIP.PawnPaneLoadoutTip>
+  <VUIP.PawnPaneNeedThreshold>Укажите требования: {0}%</VUIP.PawnPaneNeedThreshold>
+  <VUIP.PawnPaneNeedThresholdTip>Потребности (кроме настроения, для которого предусмотрена отдельная шкала) отображаются только до тех пор, пока их уровень не превышает этот порог.</VUIP.PawnPaneNeedThresholdTip>
+  <VUIP.PawnPaneWidth>Ширина панели: {0}px</VUIP.PawnPaneWidth>
+  <VUIP.PawnPaneWidthTip>Ширина панели просмотра при отображении показаний. Она никогда не бывает уже, чем панель в основной игре, или чем требуется для размещения статистических данных без обрезания текста.</VUIP.PawnPaneWidthTip>
   <VUIP.PawnPaneArmor>Броня</VUIP.PawnPaneArmor>
   <VUIP.PawnPaneStats>Статы</VUIP.PawnPaneStats>
   <VUIP.PawnPaneArmorSharpShort>Проникающий</VUIP.PawnPaneArmorSharpShort>
@@ -257,11 +320,28 @@
   <VUIP.AutoHuntSettingsTip>Открыть настройки Авто Охоты</VUIP.AutoHuntSettingsTip>
   <VUIP.AutoTameSettings>Настройки автоматического приручения</VUIP.AutoTameSettings>
   <VUIP.AutoTameSettingsTip>Открыть список видов, поддающихся автоматическому приручению</VUIP.AutoTameSettingsTip>
+  <VUIP.ShowWildAnimalYields>Отображать добычу и шанс на реванш при осмотре диких животных</VUIP.ShowWildAnimalYields>
+  <VUIP.ShowWildAnimalYieldsTip>При выборе дикого животного отображается список мяса и кожи, которые можно получить при разделке, а также шерсти и интервала, если его можно постричь, и вероятность того, что оно набросится на нападающего, если ему нанесут урон. Указанные количества не учитывают эффективность раздела или стрижки. Вероятность ответного удара соответствует данным на вкладке «Дикая природа»: она может быть до трёх раз выше, если нападающий находится близко, и ниже — при охоте на скрытого охотника.</VUIP.ShowWildAnimalYieldsTip>
   <VUIP.WildYieldButchering>Разделка: {0}</VUIP.WildYieldButchering>
   <VUIP.WildYieldShearing>Стрижка: {0} {1} каждые {2} дней</VUIP.WildYieldShearing>
+  <VUIP.ShowLeatherColumn>Показать колонку Кожа</VUIP.ShowLeatherColumn>
+  <VUIP.ShowLeatherColumnTip>Добавляет столбец, в котором указывается тип кожи, получаемой от каждого животного при его убое или добыче.</VUIP.ShowLeatherColumnTip>
+  <VUIP.StorageFilterSection>Вкладки фильтра товаров</VUIP.StorageFilterSection>
+  <VUIP.CollapseFilterCategories>Категории фильтров по умолчанию свернуты</VUIP.CollapseFilterCategories>
+  <VUIP.CollapseFilterCategoriesTip>Vanilla открывает первую категорию товаров (обычно «Продукты») в каждом фильтре товаров, а запас отображает те категории, которые остались открытыми в последнем фильтре. Если эта опция включена, при запуске RimWorld все категории будут закрыты; после этого фильтры сохраняют те категории, которые были открыты в последний раз.</VUIP.CollapseFilterCategoriesTip>
+  <VUIP.FocusStorageSearch>При выборе хранилища выделить поле поиска</VUIP.FocusStorageSearch>
+  <VUIP.FocusStorageSearchTip>При выборе другого склада или открытии вкладки «Хранение» курсор помещается в поле поиска на этой вкладке, что позволяет сразу же начать ввод текста. До тех пор, пока вы не щелкните в другом месте или не нажмете клавишу Escape, ввод текста будет происходить в этом поле, а не активировать горячие клавиши..</VUIP.FocusStorageSearchTip>
   <VUIP.ResizeFilterTab>Вкладка «Фильтры хранилища» (больший размер)</VUIP.ResizeFilterTab>
   <VUIP.ResizeFilterTabTip>Открывает вкладку «Фильтр хранилища» с фиксированным размером вместо тесного стандартного варианта, благодаря чему без прокрутки отображается больше категорий.</VUIP.ResizeFilterTabTip>
+  <VUIP.FilterTabWidth>Ширина</VUIP.FilterTabWidth>
+  <VUIP.FilterTabHeight>Высота</VUIP.FilterTabHeight>
+  <VUIP.SearchSection>Карта и поиск по всему миру</VUIP.SearchSection>
+  <VUIP.GroupSearchResults>Результаты группового поиска</VUIP.GroupSearchResults>
+  <VUIP.GroupSearchResultsTip>В диалоговых окнах «Карта» и «Поиск по миру» результаты отображаются в виде групп по типу (например, все стальные объекты вместе) с указанием количества. Щелкните по группе, чтобы раскрыть или свернуть её. При наведении курсора на группу на карте курсор указывает на каждый объект в ней.</VUIP.GroupSearchResultsTip>
+  <VUIP.WorldSearchAllTiles>Проверить каждую клетку мира</VUIP.WorldSearchAllTiles>
+  <VUIP.WorldSearchAllTilesTip>Глобальный поиск просматривает каждую клетку местности, а не только населённые пункты и достопримечательности, а также сопоставляет биомы, дороги, реки и типы камня. В клетках равнины отображаются их биом и координаты. Выберите, какой текст соответствует, с помощью кнопки с шестеренкой в диалоговом окне поиска.</VUIP.WorldSearchAllTilesTip>
   <VUIP.WorldSearchAdvanced>Расширенный поиск по всему миру</VUIP.WorldSearchAdvanced>
+  <VUIP.WorldSearchAdvancedTip>Добавляет в поиск по миру кнопку со стрелкой, которая открывает панель для создания поискового запроса на основе следующих условий: биом, рельеф, температура, вегетационный период, количество осадков, наличие камня, дорог и рек, расстояние до населённых пунктов и многое другое, с возможностью комбинирования групп «все», «любое» и «ни одно». Поисковые запросы можно сохранять и загружать.</VUIP.WorldSearchAdvancedTip>
   <VUIP.WorldSearchHighlight>Выделить результаты по планете</VUIP.WorldSearchHighlight>
   <VUIP.WorldSearchHighlightTip>Окрашивает плитки, найденные в ходе глобального поиска на планете, пока поиск не завершился.</VUIP.WorldSearchHighlightTip>
   <VUIP.MapSearchMinified>не установлено</VUIP.MapSearchMinified>
@@ -330,6 +410,8 @@
   <VUIP.WorldQueryFeature>Особенность</VUIP.WorldQueryFeature>
   <VUIP.WorldQueryAnyAnimal>Любое животное</VUIP.WorldQueryAnyAnimal>
   <VUIP.ResourceReadoutSection>Отображение ресурсов (вверху слева)</VUIP.ResourceReadoutSection>
+  <VUIP.CountHiddenInTotals>Включить скрытые ресурсы в итоговые показатели по категориям</VUIP.CountHiddenInTotals>
+  <VUIP.CountHiddenInTotalsTip>Когда скрытый ресурс включен, он по-прежнему учитывается в общем количестве ресурсов той категории, к которой он относится. Когда он выключен, в итоговые показатели категории включаются только те ресурсы, которые отображаются.</VUIP.CountHiddenInTotalsTip>
   <VUIP.ShowZeroResources>Показать ресурсы с количеством, равным нулю</VUIP.ShowZeroResources>
   <VUIP.ShowZeroResourcesTip>В списке перечислены все ресурсы, которые могут храниться в колонии, даже те, которых у вас нет. Категории, в которых никогда не может быть ничего, остаются скрытыми.</VUIP.ShowZeroResourcesTip>
   <VUIP.ResourceCountAllOnMap>Подсчитать всё на карте</VUIP.ResourceCountAllOnMap>
@@ -344,7 +426,15 @@
   <VUIP.ShowAllHiddenResources>Показать всё скрытое</VUIP.ShowAllHiddenResources>
   <VUIP.ShowHiddenResourcesCount>Показать скрытые ресурсы ({0})</VUIP.ShowHiddenResourcesCount>
   <VUIP.ClearResourceCountAll>Прекратить подсчёт всех объектов на карте ({0})</VUIP.ClearResourceCountAll>
+  <VUIP.ShiftClickAssignAreaToAll>Нажмите с нажатой клавишей Shift, чтобы присвоить область всем</VUIP.ShiftClickAssignAreaToAll>
+  <VUIP.ShiftClickAssignAreaToAllTip>Нажмите с нажатой клавишей Shift на любую кнопку разрешённой зоны (Без ограничений, «Дом», зона с именем и т. д.) для одной фигуры, чтобы назначить эту же зону всем подходящим фигурам в таблице, а не только в этой строке.</VUIP.ShiftClickAssignAreaToAllTip>
+  <VUIP.ShowShiftScheduleArrows>Стрелки смены графика</VUIP.ShowShiftScheduleArrows>
+  <VUIP.ShowScheduleTimeLine>Линия «Текущее время» в расписаниях</VUIP.ShowScheduleTimeLine>
+  <VUIP.ShowScheduleTimeLineTip>Рисует тонкую белую линию по графику ходов пешек в соответствии с местным временем на текущей карте. Линия непрерывно перемещается в течение дня. Включается независимо от настраиваемого HUD.</VUIP.ShowScheduleTimeLineTip>
   <VUIP.GroupAnimalsBySpecies>Сгруппировать животных по видам</VUIP.GroupAnimalsBySpecies>
+  <VUIP.GroupAnimalsBySpeciesTip>На вкладке «Животные» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. При каждом открытии вкладки список видов по умолчанию свернут. Щелкните название заголовка, чтобы развернуть или свернуть список. Элементы управления в заголовке применяются ко всем животным данного вида. Сортировка по столбцам осуществляется внутри каждого вида..</VUIP.GroupAnimalsBySpeciesTip>
+  <VUIP.GroupWildlifeBySpecies>Сгруппировать диких животных по видам</VUIP.GroupWildlifeBySpecies>
+  <VUIP.GroupWildlifeBySpeciesTip>На вкладке «Дикая природа» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. При каждом открытии вкладки список видов сначала свернут. Щелкните название заголовка, чтобы развернуть или свернуть его. В каждом заголовке отображаются кожа, шансы на месть и значок хищника данного вида, а флажки «Охота» и «Приручение» применяются ко всем животным этого вида. Сортировка по столбцам применяется внутри каждого вида..</VUIP.GroupWildlifeBySpeciesTip>
   <VUIP.SpeciesGroupingOtherMod>Отключено, пока мод {0} группирует содержимое этой вкладки.</VUIP.SpeciesGroupingOtherMod>
   <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
   <VUIP.AnimalGroupCollapseTip>Нажмите, чтобы скрыть информацию об этом виде.</VUIP.AnimalGroupCollapseTip>
@@ -353,6 +443,7 @@
   <VUIP.AnimalGroupMixed>(смешанная группа)</VUIP.AnimalGroupMixed>
   <VUIP.AnimalGroupMixedShort>?</VUIP.AnimalGroupMixedShort>
   <VUIP.AnimalGroupMasterSome>может управлять {0} из  {1}</VUIP.AnimalGroupMasterSome>
+  <VUIP.ShowShiftScheduleArrowsTip>Добавляет по бокам от расписания на вкладке «Расписание» стрелки, позволяющие сдвигать весь график персонажа на час вперёд или назад с переходом через полночь. Нажмите на стрелку в заголовке, чтобы одновременно сдвинуть расписание всех персонажей.</VUIP.ShowShiftScheduleArrowsTip>
   <VUIP.ShiftScheduleEarlierTip>Сдвинуть это расписание на час назад.</VUIP.ShiftScheduleEarlierTip>
   <VUIP.ShiftScheduleLaterTip>Сдвинуть это расписание на час вперёд.</VUIP.ShiftScheduleLaterTip>
   <VUIP.ShiftAllSchedulesEarlierTip>Сдвинуть все расписания в этом списке на час назад.</VUIP.ShiftAllSchedulesEarlierTip>
@@ -397,8 +488,11 @@
   <VUIP.ClearDefaultAssignmentsSlave>Очистить настройки по умолчанию для подчиненных устройств</VUIP.ClearDefaultAssignmentsSlave>
   <VUIP.DefaultAlreadyMatches>Уже соответствует настройкам по умолчанию</VUIP.DefaultAlreadyMatches>
   <VUIP.DefaultNotSet>Настройки по умолчанию не заданы</VUIP.DefaultNotSet>
+  <VUIP.ScenarioSection>Список сценариев</VUIP.ScenarioSection>
   <VUIP.EnableNewGameDefaults>"Сохранить" на страницах Рассказчика и Мира</VUIP.EnableNewGameDefaults>
   <VUIP.EnableNewGameDefaultsTip>Добавляет кнопку «Установить по умолчанию» на страницы «Рассказчик» и «Генерация мира» при запуске новой игры. Сохраненные настройки будут загружены при следующем создании колонии. Семя мира никогда не сохраняется.</VUIP.EnableNewGameDefaultsTip>
+  <VUIP.RememberStoryteller>Запоминать рассказчика</VUIP.RememberStoryteller>
+  <VUIP.RememberStorytellerTip>Если включено, сохранённые настройки по умолчанию будут задавать не только сложность, но и рассказчика. Если отключено, рассказчика можно будет выбирать самостоятельно в каждой новой игре, при этом сложность и остальные сохранённые настройки будут применяться автоматически.</VUIP.RememberStorytellerTip>
   <VUIP.ClearStorytellerDefault>Очистить настройки «Рассказчика» по умолчанию</VUIP.ClearStorytellerDefault>
   <VUIP.ClearWorldDefault>Очистить настройки мира по умолчанию</VUIP.ClearWorldDefault>
   <VUIP.SetAsDefault>Сохранить</VUIP.SetAsDefault>
@@ -418,8 +512,20 @@
   <VUIP.SetQuestRewardDefaultsTip>Сохранить текущие настройки «Принять добрую волю» и «Принять честь» по типу фракции и применять их при создании фракций в будущих играх.</VUIP.SetQuestRewardDefaultsTip>
   <VUIP.QuestRewardDefaultsSaved>Настройки наград за прохождение квестов сохранены в качестве значений по умолчанию для будущих игр.</VUIP.QuestRewardDefaultsSaved>
   <VUIP.ClearQuestRewardDefaults>Очистить настройки по умолчанию для наград за квесты</VUIP.ClearQuestRewardDefaults>
+  <VUIP.SortScenarioListByTechLevel>Отсортировать список по уровню технической подготовки</VUIP.SortScenarioListByTechLevel>
+  <VUIP.SortScenarioListByTechLevelTip>Сортирует сценарии от «низкотехнологичных» до «высокотехнологичных» вместо произвольного порядка, используемого в базовой версии.</VUIP.SortScenarioListByTechLevelTip>
+  <VUIP.ColorScenarioListByTechLevel>Список цветов в зависимости от уровня технической подготовки</VUIP.ColorScenarioListByTechLevel>
+  <VUIP.ColorScenarioListByTechLevelTip>Добавляет тонкую цветную полоску рядом с каждым сценарием, отображающую технический уровень его стартовой фракции, чтобы список было удобно просматривать с первого взгляда.</VUIP.ColorScenarioListByTechLevelTip>
+  <VUIP.KeybindsSection>Клавиши</VUIP.KeybindsSection>
+  <VUIP.KeybindWithAssignedKey>{0}  [{1}]</VUIP.KeybindWithAssignedKey>
+  <VUIP.EnableUnforbidAllHotkey>Включить клавишу «Разрешить всё»</VUIP.EnableUnforbidAllHotkey>
+  <VUIP.EnableUnforbidAllHotkeyTip>Нажмите клавишу «Разрешить всё» (по умолчанию Home; изменить её можно в настройках управления игры), чтобы разрешить все запрещённые предметы на текущей карте.</VUIP.EnableUnforbidAllHotkeyTip>
   <VUIP.UnforbidAllDone>Разрешено предметов {0} .</VUIP.UnforbidAllDone>
   <VUIP.UnforbidAllNone>Запрещённых предметов не найдено.</VUIP.UnforbidAllNone>
+  <VUIP.EnableTemperatureOverlayHotkey>Включить клавишу «Переключить отображение температуры»</VUIP.EnableTemperatureOverlayHotkey>
+  <VUIP.EnableTemperatureOverlayHotkeyTip>Нажмите клавишу «Переключить отображение температуры» (по умолчанию Backslash; изменить её можно в настройках управления игры), чтобы включить или выключить стандартное отображение температуры на текущей карте.</VUIP.EnableTemperatureOverlayHotkeyTip>
+  <VUIP.EnableDevModeHotkey>Включить клавишу «Переключить режим разработчика»</VUIP.EnableDevModeHotkey>
+  <VUIP.EnableDevModeHotkeyTip>Нажмите клавишу «Переключить режим разработчика» (по умолчанию Numpad Minus; изменить её можно в настройках управления игры), чтобы включить или выключить режим разработчика.</VUIP.EnableDevModeHotkeyTip>
   <VUIP.MainBarIconPicker>Выбрать значок</VUIP.MainBarIconPicker>
   <VUIP.MainBarIconDefault>По умолчанию</VUIP.MainBarIconDefault>
   <VUIP.MainBarIconNone>Нет</VUIP.MainBarIconNone>
@@ -428,7 +534,10 @@
   <VUIP.MainBarHiddenTip>Скрыть эту вкладку с панели. Её горячая клавиша продолжит работать.</VUIP.MainBarHiddenTip>
   <VUIP.MainBarMore>Ещё</VUIP.MainBarMore>
   <VUIP.MainBarMoreTip>Вкладки перемещены за пределы главной панели.</VUIP.MainBarMoreTip>
+  <VUIP.MainBarMoreRowTip>Кнопка меню «Ещё». Перетащите её, чтобы разместить среди остальных вкладок. Она отображается только тогда, когда в неё помещена хотя бы одна вкладка. Сюда попадают вкладки из модов, добавленных позднее.</VUIP.MainBarMoreRowTip>
+  <VUIP.MainBarMenuRowTip>Кнопка выпадающего меню. Перетащите её, чтобы разместить среди остальных вкладок. Она отображается только тогда, когда в неё помещена хотя бы одна вкладка.</VUIP.MainBarMenuRowTip>
   <VUIP.MainBarNewMenu>Новое меню...</VUIP.MainBarNewMenu>
+  <VUIP.MainBarNewMenuTip>Добавить выпадающее меню на панель, а затем поместить в него вкладки с помощью кнопки «Меню».</VUIP.MainBarNewMenuTip>
   <VUIP.MainBarMenuNamePrompt>Название меню:</VUIP.MainBarMenuNamePrompt>
   <VUIP.MainBarMenuDefaultName>Меню  {0}</VUIP.MainBarMenuDefaultName>
   <VUIP.MainBarMenuDelete>Удалить</VUIP.MainBarMenuDelete>
@@ -436,20 +545,48 @@
   <VUIP.MainBarMenuDeleteMoreTip>«Ещё» удалить нельзя: в нём хранятся вкладки из модов, добавленных позже.</VUIP.MainBarMenuDeleteMoreTip>
   <VUIP.Enabled>Включить кастомный HUD</VUIP.Enabled>
   <VUIP.EnabledTip>В отключенном состоянии правая часть HUD (оповещения, буквы, дата, погода, элементы управления скоростью и кнопки воспроизведения) отображается в стандартном стиле, чтобы вы могли сравнить. Это не приводит к отключению всего мода. Пользовательские уведомления, нижняя панель главного меню и другие настройки Vanilla UI+ по-прежнему действуют. Информация о врагах возвращается в обычный стек оповещений, а не фиксируется. Перезапуск не требуется.</VUIP.EnabledTip>
+  <VUIP.SnoozeDays>Продолжительность повтора будильника: {0} days</VUIP.SnoozeDays>
+  <VUIP.SnoozeDaysTip>Щелчок правой кнопкой мыши по уведомлению скрывает все уведомления этого типа на указанное количество игровых дней. Пользовательские уведомления откладываются на основе их меток. Для щелчка правой кнопкой мыши требуется пользовательский HUD; без него уже установленные откладывания по-прежнему остаются в силе.</VUIP.SnoozeDaysTip>
+  <VUIP.NotificationsVanilla>Vanilla Alerts</VUIP.NotificationsVanilla>
   <VUIP.HideLockedResearchBenchAlert>Скрыть уведомление об исследовательском столе до тех пор, пока он не будет разблокирован</VUIP.HideLockedResearchBenchAlert>
   <VUIP.HideLockedResearchBenchAlertTip>Vanilla выдает предупреждение о том, что у вас нет исследовательского стола, даже если в рамках исследований его ещё не сделали доступным для строительства. Это предупреждение скрывается до тех пор, пока не будет разблокирован хотя бы один исследовательский стол. Без модов, которые связывают доступ к столу с прохождением исследований, это ничего не меняет, поскольку для простого исследовательского стола не требуется прохождение исследований.</VUIP.HideLockedResearchBenchAlertTip>
+  <VUIP.NotificationsSnooze>Отложенные уведомления</VUIP.NotificationsSnooze>
   <VUIP.EnableSnooze>Включить откладывание уведомлений</VUIP.EnableSnooze>
+  <VUIP.EnableSnoozeTip>Позволяет щёлкнуть правой кнопкой мыши по уведомлению, чтобы скрыть все уведомления этого типа на заданное количество игровых дней. Отложенные уведомления сохраняются вместе с миром. При отключении этой функции существующие отложенные уведомления не удаляются, а временно перестают учитываться. При повторном включении функции они снова становятся активными. Используйте команду «Очистить отложенные уведомления», чтобы удалить их навсегда.</VUIP.EnableSnoozeTip>
+  <VUIP.WrapText>Перенос текста уведомлений</VUIP.WrapText>
+  <VUIP.WrapTextTip>Если функция отключена (по умолчанию), каждое оповещение отображается одной строкой с многоточием. Если функция включена, длинные метки переносятся внутри полосы фиксированной ширины.</VUIP.WrapTextTip>
   <VUIP.RaidLetterStrategy>Показывать тактику рейда</VUIP.RaidLetterStrategy>
   <VUIP.RaidLetterStrategyTip>Добавляет «Подготовка» к названию письма о рейде, когда участники рейда собираются или готовят осаду перед атакой, и «Немедленно», когда они сразу же приступают к атаке.</VUIP.RaidLetterStrategyTip>
   <VUIP.RaidLetterPreparing>Подготовка</VUIP.RaidLetterPreparing>
   <VUIP.RaidLetterImmediate>Немедленная атака</VUIP.RaidLetterImmediate>
+  <VUIP.ThreatPointsInText>Показать места, представляющие угрозу, в тексте письма</VUIP.ThreatPointsInText>
+  <VUIP.ThreatPointsInTextTip>Добавляет очки угрозы, использовавшиеся в игре, к рейду или другому письму об угрозе после его текста. Уже полученные письма сохраняют те очки, с которыми они были отправлены.</VUIP.ThreatPointsInTextTip>
+  <VUIP.ThreatPointsInLabel>Показывать символы угрозы в названиях писем</VUIP.ThreatPointsInLabel>
+  <VUIP.ThreatPointsInLabelTip>Помещает показатели угрозы перед названием рейда или другого письма об угрозе, например: "(1234) Рейд".</VUIP.ThreatPointsInLabelTip>
+  <VUIP.ThreatPointsFriendly>Также показывать их для дружеских рейдов</VUIP.ThreatPointsFriendly>
+  <VUIP.ThreatPointsFriendlyTip>Отображает индикаторы угрозы на письмах, отправленных союзникам, пришедшим на помощь, а не только в случае враждебных угроз.</VUIP.ThreatPointsFriendlyTip>
   <VUIP.ThreatPoints>Очки угрозы: {0}</VUIP.ThreatPoints>
+  <VUIP.WrapLetterText>Искажение текста письма</VUIP.WrapLetterText>
+  <VUIP.WrapLetterTextTip>Если эта опция отключена (по умолчанию), каждая буква занимает одну строку с многоточием. Если она включена, длинные заголовки писем, такие как «Активное задание: ...», переносятся на несколько строк, чтобы можно было прочитать заголовок целиком.</VUIP.WrapLetterTextTip>
+  <VUIP.MaxLetterSlots>Максимальный показ уведомлений: {0}</VUIP.MaxLetterSlots>
+  <VUIP.MaxLetterSlotsNone>Нет лимита</VUIP.MaxLetterSlotsNone>
+  <VUIP.MaxLetterSlotsTip>Ограничивает количество строк, занимаемых стопкой писем. Старые письма, выходящие за пределы этого ограничения, группируются в одну строку-пачку, которая учитывается как одна из строк. При настройке «без ограничения» (по умолчанию) письма объединяются в пачки только тогда, когда для них не хватает места..</VUIP.MaxLetterSlotsTip>
   <VUIP.ReverseOrder>Обратное оповещение и порядок букв</VUIP.ReverseOrder>
   <VUIP.ReverseOrderTip>Размещает письма над оповещениями и переворачивает оба списка. Самые новые письма оказываются вверху, а критические оповещения — ближе к HUD.</VUIP.ReverseOrderTip>
+  <VUIP.BarOpacity>Прозрачность фона: {0}%</VUIP.BarOpacity>
+  <VUIP.BarOpacityTip>Насколько темные полосы за уведомлениями, письмами и правым HUD. Нолевое скрывает эти полосы.</VUIP.BarOpacityTip>
   <VUIP.HudWidth>HUD ширина: {0}px</VUIP.HudWidth>
   <VUIP.HudWidthTip>Какова ширина правых полос HUD (предупреждения, буквы, скорость, время, дата, температура).</VUIP.HudWidthTip>
+  <VUIP.ColorTemperature>Цветовая температура</VUIP.ColorTemperature>
+  <VUIP.ColorTemperatureTip>Отображает температуру синим цветом при низкой температуре, зеленым — в диапазоне, комфортном для человека(примерно от {0} до {1}), и красным — при высокой температуре. Данная функция не учитывает ксенотипе.</VUIP.ColorTemperatureTip>
+  <VUIP.OutdoorTemperature>Отображать улицную температуру</VUIP.OutdoorTemperature>
+  <VUIP.OutdoorTemperatureTip>Когда функция включена (по умолчанию), на дисплее отображается температура на улице, указанная на карте. Когда она выключена, отображается температура в помещении под мышью, как в базовой версии.</VUIP.OutdoorTemperatureTip>
+  <VUIP.ColorDayNight>Цвет времени дня</VUIP.ColorDayNight>
+  <VUIP.ColorDayNightTip>Придает часам янтарный оттенок днём и синий — ночью, плавно меняя цвет в сумерках и на рассвете. Полезно для ночных людей.</VUIP.ColorDayNightTip>
   <VUIP.ShowPreciseTime>Отображать минуты на игровом таймере</VUIP.ShowPreciseTime>
   <VUIP.ShowPreciseTimeTip>Отображает текущее игровое время с точностью до минуты, а не только до часа.</VUIP.ShowPreciseTimeTip>
+  <VUIP.ShowColonyDay>Отображать день колонии</VUIP.ShowColonyDay>
+  <VUIP.ShowColonyDayTip>Добавляет строку «День x» под датой, в которой указывается, сколько дней существует эта колония. Первый день — это День 1.</VUIP.ShowColonyDayTip>
   <VUIP.ColonyDay>День {0}</VUIP.ColonyDay>
   <VUIP.ShowColonyWealth>Отображать богатство колонии</VUIP.ShowColonyWealth>
   <VUIP.ShowColonyWealthTip>Добавляет строку с указанием богатства под датой (или под «Днём колонии», если он отображается). Использует общую сумму богатства текущей карты.</VUIP.ShowColonyWealthTip>
@@ -478,12 +615,15 @@
   <VUIP.SpeedSuperfastTip>Коэффициент тика для кнопки третьей скорости.</VUIP.SpeedSuperfastTip>
   <VUIP.SpeedUltrafast>4x Скорость: {0}x</VUIP.SpeedUltrafast>
   <VUIP.SpeedUltrafastTip>Коэффициент тиков для режима Ультра-скорости. Доступен без режима разработки, если режим Ультра-скорости не скрыт.</VUIP.SpeedUltrafastTip>
+  <VUIP.PlayButtonsTip>Нажмите на кнопку, чтобы показать или скрыть её на панели в правом нижнем углу экрана. Затемнённые кнопки скрыты. Здесь также находится кнопка настроек Vanilla UI+. Дополнительные кнопки из других модов появятся здесь после того, как вы увидите их в игре.</VUIP.PlayButtonsTip>
   <VUIP.PlayButtonsMap>Колония</VUIP.PlayButtonsMap>
   <VUIP.PlayButtonsWorld>Мир</VUIP.PlayButtonsWorld>
   <VUIP.PlayButtonDefaultsUseCurrent>Использовать текущие настройки</VUIP.PlayButtonDefaultsUseCurrent>
   <VUIP.PlayButtonDefaultsNoGame>Загрузите игру, чтобы скопировать её текущие настройки.</VUIP.PlayButtonDefaultsNoGame>
+  <VUIP.PlayButtonDefaultsClear>Очистить</VUIP.PlayButtonDefaultsClear>
   <VUIP.PlayButtonDefaultOn>В новых играх: вкл</VUIP.PlayButtonDefaultOn>
   <VUIP.PlayButtonDefaultOff>В новых играх: выкл</VUIP.PlayButtonDefaultOff>
+  <VUIP.PlayButtonDefaultNone>В новых играх: не задано</VUIP.PlayButtonDefaultNone>
   <VUIP.PlayButtonsShowAll>Показать все</VUIP.PlayButtonsShowAll>
   <VUIP.PlayButtonsHideAll>Скрыть все</VUIP.PlayButtonsHideAll>
   <VUIP.PlayButtonSettingsTip>Настройки Vanilla UI+.</VUIP.PlayButtonSettingsTip>
@@ -498,8 +638,11 @@
   <VUIP.ShowTraderPresentAlert>Присутствие торговца</VUIP.ShowTraderPresentAlert>
   <VUIP.ShowTraderPresentAlertTip>Получите уведомление, пока торговый караван или орбитальный торговый корабль еще доступны. Орбитальные корабли отображаются в списке только при наличии исправной консоли связи. В базовой версии игры при прибытии отправляется лишь письмо, которое прокручивается, а торговец остается ждать. Нажмите, чтобы перейти к торговцу или к консоли связи для связи с орбитальным кораблем.</VUIP.ShowTraderPresentAlertTip>
   <VUIP.ShowBatteriesLowAlert>Низкий заряд батарей</VUIP.ShowBatteriesLowAlert>
+  <VUIP.ShowBatteriesLowAlertTip>Отображать предупреждение, когда энергосеть разряжает свои аккумуляторы и уровень заряда опускается ниже порогового значения или близится к нулю. Энергосети, которые заряжаются, игнорируются. Нажмите, чтобы перейти к аккумулятору.</VUIP.ShowBatteriesLowAlertTip>
   <VUIP.BatteryLowPercent>Предупреждение о недозаряде: {0}%</VUIP.BatteryLowPercent>
   <VUIP.BatteryLowPercentTip>Выдавать предупреждение, когда заряд батареи в сети разрядки составляет менее указанной доли от общей емкости батареи.</VUIP.BatteryLowPercentTip>
+  <VUIP.BatteryLowHours>Оповещать о том, что до окончания осталось время: {0}h</VUIP.BatteryLowHours>
+  <VUIP.BatteryLowHoursTip>Выдавать предупреждение, когда у дренажной сетки при текущей скорости заряда осталось меньше указанного количества игровых часов. Предупреждение срабатывает при достижении любого из этих пороговых значений.</VUIP.BatteryLowHoursTip>
   <VUIP.BatteriesLow>Низкий заряд батарей</VUIP.BatteriesLow>
   <VUIP.BatteriesLowDesc>Эти энергосети разряжают свои аккумуляторы:\n\n{0}</VUIP.BatteriesLowDesc>
   <VUIP.BatteriesLowLine>{0}% Заряд, {1} осталось</VUIP.BatteriesLowLine>

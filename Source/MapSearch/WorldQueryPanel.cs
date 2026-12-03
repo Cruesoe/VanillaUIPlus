@@ -68,7 +68,7 @@ public static class WorldQueryPanel
         return zone;
     }
 
-    public static bool Available => UiPlusMod.Settings.worldSearchAllTiles;
+    public static bool Available => UiPlusMod.Settings.worldSearchAllTiles && UiPlusMod.Settings.worldSearchAdvanced;
 
     public static bool Active => Available && Open && !Paused && root.children.Count > 0;
 

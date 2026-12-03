@@ -21,6 +21,9 @@ public sealed class SearchResultList<T>
     private readonly Func<T, object?> keyOf;
     private readonly Func<object, string> groupLabel;
     private readonly Func<T, string?>? labelOverride;
+    private readonly Func<bool> grouped;
+    private readonly SearchResultGroup<T> flatGroup = new SearchResultGroup<T>(new object(), "");
+    private bool flat;
     private readonly Dictionary<object, SearchResultGroup<T>> groups = new Dictionary<object, SearchResultGroup<T>>();
     private readonly List<SearchResultGroup<T>> ordered = new List<SearchResultGroup<T>>();
     private readonly HashSet<object> openKeys = new HashSet<object>();
@@ -48,8 +51,10 @@ public sealed class SearchResultList<T>
         }
     }
 
-    public SearchResultList(Func<T, object?> keyOf, Func<object, string> groupLabel, Func<T, string?>? labelOverride = null)
+    public SearchResultList(Func<T, object?> keyOf, Func<object, string> groupLabel, Func<bool> grouped,
+        Func<T, string?>? labelOverride = null)
     {
+        this.grouped = grouped;
         this.keyOf = keyOf;
         this.groupLabel = groupLabel;
         this.labelOverride = labelOverride;
@@ -86,6 +91,8 @@ public sealed class SearchResultList<T>
             group.Items.Clear();
         }
 
+        flatGroup.Items.Clear();
+        flat = !grouped();
         itemCount = 0;
         IList<T> values = results.Values;
         for (int i = 0; i < values.Count; i++)
@@ -97,6 +104,12 @@ public sealed class SearchResultList<T>
             }
 
             itemCount++;
+            if (flat)
+            {
+                flatGroup.Items.Add(item);
+                continue;
+            }
+
             if (keyOf(item) is not { } key)
             {
                 continue;
@@ -127,6 +140,16 @@ public sealed class SearchResultList<T>
     {
         rowsDirty = false;
         rows.Clear();
+        if (flat)
+        {
+            foreach (T item in flatGroup.Items)
+            {
+                rows.Add(new Row(flatGroup, item, indented: false));
+            }
+
+            return;
+        }
+
         bool showAll = itemCount <= ShowAllLimit;
         foreach (SearchResultGroup<T> group in ordered)
         {

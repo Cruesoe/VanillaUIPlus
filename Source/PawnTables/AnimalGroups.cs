@@ -37,7 +37,13 @@ public static class AnimalGroups
 
     public static bool Applies(PawnTable table)
     {
-        return table is PawnTable_Animals or PawnTable_Wildlife && UiPlusMod.Settings.groupAnimalsBySpecies && !UiParts.Off(UiPart.AnimalGroups) && !GroupedPawnsListsCompat.Handles(table);
+        bool enabled = table switch
+        {
+            PawnTable_Animals => UiPlusMod.Settings.groupAnimalsBySpecies,
+            PawnTable_Wildlife => UiPlusMod.Settings.groupWildlifeBySpecies,
+            _ => false,
+        };
+        return enabled && !UiParts.Off(UiPart.AnimalGroups) && !GroupedPawnsListsCompat.Handles(table);
     }
 
     public static List<AnimalGroup>? Get(PawnTable table)

@@ -51,7 +51,11 @@ public static class UiWidgets
 
     public static void HudBarBackground(Rect rect)
     {
-        Widgets.DrawBoxSolid(rect, UiStyle.HudBar);
+        Color color = AlertDrawer.BarColor;
+        if (color.a > 0.001f)
+        {
+            Widgets.DrawBoxSolid(rect, color);
+        }
     }
 
     /// <summary>A HUD bar with centered text; with rightText it splits at leftWidth (half by default), and leftFill shades the left part.</summary>

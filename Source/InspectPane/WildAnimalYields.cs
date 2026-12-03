@@ -18,7 +18,7 @@ public static class WildAnimalYields
     // Whether the selected creature shows its yields and revenge chance as cards; the inspect text then leaves them out.
     public static bool ShowsCards(Pawn pawn)
     {
-        return UiPlusMod.Settings.objectPanes && !pawn.Dead && pawn.RaceProps.Animal && pawn.Faction == null;
+        return UiPlusMod.Settings.showWildAnimalYields && !pawn.Dead && pawn.RaceProps.Animal && pawn.Faction == null;
     }
 
     public static string Cached(Pawn pawn)

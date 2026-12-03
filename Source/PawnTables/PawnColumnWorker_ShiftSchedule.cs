@@ -25,7 +25,7 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
     protected abstract void Rotate(List<TimeAssignmentDef> times);
 
     public override bool VisibleCurrently =>
-        UiPlusMod.Settings.scheduleTools && base.VisibleCurrently;
+        UiPlusMod.Settings.showShiftScheduleArrows && base.VisibleCurrently;
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {

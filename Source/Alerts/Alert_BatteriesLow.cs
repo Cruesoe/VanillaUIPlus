@@ -55,7 +55,7 @@ public class Alert_BatteriesLow : Alert
         scannedFrame = Time.frameCount;
         batteries.Clear();
         lines.Clear();
-        const float hoursLimit = 6f;
+        float hoursLimit = UiPlusMod.Settings.batteryLowHours;
         float percentLimit = UiPlusMod.Settings.batteryLowPercent;
         List<Map> maps = Find.Maps;
         for (int m = 0; m < maps.Count; m++)
