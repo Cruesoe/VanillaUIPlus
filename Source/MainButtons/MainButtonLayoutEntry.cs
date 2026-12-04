@@ -13,6 +13,8 @@ public sealed class MainButtonLayoutEntry : IExposable
     public string menu = string.Empty;
     // A menu's or tab's custom name; empty means the default label.
     public string label = string.Empty;
+    // A menu's custom tooltip text; empty means the default.
+    public string description = string.Empty;
     // Shown only while its own mod shows it, for tabs whose mod starts them hidden (e.g. Character Editor's "Show in main tabs").
     public bool followsMod;
 
@@ -39,6 +41,8 @@ public sealed class MainButtonLayoutEntry : IExposable
         menu ??= string.Empty;
         Scribe_Values.Look(ref label, "label", string.Empty);
         label ??= string.Empty;
+        Scribe_Values.Look(ref description, "description", string.Empty);
+        description ??= string.Empty;
         if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader.curXmlParent?["followsMod"] == null)
         {
             LegacyHidden = placement == MainButtonPlacement.Hidden;

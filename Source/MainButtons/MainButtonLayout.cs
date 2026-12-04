@@ -158,6 +158,7 @@ public static class MainButtonLayout
     {
         merged = false;
         UiPlusMod.Settings.mainButtons = new List<MainButtonLayoutEntry>();
+        MainButtonPainter.ForgetTips();
         EnsureInitialized();
         CloseDropdown();
     }
@@ -333,12 +334,10 @@ public static class MainButtonLayout
             ToggleMenu(entry, rect, open);
         }
 
-        if (!Mouse.IsOver(rect))
+        if (Mouse.IsOver(rect) && MainButtonPainter.MenuTip(entry) is { Length: > 0 } tip)
         {
-            return;
+            TooltipHandler.TipRegion(rect, tip);
         }
-
-        TooltipHandler.TipRegion(rect, TextCache.Key("VUIP.MainBarMoreTip"));
     }
 
     private static void ToggleMenu(MainButtonLayoutEntry entry, Rect rect, bool open)
@@ -520,6 +519,7 @@ public static class MainButtonLayout
         }
 
         entries.Remove(menu);
+        MainButtonPainter.ForgetTip(menu.defName);
         SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
         CloseDropdown();
         UiPlusMod.Instance.WriteSettings();

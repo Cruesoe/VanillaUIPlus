@@ -130,9 +130,9 @@ public sealed partial class Dialog_MainButtonSettings
         else
         {
             entry.label = name.Length == 0 || name == def.LabelCap.ToString() ? string.Empty : name;
-            MainButtonPainter.ForgetTip(def.defName);
         }
 
+        MainButtonPainter.ForgetTip(entry.defName);
         unsaved = true;
     }
 
@@ -217,12 +217,24 @@ public sealed partial class Dialog_MainButtonSettings
 
     private void DrawMenuDetails(Listing_Standard list, MainButtonLayoutEntry entry)
     {
+        bool more = MainButtonLayout.IsMore(entry);
+        Subheading(list, "VUIP.MainBarDescriptionHeading");
+        Rect area = list.GetRect(Text.LineHeight * 3f + 10f);
+        TooltipHandler.TipRegion(area, TextCache.Key(more ? "VUIP.MainBarDescriptionMoreTip" : "VUIP.MainBarDescriptionTip"));
+        string typed = Widgets.TextArea(area, entry.description);
+        if (typed != entry.description)
+        {
+            entry.description = typed;
+            MainButtonPainter.ForgetTip(entry.defName);
+            unsaved = true;
+        }
+
+        list.Gap(list.verticalSpacing);
         list.GapLine();
         GUI.color = UiStyle.Muted;
         list.Label(TextCache.Key(MainButtonLayout.IsMore(entry) ? "VUIP.MainBarMoreRowTip" : "VUIP.MainBarMenuRowTip"));
         GUI.color = Color.white;
         list.Gap(6f);
-        bool more = MainButtonLayout.IsMore(entry);
         Rect delete = list.GetRect(30f);
         delete.width = Mathf.Max(150f, TextCache.Width(TextCache.Key("VUIP.MainBarMenuDelete")) + 24f);
         TooltipHandler.TipRegion(delete, TextCache.Key(more ? "VUIP.MainBarMenuDeleteMoreTip" : "VUIP.MainBarMenuDeleteTip"));
