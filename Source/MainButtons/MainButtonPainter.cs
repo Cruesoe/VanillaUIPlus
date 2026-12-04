@@ -126,8 +126,29 @@ public static class MainButtonPainter
         return entry.label.NullOrEmpty() ? def.LabelCap.ToString() : entry.label;
     }
 
+    // Right-click opens a menu to customize the button in place of activating it.
+    public static void CustomizeOnRightClick(Rect rect, MainButtonLayoutEntry entry)
+    {
+        Event current = Event.current;
+        if (current.type != EventType.MouseDown || current.button != 1 || !Mouse.IsOver(rect))
+        {
+            return;
+        }
+
+        current.Use();
+        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+        {
+            new FloatMenuOption(TextCache.Key("VUIP.MainBarCustomize"), () =>
+            {
+                MainButtonLayout.CloseDropdown();
+                Find.WindowStack.Add(new Dialog_MainButtonSettings(entry));
+            })
+        }));
+    }
+
     public static void DrawTab(MainButtonDef def, MainButtonLayoutEntry entry, Rect rect)
     {
+        CustomizeOnRightClick(rect, entry);
         if (OverridesDoButton(def.Worker))
         {
             def.Worker.DoButton(rect);

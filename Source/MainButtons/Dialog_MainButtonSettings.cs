@@ -17,8 +17,9 @@ public sealed partial class Dialog_MainButtonSettings : Window
     // Set when a name field edit hasn't been saved yet; saved on close.
     private bool unsaved;
 
-    public Dialog_MainButtonSettings()
+    public Dialog_MainButtonSettings(MainButtonLayoutEntry? select = null)
     {
+        selected = select;
         doCloseX = true;
         closeOnCancel = true;
         absorbInputAroundWindow = true;

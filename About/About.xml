@@ -28,7 +28,7 @@ The fertility overlay turns on while placing a growing zone, and the terrain aff
 
 A quick dial puts your favorite Architect buttons (builds, orders and zones) in rings around the cursor when you right-click the map with nothing selected; add one by right-clicking it in the Architect tab.
 
-Customizes the bottom main menu bar in an editor with a live preview: drag tabs to reorder them, sort them into your own named dropdown menus with their own tooltip descriptions (drop one tab onto another to start one), hide them, change icons, and choose icon-only / text-and-icon / text-only.
+Customizes the bottom main menu bar in an editor with a live preview: drag tabs to reorder them, sort them into your own named dropdown menus with their own tooltip descriptions (drop one tab onto another to start one), hide them, change icons, and choose icon-only / text-and-icon / text-only. Right-click a tab or menu on the bar to customize it.
 </description>
   <modDependencies>
     <li>

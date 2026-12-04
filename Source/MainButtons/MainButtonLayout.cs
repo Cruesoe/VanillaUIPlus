@@ -329,6 +329,7 @@ public static class MainButtonLayout
             Widgets.DrawHighlight(rect);
         }
 
+        MainButtonPainter.CustomizeOnRightClick(rect, entry);
         if (MainButtonPainter.Draw(rect, entry, null, MenuLabel(entry), "▾", disabled: false, barPercent: 0f))
         {
             ToggleMenu(entry, rect, open);
