@@ -13,6 +13,11 @@ public static class Patch_ResourceReadout_ResourceReadoutOnGUI
 {
     private static readonly (float Width, float X)[] Widths = { (124f, 2f), (110f, 7f) };
 
+    public static void Prefix()
+    {
+        ResourceReadoutTweaks.CheckInspectTabs();
+    }
+
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         List<CodeInstruction> codes = instructions.ToList();
