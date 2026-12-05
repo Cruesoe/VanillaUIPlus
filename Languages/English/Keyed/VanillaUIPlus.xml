@@ -764,6 +764,10 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.MainBarDefaultName>Default name</VUIP.MainBarDefaultName>
   <VUIP.MainBarDefaultNameTip>Go back to the game's name for this tab, {0}, which follows the language you play in.</VUIP.MainBarDefaultNameTip>
   <VUIP.MainBarIconLabel>Icon</VUIP.MainBarIconLabel>
+  <VUIP.MainBarCustomize>Customize...</VUIP.MainBarCustomize>
+  <VUIP.MainBarDescriptionHeading>Description</VUIP.MainBarDescriptionHeading>
+  <VUIP.MainBarDescriptionTip>Shown when hovering this menu on the bar. Leave it empty for no tooltip.</VUIP.MainBarDescriptionTip>
+  <VUIP.MainBarDescriptionMoreTip>Shown when hovering More on the bar. Leave it empty for the default text.</VUIP.MainBarDescriptionMoreTip>
   <VUIP.MainBarChangeIcon>Change icon...</VUIP.MainBarChangeIcon>
   <VUIP.MainBarPlaceHeading>Where it goes</VUIP.MainBarPlaceHeading>
   <VUIP.MainBarPlaceBar>On the bar</VUIP.MainBarPlaceBar>

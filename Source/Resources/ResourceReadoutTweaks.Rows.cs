@@ -181,7 +181,7 @@ public static partial class ResourceReadoutTweaks
         }
 
         // An improved thing row's own tooltip says when it counts everything.
-        if (!improvedThing && Mouse.IsOver(rect) && IsMarkedCountAll(def))
+        if (!improvedThing && OverRow(rect) && IsMarkedCountAll(def))
         {
             TooltipHandler.TipRegionByKey(rect, "VUIP.ResourceCountingAllTip");
         }
@@ -193,16 +193,19 @@ public static partial class ResourceReadoutTweaks
                 group.rows.Add(def);
             }
 
-            ReorderableWidget.Reorderable(group.id, rect);
+            if (!overInspectTabs)
+            {
+                ReorderableWidget.Reorderable(group.id, rect);
+            }
 
             // Otherwise the click also starts a box selection on the map underneath.
-            if (current.type == EventType.MouseDown && current.button == 0 && Mouse.IsOver(rect))
+            if (current.type == EventType.MouseDown && current.button == 0 && OverRow(rect))
             {
                 current.Use();
             }
         }
 
-        if (Settings.editResourceReadout && current.type == EventType.MouseDown && current.button == 1 && Mouse.IsOver(rect))
+        if (Settings.editResourceReadout && current.type == EventType.MouseDown && current.button == 1 && OverRow(rect))
         {
             OpenMenu(def, group?.simple ?? !Prefs.ResourceReadoutCategorized);
             current.Use();

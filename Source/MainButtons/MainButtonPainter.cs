@@ -117,15 +117,38 @@ public static class MainButtonPainter
         return entry.look == MainButtonLook.IconOnly && ResolveIcon(def, entry) != null;
     }
 
-    public static void ForgetTip(string defName) => TipCache.Remove(defName);
+    public static void ForgetTip(string id) => TipCache.Remove(id);
+
+    public static void ForgetTips() => TipCache.Clear();
 
     public static string TabLabel(MainButtonDef def, MainButtonLayoutEntry entry)
     {
         return entry.label.NullOrEmpty() ? def.LabelCap.ToString() : entry.label;
     }
 
+    // Right-click opens a menu to customize the button in place of activating it.
+    public static void CustomizeOnRightClick(Rect rect, MainButtonLayoutEntry entry)
+    {
+        Event current = Event.current;
+        if (current.type != EventType.MouseDown || current.button != 1 || !Mouse.IsOver(rect))
+        {
+            return;
+        }
+
+        current.Use();
+        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+        {
+            new FloatMenuOption(TextCache.Key("VUIP.MainBarCustomize"), () =>
+            {
+                MainButtonLayout.CloseDropdown();
+                Find.WindowStack.Add(new Dialog_MainButtonSettings(entry));
+            })
+        }));
+    }
+
     public static void DrawTab(MainButtonDef def, MainButtonLayoutEntry entry, Rect rect)
     {
+        CustomizeOnRightClick(rect, entry);
         if (OverridesDoButton(def.Worker))
         {
             def.Worker.DoButton(rect);
@@ -149,20 +172,34 @@ public static class MainButtonPainter
 
         if (Mouse.IsOver(rect) && !def.description.NullOrEmpty())
         {
-            if (TextCache.Generation != tipGeneration)
-            {
-                tipGeneration = TextCache.Generation;
-                TipCache.Clear();
-            }
-
-            if (!TipCache.TryGetValue(def.defName, out string? tip))
-            {
-                tip = TabLabel(def, entry).Colorize(ColorLibrary.Yellow) + "\n\n" + def.description;
-                TipCache[def.defName] = tip;
-            }
-
-            TooltipHandler.TipRegion(rect, tip);
+            TooltipHandler.TipRegion(rect, Tip(def.defName, TabLabel(def, entry), def.description));
         }
+    }
+
+    /// <summary>A menu's tooltip: its own description, More's default text, or empty for a menu without one.</summary>
+    public static string MenuTip(MainButtonLayoutEntry menu)
+    {
+        string body = !string.IsNullOrWhiteSpace(menu.description) ? menu.description.Trim()
+            : MainButtonLayout.IsMore(menu) ? TextCache.Key("VUIP.MainBarMoreTip")
+            : string.Empty;
+        return body.Length == 0 ? string.Empty : Tip(menu.defName, MainButtonLayout.MenuLabel(menu), body);
+    }
+
+    private static string Tip(string id, string label, string body)
+    {
+        if (TextCache.Generation != tipGeneration)
+        {
+            tipGeneration = TextCache.Generation;
+            TipCache.Clear();
+        }
+
+        if (!TipCache.TryGetValue(id, out string? tip))
+        {
+            tip = label.Colorize(ColorLibrary.Yellow) + "\n\n" + body;
+            TipCache[id] = tip;
+        }
+
+        return tip;
     }
 
     // A worker that draws its own button (no vanilla worker does) keeps its drawing; icon and look settings don't apply to it.

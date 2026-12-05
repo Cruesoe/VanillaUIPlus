@@ -154,6 +154,46 @@ public static partial class ResourceReadoutTweaks
         return TipText.ToString();
     }
 
+    // Set for each mouse event before the readout draws: a long readout runs under the inspect pane's tabs, drawn later.
+    private static bool overInspectTabs;
+
+    public static void CheckInspectTabs()
+    {
+        Event current = Event.current;
+        overInspectTabs = Improved && current.isMouse && OverInspectTabs(current.mousePosition);
+    }
+
+    private static bool OverInspectTabs(Vector2 mouse)
+    {
+        if (Find.WindowStack.WindowOfType<MainTabWindow_Inspect>() is not { AnythingSelected: true, CurTabs: { } tabs } pane)
+        {
+            return false;
+        }
+
+        float top = pane.PaneTopY - InspectPaneUtility.TabHeight;
+        if (mouse.y < top || mouse.y >= pane.PaneTopY)
+        {
+            return false;
+        }
+
+        int shown = 0;
+        foreach (InspectTabBase tab in tabs)
+        {
+            if (tab.IsVisible && !tab.Hidden)
+            {
+                shown++;
+            }
+        }
+
+        float right = InspectPaneUtility.PaneWidthFor(pane);
+        return mouse.x < right && mouse.x >= right - shown * InspectPaneUtility.TabWidth;
+    }
+
+    private static bool OverRow(Rect rect)
+    {
+        return !overInspectTabs && Mouse.IsOver(rect);
+    }
+
     // A left click that ends on the row it started on, without dragging, jumps to the resource.
     private static void HandleClick(Rect rect, ThingDef def)
     {
@@ -163,7 +203,7 @@ public static partial class ResourceReadoutTweaks
             return;
         }
 
-        if (current.type == EventType.MouseDown && Mouse.IsOver(rect))
+        if (current.type == EventType.MouseDown && OverRow(rect))
         {
             pressed = def;
             pressedAt = GUIUtility.GUIToScreenPoint(current.mousePosition);
@@ -171,7 +211,7 @@ public static partial class ResourceReadoutTweaks
         else if (current.type == EventType.MouseUp && pressed == def)
         {
             pressed = null;
-            if (Mouse.IsOver(rect) && !ReorderableWidget.Dragging
+            if (OverRow(rect) && !ReorderableWidget.Dragging
                 && Vector2.Distance(pressedAt, GUIUtility.GUIToScreenPoint(current.mousePosition)) <= ClickSlop
                 && Find.CurrentMap is { } map)
             {
