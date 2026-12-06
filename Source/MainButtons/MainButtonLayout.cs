@@ -85,14 +85,20 @@ public static class MainButtonLayout
             }
 
             MainButtonDef? def = DefDatabase<MainButtonDef>.GetNamedSilentFail(entry.defName);
-            if (def == null || IsInspect(def))
+            if (def != null && IsInspect(def))
             {
                 entries.RemoveAt(i);
                 continue;
             }
 
+            // Kept while its def is missing: mods such as Character Editor add their tab after startup.
             entry.CachedDef = def;
             KnownNames.Add(entry.defName);
+            if (def == null)
+            {
+                continue;
+            }
+
             if (entry.LegacyHidden)
             {
                 entry.LegacyHidden = false;
@@ -600,12 +606,6 @@ public static class MainButtonLayout
 
     public static MainButtonDef? DefOf(MainButtonLayoutEntry entry)
     {
-        if (entry.CachedDef != null)
-        {
-            return entry.CachedDef;
-        }
-
-        entry.CachedDef = DefDatabase<MainButtonDef>.GetNamedSilentFail(entry.defName);
         return entry.CachedDef;
     }
 

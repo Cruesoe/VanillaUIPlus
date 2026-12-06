@@ -96,7 +96,7 @@ public sealed partial class Dialog_MainButtonSettings
                 int count = 0;
                 foreach (MainButtonLayoutEntry tab in entries)
                 {
-                    if (MainButtonLayout.IsMenu(tab) || tab.placement != MainButtonPlacement.Dropdown || MainButtonLayout.MenuKey(tab) != entry.defName)
+                    if (MainButtonLayout.IsMenu(tab) || tab.placement != MainButtonPlacement.Dropdown || MainButtonLayout.MenuKey(tab) != entry.defName || MainButtonLayout.DefOf(tab) == null)
                     {
                         continue;
                     }
