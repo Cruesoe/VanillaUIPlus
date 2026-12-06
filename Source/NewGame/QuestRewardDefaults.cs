@@ -47,7 +47,7 @@ public static class QuestRewardDefaults
 
     public static void Apply(Faction faction)
     {
-        if (faction.def == null)
+        if (faction.def == null || StepAside.Active(SteppedAsideFeature.NewGameDefaults))
         {
             return;
         }
@@ -73,6 +73,11 @@ public static class QuestRewardDefaults
 
     public static void DrawSaveButton(Rect inRect)
     {
+        if (StepAside.Active(SteppedAsideFeature.NewGameDefaults))
+        {
+            return;
+        }
+
         Rect button = new Rect(inRect.xMax - ButtonWidth, inRect.y + 4f, ButtonWidth, ButtonHeight);
         TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetQuestRewardDefaultsTip"));
         if (Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))

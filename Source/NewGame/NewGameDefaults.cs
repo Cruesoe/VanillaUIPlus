@@ -20,7 +20,7 @@ public static class NewGameDefaults
         .Where(field => !field.IsLiteral && !field.IsInitOnly && IsValueSetting(field.FieldType))
         .ToArray();
 
-    public static bool Enabled => UiPlusMod.Settings.enableNewGameDefaults;
+    public static bool Enabled => UiPlusMod.Settings.enableNewGameDefaults && !StepAside.Active(SteppedAsideFeature.NewGameDefaults);
 
     private static bool IsValueSetting(System.Type type)
     {

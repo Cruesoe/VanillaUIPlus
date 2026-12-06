@@ -4,6 +4,8 @@ namespace VanillaUIPlus;
 
 public static class NewColonistDefaults
 {
+    public static bool SteppedAside => StepAside.Active(SteppedAsideFeature.ColonistDefaults);
+
     // Uses Faction.IsPlayer rather than Faction.OfPlayer, which isn't safe while a save loads.
     public static bool IsPlayerPawn(Pawn pawn)
     {

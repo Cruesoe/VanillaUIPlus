@@ -7,5 +7,7 @@ public enum SteppedAsideFeature
     ResourceReadout,
     ThreatPoints,
     UnforbidAllHotkey,
-    ScheduleTimeLine
+    ScheduleTimeLine,
+    NewGameDefaults,
+    ColonistDefaults
 }

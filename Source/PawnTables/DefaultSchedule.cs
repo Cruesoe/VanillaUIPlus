@@ -78,7 +78,7 @@ public static class DefaultSchedule
     public static void Load(Pawn pawn, bool slave)
     {
         Pawn_TimetableTracker? timetable = pawn.timetable;
-        if (!UiPlusMod.Settings.applyDefaultSchedule || !IsSet(slave) || timetable?.times == null || !NewColonistDefaults.IsColonyHumanlike(pawn))
+        if (!UiPlusMod.Settings.applyDefaultSchedule || NewColonistDefaults.SteppedAside || !IsSet(slave) || timetable?.times == null || !NewColonistDefaults.IsColonyHumanlike(pawn))
         {
             return;
         }

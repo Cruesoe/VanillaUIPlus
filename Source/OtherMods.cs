@@ -12,6 +12,7 @@ public static class OtherMods
     public const string AutoTame = "ceramic.autotame";
     public const string BetterInspectPane = "assssssqwww.betterinspectpane";
     public const string ChronosPointer = "coolnether123.chronospointer";
+    public const string ColonyDefaults = "cruesoe.colonydefaults";
     public const string DubsMintMenus = "Dubwise.DubsMintMenus";
     public const string CombatExtended = "ceteam.combatextended";
     public const string GroupedPawnsLists = "name.krypt.rimworld.pawntablegrouped";

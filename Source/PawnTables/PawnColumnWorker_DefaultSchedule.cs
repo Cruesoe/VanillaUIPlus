@@ -4,7 +4,7 @@ namespace VanillaUIPlus;
 
 public class PawnColumnWorker_DefaultSchedule : PawnColumnWorker_DefaultButton
 {
-    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultSchedule;
+    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultSchedule && !NewColonistDefaults.SteppedAside;
 
     protected override bool IsSet(bool slave) => DefaultSchedule.IsSet(slave);
 

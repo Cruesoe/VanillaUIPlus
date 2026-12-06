@@ -4,7 +4,7 @@ namespace VanillaUIPlus;
 
 public class PawnColumnWorker_DefaultAssignments : PawnColumnWorker_DefaultButton
 {
-    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultAssignments;
+    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultAssignments && !NewColonistDefaults.SteppedAside;
 
     protected override bool IsSet(bool slave) => DefaultAssignments.IsSet(slave);
 
