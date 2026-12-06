@@ -20,3 +20,7 @@ RimWorld UI improvements that stay close to the vanilla look. Most features can 
 - **Buildings, items and storage:** the pane shows a workbench's bills, worker and work speed; a research bench's project, progress, researcher and speed; a facility's bonuses and links; a building's power, battery charge, grid surplus, fuel, and a heater's or cooler's target temperature and power use; an item's quality or stack, value, hit points, a weapon's damage per second and a melee weapon's armor penetration or apparel's armor, nutrition, freshness and deterioration; a stockpile's or shelf's space, contents, value, priority and filter; a plant's growth, growth rate and harvest; beds, doors, turrets, hydroponics, fermenting barrels, graves, caskets, transport pods, construction frames, deep drills, occupied machines, art and fishing zones; and for other buildings, such as walls and ancient junk, their quality, value, beauty, cover and deconstruction or mining yield.
 - **World map:** caravans show their people, days of food, mass, speed and visibility; your settlements show colonists, wealth and when they were founded; other settlements and sites show their faction and its relation to you.
 - **Recreation buildings:** selecting one lists its recreation type in the pane.
+
+## Discord
+
+Questions, bug reports and suggestions are welcome on [Discord](https://discord.gg/3Sfwq5C7np).
