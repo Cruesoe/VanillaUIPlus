@@ -61,3 +61,6 @@ Thanks to the authors of:
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3195912079]Continue Button[/url] by Phoenix.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3547866455]Improved Map Search[/url] by kathanon.
 [/list]
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
