@@ -648,7 +648,7 @@ public class UiPlusMod : Mod
         int hidden = 0;
         foreach (MainButtonLayoutEntry entry in Settings.mainButtons)
         {
-            if (MainButtonLayout.IsMenu(entry))
+            if (MainButtonLayout.IsMenu(entry) || MainButtonLayout.DefOf(entry) == null)
             {
                 continue;
             }
