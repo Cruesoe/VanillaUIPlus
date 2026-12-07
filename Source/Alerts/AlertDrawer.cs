@@ -12,9 +12,11 @@ public static class AlertDrawer
 {
     public const float DefaultBarWidth = 172f;
     public const float HorizontalPad = 3f;
+    public const float RightAlignPad = 8f;
 
     public static float BarWidth => UiPlusMod.Settings.hudWidth;
     public static float TextWidth => BarWidth - HorizontalPad * 2f;
+    private static float LabelWidth => UiPlusMod.Settings.rightAlignHudText ? BarWidth - HorizontalPad - RightAlignPad : TextWidth;
     private static readonly Dictionary<Type, Func<Alert, Color>> BgColorGetters = new Dictionary<Type, Func<Alert, Color>>();
     private static readonly Dictionary<Type, Action<Alert>?> OnClickActions = new Dictionary<Type, Action<Alert>?>();
 
@@ -84,7 +86,7 @@ public static class AlertDrawer
         Text.Font = GameFont.Small;
         if (UiPlusMod.Settings.wrapText)
         {
-            return TextCache.WrappedHeight(alert.Label, TextWidth);
+            return TextCache.WrappedHeight(alert.Label, LabelWidth);
         }
 
         return Text.LineHeight;
@@ -109,12 +111,14 @@ public static class AlertDrawer
 
         Widgets.BeginGroup(rect);
         Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleLeft;
+        bool rightAlign = UiPlusMod.Settings.rightAlignHudText;
+        Text.Anchor = rightAlign ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
         bool oldWrap = Text.WordWrap;
         bool wrap = UiPlusMod.Settings.wrapText;
         Text.WordWrap = wrap;
         string label = alert.Label ?? string.Empty;
-        Widgets.Label(new Rect(HorizontalPad, 0f, TextWidth, height), wrap ? label : TextCache.Truncate(label, TextWidth));
+        float textWidth = LabelWidth;
+        Widgets.Label(new Rect(HorizontalPad, 0f, textWidth, height), wrap ? label : TextCache.Truncate(label, textWidth));
         Text.WordWrap = oldWrap;
         Text.Anchor = TextAnchor.UpperLeft;
         Widgets.EndGroup();

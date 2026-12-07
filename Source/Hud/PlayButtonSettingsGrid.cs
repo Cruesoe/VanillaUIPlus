@@ -91,7 +91,7 @@ public static class PlayButtonSettingsGrid
             PlayButtonEntry entry = buttons[i];
             Rect cell = new Rect(x0 + i % Cols * (Size + Gap), grid.y + i / Cols * (Size + Gap), Size, Size);
             bool shown = UiPlusMod.Settings.IsPlayButtonShown(entry.Id);
-            bool set = defaults.TryGetValue(entry.Id, out bool on);
+            bool set = defaults.TryGetValue(entry.Id, out bool on) && !PlayButtonDefaults.TakenOver(entry.Id);
             if (!shown)
             {
                 Widgets.DrawBoxSolid(cell, UiStyle.BarTrack);
@@ -137,7 +137,7 @@ public static class PlayButtonSettingsGrid
     // Toggles cycle shown and on, shown and off, hidden and off, hidden and on; other buttons only show or hide.
     private static void Cycle(PlayButtonEntry entry, bool shown, bool set, bool on)
     {
-        if (!entry.IsToggle)
+        if (!entry.IsToggle || PlayButtonDefaults.TakenOver(entry.Id))
         {
             SetShown(entry, !shown);
             return;
@@ -176,7 +176,13 @@ public static class PlayButtonSettingsGrid
             new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonShow"), shown), () => SetShown(entry, true)),
             new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonHide"), !shown), () => SetShown(entry, false))
         };
-        if (entry.IsToggle)
+        if (entry.IsToggle && PlayButtonDefaults.TakenOver(entry.Id))
+        {
+            string reason = " (" + StepAside.Reason(SteppedAsideFeature.NewGameDefaults) + ")";
+            options.Add(new FloatMenuOption(TextCache.Key("VUIP.PlayButtonDefaultOn") + reason, null));
+            options.Add(new FloatMenuOption(TextCache.Key("VUIP.PlayButtonDefaultOff") + reason, null));
+        }
+        else if (entry.IsToggle)
         {
             options.Add(new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonDefaultOn"), set && on), () => SetDefault(entry, true)));
             options.Add(new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonDefaultOff"), set && !on), () => SetDefault(entry, false)));
@@ -238,7 +244,11 @@ public static class PlayButtonSettingsGrid
         }
 
         string text = TextCache.Key(shown ? "VUIP.PlayButtonShown" : "VUIP.PlayButtonHidden");
-        if (entry.IsToggle)
+        if (entry.IsToggle && PlayButtonDefaults.TakenOver(entry.Id))
+        {
+            text += "\n" + StepAside.Reason(SteppedAsideFeature.NewGameDefaults);
+        }
+        else if (entry.IsToggle)
         {
             text += "\n" + TextCache.Key(set ? on ? "VUIP.PlayButtonDefaultOn" : "VUIP.PlayButtonDefaultOff" : "VUIP.PlayButtonDefaultNone");
         }

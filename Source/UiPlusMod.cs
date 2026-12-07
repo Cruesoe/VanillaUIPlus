@@ -258,6 +258,7 @@ public class UiPlusMod : Mod
             Settings.barBackgroundOpacity, 0f, 1f, TextCache.Key("VUIP.BarOpacityTip"), hudLocked);
         Settings.barBackgroundOpacity = Mathf.Clamp01(Mathf.Round(opacity * 100f) / 100f);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ReverseOrder"), ref Settings.reverseNotificationOrder, TextCache.Key("VUIP.ReverseOrderTip"), hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.RightAlignHudText"), ref Settings.rightAlignHudText, TextCache.Key("VUIP.RightAlignHudTextTip"), hudLocked);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudAlerts"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.StaticLetters"), ref Settings.staticLetters, TextCache.Key("VUIP.StaticLettersTip"), hudLocked);
@@ -681,8 +682,9 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ColorScenarioListByTechLevel"), ref Settings.colorScenarioListByTechLevel, TextCache.Key("VUIP.ColorScenarioListByTechLevelTip"));
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.DefaultNewGameSettingsSection"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.EnableNewGameDefaults"), ref Settings.enableNewGameDefaults, TextCache.Key("VUIP.EnableNewGameDefaultsTip"));
-        string? newGameLocked = Settings.enableNewGameDefaults ? null : SettingsWidgets.RequiresSetting("VUIP.EnableNewGameDefaults");
+        string? newGameSteppedAside = StepAside.Reason(SteppedAsideFeature.NewGameDefaults);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.EnableNewGameDefaults"), ref Settings.enableNewGameDefaults, TextCache.Key("VUIP.EnableNewGameDefaultsTip"), newGameSteppedAside);
+        string? newGameLocked = newGameSteppedAside ?? (Settings.enableNewGameDefaults ? null : SettingsWidgets.RequiresSetting("VUIP.EnableNewGameDefaults"));
         BeginNested(list);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.RememberStoryteller"), ref Settings.rememberStoryteller, TextCache.Key("VUIP.RememberStorytellerTip"), newGameLocked);
         if (Settings.storytellerDefaults != null && SettingsWidgets.Button(list, TextCache.Key("VUIP.ClearStorytellerDefault"), newGameLocked))
@@ -704,7 +706,7 @@ public class UiPlusMod : Mod
         {
             SettingsWidgets.StatusLabel(list, TextCache.Key("VUIP.QuestRewardDefaultsNone"));
         }
-        else if (SettingsWidgets.Button(list, TextCache.Key("VUIP.ClearQuestRewardDefaults")))
+        else if (SettingsWidgets.Button(list, TextCache.Key("VUIP.ClearQuestRewardDefaults"), newGameSteppedAside))
         {
             QuestRewardDefaults.Clear();
         }
@@ -726,8 +728,9 @@ public class UiPlusMod : Mod
     // The label key's "Tip" variant is the tooltip; the clear action takes true for the slave default.
     private static void DrawDefaultSetting(Listing_Standard list, string labelKey, ref bool enabled, bool isSet, bool isSlaveSet, string clearKey, string clearSlaveKey, string noneKey, Action<bool> clear)
     {
-        SettingsWidgets.Checkbox(list, TextCache.Key(labelKey), ref enabled, TextCache.Tip(labelKey));
-        string? locked = enabled ? null : SettingsWidgets.RequiresSetting(labelKey);
+        string? steppedAside = StepAside.Reason(SteppedAsideFeature.ColonistDefaults);
+        SettingsWidgets.Checkbox(list, TextCache.Key(labelKey), ref enabled, TextCache.Tip(labelKey), steppedAside);
+        string? locked = steppedAside ?? (enabled ? null : SettingsWidgets.RequiresSetting(labelKey));
         BeginNested(list);
         if (!isSet && !isSlaveSet)
         {
@@ -760,6 +763,7 @@ public class UiPlusMod : Mod
         Settings.hudWidth = AlertDrawer.DefaultBarWidth;
         Settings.barBackgroundOpacity = DefaultBarOpacity;
         Settings.reverseNotificationOrder = false;
+        Settings.rightAlignHudText = false;
         Settings.staticLetters = false;
         Settings.wrapText = false;
         Settings.wrapLetterText = false;

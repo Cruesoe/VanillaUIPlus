@@ -14,6 +14,8 @@ public static class StepAside
         [SteppedAsideFeature.ThreatPoints] = new[] { OtherMods.VisibleRaidPoints },
         [SteppedAsideFeature.UnforbidAllHotkey] = new[] { OtherMods.KeyzAllowUtilities, OtherMods.AllowTool },
         [SteppedAsideFeature.ScheduleTimeLine] = new[] { OtherMods.ChronosPointer },
+        [SteppedAsideFeature.NewGameDefaults] = new[] { OtherMods.ColonyDefaults },
+        [SteppedAsideFeature.ColonistDefaults] = new[] { OtherMods.ColonyDefaults },
     };
 
     private static readonly Dictionary<SteppedAsideFeature, ModMetaData?> Resolved = new Dictionary<SteppedAsideFeature, ModMetaData?>();

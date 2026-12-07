@@ -38,32 +38,32 @@ public static class LetterDrawer
         Widgets.EndGroup();
     };
 
-    private static Texture2D FadeTexture
+    private static Texture2D? fadeRightTexture;
+
+    // Strongest at the icon's side: the left, or the right with right-aligned HUD text.
+    private static Texture2D FadeTexture => UiPlusMod.Settings.rightAlignHudText
+        ? fadeRightTexture ??= BuildFade(fromRight: true)
+        : fadeTexture ??= BuildFade(fromRight: false);
+
+    private static Texture2D BuildFade(bool fromRight)
     {
-        get
+        Texture2D texture = new Texture2D(128, 1, TextureFormat.ARGB32, mipChain: false)
         {
-            if (fadeTexture == null)
-            {
-                fadeTexture = new Texture2D(128, 1, TextureFormat.ARGB32, mipChain: false)
-                {
-                    wrapMode = TextureWrapMode.Clamp,
-                    filterMode = FilterMode.Bilinear
-                };
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
 #if RIMWORLD_1_6
-                // 1.7 stubs hideFlags.
-                fadeTexture.hideFlags = HideFlags.HideAndDontSave;
+        // 1.7 stubs hideFlags.
+        texture.hideFlags = HideFlags.HideAndDontSave;
 #endif
-                for (int i = 0; i < 128; i++)
-                {
-                    float t = i / 127f;
-                    fadeTexture.SetPixel(i, 0, new Color(1f, 1f, 1f, Mathf.Pow(1f - t, 1.75f)));
-                }
-
-                fadeTexture.Apply(updateMipmaps: false, makeNoLongerReadable: true);
-            }
-
-            return fadeTexture;
+        for (int i = 0; i < 128; i++)
+        {
+            float t = (fromRight ? 127 - i : i) / 127f;
+            texture.SetPixel(i, 0, new Color(1f, 1f, 1f, Mathf.Pow(1f - t, 1.75f)));
         }
+
+        texture.Apply(updateMipmaps: false, makeNoLongerReadable: true);
+        return texture;
     }
 
     public static float HudBaseY { get; private set; }
@@ -182,7 +182,8 @@ public static class LetterDrawer
     // Uses the one-line icon size, so the label width doesn't depend on the wrapped height.
     private static float LabelWidth(float rowHeight)
     {
-        return AlertDrawer.BarWidth - AlertDrawer.HorizontalPad * 2f - IconSize(rowHeight) - LabelGap;
+        float rightPad = UiPlusMod.Settings.rightAlignHudText ? AlertDrawer.RightAlignPad : AlertDrawer.HorizontalPad;
+        return AlertDrawer.BarWidth - AlertDrawer.HorizontalPad - rightPad - IconSize(rowHeight) - LabelGap;
     }
 
     private static float IconSize(float rowHeight)
@@ -296,8 +297,10 @@ public static class LetterDrawer
             GUI.color = tint;
             GUI.DrawTexture(drawn, FadeTexture);
 
+            bool rightAlign = UiPlusMod.Settings.rightAlignHudText;
             float iconSize = IconSize(rowHeight);
-            Rect iconRect = new Rect(drawn.x + AlertDrawer.HorizontalPad, drawn.y + (height - iconSize) / 2f, iconSize, iconSize);
+            float iconX = rightAlign ? drawn.xMax - AlertDrawer.RightAlignPad - iconSize : drawn.x + AlertDrawer.HorizontalPad;
+            Rect iconRect = new Rect(iconX, drawn.y + (height - iconSize) / 2f, iconSize, iconSize);
             if (letter.def.Icon != null)
             {
                 Color iconColor = letter.def.color;
@@ -308,11 +311,11 @@ public static class LetterDrawer
 
             GUI.color = Color.white;
             string label = PostProcessedLabel(letter);
-            float labelX = iconRect.xMax + LabelGap;
             float labelWidth = LabelWidth(rowHeight);
+            float labelX = rightAlign ? iconRect.x - LabelGap - labelWidth : iconRect.xMax + LabelGap;
             bool wrap = UiPlusMod.Settings.wrapLetterText;
             Text.Font = GameFont.Small;
-            Text.Anchor = TextAnchor.MiddleLeft;
+            Text.Anchor = rightAlign ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
             bool oldWrap = Text.WordWrap;
             Text.WordWrap = wrap;
             Widgets.Label(new Rect(labelX, drawn.y, labelWidth, height), wrap ? label : TextCache.Truncate(label, labelWidth));

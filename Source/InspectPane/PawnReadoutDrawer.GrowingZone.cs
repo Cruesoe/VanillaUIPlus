@@ -15,7 +15,7 @@ public static partial class PawnReadoutDrawer
     public static float GrowingZoneBodyHeight(GrowingZoneReadout.Snapshot snapshot)
     {
         float text = snapshot.Text.Length > 0 ? ReadoutFont.WrappedHeight(snapshot.Text, zoneBodyWidth) : 0f;
-        return PawnReadout.SectionGap + CardRowsHeight(snapshot.Cards) + snapshot.Rows.Count * PawnReadout.RowHeight + text;
+        return PawnReadout.SectionGap + CardRowsHeight(snapshot.Cards, zoneBodyWidth) +snapshot.Rows.Count * PawnReadout.RowHeight + text;
     }
 
     // Replaces the base game's inspect text, which is all a zone's pane has under its name.
@@ -49,9 +49,9 @@ public static partial class PawnReadoutDrawer
         }
     }
 
-    internal static float CardRowsHeight(List<ReadoutCard> cards)
+    internal static float CardRowsHeight(List<ReadoutCard> cards, float width)
     {
-        return ReadoutFont.ListView ? CardListHeight(cards) : LayoutCards(cards) * PawnReadout.ArmorHeight;
+        return ReadoutFont.ListView ? CardListHeight(cards, width) :LayoutCards(cards) * PawnReadout.ArmorHeight;
     }
 
     private static readonly List<int> CardCells = new List<int>();

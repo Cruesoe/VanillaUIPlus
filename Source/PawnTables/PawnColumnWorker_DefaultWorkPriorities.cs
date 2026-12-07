@@ -4,7 +4,7 @@ namespace VanillaUIPlus;
 
 public class PawnColumnWorker_DefaultWorkPriorities : PawnColumnWorker_DefaultButton
 {
-    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultWorkPriorities;
+    protected override bool FeatureEnabled => UiPlusMod.Settings.applyDefaultWorkPriorities && !NewColonistDefaults.SteppedAside;
 
     protected override bool IsSet(bool slave) => DefaultWorkPriorities.IsSet(slave);
 

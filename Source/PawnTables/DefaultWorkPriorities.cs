@@ -93,7 +93,7 @@ public static class DefaultWorkPriorities
     public static void Load(Pawn pawn, bool slave)
     {
         Dictionary<string, int>? priorities = Get(slave);
-        if (!UiPlusMod.Settings.applyDefaultWorkPriorities || priorities is not { Count: > 0 } || !CanReceiveDefaults(pawn))
+        if (!UiPlusMod.Settings.applyDefaultWorkPriorities || NewColonistDefaults.SteppedAside || priorities is not { Count: > 0 } || !CanReceiveDefaults(pawn))
         {
             return;
         }

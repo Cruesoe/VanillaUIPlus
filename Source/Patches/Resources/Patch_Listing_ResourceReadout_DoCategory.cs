@@ -9,6 +9,11 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(Listing_ResourceReadout), nameof(Listing_ResourceReadout.DoCategory))]
 public static class Patch_Listing_ResourceReadout_DoCategory
 {
+    public static void Prefix(Listing_ResourceReadout __instance, TreeNode_ThingCategory node, int nestLevel)
+    {
+        ResourceReadoutTweaks.CategoryBackground(__instance, node, nestLevel);
+    }
+
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         return ResourceRowTranspiler.Apply(

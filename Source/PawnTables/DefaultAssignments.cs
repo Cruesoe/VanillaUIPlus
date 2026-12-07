@@ -110,7 +110,7 @@ public static class DefaultAssignments
     public static void Load(Pawn pawn, bool slave, bool includeMedicalCare = true)
     {
         AssignDefaults? defaults = Get(slave);
-        if (!UiPlusMod.Settings.applyDefaultAssignments || defaults == null || !CanReceiveDefaults(pawn))
+        if (!UiPlusMod.Settings.applyDefaultAssignments || NewColonistDefaults.SteppedAside || defaults == null || !CanReceiveDefaults(pawn))
         {
             return;
         }

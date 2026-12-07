@@ -12,6 +12,8 @@ public static class PlayButtonDefaults
     // Toggles already given their default in the current new game.
     private static readonly HashSet<string> Applied = new HashSet<string>();
     private static bool newGame;
+    private static string? autoHomeAreaId;
+    private static string? autoRebuildId;
 
     public static void BeginNewGame()
     {
@@ -34,12 +36,25 @@ public static class PlayButtonDefaults
 
     public static void Apply(string id, ref bool state)
     {
-        if (newGame && Applied.Add(id) && UiPlusMod.Settings.playButtonDefaults.TryGetValue(id, out bool wanted))
+        if (newGame && Applied.Add(id) && !TakenOver(id) && UiPlusMod.Settings.playButtonDefaults.TryGetValue(id, out bool wanted))
         {
             state = wanted;
         }
 
         CurrentStates[id] = state;
+    }
+
+    // Colony Defaults sets these toggles itself when a game starts.
+    public static bool TakenOver(string id)
+    {
+        if (!StepAside.Active(SteppedAsideFeature.NewGameDefaults))
+        {
+            return false;
+        }
+
+        autoHomeAreaId ??= "map:" + TexButton.AutoHomeArea.name;
+        autoRebuildId ??= "map:" + TexButton.AutoRebuild.name;
+        return id == autoHomeAreaId || id == autoRebuildId;
     }
 
     public static bool AnyCurrent(List<PlayButtonEntry> buttons)
@@ -59,7 +74,7 @@ public static class PlayButtonDefaults
     {
         for (int i = 0; i < buttons.Count; i++)
         {
-            if (buttons[i].IsToggle && CurrentStates.TryGetValue(buttons[i].Id, out bool state))
+            if (buttons[i].IsToggle && !TakenOver(buttons[i].Id) && CurrentStates.TryGetValue(buttons[i].Id, out bool state))
             {
                 UiPlusMod.Settings.playButtonDefaults[buttons[i].Id] = state;
             }
