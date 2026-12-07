@@ -6,6 +6,11 @@ namespace VanillaUIPlus;
 /// <summary>Drawing pieces shared across the mod's panels; each leaves GUI.color, Text.Anchor and Text.WordWrap as it found them.</summary>
 public static class UiWidgets
 {
+    private const float ColumnGap = 8f;
+    private static int rightColumnFrame = -1;
+    private static float rightColumnLast;
+    private static float rightColumnCurrent;
+
     public static void LineHorizontal(float x, float y, float width, Color color)
     {
         GUI.color = color;
@@ -58,9 +63,11 @@ public static class UiWidgets
         }
     }
 
-    /// <summary>A HUD bar with centered text, or right-aligned in each part with that setting; with rightText it splits at leftWidth (half by default), and leftFill shades the left part.</summary>
+    /// <summary>A HUD bar with centered text, or right-aligned in each part with that setting; with rightText it splits at leftWidth (half by default), and leftFill shades the left part. Right-aligned, a given leftWidth column moves to sit just before the right-hand text.</summary>
     public static void HudBar(Rect rect, string leftText, string rightText = "", float leftWidth = -1f, Color fill = default, Color leftFill = default)
     {
+        bool rightAlign = UiPlusMod.Settings.rightAlignHudText;
+        bool column = leftWidth >= 0f && !rightText.NullOrEmpty();
         if (leftWidth < 0f)
         {
             leftWidth = rightText.NullOrEmpty() ? rect.width : rect.width / 2f;
@@ -68,6 +75,12 @@ public static class UiWidgets
 
         Rect left = new Rect(rect.x, rect.y, leftWidth, rect.height);
         Rect right = new Rect(rect.x + leftWidth, rect.y, rect.width - leftWidth, rect.height);
+        if (rightAlign && column)
+        {
+            float rightWidth = Mathf.Clamp(RightColumnWidth(TextCache.Width(rightText)) + AlertDrawer.RightAlignPad + ColumnGap, 0f, rect.width - leftWidth);
+            right = new Rect(rect.xMax - rightWidth, rect.y, rightWidth, rect.height);
+            left = new Rect(right.x - leftWidth, rect.y, leftWidth, rect.height);
+        }
         if (fill.a > 0.001f)
         {
             Widgets.DrawBoxSolid(rect, fill);
@@ -90,7 +103,6 @@ public static class UiWidgets
         Text.Font = GameFont.Small;
         bool oldWrap = Text.WordWrap;
         Text.WordWrap = false;
-        bool rightAlign = UiPlusMod.Settings.rightAlignHudText;
         Text.Anchor = rightAlign ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
         Rect leftLabel = rightAlign ? InsetRight(left) : left;
         Widgets.Label(leftLabel, TextCache.Truncate(leftText, leftLabel.width));
@@ -102,6 +114,21 @@ public static class UiWidgets
 
         Text.WordWrap = oldWrap;
         Text.Anchor = TextAnchor.UpperLeft;
+    }
+
+    // The widest right-hand text of this and the previous frame's column bars, so their left columns line up.
+    private static float RightColumnWidth(float width)
+    {
+        int frame = Time.frameCount;
+        if (frame != rightColumnFrame)
+        {
+            rightColumnFrame = frame;
+            rightColumnLast = rightColumnCurrent;
+            rightColumnCurrent = 0f;
+        }
+
+        rightColumnCurrent = Mathf.Max(rightColumnCurrent, width);
+        return Mathf.Max(rightColumnLast, rightColumnCurrent);
     }
 
     private static Rect InsetRight(Rect rect) => new Rect(rect.x, rect.y, rect.width - AlertDrawer.RightAlignPad, rect.height);
