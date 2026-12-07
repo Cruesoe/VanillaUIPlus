@@ -58,7 +58,7 @@ public static class UiWidgets
         }
     }
 
-    /// <summary>A HUD bar with centered text, or right-aligned with that setting (a split bar's left column stays centered); with rightText it splits at leftWidth (half by default), and leftFill shades the left part.</summary>
+    /// <summary>A HUD bar with centered text, or right-aligned in each part with that setting; with rightText it splits at leftWidth (half by default), and leftFill shades the left part.</summary>
     public static void HudBar(Rect rect, string leftText, string rightText = "", float leftWidth = -1f, Color fill = default, Color leftFill = default)
     {
         if (leftWidth < 0f)
@@ -91,19 +91,12 @@ public static class UiWidgets
         bool oldWrap = Text.WordWrap;
         Text.WordWrap = false;
         bool rightAlign = UiPlusMod.Settings.rightAlignHudText;
-        bool split = !rightText.NullOrEmpty();
-        Text.Anchor = rightAlign && !split ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
-        Rect leftLabel = rightAlign && !split ? InsetRight(left) : left;
+        Text.Anchor = rightAlign ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
+        Rect leftLabel = rightAlign ? InsetRight(left) : left;
         Widgets.Label(leftLabel, TextCache.Truncate(leftText, leftLabel.width));
-        if (split)
+        if (!rightText.NullOrEmpty())
         {
-            Rect rightLabel = right;
-            if (rightAlign)
-            {
-                Text.Anchor = TextAnchor.MiddleRight;
-                rightLabel = InsetRight(right);
-            }
-
+            Rect rightLabel = rightAlign ? InsetRight(right) : right;
             Widgets.Label(rightLabel, TextCache.Truncate(rightText, rightLabel.width));
         }
 
@@ -111,5 +104,5 @@ public static class UiWidgets
         Text.Anchor = TextAnchor.UpperLeft;
     }
 
-    private static Rect InsetRight(Rect rect) => new Rect(rect.x, rect.y, rect.width - AlertDrawer.HorizontalPad, rect.height);
+    private static Rect InsetRight(Rect rect) => new Rect(rect.x, rect.y, rect.width - AlertDrawer.RightAlignPad, rect.height);
 }
