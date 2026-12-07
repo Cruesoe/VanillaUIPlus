@@ -124,7 +124,7 @@ public static partial class ObjectReadout
     public static float PaneHeight(ISelectable selectable)
     {
         View current = ViewFor(selectable);
-        float body = PawnReadout.SectionGap + PawnReadoutDrawer.CardRowsHeight(current.Cards) + current.TextHeight + PawnReadout.SectionGap;
+        float body = PawnReadout.SectionGap + PawnReadoutDrawer.CardRowsHeight(current.Cards, bodyWidth) + current.TextHeight + PawnReadout.SectionGap;
         return Mathf.Max(InspectPaneUtility.PaneHeight, current.Top + body + PawnReadoutDrawer.PaneChromeHeight);
     }
 

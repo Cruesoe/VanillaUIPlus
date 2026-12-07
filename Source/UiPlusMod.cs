@@ -258,6 +258,7 @@ public class UiPlusMod : Mod
             Settings.barBackgroundOpacity, 0f, 1f, TextCache.Key("VUIP.BarOpacityTip"), hudLocked);
         Settings.barBackgroundOpacity = Mathf.Clamp01(Mathf.Round(opacity * 100f) / 100f);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ReverseOrder"), ref Settings.reverseNotificationOrder, TextCache.Key("VUIP.ReverseOrderTip"), hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.RightAlignHudText"), ref Settings.rightAlignHudText, TextCache.Key("VUIP.RightAlignHudTextTip"), hudLocked);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudAlerts"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.StaticLetters"), ref Settings.staticLetters, TextCache.Key("VUIP.StaticLettersTip"), hudLocked);
@@ -762,6 +763,7 @@ public class UiPlusMod : Mod
         Settings.hudWidth = AlertDrawer.DefaultBarWidth;
         Settings.barBackgroundOpacity = DefaultBarOpacity;
         Settings.reverseNotificationOrder = false;
+        Settings.rightAlignHudText = false;
         Settings.staticLetters = false;
         Settings.wrapText = false;
         Settings.wrapLetterText = false;

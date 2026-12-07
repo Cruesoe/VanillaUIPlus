@@ -635,6 +635,8 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.MaxLetterSlotsTip>Caps how many rows the letter stack uses. Older letters beyond the cap are grouped into one bundle row, which counts as one of the rows. At "no limit" (default), letters are only bundled when they run out of space.</VUIP.MaxLetterSlotsTip>
   <VUIP.ReverseOrder>Reverse alert and letter order</VUIP.ReverseOrder>
   <VUIP.ReverseOrderTip>Puts letters above alerts and flips both stacks. Newest letters sit toward the top, and critical alerts sit closer to the HUD.</VUIP.ReverseOrderTip>
+  <VUIP.RightAlignHudText>Right-align HUD text</VUIP.RightAlignHudText>
+  <VUIP.RightAlignHudTextTip>Aligns the alerts and the date, temperature and wealth readouts to the right edge of the screen instead of centering them. Suits a transparent bar background.</VUIP.RightAlignHudTextTip>
   <VUIP.BarOpacity>Background opacity: {0}%</VUIP.BarOpacity>
   <VUIP.BarOpacityTip>How dark the bars behind alerts, letters, and the right-side HUD are. Zero hides the bars.</VUIP.BarOpacityTip>
   <VUIP.StaticLetters>Static letters</VUIP.StaticLetters>

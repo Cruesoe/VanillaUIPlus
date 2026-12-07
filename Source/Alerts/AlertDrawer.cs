@@ -109,7 +109,7 @@ public static class AlertDrawer
 
         Widgets.BeginGroup(rect);
         Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleLeft;
+        Text.Anchor = UiPlusMod.Settings.rightAlignHudText ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
         bool oldWrap = Text.WordWrap;
         bool wrap = UiPlusMod.Settings.wrapText;
         Text.WordWrap = wrap;

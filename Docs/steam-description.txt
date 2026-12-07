@@ -22,7 +22,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [h2]Settings[/h2]
 Open the settings from the cog beside the play controls. They are one page of folding sections, in the order the parts appear on screen, each with its own reset button.
 [list]
-[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width and background opacity, the alert and letter order, static letters, wrapping and the most letters shown, outdoor or room temperature, the temperature and time tints, the clock, colony day and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
+[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width and background opacity, the alert and letter order, right-aligned text, static letters, wrapping and the most letters shown, outdoor or room temperature, the temperature and time tints, the clock, colony day and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
 [*][b]Alerts and letters[/b]: Turns each new alert on or off, sets the low battery warning, snoozing and how long a snooze lasts, and where raid letters show threat points.
 [*][b]Inspect pane[/b]: List or cards, text size, and which selected objects get the detailed pane.
 [*][b]Pawn inspect pane[/b]: Chooses what it shows: armor, speed, damage, low needs, skills, its width, bar colors and its buttons.

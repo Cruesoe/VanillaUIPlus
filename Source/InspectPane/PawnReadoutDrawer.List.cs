@@ -133,16 +133,38 @@ public static partial class PawnReadoutDrawer
         ReadoutFont.Label(new Rect(x, row.y, Mathf.Min(captionWidth, available - valueWidth - ListCellGap), row.height), caption, UiStyle.Muted);
     }
 
-    internal static float CardListHeight(List<ReadoutCard> cards)
+    internal static float CardListHeight(List<ReadoutCard> cards, float width)
     {
-        return cards.Count * PawnReadout.RowHeight;
+        return (TwoCardColumns(cards, width) ? (cards.Count + 1) / 2 : cards.Count) * PawnReadout.RowHeight;
     }
 
-    // One row per card from y, with their tooltips and clicks; returns the y under them.
+    private static float CardColumnWidth(float width) => (width - ListCellGap) / 2f;
+
+    // Two columns when every card's label and value fit side by side in half the width.
+    private static bool TwoCardColumns(List<ReadoutCard> cards, float width)
+    {
+        float column = CardColumnWidth(width);
+        return cards.Count > 1 && CardValueRight(new Rect(0f, 0f, column, 0f), cards) <= column;
+    }
+
+    // One row per card from y, filling the left column first when two fit, with their tooltips and clicks; returns the y under them.
     private static float DrawCardList(Rect rect, float y, List<ReadoutCard> cards, int tipIdBase)
     {
-        float valueRight = CardValueRight(rect, cards);
-        for (int i = 0; i < cards.Count; i++)
+        if (!TwoCardColumns(cards, rect.width))
+        {
+            return DrawCardColumn(rect, y, cards, 0, cards.Count, CardValueRight(rect, cards), tipIdBase);
+        }
+
+        int split = (cards.Count + 1) / 2;
+        float column = CardColumnWidth(rect.width);
+        float bottom = DrawCardColumn(new Rect(rect.x, rect.y, column, rect.height), y, cards, 0, split, 0f, tipIdBase);
+        DrawCardColumn(new Rect(rect.xMax - column, rect.y, column, rect.height), y, cards, split, cards.Count, 0f, tipIdBase);
+        return bottom;
+    }
+
+    private static float DrawCardColumn(Rect rect, float y, List<ReadoutCard> cards, int from, int to, float valueRight, int tipIdBase)
+    {
+        for (int i = from; i < to; i++)
         {
             ReadoutCard card = cards[i];
             Rect row = NextStatRow(rect, ref y);

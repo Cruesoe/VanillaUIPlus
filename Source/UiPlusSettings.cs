@@ -17,6 +17,7 @@ public class UiPlusSettings : ModSettings
     public bool threatPointsInLabel;
     public bool threatPointsFriendly;
     public bool reverseNotificationOrder;
+    public bool rightAlignHudText;
     public bool staticLetters;
     public float barBackgroundOpacity = UiPlusMod.DefaultBarOpacity;
     public float hudWidth = AlertDrawer.DefaultBarWidth;
@@ -165,6 +166,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref threatPointsInLabel, "threatPointsInLabel", false);
         Scribe_Values.Look(ref threatPointsFriendly, "threatPointsFriendly", false);
         Scribe_Values.Look(ref reverseNotificationOrder, "reverseNotificationOrder", false);
+        Scribe_Values.Look(ref rightAlignHudText, "rightAlignHudText", false);
         Scribe_Values.Look(ref staticLetters, "staticLetters", false);
         Scribe_Values.Look(ref colorTemperature, "colorTemperature", true);
         Scribe_Values.Look(ref outdoorTemperature, "outdoorTemperature", true);
