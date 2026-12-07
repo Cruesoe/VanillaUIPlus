@@ -18,7 +18,11 @@ public static partial class ResourceReadoutTweaks
     private const float CountOffset = 34f;
     // The base game's category background: 80px wide, inset 3px top and bottom, in this color (Listing_ResourceReadout.SolidCategoryBG).
     private const float VanillaCategoryBackWidth = 80f;
+    private const float CategoryBackPad = 6f;
     private static Texture2D? categoryBack;
+    private static int categoryBackFrame = -1;
+    private static float categoryBackLast;
+    private static float categoryBackCurrent;
     private static Texture2D CategoryBack => categoryBack ??= SolidColorMaterials.NewSolidColorTexture(new Color(0.1f, 0.1f, 0.1f, 0.6f));
 
     private static readonly Dictionary<ThingDef, Func<string>> TipGetters = new Dictionary<ThingDef, Func<string>>();
@@ -87,21 +91,43 @@ public static partial class ResourceReadoutTweaks
         }
     }
 
-    /// <summary>Carries the base game's 80px category background on under the name, to the row's end.</summary>
+    /// <summary>Carries the base game's 80px category background on under the name, ending just past the longest category name shown.</summary>
     public static void CategoryBackground(Listing_ResourceReadout listing, TreeNode_ThingCategory node, int nestLevel)
     {
-        if (!Improved || Event.current.type != EventType.Repaint || Find.CurrentMap is not { } map
-            || !ShowCategory(CountIn(map.resourceCounter, node.catDef), node))
+        if (!Improved || Event.current.type != EventType.Repaint || Find.CurrentMap is not { } map)
+        {
+            return;
+        }
+
+        int count = CountIn(map.resourceCounter, node.catDef);
+        if (!ShowCategory(count, node))
         {
             return;
         }
 
         Rect row = TreeRowRect(listing, nestLevel);
-        Rect rest = new Rect(row.x + VanillaCategoryBackWidth, row.y + 3f, row.xMax - row.x - VanillaCategoryBackWidth, row.height - 6f);
+        float nameEnd = row.x + CountOffset + TextCache.Width(count.ToStringCached()) + NameGap + TextCache.Width(node.catDef.LabelCap) + CategoryBackPad;
+        float right = Mathf.Min(CategoryBackRight(nameEnd), row.xMax);
+        Rect rest = new Rect(row.x + VanillaCategoryBackWidth, row.y + 3f, right - row.x - VanillaCategoryBackWidth, row.height - 6f);
         if (rest.width > 0f)
         {
             GUI.DrawTexture(rest, CategoryBack);
         }
+    }
+
+    // The furthest name end of this and the previous repaint's category rows, so every bar ends at the same place.
+    private static float CategoryBackRight(float nameEnd)
+    {
+        int frame = Time.frameCount;
+        if (frame != categoryBackFrame)
+        {
+            categoryBackFrame = frame;
+            categoryBackLast = categoryBackCurrent;
+            categoryBackCurrent = 0f;
+        }
+
+        categoryBackCurrent = Mathf.Max(categoryBackCurrent, nameEnd);
+        return Mathf.Max(categoryBackLast, categoryBackCurrent);
     }
 
     private static void DrawCategoryName(Rect row, ThingCategoryDef category)
