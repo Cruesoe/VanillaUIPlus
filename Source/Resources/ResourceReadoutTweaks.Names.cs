@@ -16,6 +16,10 @@ public static partial class ResourceReadoutTweaks
     private const float ClickSlop = 5f;
     // The count's left edge within a row: the 28px icon and the base game's 6px gap.
     private const float CountOffset = 34f;
+    // The base game's category background: 80px wide, inset 3px top and bottom, in this color (Listing_ResourceReadout.SolidCategoryBG).
+    private const float VanillaCategoryBackWidth = 80f;
+    private static Texture2D? categoryBack;
+    private static Texture2D CategoryBack => categoryBack ??= SolidColorMaterials.NewSolidColorTexture(new Color(0.1f, 0.1f, 0.1f, 0.6f));
 
     private static readonly Dictionary<ThingDef, Func<string>> TipGetters = new Dictionary<ThingDef, Func<string>>();
     private static readonly StringBuilder TipText = new StringBuilder();
@@ -80,6 +84,23 @@ public static partial class ResourceReadoutTweaks
         if (Improved)
         {
             DrawName(new Rect(row.x, row.y + 2f, row.width, row.height), count.ToStringCached(), def.LabelCap);
+        }
+    }
+
+    /// <summary>Carries the base game's 80px category background on under the name, to the row's end.</summary>
+    public static void CategoryBackground(Listing_ResourceReadout listing, TreeNode_ThingCategory node, int nestLevel)
+    {
+        if (!Improved || Event.current.type != EventType.Repaint || Find.CurrentMap is not { } map
+            || !ShowCategory(CountIn(map.resourceCounter, node.catDef), node))
+        {
+            return;
+        }
+
+        Rect row = TreeRowRect(listing, nestLevel);
+        Rect rest = new Rect(row.x + VanillaCategoryBackWidth, row.y + 3f, row.xMax - row.x - VanillaCategoryBackWidth, row.height - 6f);
+        if (rest.width > 0f)
+        {
+            GUI.DrawTexture(rest, CategoryBack);
         }
     }
 
