@@ -39,8 +39,8 @@ The keys for the three shortcuts are set in the game's own keyboard settings.
 Safe to add to an existing save.
 [list]
 [*]Supports Combat Extended's armor, ammo and loadouts, World Domination's threat, Auto Hunt, Vanilla Skills Expanded, Atmosphere Overhaul's weather readout, Laptop Battery Status, Dubs Performance Analyzer and FPS And TPS.
-[*]Steps aside for RimHUD, Better Inspect Pane, Nice Inventory Tab, RPG Style Inventory, UI Rethemed, Chronos Pointer, Grouped Pawns Lists (on the tabs it groups), Allow Tool, Keyz' Allow Utilities and Colony Defaults (new-game and new colonist defaults).
-[*]Mods that do the same jobs are flagged as incompatible in the mod list.
+[*]Steps aside for RimHUD, Better Inspect Pane, Nice Inventory Tab, RPG Style Inventory, UI Rethemed, Chronos Pointer, Grouped Pawns Lists (on the tabs it groups), Allow Tool, Keyz' Allow Utilities and Colony Defaults (its defaults).
+[*]Mods that do the same jobs are marked incompatible.
 [*]Not compatible with RADMIKO Multiplayer.
 [/list]
 
