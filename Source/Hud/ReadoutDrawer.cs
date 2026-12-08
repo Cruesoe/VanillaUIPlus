@@ -36,6 +36,9 @@ public static class ReadoutDrawer
     private static int wealthMapId = -1;
     private static int wealthRounded = int.MinValue;
     private static string wealthLabel = string.Empty;
+    // Rebuilt at most once a second while hovered; the map reference is dropped with Forget.
+    private static Map? wealthTipMap;
+    private static float wealthTipTime = -1f;
     private static string wealthTip = string.Empty;
     private static IntVec3 tempCell = IntVec3.Invalid;
     private static int tempTick = -1;
@@ -64,6 +67,8 @@ public static class ReadoutDrawer
         tempTipMap = null;
         tempTip = null;
         tempTick = -1;
+        wealthTipMap = null;
+        wealthTip = string.Empty;
     }
 
     public static void ResetPlaySettingsHeight()
@@ -211,15 +216,21 @@ public static class ReadoutDrawer
             wealthMapId = map.uniqueID;
             wealthRounded = rounded;
             wealthLabel = "VUIP.ColonyWealth".Translate(total.ToStringMoney());
-            wealthTip = "VUIP.ColonyWealthTip".Translate(
-                total.ToStringMoney(),
-                watcher.WealthItems.ToStringMoney(),
-                watcher.WealthBuildings.ToStringMoney(),
-                watcher.WealthPawns.ToStringMoney());
         }
 
         UiWidgets.HudBar(rect, wealthLabel);
-        TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
+        if (Mouse.IsOver(rect))
+        {
+            float now = Time.realtimeSinceStartup;
+            if (map != wealthTipMap || now - wealthTipTime >= 1f || now < wealthTipTime)
+            {
+                wealthTipMap = map;
+                wealthTipTime = now;
+                wealthTip = WealthTooltip.Build(map);
+            }
+
+            TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
+        }
     }
 
     private static Map? CurrentWealthMap()

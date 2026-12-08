@@ -655,7 +655,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.ShowColonyDayTip>Adds a Day x line under the date, counting how many days this colony has been running. The first day is Day 1.</VUIP.ShowColonyDayTip>
   <VUIP.ColonyDay>Day {0}</VUIP.ColonyDay>
   <VUIP.ShowColonyWealth>Show colony wealth</VUIP.ShowColonyWealth>
-  <VUIP.ShowColonyWealthTip>Adds a wealth line under the date (or under colony day when that is shown). Uses the current map's wealth total.</VUIP.ShowColonyWealthTip>
+  <VUIP.ShowColonyWealthTip>Adds a wealth line under the date (or under colony day when that is shown). Uses the current map's wealth total. Its tooltip shows the threat points, raid types, colonist expectations and visitor gifts that wealth unlocks.</VUIP.ShowColonyWealthTip>
   <VUIP.ColonyWealth>Wealth {0}</VUIP.ColonyWealth>
   <VUIP.WorldThreat>Threat {0} / {1}</VUIP.WorldThreat>
   <VUIP.WorldThreatWithStage>Threat {0} / {1} · {2}</VUIP.WorldThreatWithStage>
@@ -663,6 +663,24 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.WorldThreatMid>Mid</VUIP.WorldThreatMid>
   <VUIP.WorldThreatLate>Late</VUIP.WorldThreatLate>
   <VUIP.ColonyWealthTip>Colony wealth: {0}\nItems: {1}\nBuildings: {2}\nPawns: {3}</VUIP.ColonyWealthTip>
+  <VUIP.WealthTipRaids>Raids</VUIP.WealthTipRaids>
+  <VUIP.WealthTipRaidWealth>Wealth counted for raids: {0} (buildings at half value)</VUIP.WealthTipRaidWealth>
+  <VUIP.WealthTipRaidWealthFixed>Wealth counted for raids: {0} (fixed wealth mode, set by colony age)</VUIP.WealthTipRaidWealthFixed>
+  <VUIP.WealthTipThreatPoints>Threat points now: {0}</VUIP.WealthTipThreatPoints>
+  <VUIP.WealthTipFromPoints>{0} from {1} points: {2}</VUIP.WealthTipFromPoints>
+  <VUIP.WealthTipSieges>Sieges</VUIP.WealthTipSieges>
+  <VUIP.WealthTipSappers>Sappers</VUIP.WealthTipSappers>
+  <VUIP.WealthTipBreachers>Breachers</VUIP.WealthTipBreachers>
+  <VUIP.WealthTipMechClusters>Mech clusters</VUIP.WealthTipMechClusters>
+  <VUIP.WealthTipExpectations>Expectations: {0}</VUIP.WealthTipExpectations>
+  <VUIP.WealthTipNextExpectation>Rises to {0} at {1}</VUIP.WealthTipNextExpectation>
+  <VUIP.WealthTipHighestExpectation>Already at the highest level</VUIP.WealthTipHighestExpectation>
+  <VUIP.WealthTipOther>Visitors and quests</VUIP.WealthTipOther>
+  <VUIP.WealthTipVisitorGifts>Visitor gifts: {0} chance, {1} value</VUIP.WealthTipVisitorGifts>
+  <VUIP.WealthTipTribute>Tribute collectors from {0}: {1}</VUIP.WealthTipTribute>
+  <VUIP.WealthTipArchonexus>Archonexus quest from {0}: {1} (all colonies {2})</VUIP.WealthTipArchonexus>
+  <VUIP.WealthTipReached>reached</VUIP.WealthTipReached>
+  <VUIP.WealthTipNotYet>not yet</VUIP.WealthTipNotYet>
   <VUIP.DisableUltrafast>Hide ultrafast speed</VUIP.DisableUltrafast>
   <VUIP.DisableUltrafastTip>Removes the fourth speed button and its key, as in vanilla. Development mode can still use the ultrafast key.</VUIP.DisableUltrafastTip>
   <VUIP.EventSpeedSetting>Event speed: {0}</VUIP.EventSpeedSetting>

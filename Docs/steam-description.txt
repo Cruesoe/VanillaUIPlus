@@ -4,7 +4,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 
 [h2]Features[/h2]
 [list]
-[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, day counter, colony wealth, outdoor temperature, five adjustable game speeds, an option to hide the speed buttons while their keys keep working, one grid to show or hide each play button and set its state for new games, and a button that tucks the play buttons away while their keybinds keep working.
+[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, day counter, colony wealth (its tooltip shows the raids, expectations and visitor gifts it unlocks), outdoor temperature, five adjustable game speeds, an option to hide the speed buttons while their keys keep working, one grid to show or hide each play button and set its state for new games, and a button that tucks the play buttons away while their keybinds keep working.
 [*][b]Raid letters:[/b] Each raid shows its threat points and whether the raiders are preparing or attacking now.
 [*][b]Alerts:[/b] New alerts warn of hostiles, bleeding out, traders still available and low batteries, any alert can be snoozed with a right-click, and the raid countdown above the clock only shows when the "Raids arriving" alert isn't already showing it.
 [*][b]Inspect pane:[/b] A taller two-column pane shows armor, movement, work speed and damage, with skills, needs and the current activity at a glance. Every pane is a compact list in the base game's style, with adjustable text size, or cards if you prefer.
