@@ -36,7 +36,7 @@ public class Alert_BatteriesLow : Alert
 
     public override AlertReport GetReport()
     {
-        if (!UiPlusMod.Settings.showBatteriesLowAlert)
+        if (!UiPlusMod.Settings.showBatteriesLowAlert || StepAside.Active(SteppedAsideFeature.Alerts))
         {
             return false;
         }

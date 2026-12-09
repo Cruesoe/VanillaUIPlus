@@ -109,7 +109,7 @@ public static class ReadoutDrawer
         int minute = MinuteOfHour(ticksAbs, longLat.x);
         Season season = GenDate.Season(ticksAbs, longLat);
         bool showDay = UiPlusMod.Settings.showColonyDay;
-        bool showWealth = UiPlusMod.Settings.showColonyWealth && CurrentWealthMap() != null;
+        bool showWealth = UiPlusMod.Settings.showColonyWealth && !StepAside.Active(SteppedAsideFeature.ColonyWealth) && CurrentWealthMap() != null;
         bool showThreat = WorldDominationThreat.Visible;
         int colonyDay = GenDate.DaysPassed + 1;
         bool twelveHour = Prefs.TwelveHourClockMode;

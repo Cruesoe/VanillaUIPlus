@@ -9,7 +9,7 @@ public static class Patch_AlertsReadout_CheckAddOrRemoveAlert
     public static void Prefix(Alert alert, ref bool forceRemove)
     {
         // The custom HUD draws the hostiles alert pinned above the letters instead.
-        if (UiPlusMod.Enabled && alert is Alert_HostilesPresent)
+        if (UiPlusMod.Enabled && (alert is Alert_HostilesPresent || Alert_HostilesPresent.ClaimExternal(alert)))
         {
             forceRemove = true;
             return;

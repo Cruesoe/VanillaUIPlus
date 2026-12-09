@@ -43,7 +43,7 @@ public class Alert_TraderPresent : Alert
     public override AlertReport GetReport()
     {
         // Answers only to its own setting, not the custom HUD toggle.
-        if (!UiPlusMod.Settings.showTraderPresentAlert)
+        if (!UiPlusMod.Settings.showTraderPresentAlert || StepAside.Active(SteppedAsideFeature.Alerts))
         {
             return false;
         }

@@ -16,7 +16,7 @@ public static class LockedBuildingAlerts
             return false;
         }
 
-        return UiPlusMod.Settings.hideLockedResearchBenchAlert && !AnyResearchBenchUnlocked();
+        return UiPlusMod.Settings.hideLockedResearchBenchAlert && !StepAside.Active(SteppedAsideFeature.Alerts) && !AnyResearchBenchUnlocked();
     }
 
     private static bool AnyResearchBenchUnlocked()

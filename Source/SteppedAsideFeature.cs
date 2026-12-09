@@ -9,5 +9,7 @@ public enum SteppedAsideFeature
     UnforbidAllHotkey,
     ScheduleTimeLine,
     NewGameDefaults,
-    ColonistDefaults
+    ColonistDefaults,
+    Alerts,
+    ColonyWealth
 }
