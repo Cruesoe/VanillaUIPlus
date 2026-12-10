@@ -36,6 +36,9 @@ public static class ReadoutDrawer
     private static int wealthMapId = -1;
     private static int wealthRounded = int.MinValue;
     private static string wealthLabel = string.Empty;
+    // Rebuilt at most once a second while hovered.
+    private static int wealthTipMapId = -1;
+    private static float wealthTipTime = -1f;
     private static string wealthTip = string.Empty;
     private static IntVec3 tempCell = IntVec3.Invalid;
     private static int tempTick = -1;
@@ -64,6 +67,8 @@ public static class ReadoutDrawer
         tempTipMap = null;
         tempTip = null;
         tempTick = -1;
+        wealthTipMapId = -1;
+        wealthTip = string.Empty;
     }
 
     public static void ResetPlaySettingsHeight()
@@ -104,7 +109,7 @@ public static class ReadoutDrawer
         int minute = MinuteOfHour(ticksAbs, longLat.x);
         Season season = GenDate.Season(ticksAbs, longLat);
         bool showDay = UiPlusMod.Settings.showColonyDay;
-        bool showWealth = UiPlusMod.Settings.showColonyWealth && CurrentWealthMap() != null;
+        bool showWealth = UiPlusMod.Settings.showColonyWealth && !StepAside.Active(SteppedAsideFeature.ColonyWealth) && CurrentWealthMap() != null;
         bool showThreat = WorldDominationThreat.Visible;
         int colonyDay = GenDate.DaysPassed + 1;
         bool twelveHour = Prefs.TwelveHourClockMode;
@@ -211,15 +216,21 @@ public static class ReadoutDrawer
             wealthMapId = map.uniqueID;
             wealthRounded = rounded;
             wealthLabel = "VUIP.ColonyWealth".Translate(total.ToStringMoney());
-            wealthTip = "VUIP.ColonyWealthTip".Translate(
-                total.ToStringMoney(),
-                watcher.WealthItems.ToStringMoney(),
-                watcher.WealthBuildings.ToStringMoney(),
-                watcher.WealthPawns.ToStringMoney());
         }
 
         UiWidgets.HudBar(rect, wealthLabel);
-        TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
+        if (Mouse.IsOver(rect))
+        {
+            float now = Time.realtimeSinceStartup;
+            if (map.uniqueID != wealthTipMapId || now - wealthTipTime >= 1f || now < wealthTipTime)
+            {
+                wealthTipMapId = map.uniqueID;
+                wealthTipTime = now;
+                wealthTip = WealthTooltip.Build(map);
+            }
+
+            TooltipHandler.TipRegion(rect, new TipSignal(wealthTip, 0x57A1C4E3 ^ wealthMapId));
+        }
     }
 
     private static Map? CurrentWealthMap()

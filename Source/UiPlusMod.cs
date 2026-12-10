@@ -275,7 +275,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ColorDayNight"), ref Settings.colorDayNight, TextCache.Key("VUIP.ColorDayNightTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowPreciseTime"), ref Settings.showPreciseTime, TextCache.Key("VUIP.ShowPreciseTimeTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyDay"), ref Settings.showColonyDay, TextCache.Key("VUIP.ShowColonyDayTip"), hudLocked);
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), StepAside.Reason(SteppedAsideFeature.ColonyWealth) ?? hudLocked);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudTimeSpeed"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideSpeedButtons"), ref Settings.hideSpeedButtons, TextCache.Key("VUIP.HideSpeedButtonsTip"), hudLocked);
@@ -325,12 +325,13 @@ public class UiPlusMod : Mod
     private static void DrawAlerts(Listing_Standard list)
     {
         string? hudLocked = HudLocked;
+        string? alertsLocked = StepAside.Reason(SteppedAsideFeature.Alerts);
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsAdded"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBleedingOutAlert"), ref Settings.showBleedingOutAlert, TextCache.Key("VUIP.ShowBleedingOutAlertTip"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowHostilesPresentAlert"), ref Settings.showHostilesPresentAlert, TextCache.Key("VUIP.ShowHostilesPresentAlertTip"), hudLocked);
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowTraderPresentAlert"), ref Settings.showTraderPresentAlert, TextCache.Key("VUIP.ShowTraderPresentAlertTip"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBatteriesLowAlert"), ref Settings.showBatteriesLowAlert, TextCache.Key("VUIP.ShowBatteriesLowAlertTip"));
-        string? batteryLocked = Settings.showBatteriesLowAlert ? null : SettingsWidgets.RequiresSetting("VUIP.ShowBatteriesLowAlert");
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBleedingOutAlert"), ref Settings.showBleedingOutAlert, TextCache.Key("VUIP.ShowBleedingOutAlertTip"), alertsLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowHostilesPresentAlert"), ref Settings.showHostilesPresentAlert, TextCache.Key("VUIP.ShowHostilesPresentAlertTip"), alertsLocked ?? hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowTraderPresentAlert"), ref Settings.showTraderPresentAlert, TextCache.Key("VUIP.ShowTraderPresentAlertTip"), alertsLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBatteriesLowAlert"), ref Settings.showBatteriesLowAlert, TextCache.Key("VUIP.ShowBatteriesLowAlertTip"), alertsLocked);
+        string? batteryLocked = alertsLocked ?? (Settings.showBatteriesLowAlert ? null : SettingsWidgets.RequiresSetting("VUIP.ShowBatteriesLowAlert"));
         BeginNested(list);
         Settings.batteryLowPercent = Mathf.Round(SettingsWidgets.Slider(list,
             TextCache.Key("VUIP.BatteryLowPercent", ((int)Settings.batteryLowPercent).ToStringCached()),
@@ -341,7 +342,7 @@ public class UiPlusMod : Mod
         EndNested(list);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsVanilla"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideLockedResearchBenchAlert"), ref Settings.hideLockedResearchBenchAlert, TextCache.Key("VUIP.HideLockedResearchBenchAlertTip"));
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideLockedResearchBenchAlert"), ref Settings.hideLockedResearchBenchAlert, TextCache.Key("VUIP.HideLockedResearchBenchAlertTip"), alertsLocked);
 
         // Snoozing is a right-click on the custom HUD's alerts; clearing is offered with snoozing off too, as turning it off leaves snoozes saved.
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsSnooze"));

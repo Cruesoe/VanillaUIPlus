@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
@@ -16,6 +17,13 @@ public class Alert_HostilesPresent : Alert_Critical
     private int scannedFrame = -1;
     private static int lastRecalcFrame = -1;
 
+    private const string MoreNotificationsAlert = "MoreNotifications.Alerts.Alert_HostilesPresent";
+
+    // More Notifications' hostiles alert, pinned in place of this one once it has taken over the alerts.
+    private static Alert? external;
+    private static Type? externalType;
+    private static bool externalTypeResolved;
+
     public static Alert_HostilesPresent? Instance { get; private set; }
 
     public Alert_HostilesPresent()
@@ -27,7 +35,30 @@ public class Alert_HostilesPresent : Alert_Critical
     public static void Forget()
     {
         Instance = null;
+        external = null;
         lastRecalcFrame = -1;
+    }
+
+    public static bool ClaimExternal(Alert alert)
+    {
+        if (!StepAside.Active(SteppedAsideFeature.Alerts))
+        {
+            return false;
+        }
+
+        if (!externalTypeResolved)
+        {
+            externalTypeResolved = true;
+            externalType = GenTypes.GetTypeInAnyAssembly(MoreNotificationsAlert);
+        }
+
+        if (externalType == null || alert.GetType() != externalType)
+        {
+            return false;
+        }
+
+        external = alert;
+        return true;
     }
 
     protected override bool DoMessage => false;
@@ -88,7 +119,7 @@ public class Alert_HostilesPresent : Alert_Critical
     public override AlertReport GetReport()
     {
         // Answers only to its own setting; with the custom HUD off it sits in the normal alert stack.
-        if (!UiPlusMod.Settings.showHostilesPresentAlert)
+        if (!UiPlusMod.Settings.showHostilesPresentAlert || StepAside.Active(SteppedAsideFeature.Alerts))
         {
             return false;
         }
@@ -98,7 +129,10 @@ public class Alert_HostilesPresent : Alert_Critical
 
     public static void DrawPinned(ref float curBaseY)
     {
-        if (!UiPlusMod.Enabled || !UiPlusMod.Settings.showHostilesPresentAlert || Instance == null)
+        // A taken-over alert answers to More Notifications' own setting through its report.
+        bool steppedAside = StepAside.Active(SteppedAsideFeature.Alerts);
+        Alert? pinned = steppedAside ? external : Instance;
+        if (!UiPlusMod.Enabled || pinned == null || (!steppedAside && !UiPlusMod.Settings.showHostilesPresentAlert))
         {
             return;
         }
@@ -106,16 +140,16 @@ public class Alert_HostilesPresent : Alert_Critical
         if (lastRecalcFrame < 0 || Time.frameCount - lastRecalcFrame >= RecalcFrameInterval)
         {
             lastRecalcFrame = Time.frameCount;
-            Instance.Recalculate();
+            pinned.Recalculate();
         }
 
-        if (!Instance.Active || SnoozeTracker.IsSnoozed(Instance))
+        if (!pinned.Active || SnoozeTracker.IsSnoozed(pinned))
         {
             return;
         }
 
-        float height = AlertDrawer.HeightFor(Instance);
-        AlertDrawer.DrawAt(Instance, curBaseY - height);
+        float height = AlertDrawer.HeightFor(pinned);
+        AlertDrawer.DrawAt(pinned, curBaseY - height);
         curBaseY -= height;
     }
 

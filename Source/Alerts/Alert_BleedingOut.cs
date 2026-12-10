@@ -68,7 +68,7 @@ public class Alert_BleedingOut : Alert_Critical
     public override AlertReport GetReport()
     {
         // Answers only to its own setting, not the custom HUD toggle.
-        if (!UiPlusMod.Settings.showBleedingOutAlert)
+        if (!UiPlusMod.Settings.showBleedingOutAlert || StepAside.Active(SteppedAsideFeature.Alerts))
         {
             return false;
         }

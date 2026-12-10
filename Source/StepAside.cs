@@ -16,6 +16,8 @@ public static class StepAside
         [SteppedAsideFeature.ScheduleTimeLine] = new[] { OtherMods.ChronosPointer },
         [SteppedAsideFeature.NewGameDefaults] = new[] { OtherMods.ColonyDefaults },
         [SteppedAsideFeature.ColonistDefaults] = new[] { OtherMods.ColonyDefaults },
+        [SteppedAsideFeature.Alerts] = new[] { OtherMods.MoreNotifications },
+        [SteppedAsideFeature.ColonyWealth] = new[] { OtherMods.MoreNotifications },
     };
 
     private static readonly Dictionary<SteppedAsideFeature, ModMetaData?> Resolved = new Dictionary<SteppedAsideFeature, ModMetaData?>();

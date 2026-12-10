@@ -12,7 +12,7 @@
 
 Keeps the right-side HUD in equal-width bars on the colony and the world map. Labels stay on one line with an ellipsis by default. Right-click an alert to snooze that kind of alert for a set number of days (default 3). The raid countdown above the clock is left out while the "Raids arriving" alert shows the same time. World Domination's threat alert shows as a bar under the date, with its stage. Atmosphere Overhaul's readout for the cell under the mouse shows as two bars of icons above the temperature (pressure and wind; humidity, oxygen and soil water), with its feels-like and ground temperatures in the temperature's tooltip and its rainfall rate beside the weather. Laptop Battery Status' battery level shows as a bar above the date, in its own colors.
 
-Also adds ultrafast without development mode, outdoor temperature, temperature and day/night tints, temperature-overlay and development-mode hotkeys, a colony day counter, reverse alert/letter order, static letters, pinned hostiles, bleeding-out, trader-available and low-battery alerts, per-button play-settings hiding with new-game states, an option to hide the speed buttons while their keys keep working, a button that collapses the play settings while their keybinds keep working, and a play-settings button that opens the Vanilla UI+ options.
+Also adds ultrafast without development mode, outdoor temperature, temperature and day/night tints, temperature-overlay and development-mode hotkeys, a colony day counter, a colony wealth line whose tooltip shows the raids, expectations and visitor gifts that wealth unlocks, reverse alert/letter order, static letters, pinned hostiles, bleeding-out, trader-available and low-battery alerts, per-button play-settings hiding with new-game states, an option to hide the speed buttons while their keys keep working, a button that collapses the play settings while their keybinds keep working, and a play-settings button that opens the Vanilla UI+ options. When More Notifications is active, it takes over those alerts and the colony wealth line, and its hostiles alert is the one pinned.
 
 Selecting a colonist, slave, prisoner or, unless turned off, anyone else shows a taller inspect pane: armor, move and work speed, damage and hit chance, and skills at a glance, as a compact list with adjustable text size or as cards, with color-coded health and mood bars and header buttons to rename the pawn and toggle self-tend. Selecting a wild animal shows its butchering and shearing yields and its revenge chance. The Gear tab becomes a paper doll: the portrait between apparel slots, the weapon beneath it, the inventory as a grid and bars for mass, temperature, armor and damage, with a click menu on every item and a button to switch to the base game's list. With Auto Hunt, a settings button sits beside its Wildlife toggle, and Auto Hunt's and Auto Tame's controls stay visible on Numbers' wild animals table.
 
@@ -40,6 +40,12 @@ Customizes the bottom main menu bar in an editor with a live preview: drag tabs 
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>CETeam.CombatExtended</li>
+    <li>cruesoe.morenotifications</li>
+    <li>Dubwise.DubsPerformanceAnalyzer.steam</li>
+    <li>TSA.WorldDomination</li>
+    <li>TSA.WorldDominationExperimental</li>
+    <li>Yuki.FPSAndTPS</li>
   </loadAfter>
   <incompatibleWith>
     <li>cruesoe.devmodehotkey</li>
