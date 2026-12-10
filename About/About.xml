@@ -40,6 +40,12 @@ Customizes the bottom main menu bar in an editor with a live preview: drag tabs 
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>CETeam.CombatExtended</li>
+    <li>cruesoe.morenotifications</li>
+    <li>Dubwise.DubsPerformanceAnalyzer.steam</li>
+    <li>TSA.WorldDomination</li>
+    <li>TSA.WorldDominationExperimental</li>
+    <li>Yuki.FPSAndTPS</li>
   </loadAfter>
   <incompatibleWith>
     <li>cruesoe.devmodehotkey</li>

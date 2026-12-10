@@ -37,9 +37,13 @@ public static class WealthTooltip
     private static void AppendRaids(Map map)
     {
         float points = StorytellerUtility.DefaultThreatPointsNow(map);
+        // Threat points on a pocket map come from the map it was entered from.
+        Map target = map.IsPocketMap ? map.PocketMapParent?.sourceMap ?? map : map;
         Tip.Append("\n\n").Append(TextCache.Key("VUIP.WealthTipRaids").Colorize(ColoredText.TipSectionTitleColor));
-        bool fixedWealth = map.TreatAsPlayerHomeForThreatPoints && Find.Storyteller.difficulty.fixedWealthMode;
-        Tip.Append('\n').Append((fixedWealth ? "VUIP.WealthTipRaidWealthFixed" : "VUIP.WealthTipRaidWealth").Translate(map.PlayerWealthForStoryteller.ToStringMoney()).Resolve());
+        string wealthKey = !target.TreatAsPlayerHomeForThreatPoints ? "VUIP.WealthTipRaidWealthAway"
+            : Find.Storyteller.difficulty.fixedWealthMode ? "VUIP.WealthTipRaidWealthFixed"
+            : "VUIP.WealthTipRaidWealth";
+        Tip.Append('\n').Append(wealthKey.Translate(target.PlayerWealthForStoryteller.ToStringMoney()).Resolve());
         Tip.Append('\n').Append("VUIP.WealthTipThreatPoints".Translate(Mathf.RoundToInt(points)).Resolve());
         foreach ((string key, float threshold) in RaidThresholds())
         {
@@ -65,9 +69,12 @@ public static class WealthTooltip
     private static void AppendOther(float total)
     {
         Tip.Append("\n\n").Append(TextCache.Key("VUIP.WealthTipOther").Colorize(ColoredText.TipSectionTitleColor));
+        float valueFactor = DiplomacyTuning.VisitorGiftTotalMarketValueFactorFromPlayerWealthCurve.Evaluate(total);
+        FloatRange value = DiplomacyTuning.VisitorGiftTotalMarketValueRangeBase;
         Tip.Append('\n').Append("VUIP.WealthTipVisitorGifts".Translate(
-            DiplomacyTuning.VisitorGiftChanceFactorFromPlayerWealthCurve.Evaluate(total).ToStringPercent(),
-            DiplomacyTuning.VisitorGiftTotalMarketValueFactorFromPlayerWealthCurve.Evaluate(total).ToStringPercent()).Resolve());
+            (DiplomacyTuning.VisitorGiftChanceBase * DiplomacyTuning.VisitorGiftChanceFactorFromPlayerWealthCurve.Evaluate(total)).ToStringPercent(),
+            (value.min * valueFactor).ToStringMoney(),
+            (value.max * valueFactor).ToStringMoney()).Resolve());
 
         float tribute = TributeCollectorMinWealth();
         if (tribute > 0f)

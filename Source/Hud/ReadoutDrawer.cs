@@ -36,8 +36,8 @@ public static class ReadoutDrawer
     private static int wealthMapId = -1;
     private static int wealthRounded = int.MinValue;
     private static string wealthLabel = string.Empty;
-    // Rebuilt at most once a second while hovered; the map reference is dropped with Forget.
-    private static Map? wealthTipMap;
+    // Rebuilt at most once a second while hovered.
+    private static int wealthTipMapId = -1;
     private static float wealthTipTime = -1f;
     private static string wealthTip = string.Empty;
     private static IntVec3 tempCell = IntVec3.Invalid;
@@ -67,7 +67,7 @@ public static class ReadoutDrawer
         tempTipMap = null;
         tempTip = null;
         tempTick = -1;
-        wealthTipMap = null;
+        wealthTipMapId = -1;
         wealthTip = string.Empty;
     }
 
@@ -222,9 +222,9 @@ public static class ReadoutDrawer
         if (Mouse.IsOver(rect))
         {
             float now = Time.realtimeSinceStartup;
-            if (map != wealthTipMap || now - wealthTipTime >= 1f || now < wealthTipTime)
+            if (map.uniqueID != wealthTipMapId || now - wealthTipTime >= 1f || now < wealthTipTime)
             {
-                wealthTipMap = map;
+                wealthTipMapId = map.uniqueID;
                 wealthTipTime = now;
                 wealthTip = WealthTooltip.Build(map);
             }
