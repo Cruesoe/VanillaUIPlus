@@ -96,6 +96,12 @@ public static class PlayButtonFilter
     // True while the play-settings row draws and the icon it was last asked to draw is hidden.
     public static bool LastIconHidden => Filtering && lastHidden;
 
+    // True while the play-settings row draws and the given icon is hidden there.
+    public static bool IsHidden(Texture2D? tex)
+    {
+        return Filtering && tex != null && (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(MakeId(tex)));
+    }
+
     // For a mod that draws its toggle's mark itself: draws it only when its icon was drawn.
     public static void DrawMark(Rect position, Texture image)
     {
