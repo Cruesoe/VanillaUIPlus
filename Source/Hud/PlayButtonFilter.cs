@@ -27,6 +27,7 @@ public static class PlayButtonFilter
     private static readonly HashSet<Texture2D> RegisteredTextures = new HashSet<Texture2D>();
     private static bool worldView;
     private static bool fitting;
+    private static bool lastHidden;
     private static int drawnThisPass;
     private static bool vanillaSeeded;
     public const string SettingsId = "VUIP_Settings";
@@ -37,6 +38,7 @@ public static class PlayButtonFilter
         Filtering = true;
         fitting = true;
         worldView = world;
+        lastHidden = false;
         drawnThisPass = 0;
         EnsureVanillaSeeded();
     }
@@ -73,6 +75,7 @@ public static class PlayButtonFilter
 
     public static bool Allow(Texture2D? tex, string? tooltip)
     {
+        lastHidden = false;
         if (tex == null)
         {
             return true;
@@ -82,11 +85,24 @@ public static class PlayButtonFilter
         Register(id, tex, tooltip ?? string.Empty);
         if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
+            lastHidden = true;
             return false;
         }
 
         drawnThisPass++;
         return true;
+    }
+
+    // True while the play-settings row draws and the icon it was last asked to draw is hidden.
+    public static bool LastIconHidden => Filtering && lastHidden;
+
+    // For a mod that draws its toggle's mark itself: draws it only when its icon was drawn.
+    public static void DrawMark(Rect position, Texture image)
+    {
+        if (!LastIconHidden)
+        {
+            GUI.DrawTexture(position, image);
+        }
     }
 
     private static bool Collapsed => UiPlusMod.Settings.playButtonsCollapsed;
