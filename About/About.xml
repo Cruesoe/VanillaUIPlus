@@ -41,6 +41,7 @@ Customizes the bottom main menu bar in an editor with a live preview: drag tabs 
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>CETeam.CombatExtended</li>
+    <li>ChaoticEnrico.BetterTrees</li>
     <li>cruesoe.morenotifications</li>
     <li>Dubwise.DubsPerformanceAnalyzer.steam</li>
     <li>TSA.WorldDomination</li>

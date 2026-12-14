@@ -11,6 +11,7 @@ public static class OtherMods
     public const string AutoHunt = "Snues.AutoHunt";
     public const string AutoTame = "ceramic.autotame";
     public const string BetterInspectPane = "assssssqwww.betterinspectpane";
+    public const string BetterTrees = "ChaoticEnrico.BetterTrees";
     public const string ChronosPointer = "coolnether123.chronospointer";
     public const string ColonyDefaults = "cruesoe.colonydefaults";
     public const string DubsMintMenus = "Dubwise.DubsMintMenus";
