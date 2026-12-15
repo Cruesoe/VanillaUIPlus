@@ -12,7 +12,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [*][b]Gear tab:[/b] A paper doll: the portrait between apparel slots with quality borders, health bars and lock and forced badges, the weapon beneath it and the inventory as a grid, beside bars for mass, comfortable temperature, armor and damage. Click an item for its menu or an empty slot to fill it. A button switches to the base game's list.
 [*][b]Quick dial:[/b] Right-click a button in the Architect tab to add it to your quick dial, then right-click the map with nothing selected to pick it from round buttons on a dark dial around the cursor. Builds, orders and zones all work, and the middle still opens the Architect tab.
 [*][b]Main bar:[/b] Bottom tabs can be reordered, renamed, hidden or grouped into your own dropdown menus with their own names and tooltip descriptions (drop one tab onto another to start one), by dragging them in an editor with a live preview of the bar. Right-click a tab or menu on the bar to customize it.
-[*][b]Pawn tables:[/b] The Animals and Wildlife tabs group by species (shift-click a header to expand or collapse them all), schedules shift an hour at a time, and schedules, work priorities and assignments can be saved as defaults for new colonists.
+[*][b]Pawn tables:[/b] The Animals and Wildlife tabs group by species (shift-click a header to expand or collapse them all), schedules shift an hour at a time, the Work tab outlines the work each colonist is doing, and schedules, work priorities and assignments can be saved as defaults for new colonists.
 [*][b]Resources:[/b] The resource readout shows each resource's name beside its count, with tooltips for what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. It can be reordered, regrouped and filtered, and can count everything on the map. With Resource Readout+ active, it takes over the readout, with its own settings.
 [*][b]Search:[/b] Map and world search results are grouped by kind, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
 [*][b]New games:[/b] Your storyteller (optional), difficulty and world settings are remembered, and scenarios are sorted by tech level.
@@ -27,7 +27,7 @@ Open the settings from the cog beside the play controls. They are one page of fo
 [*][b]Inspect pane[/b]: List or cards, text size, and which selected objects get the detailed pane.
 [*][b]Pawn inspect pane[/b]: Chooses what it shows: armor, speed, damage, low needs, skills, its width, bar colors and its buttons.
 [*][b]Gear tab[/b]: Turns the paper doll on or off.
-[*][b]Pawn tables[/b]: Schedule arrows and time line, shift-click areas, grouping animals and wildlife by species, the leather column and the defaults for new colonists.
+[*][b]Pawn tables[/b]: Schedule arrows and time line, the current work outline, shift-click areas, grouping animals and wildlife by species, the leather column and the defaults for new colonists.
 [*][b]Map tools[/b]: The resource readout, the item filter's size, search box and folded categories, overlays while placing, the quick dial and map and world search.
 [*][b]Hotkeys and development mode[/b]: Turns each of the three keyboard shortcuts on or off, and moves the colonist bar below the development mode toolbar.
 [*][b]Main bar[/b]: Opens the main bar layout.

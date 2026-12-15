@@ -35,6 +35,7 @@ public class UiPlusSettings : ModSettings
     public bool shiftColonistBarInDevMode = true;
     public float colonistBarDevOffset = 12f;
     public bool showLeatherColumn = true;
+    public bool highlightCurrentWork = true;
     public bool showWildAnimalYields = true;
     public bool showRecreationType = true;
     public bool growingZonePaneEnabled = true;
@@ -182,6 +183,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref shiftColonistBarInDevMode, "shiftColonistBarInDevMode", true);
         Scribe_Values.Look(ref colonistBarDevOffset, "colonistBarDevOffset", 12f);
         Scribe_Values.Look(ref showLeatherColumn, "showLeatherColumn", true);
+        Scribe_Values.Look(ref highlightCurrentWork, "highlightCurrentWork", true);
         Scribe_Values.Look(ref showWildAnimalYields, "showWildAnimalYields", true);
         Scribe_Values.Look(ref showRecreationType, "showRecreationType", true);
         Scribe_Values.Look(ref growingZonePaneEnabled, "growingZonePaneEnabled", true);
