@@ -10,6 +10,5 @@ public enum SteppedAsideFeature
     ScheduleTimeLine,
     NewGameDefaults,
     ColonistDefaults,
-    Alerts,
-    ColonyWealth
+    Alerts
 }
