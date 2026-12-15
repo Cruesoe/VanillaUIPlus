@@ -275,7 +275,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ColorDayNight"), ref Settings.colorDayNight, TextCache.Key("VUIP.ColorDayNightTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowPreciseTime"), ref Settings.showPreciseTime, TextCache.Key("VUIP.ShowPreciseTimeTip"), hudLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyDay"), ref Settings.showColonyDay, TextCache.Key("VUIP.ShowColonyDayTip"), hudLocked);
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), StepAside.Reason(SteppedAsideFeature.ColonyWealth) ?? hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowColonyWealth"), ref Settings.showColonyWealth, TextCache.Key("VUIP.ShowColonyWealthTip"), hudLocked);
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.HudTimeSpeed"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideSpeedButtons"), ref Settings.hideSpeedButtons, TextCache.Key("VUIP.HideSpeedButtonsTip"), hudLocked);
@@ -441,6 +441,7 @@ public class UiPlusMod : Mod
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.GroupWildlifeBySpecies"), ref Settings.groupWildlifeBySpecies, TextCache.Key("VUIP.GroupWildlifeBySpeciesTip"),
             GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? GroupedPawnsListsCompat.Reason : null);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowLeatherColumn"), ref Settings.showLeatherColumn, TextCache.Key("VUIP.ShowLeatherColumnTip"));
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HighlightCurrentWork"), ref Settings.highlightCurrentWork, TextCache.Key("VUIP.HighlightCurrentWorkTip"));
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.DefaultPawnSettingsSection"));
         DrawDefaultSetting(list, "VUIP.ApplyDefaultSchedule", ref Settings.applyDefaultSchedule,
@@ -854,6 +855,7 @@ public class UiPlusMod : Mod
         Settings.groupAnimalsBySpecies = true;
         Settings.groupWildlifeBySpecies = true;
         Settings.showLeatherColumn = true;
+        Settings.highlightCurrentWork = true;
         Settings.applyDefaultSchedule = true;
         Settings.defaultSchedule = null;
         Settings.defaultScheduleSlave = null;

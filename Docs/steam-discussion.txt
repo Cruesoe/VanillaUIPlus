@@ -66,7 +66,7 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 [list]
 [*]The Animals tab groups by species under collapsible headers that set training, master, medical care and area for the whole species.
 [*]The Wildlife tab groups the same way, with leather and revenge chances and species-wide hunt and tame checkboxes.
-[*]Arrows shift a whole schedule an hour earlier or later, and a line marks the current time. Shift-click an allowed area to give it to everyone.
+[*]Arrows shift a whole schedule an hour earlier or later, and a line marks the current time. The Work tab outlines the work each colonist is doing right now. Shift-click an allowed area to give it to everyone.
 [/list]
 
 [h2]New games[/h2]

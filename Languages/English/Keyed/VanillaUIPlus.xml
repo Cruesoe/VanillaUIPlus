@@ -349,6 +349,8 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.WildYieldShearing>Shearing: {0} {1} every {2} days</VUIP.WildYieldShearing>
   <VUIP.ShowLeatherColumn>Show leather column</VUIP.ShowLeatherColumn>
   <VUIP.ShowLeatherColumnTip>Adds a column showing the type of leather each animal yields when killed or hunted.</VUIP.ShowLeatherColumnTip>
+  <VUIP.HighlightCurrentWork>Highlight current work</VUIP.HighlightCurrentWork>
+  <VUIP.HighlightCurrentWorkTip>Outlines the box in the Work tab for the work each colonist is doing right now.</VUIP.HighlightCurrentWorkTip>
   <VUIP.StorageFilterSection>Item filter tabs</VUIP.StorageFilterSection>
   <VUIP.CollapseFilterCategories>Start filter categories collapsed</VUIP.CollapseFilterCategories>
   <VUIP.CollapseFilterCategoriesTip>Vanilla opens the first item category (usually Food) in every item filter, and a stockpile shows whatever categories were left open on the last one. With this on, every category starts closed when RimWorld starts; after that, filters keep whatever you last had open.</VUIP.CollapseFilterCategoriesTip>
