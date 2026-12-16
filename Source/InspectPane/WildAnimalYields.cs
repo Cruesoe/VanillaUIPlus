@@ -84,12 +84,12 @@ public static class WildAnimalYields
 
     private static string? Amount(Pawn pawn, ThingDef? def, StatDef stat)
     {
-        if (def == null)
-        {
-            return null;
-        }
+        int amount = ButcherAmount(pawn, def, stat);
+        return amount > 0 ? amount + " " + def!.label : null;
+    }
 
-        int amount = Mathf.RoundToInt(pawn.GetStatValue(stat));
-        return amount > 0 ? amount + " " + def.label : null;
+    public static int ButcherAmount(Pawn pawn, ThingDef? product, StatDef stat)
+    {
+        return product == null ? 0 : Mathf.Max(0, Mathf.RoundToInt(pawn.GetStatValue(stat)));
     }
 }

@@ -43,7 +43,7 @@ public static class AnimalGroupControls
             PawnColumnWorker_Checkbox => hasCheckbox != null && getValue != null && setValue != null,
             PawnColumnWorker_Trainable => column.trainable != null,
             PawnColumnWorker_Trainable_Special or PawnColumnWorker_Master or PawnColumnWorker_MedicalCare or PawnColumnWorker_AllowedArea => true,
-            PawnColumnWorker_Leather or PawnColumnWorker_ManhunterOnDamageChance or PawnColumnWorker_ManhunterOnTameFailChance
+            PawnColumnWorker_ButcherYield or PawnColumnWorker_ManhunterOnDamageChance or PawnColumnWorker_ManhunterOnTameFailChance
                 or PawnColumnWorker_Predator or PawnColumnWorker_Info => true,
             _ => false,
         };
@@ -54,9 +54,12 @@ public static class AnimalGroupControls
         List<Pawn> pawns = group.Pawns;
         switch (column.Worker)
         {
-            // Species-wide details: leather, tame-fail revenge chance and predator are the same for every animal of a species.
-            case PawnColumnWorker_Leather or PawnColumnWorker_ManhunterOnTameFailChance or PawnColumnWorker_Predator:
+            // Species-wide details: tame-fail revenge chance and predator are the same for every animal of a species.
+            case PawnColumnWorker_ManhunterOnTameFailChance or PawnColumnWorker_Predator:
                 column.Worker.DoCell(rect, pawns[0], table);
+                break;
+            case PawnColumnWorker_ButcherYield worker:
+                worker.DrawGroup(rect, group);
                 break;
             case PawnColumnWorker_ManhunterOnDamageChance:
                 DrawRevengeChance(rect, group);
@@ -95,15 +98,21 @@ public static class AnimalGroupControls
             group.RevengeTip = PawnUtility.GetManhunterOnDamageChanceExplanation(group.Race, null);
         }
 
+        DrawLabel(rect, group.RevengeText, group.RevengeTip);
+    }
+
+    // A text cell laid out as the table's own text columns draw theirs.
+    public static void DrawLabel(Rect rect, string text, string? tip)
+    {
         Rect label = new Rect(rect.x, rect.y, rect.width, Mathf.Min(rect.height, 30f));
         Text.Anchor = TextAnchor.MiddleLeft;
         Text.WordWrap = false;
-        Widgets.Label(label, group.RevengeText);
+        Widgets.Label(label, text);
         Text.WordWrap = true;
         Text.Anchor = TextAnchor.UpperLeft;
-        if (Mouse.IsOver(label))
+        if (!tip.NullOrEmpty() && Mouse.IsOver(label))
         {
-            TooltipHandler.TipRegion(label, group.RevengeTip);
+            TooltipHandler.TipRegion(label, tip);
         }
     }
 

@@ -440,6 +440,7 @@ public class UiPlusMod : Mod
             GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? GroupedPawnsListsCompat.Reason : null);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.GroupWildlifeBySpecies"), ref Settings.groupWildlifeBySpecies, TextCache.Key("VUIP.GroupWildlifeBySpeciesTip"),
             GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? GroupedPawnsListsCompat.Reason : null);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowMeatColumn"), ref Settings.showMeatColumn, TextCache.Key("VUIP.ShowMeatColumnTip"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowLeatherColumn"), ref Settings.showLeatherColumn, TextCache.Key("VUIP.ShowLeatherColumnTip"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HighlightCurrentWork"), ref Settings.highlightCurrentWork, TextCache.Key("VUIP.HighlightCurrentWorkTip"));
 
@@ -854,6 +855,7 @@ public class UiPlusMod : Mod
         Settings.shiftClickAssignAreaToAll = true;
         Settings.groupAnimalsBySpecies = true;
         Settings.groupWildlifeBySpecies = true;
+        Settings.showMeatColumn = true;
         Settings.showLeatherColumn = true;
         Settings.highlightCurrentWork = true;
         Settings.applyDefaultSchedule = true;

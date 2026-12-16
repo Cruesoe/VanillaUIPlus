@@ -4,6 +4,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/PawnTableDef[defName="Wildlife"]/columns/li[text()="Hunt"]</xpath>
     <value>
+      <li>VUIP_Meat</li>
       <li>VUIP_Leather</li>
       <li>Hunt</li>
     </value>

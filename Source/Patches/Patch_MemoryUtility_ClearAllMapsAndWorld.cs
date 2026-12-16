@@ -18,6 +18,7 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         GearSnapshot.Forget();
         GearDollDrawer.Forget();
         WildAnimalYields.Forget();
+        ButcherYields.Forget();
         AlertDrawer.Forget();
         Alert_HostilesPresent.Forget();
         WorldDominationThreat.Forget();
