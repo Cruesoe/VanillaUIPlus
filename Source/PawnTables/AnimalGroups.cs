@@ -15,8 +15,9 @@ public static class AnimalGroups
 
     private static readonly ConditionalWeakTable<PawnTable, List<AnimalGroup>> tableGroups = new ConditionalWeakTable<PawnTable, List<AnimalGroup>>();
 
-    // Every species starts collapsed each time a pawn table tab opens.
-    private static readonly HashSet<ThingDef> expanded = new HashSet<ThingDef>();
+    // Expanded species per tab, kept between openings of the tab until the game is unloaded.
+    private static readonly HashSet<ThingDef> expandedAnimals = new HashSet<ThingDef>();
+    private static readonly HashSet<ThingDef> expandedWildlife = new HashSet<ThingDef>();
 
     public sealed class AnimalGroup
     {
@@ -32,7 +33,13 @@ public static class AnimalGroups
 
     public static void CollapseAll()
     {
-        expanded.Clear();
+        expandedAnimals.Clear();
+        expandedWildlife.Clear();
+    }
+
+    private static HashSet<ThingDef> Expanded(PawnTable table)
+    {
+        return table is PawnTable_Wildlife ? expandedWildlife : expandedAnimals;
     }
 
     public static bool Applies(PawnTable table)
@@ -68,6 +75,7 @@ public static class AnimalGroups
     {
         List<AnimalGroup> groups = new List<AnimalGroup>();
         List<Pawn> visible = new List<Pawn>();
+        HashSet<ThingDef> expanded = Expanded(table);
         IEnumerable<IGrouping<ThingDef, Pawn>> bySpecies = sorted.GroupBy(p => p.def);
         bySpecies = table is PawnTable_Wildlife
             ? bySpecies.OrderByDescending(g => g.Key.race?.baseBodySize ?? 0f).ThenBy(g => g.Key.label)
@@ -140,7 +148,7 @@ public static class AnimalGroups
     // The title runs up to the first column with a group control; those columns get cells that apply to the whole species.
     private static bool DrawHeader(Rect rect, AnimalGroup group, PawnTable table, List<PawnColumnDef> columns, List<float> columnWidths, float availableWidth)
     {
-        bool isCollapsed = !expanded.Contains(group.Race);
+        bool isCollapsed = !Expanded(table).Contains(group.Race);
         UiWidgets.LineHorizontal(rect.x, rect.y, rect.width, UiStyle.Border);
         Widgets.DrawLightHighlight(rect);
         if (Mouse.IsOver(rect))
@@ -259,6 +267,7 @@ public static class AnimalGroups
     // Shift applies the clicked species' change to every species.
     private static void Toggle(ThingDef race, List<AnimalGroup> groups, PawnTable table, bool all)
     {
+        HashSet<ThingDef> expanded = Expanded(table);
         bool expand = !expanded.Contains(race);
         if (all)
         {
