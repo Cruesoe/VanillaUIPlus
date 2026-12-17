@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using Verse;
 
 namespace VanillaUIPlus;
 
@@ -9,6 +10,9 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(ScenarioLister), nameof(ScenarioLister.ScenariosInCategory))]
 public static class Patch_ScenarioLister_ScenariosInCategory
 {
+    // Genesis: The Beginning's scenario always leads the list; it shares a faction with VFE Tribals' "Wild Men", so it's matched by def.
+    private const string TheBeginningDefName = "Genesis_TheBeginning";
+
     private static readonly List<Scenario> Current = new List<Scenario>();
     private static readonly Dictionary<ScenarioCategory, (List<Scenario> Source, List<Scenario> Sorted)> Sorted =
         new Dictionary<ScenarioCategory, (List<Scenario>, List<Scenario>)>();
@@ -29,8 +33,9 @@ public static class Patch_ScenarioLister_ScenariosInCategory
         }
 
         List<Scenario> source = new List<Scenario>(Current);
+        Scenario? theBeginning = DefDatabase<ScenarioDef>.GetNamedSilentFail(TheBeginningDefName)?.scenario;
         List<Scenario> sorted = source
-            .OrderBy(NotTheBeginning)
+            .OrderBy(scen => scen != theBeginning)
             .ThenBy(ScenarioTechLevelUtility.TechLevelOf)
             .ToList();
         Sorted[cat] = (source, sorted);
@@ -53,11 +58,5 @@ public static class Patch_ScenarioLister_ScenariosInCategory
         }
 
         return true;
-    }
-
-    // Genesis's "The Beginning" always leads the list; it shares a faction with VFE Tribals' "Wild Men", so it's matched by name.
-    private static bool NotTheBeginning(Scenario scen)
-    {
-        return scen.name != "The Beginning";
     }
 }

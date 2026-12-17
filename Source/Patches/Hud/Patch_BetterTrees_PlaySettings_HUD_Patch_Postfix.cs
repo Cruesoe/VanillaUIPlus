@@ -9,7 +9,7 @@ namespace VanillaUIPlus;
 
 // Better Trees draws its play-settings toggle as an icon plus a mark of its own, and handles clicks on the icon's place itself; both follow the icon being hidden.
 [HarmonyPatch]
-public static class Patch_BetterTrees_PlaySettingsHud
+public static class Patch_BetterTrees_PlaySettings_HUD_Patch_Postfix
 {
     private const string Target = "BetterTrees.PlaySettings_HUD_Patch";
     private static FieldInfo? toggleIconField;
@@ -47,7 +47,7 @@ public static class Patch_BetterTrees_PlaySettingsHud
             return list;
         }
 
-        MethodInfo overShown = AccessTools.Method(typeof(Patch_BetterTrees_PlaySettingsHud), nameof(IsOverShownToggle));
+        MethodInfo overShown = AccessTools.Method(typeof(Patch_BetterTrees_PlaySettings_HUD_Patch_Postfix), nameof(IsOverShownToggle));
         int replaced = 0;
         foreach (CodeInstruction instruction in list)
         {

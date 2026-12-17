@@ -5,7 +5,7 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Collapses filter categories at game start and focuses the storage tab's search box whenever a different stockpile is shown.
+// Collapses filter categories once defs load (at startup and after a def reload) and focuses the storage tab's search box whenever a different stockpile is shown.
 public static class StorageTabSelection
 {
     private static readonly System.Func<ITab_Storage, IStoreSettingsParent>? SelStoreSettingsParent =

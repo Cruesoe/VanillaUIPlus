@@ -131,8 +131,8 @@ public class UiPlusSettings : ModSettings
     public bool groupSearchResults = true;
     public bool worldSearchAllTiles = true;
     public bool worldSearchAdvanced = true;
-    // The options below are set from the world search window, not the settings page.
     public bool worldSearchHighlight = true;
+    // The options below are set from the world search window, not the settings page.
     public bool worldSearchLimitRange = true;
     public bool worldSearchPlaces = true;
     public bool worldSearchLandmarks = true;

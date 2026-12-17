@@ -9,7 +9,7 @@ namespace VanillaUIPlus;
 public static class DubsTpsDisplay
 {
     private static readonly Type? TpsType;
-    private static readonly MethodInfo? PrefixMethod;
+    private static readonly TpsPrefix? DrawOwn;
 
     // Dubs Performance Analyzer's TPS counter fields, read and written every GUI pass.
     private static readonly AccessTools.FieldRef<bool>? Disable;
@@ -22,7 +22,8 @@ public static class DubsTpsDisplay
     private static readonly Func<bool>? CurrentlyProfiling;
     private static readonly bool CanUpdate;
     private static readonly CounterBarLabels Labels = new CounterBarLabels();
-    private static readonly object[] PrefixArgs = new object[3];
+
+    private delegate void TpsPrefix(float leftX, float width, ref float curBaseY);
 
     /// <summary>True while the fallback calls Dubs' own drawing, which the patch otherwise blocks.</summary>
     public static bool DrawingOwn;
@@ -35,7 +36,8 @@ public static class DubsTpsDisplay
             return;
         }
 
-        PrefixMethod = AccessTools.Method(TpsType, "Prefix", new[] { typeof(float), typeof(float), typeof(float).MakeByRefType() });
+        DrawOwn = ReflectionGuard.Delegate<TpsPrefix>(
+            "GUIElement_TPS", "Prefix", AccessTools.Method(TpsType, "Prefix", new[] { typeof(float), typeof(float), typeof(float).MakeByRefType() }));
 
         // A binding failure falls back to Dubs' own drawing.
         try
@@ -144,7 +146,7 @@ public static class DubsTpsDisplay
 
     private static void DrawVanillaStacked(ref float curBaseY, bool hideCounter)
     {
-        if (PrefixMethod == null)
+        if (DrawOwn == null)
         {
             return;
         }
@@ -154,19 +156,14 @@ public static class DubsTpsDisplay
             UiWidgets.HudBarBackground(new Rect(UI.screenWidth - AlertDrawer.BarWidth, curBaseY - 52f, AlertDrawer.BarWidth, 52f));
         }
 
-        PrefixArgs[0] = UI.screenWidth - AlertDrawer.BarWidth;
-        PrefixArgs[1] = AlertDrawer.BarWidth;
-        PrefixArgs[2] = curBaseY;
         DrawingOwn = true;
         try
         {
-            PrefixMethod.Invoke(null, PrefixArgs);
+            DrawOwn(UI.screenWidth - AlertDrawer.BarWidth, AlertDrawer.BarWidth, ref curBaseY);
         }
         finally
         {
             DrawingOwn = false;
         }
-
-        curBaseY = (float)PrefixArgs[2];
     }
 }

@@ -2,15 +2,11 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace VanillaUIPlus;
 
 public static class QuestRewardDefaults
 {
-    private const float ButtonWidth = 160f;
-    private const float ButtonHeight = 32f;
-
     public static bool IsSet => UiPlusMod.Settings.defaultGoodwillRewards.Count > 0
         || UiPlusMod.Settings.defaultRoyalFavorRewards.Count > 0;
 
@@ -40,9 +36,7 @@ public static class QuestRewardDefaults
 
         UiPlusMod.Settings.defaultGoodwillRewards = goodwill;
         UiPlusMod.Settings.defaultRoyalFavorRewards = royalFavor;
-        UiPlusMod.Instance.WriteSettings();
-        SoundDefOf.Tick_High.PlayOneShotOnCamera();
-        Messages.Message("VUIP.QuestRewardDefaultsSaved".Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
+        NewGameDefaults.Saved("VUIP.QuestRewardDefaultsSaved");
     }
 
     public static void Apply(Faction faction)
@@ -78,9 +72,9 @@ public static class QuestRewardDefaults
             return;
         }
 
-        Rect button = new Rect(inRect.xMax - ButtonWidth, inRect.y + 4f, ButtonWidth, ButtonHeight);
+        Rect button = NewGameDefaults.ButtonRect(inRect);
         TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetQuestRewardDefaultsTip"));
-        if (Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
+        if (Widgets.ButtonText(button, TextCache.Key("VUIP.SetAsDefault")))
         {
             SaveCurrent();
         }

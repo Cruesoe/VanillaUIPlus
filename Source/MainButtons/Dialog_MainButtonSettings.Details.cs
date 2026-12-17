@@ -101,7 +101,7 @@ public sealed partial class Dialog_MainButtonSettings
             Rect reset = new Rect(field.xMax + 6f, row.y, resetWidth, row.height);
             if (Mouse.IsOver(reset))
             {
-                TooltipHandler.TipRegion(reset, "VUIP.MainBarDefaultNameTip".Translate(def.LabelCap));
+                TooltipHandler.TipRegion(reset, TextCache.Key("VUIP.MainBarDefaultNameTip", def.LabelCap.RawText ?? string.Empty));
             }
 
             if (Widgets.ButtonText(reset, TextCache.Key("VUIP.MainBarDefaultName"), active: renamed) && renamed)
@@ -176,7 +176,7 @@ public sealed partial class Dialog_MainButtonSettings
         }
 
         TooltipHandler.TipRegion(radio, TextCache.Key("VUIP.MainBarDropdownTip"));
-        string menuName = inMenu ? MainButtonLayout.MenuLabel(FindMenuEntry(MainButtonLayout.MenuKey(entry))) : TextCache.Key("VUIP.MainBarChooseMenu");
+        string menuName = inMenu ? MainButtonLayout.MenuLabel(MainButtonLayout.FindMenu(MainButtonLayout.MenuKey(entry))) : TextCache.Key("VUIP.MainBarChooseMenu");
         Rect pick = new Rect(radio.xMax + 8f, menuRow.y - 2f, buttonWidth, menuRow.height + 4f);
         if (Widgets.ButtonText(pick, TextCache.Truncate(menuName, buttonWidth - 32f)))
         {
@@ -243,19 +243,6 @@ public sealed partial class Dialog_MainButtonSettings
             MainButtonLayout.DeleteMenu(entry);
             Select(null);
         }
-    }
-
-    private static MainButtonLayoutEntry? FindMenuEntry(string id)
-    {
-        foreach (MainButtonLayoutEntry entry in UiPlusMod.Settings.mainButtons)
-        {
-            if (entry.defName == id && MainButtonLayout.IsMenu(entry))
-            {
-                return entry;
-            }
-        }
-
-        return null;
     }
 
     private static void Subheading(Listing_Standard list, string key)

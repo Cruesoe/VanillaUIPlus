@@ -287,7 +287,7 @@ public static partial class PawnReadoutDrawer
                 Rect skills = new Rect(body.xMax - skillsWidth, body.y, skillsWidth, body.height);
                 stats.xMax = skills.x - ColumnGap;
                 UiWidgets.LineVertical(skills.x - ColumnGap / 2f, body.y, body.height, UiStyle.Divider);
-                DrawSkills(pawn, skills);
+                DrawSkills(pawn, snapshot, skills);
             }
 
             if (PawnReadout.ShowingNeeds(pawn))
@@ -301,7 +301,7 @@ public static partial class PawnReadoutDrawer
 
             Rect footer = new Rect(0f, body.yMax + PawnReadout.SectionGap, rect.width, PawnReadout.FooterHeight);
             UiWidgets.LineHorizontal(0f, footer.y - PawnReadout.SectionGap / 2f, rect.width, UiStyle.Divider);
-            DrawFooter(pawn, footer);
+            DrawFooter(pawn, snapshot, footer);
         }
         catch (Exception exception)
         {
@@ -488,7 +488,7 @@ public static partial class PawnReadoutDrawer
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
-    private static void DrawSkills(Pawn pawn, Rect rect)
+    private static void DrawSkills(Pawn pawn, PawnReadout.Snapshot snapshot, Rect rect)
     {
         if (pawn.DevelopmentalStage.Baby())
         {
@@ -520,12 +520,12 @@ public static partial class PawnReadoutDrawer
                 break;
             }
 
-            DrawSkill(skill, cell);
+            DrawSkill(skill, snapshot, cell);
         }
     }
 
     // Skill rows keep the Bio tab's passion icons and tooltips, with aptitude indicated at the left edge.
-    private static void DrawSkill(SkillRecord skill, Rect cell)
+    private static void DrawSkill(SkillRecord skill, PawnReadout.Snapshot snapshot, Rect cell)
     {
         Widgets.DrawHighlightIfMouseover(cell);
         UiWidgets.LineHorizontal(cell.x, cell.yMax - 1f, cell.width, UiStyle.DividerSoft);
@@ -552,7 +552,8 @@ public static partial class PawnReadoutDrawer
 
         if (SkillDescription != null && Mouse.IsOver(cell))
         {
-            TooltipHandler.TipRegion(cell, new TipSignal(() => SkillTooltip.Append(SkillDescription(skill), skill), skill.def.GetHashCode() * 397945));
+            int tipId = skill.def.GetHashCode() * 397945;
+            TooltipHandler.TipRegion(cell, new TipSignal(snapshot.TipText(tipId, skill, s => SkillTooltip.Append(SkillDescription!(s), s)), tipId));
         }
     }
 
@@ -569,7 +570,7 @@ public static partial class PawnReadoutDrawer
     }
 
     // Current activity and weapon on one line; the tooltip has the base game's full inspect text.
-    private static void DrawFooter(Pawn pawn, Rect rect)
+    private static void DrawFooter(Pawn pawn, PawnReadout.Snapshot snapshot, Rect rect)
     {
         RefreshFooter(pawn);
         Widgets.DrawHighlightIfMouseover(rect);
@@ -590,17 +591,18 @@ public static partial class PawnReadoutDrawer
         }
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, new TipSignal(() => InspectText(pawn), 0x5C1A08));
+            TooltipHandler.TipRegion(rect, new TipSignal(snapshot.TipText(0x5C1A08, pawn, InspectText), 0x5C1A08));
         }
     }
 
-    // Drops the footer's cached pawn so an unloaded game isn't kept in memory.
+    // Drops the cached pawns and creature view so an unloaded game isn't kept in memory.
     public static void Forget()
     {
         footerPawn = null;
         footerActivity = null;
         footerWeapon = null;
         selfTendTipPawn = null;
+        creatureView = null;
     }
 
     private static void RefreshFooter(Pawn pawn)

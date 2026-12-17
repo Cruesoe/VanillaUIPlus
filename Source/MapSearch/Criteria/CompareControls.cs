@@ -20,8 +20,32 @@ public static class CompareControls
         };
     }
 
+    // A criterion's formatted value, rebuilt when the value, language, UI scale or temperature unit changes.
+    public struct ValueLabel
+    {
+        private string? text;
+        private float value;
+        private int generation;
+        private TemperatureDisplayMode unit;
+
+        public string Get(float shown, Func<float, string> format)
+        {
+            int currentGeneration = TextCache.Generation;
+            TemperatureDisplayMode currentUnit = Prefs.TemperatureMode;
+            if (text == null || shown != value || currentGeneration != generation || currentUnit != unit)
+            {
+                value = shown;
+                generation = currentGeneration;
+                unit = currentUnit;
+                text = format(shown);
+            }
+
+            return text;
+        }
+    }
+
     public static void Draw(Rect rect, ref float value, ref CompareMode mode, float min, float max, float step, bool allowExactly,
-        Func<float, string> format, ref bool changed)
+        Func<float, string> format, ref ValueLabel label, ref bool changed)
     {
         Rect modeRect = new Rect(rect.x, rect.y + 2f, ModeWidth, rect.height - 4f);
         string modeKey = mode switch
@@ -53,7 +77,7 @@ public static class CompareControls
         }
 
         Text.Anchor = TextAnchor.MiddleRight;
-        Widgets.Label(valueRect, TextCache.Truncate(format(value), valueRect.width));
+        Widgets.Label(valueRect, TextCache.Truncate(label.Get(value, format), valueRect.width));
         Text.Anchor = TextAnchor.UpperLeft;
     }
 }

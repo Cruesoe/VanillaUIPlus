@@ -11,7 +11,6 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         DesignatorOverlay.RestoreAll();
         PawnReadout.Forget();
         PawnReadoutDrawer.Forget();
-        PawnReadoutDrawer.ForgetCreature();
         GrowingZoneReadout.Forget();
         ObjectReadout.Forget();
         PlayButtonDefaults.Forget();

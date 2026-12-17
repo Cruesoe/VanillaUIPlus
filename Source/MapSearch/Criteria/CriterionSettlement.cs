@@ -29,6 +29,13 @@ public class CriterionSettlement : WorldCriterion
         WorldQueryPanel.NotifyChanged();
     }
 
+    public override WorldCriterion Copy()
+    {
+        CriterionSettlement copy = (CriterionSettlement)base.Copy();
+        copy.setFaction = null;
+        return copy;
+    }
+
     public override bool Matches(Tile tile)
     {
         return FactionFilter.Matches(Find.WorldObjects.SettlementAt(tile.tile)?.Faction, faction, factionId, factionName);

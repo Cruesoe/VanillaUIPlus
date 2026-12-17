@@ -34,6 +34,16 @@ public static class WorldSearchRange
         ringFrame = Time.frameCount;
     }
 
+    public static void Forget()
+    {
+        ringCenter = PlanetTile.Invalid;
+        ringRadius = -1;
+        builtCenter = PlanetTile.Invalid;
+        builtRadius = -1;
+        inRange.Clear();
+        limited.Clear();
+    }
+
     public static List<WorldSearchElement> Filter(List<WorldSearchElement> all)
     {
         if (builtCenter != ringCenter || builtRadius != ringRadius)

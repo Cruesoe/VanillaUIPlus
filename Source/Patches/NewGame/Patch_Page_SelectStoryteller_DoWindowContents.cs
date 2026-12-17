@@ -17,7 +17,7 @@ public static class Patch_Page_SelectStoryteller_DoWindowContents
 
         Rect button = NewGameDefaults.ButtonRect(rect);
         TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetStorytellerDefaultTip"));
-        if (!Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
+        if (!Widgets.ButtonText(button, TextCache.Key("VUIP.SetAsDefault")))
         {
             return;
         }
@@ -37,6 +37,6 @@ public static class Patch_Page_SelectStoryteller_DoWindowContents
             anomalyPlaystyle = ___difficultyValues?.AnomalyPlaystyleDef?.defName,
             permadeath = init != null && init.permadeathChosen ? init.permadeath : (bool?)null
         };
-        NewGameDefaults.Saved();
+        NewGameDefaults.Saved("VUIP.NewGameDefaultsSaved");
     }
 }

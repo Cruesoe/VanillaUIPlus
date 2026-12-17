@@ -1,3 +1,4 @@
+using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,6 +9,8 @@ public sealed class Dialog_QuickDialFavorites : Dialog_ListingSettings
 {
     private const float RowHeight = 32f;
     private const float IconSize = 28f;
+
+    private static readonly Action<int, int> Reorder = QuickDialFavorites.Move;
 
     public Dialog_QuickDialFavorites()
     {
@@ -42,11 +45,11 @@ public sealed class Dialog_QuickDialFavorites : Dialog_ListingSettings
             return;
         }
 
-        list.Label("VUIP.QuickDialOrderHint".Translate(QuickDialWindow.Capacity));
+        list.Label(TextCache.Key("VUIP.QuickDialOrderHint", QuickDialWindow.Capacity.ToStringCached()));
         list.Gap(6f);
         Rect area = list.GetRect(count * RowHeight);
         Widgets.BeginGroup(area);
-        int group = ReorderableWidget.NewGroup((from, to) => QuickDialFavorites.Move(from, to), ReorderableDirection.Vertical,
+        int group = ReorderableWidget.NewGroup(Reorder, ReorderableDirection.Vertical,
             new Rect(0f, 0f, area.width, area.height));
         int remove = -1;
         bool inGame = Current.ProgramState == ProgramState.Playing;
@@ -97,7 +100,7 @@ public sealed class Dialog_QuickDialFavorites : Dialog_ListingSettings
         GUI.color = Color.white;
         if (overflow && Mouse.IsOver(row))
         {
-            TooltipHandler.TipRegion(row, "VUIP.QuickDialOverflowTip".Translate(QuickDialWindow.Capacity));
+            TooltipHandler.TipRegion(row, TextCache.Key("VUIP.QuickDialOverflowTip", QuickDialWindow.Capacity.ToStringCached()));
         }
 
         TooltipHandler.TipRegion(delete, TextCache.Key("VUIP.QuickDialRemove"));

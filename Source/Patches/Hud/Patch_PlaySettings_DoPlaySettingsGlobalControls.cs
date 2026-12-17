@@ -20,6 +20,8 @@ public static class Patch_PlaySettings_DoPlaySettingsGlobalControls
         PlayButtonFilter.DrawCollapseButton(row);
     }
 
+    // Runs after every other mod's postfix so their buttons are filtered too.
+    [HarmonyPriority(Priority.Last)]
     public static void Postfix(WidgetRow row, bool worldView)
     {
         PlayButtonFilter.DrawSettingsButton(row, worldView);

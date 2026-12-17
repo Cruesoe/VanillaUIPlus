@@ -10,8 +10,20 @@ public abstract class PawnColumnWorker_ButcherYield : PawnColumnWorker_Text
 {
     private const int LabelPadding = 8;
 
-    // Species header text and tip; groups are rebuilt whenever the table recaches.
-    private readonly ConditionalWeakTable<AnimalGroups.AnimalGroup, string[]> groupTexts = new ConditionalWeakTable<AnimalGroups.AnimalGroup, string[]>();
+    // Species header text and tip, rebuilt when any butcher yield is recalculated; groups are rebuilt whenever the table recaches.
+    private readonly ConditionalWeakTable<AnimalGroups.AnimalGroup, GroupText> groupTexts = new ConditionalWeakTable<AnimalGroups.AnimalGroup, GroupText>();
+
+    // The measured width, kept while the table's pawn or group list and the UI scale and language are unchanged.
+    private readonly System.WeakReference<object?> widthSource = new System.WeakReference<object?>(null);
+    private int widthGeneration;
+    private int cachedWidth;
+
+    private sealed class GroupText
+    {
+        public int Generation = -1;
+        public string Label = string.Empty;
+        public string Tip = string.Empty;
+    }
 
     protected abstract ThingDef? Product(RaceProperties race);
 
@@ -27,35 +39,52 @@ public abstract class PawnColumnWorker_ButcherYield : PawnColumnWorker_Text
     // The range of amounts across the species, collapsed animals included.
     public void DrawGroup(Rect rect, AnimalGroups.AnimalGroup group)
     {
-        string[] text = GroupText(group);
-        AnimalGroupControls.DrawLabel(rect, text[0], text[1]);
+        GroupText text = TextFor(group);
+        AnimalGroupControls.DrawLabel(rect, text.Label, text.Tip);
     }
 
     // Wide enough for the longest text in the table, species headers and collapsed animals included; measured when the table recaches.
     public override int GetMinWidth(PawnTable table)
     {
-        int width = base.GetMinWidth(table);
+        List<AnimalGroups.AnimalGroup>? groups = AnimalGroups.Get(table);
+        object source = groups ?? (object)table.PawnsListForReading;
+        int generation = TextCache.Generation;
+        if (widthSource.TryGetTarget(out object? measured) && measured == source && generation == widthGeneration)
+        {
+            return cachedWidth;
+        }
+
+        int result = base.GetMinWidth(table);
         GameFont font = Text.Font;
         Text.Font = GameFont.Small;
-        if (AnimalGroups.Get(table) is { } groups)
+        if (groups != null)
         {
             foreach (AnimalGroups.AnimalGroup group in groups)
             {
-                width = Mathf.Max(width, LabelWidth(GroupText(group)[0]), LabelWidth(group.Pawns));
+                result = Mathf.Max(result, LabelWidth(TextFor(group).Label), LabelWidth(group.Pawns));
             }
         }
         else
         {
-            width = Mathf.Max(width, LabelWidth(table.PawnsListForReading));
+            result = Mathf.Max(result, LabelWidth(table.PawnsListForReading));
         }
 
         Text.Font = font;
-        return width;
+        widthSource.SetTarget(source);
+        widthGeneration = generation;
+        cachedWidth = result;
+        return result;
     }
 
-    private string[] GroupText(AnimalGroups.AnimalGroup group)
+    private GroupText TextFor(AnimalGroups.AnimalGroup group)
     {
-        if (!groupTexts.TryGetValue(group, out string[]? text))
+        if (!groupTexts.TryGetValue(group, out GroupText? text))
+        {
+            text = new GroupText();
+            groupTexts.Add(group, text);
+        }
+
+        if (text.Generation != ButcherYields.Generation)
         {
             int min = int.MaxValue;
             int max = 0;
@@ -68,8 +97,9 @@ public abstract class PawnColumnWorker_ButcherYield : PawnColumnWorker_Text
 
             ThingDef? product = max > 0 ? Product(group.Pawns[0].RaceProps) : null;
             string range = min == max ? max.ToString() : min + "–" + max;
-            text = new[] { Label(product, range), ButcherYields.Tip(product, range) };
-            groupTexts.Add(group, text);
+            text.Label = Label(product, range);
+            text.Tip = ButcherYields.Tip(product, range);
+            text.Generation = ButcherYields.Generation;
         }
 
         return text;

@@ -274,7 +274,7 @@ public static partial class PawnReadoutDrawer
 
                 Rect cell = SharedCell(statRow, slot++);
                 ListCell(cell, card.Icon, card.IconTexture, card.IconThing, card.Value, card.ValueColor);
-                Tip(cell, view.Snapshot, card.Tip, card.TipId);
+                CardTip(cell, card, view.Snapshot, card.TipId);
             }
         }
 
@@ -289,7 +289,7 @@ public static partial class PawnReadoutDrawer
                 Rect row = NextStatRow(rect, ref y);
                 string label = card.ListCaption ?? card.Caption;
                 ListRow(row, card.Icon, card.IconTexture, card.IconThing, null, label, card.Value, card.ValueColor, RowValueRight(rect, column, label, card.Value));
-                Tip(row, view.Snapshot, card.Tip, card.TipId);
+                CardTip(row, card, view.Snapshot, card.TipId);
             }
         }
 
@@ -301,7 +301,7 @@ public static partial class PawnReadoutDrawer
             {
                 Rect row = NextStatRow(rect, ref y);
                 ListRow(row, ReadoutIcon.None, null, null, null, card.Caption, card.Value, card.ValueColor, RowValueRight(rect, column, card.Caption, card.Value));
-                Tip(row, view.Snapshot, card.Tip, 0x5C1A80 + i);
+                CardTip(row, card, view.Snapshot, 0x5C1A80 + i);
             }
         }
 

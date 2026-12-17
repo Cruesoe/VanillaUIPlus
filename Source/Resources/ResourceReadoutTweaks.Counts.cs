@@ -9,13 +9,13 @@ namespace VanillaUIPlus;
 
 public static partial class ResourceReadoutTweaks
 {
-    // Category totals for one counter, cleared whenever counts or settings change.
+    // Category totals for one counter, cleared whenever counts or settings change; weak so a removed map is not kept alive.
     private static readonly Dictionary<ThingCategoryDef, int> CategoryTotals = new Dictionary<ThingCategoryDef, int>();
-    private static ResourceCounter? totalsCounter;
+    private static readonly System.WeakReference<ResourceCounter?> TotalsCounter = new System.WeakReference<ResourceCounter?>(null);
 
     // Map-wide totals for count-all things, refreshed after vanilla's counter updates.
     private static readonly Dictionary<ThingDef, int> MapCounts = new Dictionary<ThingDef, int>();
-    private static Map? countedMap;
+    private static readonly System.WeakReference<Map?> CountedMap = new System.WeakReference<Map?>(null);
     private static bool mapCountsDirty = true;
 
     private static readonly AccessTools.FieldRef<ResourceCounter, Map>? CounterMap =
@@ -49,9 +49,9 @@ public static partial class ResourceReadoutTweaks
             return counter.GetCountIn(category);
         }
 
-        if (!ReferenceEquals(totalsCounter, counter))
+        if (!TotalsCounter.TryGetTarget(out ResourceCounter? totalsCounter) || !ReferenceEquals(totalsCounter, counter))
         {
-            totalsCounter = counter;
+            TotalsCounter.SetTarget(counter);
             CategoryTotals.Clear();
         }
 
@@ -90,13 +90,13 @@ public static partial class ResourceReadoutTweaks
 
     private static void EnsureMapCounts(Map map)
     {
-        if (!mapCountsDirty && countedMap == map)
+        if (!mapCountsDirty && CountedMap.TryGetTarget(out Map? counted) && counted == map)
         {
             return;
         }
 
         mapCountsDirty = false;
-        countedMap = map;
+        CountedMap.SetTarget(map);
         MapCounts.Clear();
         foreach (ThingDef def in CountAllDefs)
         {

@@ -21,6 +21,7 @@ public class CriterionSettlementDistance : WorldCriterion
     private PlanetLayer? targetsLayer;
     private int targetsFrame = -1;
     private System.Action<FactionMatch, int, string?>? setFaction;
+    private CompareControls.ValueLabel valueLabel;
 
     public override string Label => TextCache.Key("VUIP.WorldQuerySettlementDistance");
 
@@ -30,7 +31,7 @@ public class CriterionSettlementDistance : WorldCriterion
     {
         FactionFilter.Draw(rect.TopHalf(), faction, factionId, factionName, setFaction ??= SetFaction);
         CompareControls.Draw(rect.BottomHalf(), ref value, ref mode, 1f, 50f, Step, allowExactly: false,
-            v => TextCache.Key("VUIP.WorldQueryTiles", Mathf.RoundToInt(v).ToStringCached()), ref changed);
+            v => TextCache.Key("VUIP.WorldQueryTiles", Mathf.RoundToInt(v).ToStringCached()), ref valueLabel, ref changed);
     }
 
     private void SetFaction(FactionMatch match, int id, string? name)
@@ -58,8 +59,17 @@ public class CriterionSettlementDistance : WorldCriterion
     {
         CriterionSettlementDistance copy = (CriterionSettlementDistance)base.Copy();
         copy.targets = null;
+        copy.targetsLayer = null;
         copy.targetsFrame = -1;
+        copy.setFaction = null;
         return copy;
+    }
+
+    public override void ForgetWorld()
+    {
+        targets = null;
+        targetsLayer = null;
+        targetsFrame = -1;
     }
 
     public override void ExposeData()

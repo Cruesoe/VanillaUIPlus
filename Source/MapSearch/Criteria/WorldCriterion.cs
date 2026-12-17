@@ -45,6 +45,11 @@ public abstract class WorldCriterion : IExposable
         return (WorldCriterion)MemberwiseClone();
     }
 
+    // Drops anything cached from the current world.
+    public virtual void ForgetWorld()
+    {
+    }
+
     public virtual void ExposeData()
     {
     }

@@ -17,6 +17,11 @@ public static class LetterDrawer
     private const float LabelGap = 3f;
     private static readonly List<Letter> BundledLetters = new List<Letter>();
     private static readonly List<Letter> VisibleScratch = new List<Letter>();
+    // Per DrawLetters pass: labels (only with wrapping on) and row heights, by index in the stack and in VisibleScratch.
+    private static readonly List<string?> LabelScratch = new List<string?>();
+    private static readonly List<float> HeightScratch = new List<float>();
+    private static readonly List<string?> VisibleLabels = new List<string?>();
+    private static readonly List<float> VisibleHeights = new List<float>();
 
     private static readonly AccessTools.FieldRef<LetterStack, float>? LastTopY =
         ReflectionGuard.FieldRef<LetterStack, float>(nameof(LetterStack), "lastTopYInt", AccessTools.Field(typeof(LetterStack), "lastTopYInt"));
@@ -76,17 +81,18 @@ public static class LetterDrawer
         float rowHeight = Mathf.Max(Text.LineHeight, MinRowHeight);
         float alertsHeight = Find.Alerts.AlertsHeight;
         float available = baseY - alertsHeight;
-        int hideCount = CountHidden(letters, available, rowHeight);
+        MeasureLetters(letters, rowHeight);
+        int hideCount = CountHidden(letters.Count, available, rowHeight);
 
         bool reverse = UiPlusMod.Settings.reverseNotificationOrder;
         float drawBaseY = reverse ? baseY - alertsHeight : baseY;
         CollectVisible(letters, hideCount, reverse);
-        float visibleHeight = VisibleHeight(rowHeight);
+        float visibleHeight = VisibleHeight();
         float topY = drawBaseY - visibleHeight - (hideCount > 0 ? rowHeight : 0f);
         if (!DrawVisible(drawBaseY, rowHeight, mouseover: false))
         {
             SetLastTopY(stack, topY);
-            VisibleScratch.Clear();
+            ClearScratch();
             return;
         }
 
@@ -100,7 +106,7 @@ public static class LetterDrawer
             }
 
             stack.BundleLetter.SetLetters(BundledLetters);
-            DrawButton(stack.BundleLetter, topY, rowHeight, rowHeight);
+            DrawButton(stack.BundleLetter, null, topY, rowHeight, rowHeight);
             BundledLetters.Clear();
         }
 
@@ -108,7 +114,7 @@ public static class LetterDrawer
 
         if (Event.current.type != EventType.Repaint)
         {
-            VisibleScratch.Clear();
+            ClearScratch();
             return;
         }
 
@@ -118,15 +124,44 @@ public static class LetterDrawer
             DrawMouseover(stack.BundleLetter, topY, rowHeight);
         }
 
+        ClearScratch();
+    }
+
+    private static void ClearScratch()
+    {
+        LabelScratch.Clear();
+        HeightScratch.Clear();
         VisibleScratch.Clear();
+        VisibleLabels.Clear();
+        VisibleHeights.Clear();
+    }
+
+    private static void MeasureLetters(List<Letter> letters, float rowHeight)
+    {
+        LabelScratch.Clear();
+        HeightScratch.Clear();
+        bool wrap = UiPlusMod.Settings.wrapLetterText;
+        float labelWidth = LabelWidth(rowHeight);
+        for (int i = 0; i < letters.Count; i++)
+        {
+            if (!wrap)
+            {
+                LabelScratch.Add(null);
+                HeightScratch.Add(rowHeight);
+                continue;
+            }
+
+            string label = PostProcessedLabel(letters[i]);
+            LabelScratch.Add(label);
+            HeightScratch.Add(Mathf.Max(rowHeight, TextCache.WrappedHeight(label, labelWidth) + IconPad * 2f));
+        }
     }
 
     // How many of the oldest letters go into the bundle row: the newest that fit are shown, up to the slot cap.
-    private static int CountHidden(List<Letter> letters, float available, float rowHeight)
+    private static int CountHidden(int count, float available, float rowHeight)
     {
-        int hidden = CountHiddenForSpace(letters, available, rowHeight);
+        int hidden = CountHiddenForSpace(count, available, rowHeight);
         int maxSlots = UiPlusMod.Settings.maxLetterSlots;
-        int count = letters.Count;
         // The bundle row takes one of the slots
         if (maxSlots > 0 && count > maxSlots)
         {
@@ -136,13 +171,12 @@ public static class LetterDrawer
         return hidden;
     }
 
-    private static int CountHiddenForSpace(List<Letter> letters, float available, float rowHeight)
+    private static int CountHiddenForSpace(int count, float available, float rowHeight)
     {
-        int count = letters.Count;
         float total = 0f;
         for (int i = 0; i < count; i++)
         {
-            total += RowHeight(letters[i], rowHeight);
+            total += HeightScratch[i];
         }
 
         // Vanilla always shows at least one letter, even when there is less than a row free.
@@ -156,7 +190,7 @@ public static class LetterDrawer
         int shown = 0;
         for (int i = count - 1; i >= 0; i--)
         {
-            used += RowHeight(letters[i], rowHeight);
+            used += HeightScratch[i];
             if (used > budget)
             {
                 break;
@@ -168,12 +202,12 @@ public static class LetterDrawer
         return count - shown;
     }
 
-    private static float VisibleHeight(float rowHeight)
+    private static float VisibleHeight()
     {
         float height = 0f;
-        for (int i = 0; i < VisibleScratch.Count; i++)
+        for (int i = 0; i < VisibleHeights.Count; i++)
         {
-            height += RowHeight(VisibleScratch[i], rowHeight);
+            height += VisibleHeights[i];
         }
 
         return height;
@@ -191,17 +225,6 @@ public static class LetterDrawer
         return rowHeight - IconPad * 2f;
     }
 
-    private static float RowHeight(Letter letter, float rowHeight)
-    {
-        if (!UiPlusMod.Settings.wrapLetterText)
-        {
-            return rowHeight;
-        }
-
-        float wrapped = TextCache.WrappedHeight(PostProcessedLabel(letter), LabelWidth(rowHeight)) + IconPad * 2f;
-        return Mathf.Max(rowHeight, wrapped);
-    }
-
     private static void SetLastTopY(LetterStack stack, float value)
     {
         if (LastTopY == null)
@@ -216,21 +239,30 @@ public static class LetterDrawer
     private static void CollectVisible(List<Letter> letters, int hideCount, bool reverse)
     {
         VisibleScratch.Clear();
+        VisibleLabels.Clear();
+        VisibleHeights.Clear();
         int count = letters.Count;
         if (reverse)
         {
             for (int i = hideCount; i < count; i++)
             {
-                VisibleScratch.Add(letters[i]);
+                AddVisible(letters, i);
             }
         }
         else
         {
             for (int i = count - 1; i >= hideCount; i--)
             {
-                VisibleScratch.Add(letters[i]);
+                AddVisible(letters, i);
             }
         }
+    }
+
+    private static void AddVisible(List<Letter> letters, int index)
+    {
+        VisibleScratch.Add(letters[index]);
+        VisibleLabels.Add(LabelScratch[index]);
+        VisibleHeights.Add(HeightScratch[index]);
     }
 
     private static bool DrawVisible(float baseY, float rowHeight, bool mouseover)
@@ -239,7 +271,7 @@ public static class LetterDrawer
         for (int i = 0; i < VisibleScratch.Count; i++)
         {
             Letter letter = VisibleScratch[i];
-            float height = RowHeight(letter, rowHeight);
+            float height = VisibleHeights[i];
             y -= height;
             if (mouseover)
             {
@@ -247,7 +279,7 @@ public static class LetterDrawer
                 continue;
             }
 
-            if (DrawButton(letter, y, height, rowHeight))
+            if (DrawButton(letter, VisibleLabels[i], y, height, rowHeight))
             {
                 return false;
             }
@@ -256,8 +288,8 @@ public static class LetterDrawer
         return true;
     }
 
-    // rowHeight is the one-line height; height is this letter's row, taller when it wraps.
-    private static bool DrawButton(Letter letter, float topY, float height, float rowHeight)
+    // rowHeight is the one-line height; height is this letter's row, taller when it wraps. A null label is worked out here.
+    private static bool DrawButton(Letter letter, string? label, float topY, float height, float rowHeight)
     {
         Rect rest = new Rect(UI.screenWidth - AlertDrawer.BarWidth, topY, AlertDrawer.BarWidth, height);
         Rect drawn = rest;
@@ -310,7 +342,7 @@ public static class LetterDrawer
             }
 
             GUI.color = Color.white;
-            string label = PostProcessedLabel(letter);
+            label ??= PostProcessedLabel(letter);
             float labelWidth = LabelWidth(rowHeight);
             float labelX = rightAlign ? iconRect.x - LabelGap - labelWidth : iconRect.xMax + LabelGap;
             bool wrap = UiPlusMod.Settings.wrapLetterText;

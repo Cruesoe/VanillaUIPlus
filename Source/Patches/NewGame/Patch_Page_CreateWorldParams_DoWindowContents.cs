@@ -30,7 +30,7 @@ public static class Patch_Page_CreateWorldParams_DoWindowContents
 
         Rect button = NewGameDefaults.ButtonRect(rect);
         TooltipHandler.TipRegion(button, TextCache.Key("VUIP.SetWorldDefaultTip"));
-        if (!Widgets.ButtonText(button, "VUIP.SetAsDefault".Translate()))
+        if (!Widgets.ButtonText(button, TextCache.Key("VUIP.SetAsDefault")))
         {
             return;
         }
@@ -52,6 +52,6 @@ public static class Patch_Page_CreateWorldParams_DoWindowContents
                 .ToList(),
             knownFactions = NewFactionOffer.SelectableFactionNames()
         };
-        NewGameDefaults.Saved();
+        NewGameDefaults.Saved("VUIP.NewGameDefaultsSaved");
     }
 }

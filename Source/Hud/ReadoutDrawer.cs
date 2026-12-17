@@ -40,6 +40,7 @@ public static class ReadoutDrawer
     private static int wealthTipMapId = -1;
     private static float wealthTipTime = -1f;
     private static string wealthTip = string.Empty;
+    private static Map? tempMap;
     private static IntVec3 tempCell = IntVec3.Invalid;
     private static int tempTick = -1;
     private static float tempCached;
@@ -66,6 +67,7 @@ public static class ReadoutDrawer
     {
         tempTipMap = null;
         tempTip = null;
+        tempMap = null;
         tempTick = -1;
         wealthTipMapId = -1;
         wealthTip = string.Empty;
@@ -152,7 +154,7 @@ public static class ReadoutDrawer
             }
 
             dateTooltip = "DateReadoutTip".Translate(
-                colonyDay,
+                GenDate.DaysPassed,
                 15,
                 season.LabelCap(),
                 15,
@@ -614,13 +616,14 @@ public static class ReadoutDrawer
 
         IntVec3 cell = UI.MouseCell();
         int tick = Find.TickManager.TicksGame;
-        if (tempTick == tick && tempCell == cell)
+        if (tempTick == tick && tempCell == cell && tempMap == map)
         {
             return tempCached;
         }
 
         tempTick = tick;
         tempCell = cell;
+        tempMap = map;
         IntVec3 usefulCell = cell;
         Room? room = cell.GetRoom(map);
         if (room == null)
@@ -638,6 +641,23 @@ public static class ReadoutDrawer
                 {
                     usefulCell = neighbor;
                     room = neighborRoom;
+                }
+            }
+        }
+
+        if (room == null && cell.InBounds(map))
+        {
+            Building? edifice = cell.GetEdifice(map);
+            if (edifice != null)
+            {
+                foreach (IntVec3 around in edifice.OccupiedRect().ExpandedBy(1).ClipInsideMap(map))
+                {
+                    room = around.GetRoom(map);
+                    if (room != null && !room.PsychologicallyOutdoors)
+                    {
+                        usefulCell = around;
+                        break;
+                    }
                 }
             }
         }

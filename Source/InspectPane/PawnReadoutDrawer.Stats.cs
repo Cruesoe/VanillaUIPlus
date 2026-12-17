@@ -133,14 +133,8 @@ public static partial class PawnReadoutDrawer
 
         if (Mouse.IsOver(row))
         {
-            HealthTip(row, health, tipId);
+            TooltipHandler.TipRegion(row, new TipSignal(health.TipText(), tipId));
         }
-    }
-
-    // Separate so the tooltip closure is only allocated while the row is hovered.
-    private static void HealthTip(Rect row, PawnReadout.HealthRow health, int tipId)
-    {
-        TooltipHandler.TipRegion(row, new TipSignal(() => health.Tip(), tipId));
     }
 
     private static void DrawNeeds(PawnReadout.Snapshot snapshot, Rect rect)
@@ -211,16 +205,16 @@ public static partial class PawnReadoutDrawer
         y += PawnReadout.ArmorCardHeight + PawnReadout.SectionGap;
     }
 
-    private static Rect CardSlot(Rect area, float y, int slot, int count = 3)
+    private static Rect CardSlot(Rect area, float y, int slot)
     {
-        float width = (area.width - CardGap * (count - 1)) / count;
+        float width = (area.width - CardGap * (CardsPerRow - 1)) / CardsPerRow;
         return new Rect(area.x + (width + CardGap) * slot, y, width, PawnReadout.ArmorCardHeight);
     }
 
     private static void Card(Rect card, ReadoutIcon icon, string caption, string value, Color valueColor,
-        PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId, ThingDef? iconThing = null, Texture2D? iconTexture = null)
+        PawnReadout.Snapshot snapshot, Func<PawnReadout.Snapshot, string> tip, int tipId)
     {
-        CardFace(card, icon, caption, value, valueColor, iconThing, iconTexture);
+        CardFace(card, icon, caption, value, valueColor);
         Tip(card, snapshot, tip, tipId);
     }
 
@@ -360,7 +354,7 @@ public static partial class PawnReadoutDrawer
     {
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, new TipSignal(() => tip(snapshot), tipId));
+            TooltipHandler.TipRegion(rect, new TipSignal(snapshot.TipText(tipId, snapshot, tip), tipId));
         }
     }
 

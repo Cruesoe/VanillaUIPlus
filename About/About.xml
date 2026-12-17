@@ -40,12 +40,25 @@ Customizes the bottom main menu bar in an editor with a live preview: drag tabs 
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>acutus.AtmosphereOverhaul.release</li>
     <li>CETeam.CombatExtended</li>
+    <li>ceramic.autotame</li>
     <li>ChaoticEnrico.BetterTrees</li>
+    <li>CrashM.ColorCodedMoodBar.11</li>
     <li>cruesoe.morenotifications</li>
+    <li>DerekBickley.LTOColonyGroupsFinal</li>
+    <li>Dubwise.DubsMintMenus</li>
     <li>Dubwise.DubsPerformanceAnalyzer.steam</li>
+    <li>jaxe.rimhud</li>
+    <li>LazyFridayStudio.UIRethemed.Architect</li>
+    <li>Mehni.Numbers</li>
+    <li>Mlie.LaptopBatteryStatus</li>
+    <li>name.krypt.rimworld.pawntablegrouped</li>
+    <li>ruoxue.rimhudfix</li>
+    <li>Snues.AutoHunt</li>
     <li>TSA.WorldDomination</li>
     <li>TSA.WorldDominationExperimental</li>
+    <li>vanillaexpanded.skills</li>
     <li>Yuki.FPSAndTPS</li>
   </loadAfter>
   <incompatibleWith>

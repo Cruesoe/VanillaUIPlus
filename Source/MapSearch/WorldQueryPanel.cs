@@ -85,6 +85,15 @@ public static class WorldQueryPanel
         changed = true;
     }
 
+    // Keeps the query but drops what it cached from the unloaded world.
+    public static void Forget()
+    {
+        root.ForgetWorld();
+        pressed = null;
+        dragging = null;
+        FactionFilter.Forget();
+    }
+
     public static bool ConsumeChange()
     {
         bool was = changed;

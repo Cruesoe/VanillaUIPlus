@@ -4,9 +4,9 @@ using RimWorld;
 
 namespace VanillaUIPlus;
 
-// Every incident sends its letter through here with the parms that carry its final points.
+// Standard incident letters go through here with the parms that carry their final points.
 [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.SendIncidentLetter))]
-public static class Patch_IncidentWorker_SendIncidentLetter_ThreatPoints
+public static class Patch_IncidentWorker_SendIncidentLetter
 {
     public static void Prefix(IncidentParms parms, IncidentDef def)
     {

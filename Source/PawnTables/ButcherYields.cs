@@ -4,11 +4,14 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Meat and leather per animal for the Wildlife tab's columns; kept while a pawn table tab is open.
+// Meat and leather per animal for the Wildlife tab's columns; cleared when a pawn table tab opens and when the game is unloaded.
 public static class ButcherYields
 {
-    // Animals grow and get hurt slowly; amounts are recalculated after this many ticks.
+    // Amounts are recalculated after this many ticks.
     private const int RefreshTicks = 2500;
+
+    // Changes whenever any entry is recalculated or cleared.
+    public static int Generation { get; private set; }
 
     private static readonly Dictionary<Pawn, Entry> entries = new Dictionary<Pawn, Entry>();
 
@@ -43,6 +46,7 @@ public static class ButcherYields
     public static void Forget()
     {
         entries.Clear();
+        Generation++;
     }
 
     // Leather column text: the amount and the leather's name, or "-" when the animal gives none.
@@ -60,6 +64,7 @@ public static class ButcherYields
     {
         RaceProperties race = pawn.RaceProps;
         entry.Tick = now;
+        Generation++;
         entry.Meat = WildAnimalYields.ButcherAmount(pawn, race.meatDef, StatDefOf.MeatAmount);
         entry.Leather = WildAnimalYields.ButcherAmount(pawn, race.leatherDef, StatDefOf.LeatherAmount);
         ThingDef? meat = entry.Meat > 0 ? race.meatDef : null;
