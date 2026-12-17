@@ -1,47 +1,29 @@
 [b]Small RimWorld UI improvements that stay close to the vanilla look.[/b]
 
-I like vanilla's interface, so this is my take on it. Most features can be switched off on their own. More detail is in the pinned guide in the [url=https://steamcommunity.com/workshop/filedetails/discussions/3793535492]Discussions[/url] tab.
+I like vanilla's interface, so this is my take on it. Most features can be switched off on their own in the settings (the cog beside the play controls). More detail is in the pinned guide in the [url=https://steamcommunity.com/workshop/filedetails/discussions/3793535492]Discussions[/url] tab.
 
 [h2]Features[/h2]
 [list]
-[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, day counter, colony wealth (its tooltip shows what it unlocks), outdoor temperature, five adjustable game speeds, an option to hide the speed buttons, one grid to show or hide each play button and set its state for new games, and a button that tucks the play buttons away; every key still works.
-[*][b]Raid letters:[/b] Each raid shows its threat points and whether the raiders are preparing or attacking now.
-[*][b]Alerts:[/b] New alerts warn of hostiles, bleeding out, traders still available and low batteries, any alert can be snoozed with a right-click, and the raid countdown above the clock hides while the "Raids arriving" alert shows it.
-[*][b]Inspect pane:[/b] A taller two-column pane shows armor, movement, work speed and damage, with skills, needs and the current activity at a glance. Every pane is a compact list in the base game's style, with adjustable text size, or cards.
-[*][b]Selected objects:[/b] Growing zones, workbenches, research benches, facilities, heaters, powered and fueled buildings, items, plants, beds, doors, turrets, walls, stockpiles, shelves, caravans and settlements show their key numbers: bills and workers, power and grid surplus, fuel, target temperature, value, hit points, weapon damage and armor penetration, apparel armor, freshness, storage space and priority.
-[*][b]Gear tab:[/b] A paper doll: the portrait between apparel slots with quality borders, health bars and lock and forced badges, the weapon beneath it and the inventory as a grid, beside bars for mass, comfortable temperature, armor and damage. Click an item for its menu or an empty slot to fill it. A button switches to the base game's list.
-[*][b]Quick dial:[/b] Right-click a button in the Architect tab to add it to your quick dial, then right-click the map with nothing selected to pick it from round buttons on a dark dial around the cursor. Builds, orders and zones all work, and the middle still opens the Architect tab.
-[*][b]Main bar:[/b] Bottom tabs can be reordered, renamed, hidden or grouped into your own dropdown menus with their own names and tooltip descriptions (drop one tab onto another to start one), in a drag-and-drop editor with a live preview. Right-click a tab or menu on the bar to customize it.
-[*][b]Pawn tables:[/b] The Animals and Wildlife tabs group by species (shift-click a header to expand or collapse them all), schedules shift an hour at a time, the Wildlife tab shows each animal's meat and leather, the Work tab outlines the work each colonist is doing, and schedules, work priorities and assignments can be saved as defaults for new colonists.
-[*][b]Resources:[/b] The resource readout shows each resource's name beside its count, with tooltips for what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. It can be reordered, regrouped and filtered, and can count everything on the map. Resource Readout+ takes over when active.
-[*][b]Search:[/b] Map and world search results are grouped by kind, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
-[*][b]New games:[/b] Your storyteller (optional), difficulty and world settings are remembered, and scenarios are sorted by tech level.
-[*][b]Small touches:[/b] The title screen gets a Continue button, overlays turn on while you place zones and buildings, item filters can be resized, and there are three optional shortcuts.
+[*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, colony wealth, five adjustable game speeds and a grid to show, hide or tuck away each play button.
+[*][b]Alerts and letters:[/b] New alerts for hostiles, bleeding out, traders and low batteries, a right-click snooze, and raid letters that show threat points.
+[*][b]Inspect pane:[/b] A taller pane shows a pawn's armor, speed, damage, skills and needs at a glance, and selected buildings, items, zones and caravans show their key numbers.
+[*][b]Gear tab:[/b] A paper doll with apparel slots, quality borders and health bars, beside bars for mass, comfort, armor and damage.
+[*][b]Quick dial:[/b] Right-click the map to pick your favorite Architect buttons from a dial around the cursor.
+[*][b]Main bar:[/b] Reorder, rename, hide or group the bottom tabs into your own menus in a drag-and-drop editor.
+[*][b]Pawn tables:[/b] Animals and Wildlife are grouped by species, the Wildlife tab shows meat and leather yields, the Work tab outlines each colonist's current job, schedules shift an hour at a time, and defaults can be saved for new colonists.
+[*][b]Resources:[/b] The readout shows names, storage tooltips and click-to-jump, and can be reordered, regrouped and filtered.
+[*][b]Search:[/b] Map and world search results are grouped, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
+[*][b]New games:[/b] Storyteller, difficulty and world settings are remembered, and scenarios are sorted by tech level.
+[*][b]Small touches:[/b] A Continue button on the title screen, overlays while placing, resizable item filters and three optional shortcuts.
 [/list]
-
-[h2]Settings[/h2]
-Open the settings from the cog beside the play controls. They are one page of folding sections, each with its own reset button.
-[list]
-[*][b]Bottom-right HUD[/b]: Turns the HUD on or off and sets its width and background opacity, the alert and letter order, right-aligned text, static letters, wrapping and the most letters shown, outdoor or room temperature, the temperature and time tints, the clock, colony day and wealth lines, the five game speeds, hiding the speed buttons and the play buttons.
-[*][b]Alerts and letters[/b]: Turns each new alert on or off, sets the low battery warning, snoozing and how long a snooze lasts, and where raid letters show threat points.
-[*][b]Inspect pane[/b]: List or cards, text size, and which selected objects get the detailed pane.
-[*][b]Pawn inspect pane[/b]: Chooses what it shows: armor, speed, damage, low needs, skills, its width, bar colors and its buttons.
-[*][b]Gear tab[/b]: Turns the paper doll on or off.
-[*][b]Pawn tables[/b]: Schedule arrows and time line, the current work outline, shift-click areas, grouping animals and wildlife by species, the meat and leather columns and the defaults for new colonists.
-[*][b]Map tools[/b]: The resource readout, the item filter's size, search box and folded categories, overlays while placing, the quick dial and map and world search.
-[*][b]Hotkeys and development mode[/b]: Turns each of the three shortcuts on or off, and moves the colonist bar below the development mode toolbar.
-[*][b]Main bar[/b]: Opens the main bar layout.
-[*][b]Title screen and new games[/b]: The Continue and Tutorial buttons, sorting and coloring the scenario list and remembered new-game settings.
-[/list]
-Their keys are set in the game's keyboard settings.
 
 [h2]Compatibility[/h2]
-Safe to add to an existing save.
 [list]
-[*]Supports Combat Extended's armor, ammo and loadouts, World Domination's threat, Auto Hunt, Vanilla Skills Expanded, Atmosphere Overhaul's weather readout, Laptop Battery Status, Dubs Performance Analyzer and FPS And TPS.
-[*]Steps aside for RimHUD, Better Inspect Pane, Nice Inventory Tab, RPG Style Inventory, UI Rethemed, Chronos Pointer, Grouped Pawns Lists (on the tabs it groups), Allow Tool, Keyz' Allow Utilities, Colony Defaults and More Notifications.
+[*]Safe to add to an existing save.
+[*]Supports [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3646291383]World Domination[/url] (and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3680501610]2.0[/url]), [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3736199031]Auto Hunt[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558]Vanilla Skills Expanded[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3830470974]Atmosphere Overhaul[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2857288632]Laptop Battery Status[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2038874626]Dubs Performance Analyzer[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3264612179]FPS And TPS[/url].
+[*]Steps aside for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027]RimHUD[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3788686557]Better Inspect Pane[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594]Nice Inventory Tab[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213]RPG Style Inventory[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3408065390]Chronos Pointer[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2340773428]Grouped Pawns Lists[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=761421485]Allow Tool[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3524716849]Keyz' Allow Utilities[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3851151859]Colony Defaults[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853465466]More Notifications[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844147232]Resource Readout+[/url].
 [*]Mods that do the same jobs are marked incompatible.
-[*]Not compatible with RADMIKO Multiplayer.
+[*]Not compatible with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3806845986]RADMIKO Multiplayer[/url].
 [/list]
 
 [h2]Credits[/h2]
