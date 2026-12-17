@@ -13,6 +13,7 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
     private static List<PawnKindDef>? habitatAnimals;
 
     public string? animal;
+    private bool? isHabitat;
 
     public CriterionFeature()
     {
@@ -24,12 +25,14 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
 
     protected override string Title => TextCache.Key("VUIP.WorldQueryFeature");
 
-    private bool IsHabitat => Defs.Any(d => d.Worker is TileMutatorWorker_AnimalHabitat);
+    private bool IsHabitat => isHabitat ??= Defs.Any(d => d.Worker is TileMutatorWorker_AnimalHabitat);
 
     public override float ControlsHeight => IsHabitat ? ControlRowHeight : 0f;
 
-    private static List<PawnKindDef> HabitatAnimals => habitatAnimals ??= DefDatabase<PawnKindDef>.AllDefs
-        .Where(k => k.RaceProps is { Animal: true } && DefDatabase<BiomeDef>.AllDefs.Any(b => b.CommonalityOfAnimal(k) > 0f))
+    // Every animal TileMutatorWorker_AnimalHabitat.GetAnimalKind can pick in some biome.
+    private static List<PawnKindDef> HabitatAnimals => habitatAnimals ??= DefDatabase<BiomeDef>.AllDefs
+        .SelectMany(b => b.AllWildAnimals.Where(k => b.CommonalityOfAnimal(k) > 0.1f || b.CommonalityOfCoastalAnimal(k) > 0.1f))
+        .Distinct()
         .OrderBy(k => k.label)
         .ToList();
 
@@ -45,7 +48,7 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
 
         List<FloatMenuOption> options = new List<FloatMenuOption>
         {
-            new FloatMenuOption("VUIP.WorldQueryAnyAnimal".Translate(), () => SetAnimal(null))
+            new FloatMenuOption(TextCache.Key("VUIP.WorldQueryAnyAnimal"), () => SetAnimal(null))
         };
         foreach (PawnKindDef kind in HabitatAnimals)
         {
@@ -89,5 +92,6 @@ public class CriterionFeature : CriterionDefSet<TileMutatorDef>
     {
         base.ExposeData();
         Scribe_Values.Look(ref animal, "animal");
+        isHabitat = null;
     }
 }

@@ -173,8 +173,8 @@ public static class PlayButtonSettingsGrid
     {
         List<FloatMenuOption> options = new List<FloatMenuOption>
         {
-            new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonShow"), shown), () => SetShown(entry, true)),
-            new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonHide"), !shown), () => SetShown(entry, false))
+            new FloatMenuOption(UiWidgets.MarkCurrent(TextCache.Key("VUIP.PlayButtonShow"), shown), () => SetShown(entry, true)),
+            new FloatMenuOption(UiWidgets.MarkCurrent(TextCache.Key("VUIP.PlayButtonHide"), !shown), () => SetShown(entry, false))
         };
         if (entry.IsToggle && PlayButtonDefaults.TakenOver(entry.Id))
         {
@@ -184,17 +184,12 @@ public static class PlayButtonSettingsGrid
         }
         else if (entry.IsToggle)
         {
-            options.Add(new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonDefaultOn"), set && on), () => SetDefault(entry, true)));
-            options.Add(new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonDefaultOff"), set && !on), () => SetDefault(entry, false)));
-            options.Add(new FloatMenuOption(Mark(TextCache.Key("VUIP.PlayButtonDefaultNone"), !set), () => SetDefault(entry, null)));
+            options.Add(new FloatMenuOption(UiWidgets.MarkCurrent(TextCache.Key("VUIP.PlayButtonDefaultOn"), set && on), () => SetDefault(entry, true)));
+            options.Add(new FloatMenuOption(UiWidgets.MarkCurrent(TextCache.Key("VUIP.PlayButtonDefaultOff"), set && !on), () => SetDefault(entry, false)));
+            options.Add(new FloatMenuOption(UiWidgets.MarkCurrent(TextCache.Key("VUIP.PlayButtonDefaultNone"), !set), () => SetDefault(entry, null)));
         }
 
         Find.WindowStack.Add(new FloatMenu(options));
-    }
-
-    private static string Mark(string label, bool current)
-    {
-        return current ? "VUIP.PlayButtonCurrent".Translate(label).ToString() : label;
     }
 
     private static void SetShown(PlayButtonEntry entry, bool shown)

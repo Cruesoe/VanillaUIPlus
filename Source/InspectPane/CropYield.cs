@@ -26,8 +26,8 @@ public static class CropYield
     private static readonly Func<GameConditionManager, float> TemperatureOffset =
         AccessTools.MethodDelegate<Func<GameConditionManager, float>>(AccessTools.Method(typeof(GameConditionManager), "AggregateTemperatureOffset"));
 
-    // Resolved once per session: defs don't change after loading.
-    private static bool resolved;
+    // Resolved again when the language changes, since a language switch reloads every def.
+    private static LoadedLanguage? resolvedLanguage;
     private static RecipeDef? mealRecipe;
 
     /// <summary>The simple meal the people fed figure assumes, or null if its recipe can't be found.</summary>
@@ -42,12 +42,14 @@ public static class CropYield
 
     private static void Resolve()
     {
-        if (resolved)
+        LoadedLanguage language = LanguageDatabase.activeLanguage;
+        if (language == resolvedLanguage)
         {
             return;
         }
 
-        resolved = true;
+        resolvedLanguage = language;
+        mealRecipe = null;
         RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("CookMealSimple");
         if (recipe != null && recipe.ingredients.Count > 0 && recipe.products.Count == 1 && recipe.products[0].thingDef != null)
         {

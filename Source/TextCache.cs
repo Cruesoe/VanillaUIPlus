@@ -20,6 +20,7 @@ public static class TextCache
     private static readonly Dictionary<(string Key, string Argument), string> Formatted = new Dictionary<(string, string), string>();
     private static readonly Dictionary<(string Key, string First, string Second), string> Formatted2 = new Dictionary<(string, string, string), string>();
     private static readonly Dictionary<string, string> Tips = new Dictionary<string, string>();
+    private static readonly Dictionary<(string First, string Second), string> JoinedTexts = new Dictionary<(string, string), string>();
 
     private static float cachedScale = -1f;
     private static LoadedLanguage? cachedLanguage;
@@ -120,6 +121,25 @@ public static class TextCache
         return cached;
     }
 
+    // Two texts joined by a blank line, built once per pair.
+    public static string Joined(string first, string second)
+    {
+        EnsureFresh();
+        (string, string) entry = (first, second);
+        if (!JoinedTexts.TryGetValue(entry, out string? cached))
+        {
+            cached = first + "\n\n" + second;
+            if (JoinedTexts.Count >= MaxEntries)
+            {
+                JoinedTexts.Clear();
+            }
+
+            JoinedTexts[entry] = cached;
+        }
+
+        return cached;
+    }
+
     // GenText.Truncate in the current font, cached per width and font; the game's own cache is keyed by text alone.
     public static string Truncate(string? text, float width)
     {
@@ -194,5 +214,6 @@ public static class TextCache
         Formatted.Clear();
         Formatted2.Clear();
         Tips.Clear();
+        JoinedTexts.Clear();
     }
 }

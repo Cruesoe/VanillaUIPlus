@@ -23,6 +23,8 @@ public sealed class MainButtonLayoutEntry : IExposable
     // Hidden in a layout saved before followsMod existed, so it may have been hidden only because its mod hid it at startup.
     internal bool LegacyHidden;
     internal readonly MainButtonDrawCache DrawCache = new MainButtonDrawCache();
+    // The settings preview's, as it draws the button at another width.
+    internal readonly MainButtonDrawCache PreviewDrawCache = new MainButtonDrawCache();
 
     public void ExposeData()
     {

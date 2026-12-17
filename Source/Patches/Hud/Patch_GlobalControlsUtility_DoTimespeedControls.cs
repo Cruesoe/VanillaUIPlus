@@ -1,14 +1,13 @@
 using System;
 using HarmonyLib;
 using RimWorld;
-using Verse;
 
 namespace VanillaUIPlus;
 
-[HarmonyPatch(typeof(GlobalControlsUtility), nameof(GlobalControlsUtility.DoPlaySettings))]
-public static class Patch_DoPlaySettings
+[HarmonyPatch(typeof(GlobalControlsUtility), nameof(GlobalControlsUtility.DoTimespeedControls))]
+public static class Patch_GlobalControlsUtility_DoTimespeedControls
 {
-    public static bool Prefix(WidgetRow rowVisibility, bool worldView, ref float curBaseY)
+    public static bool Prefix(ref float curBaseY)
     {
         if (!UiPlusMod.Enabled)
         {
@@ -18,8 +17,9 @@ public static class Patch_DoPlaySettings
         UiParts.Enter();
         try
         {
-            TimeSpeedControls.ResetDrewThisGui();
-            ReadoutDrawer.DrawPlaySettings(rowVisibility, worldView, ref curBaseY);
+            TimeSpeedControls.Draw(ref curBaseY);
+            DubsTpsDisplay.Draw(ref curBaseY);
+            FpsAndTpsDisplay.Draw(ref curBaseY);
             return false;
         }
         catch (Exception exception)

@@ -5,8 +5,6 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-// Marked so the lazily loaded settings icon's type initializes on the main thread.
-[StaticConstructorOnStartup]
 public static class PlayButtonFilter
 {
     public static readonly List<PlayButtonEntry> MapButtons = new List<PlayButtonEntry>();
@@ -19,10 +17,10 @@ public static class PlayButtonFilter
     public static bool Filtering;
     // Set while the collapse button draws, so the filter lets it through.
     public static bool DrawingOwn;
-    public static int LastDrawnMap;
-    public static int LastDrawnWorld;
-    public static bool DidDrawMap;
-    public static bool DidDrawWorld;
+    private static int lastDrawnMap;
+    private static int lastDrawnWorld;
+    private static bool didDrawMap;
+    private static bool didDrawWorld;
 
     private static readonly HashSet<Texture2D> RegisteredTextures = new HashSet<Texture2D>();
     private static bool worldView;
@@ -34,7 +32,6 @@ public static class PlayButtonFilter
 
     public static void Begin(bool world)
     {
-        // Defensive: a previous pass cut short by an exception may have left this set.
         Filtering = true;
         fitting = true;
         worldView = world;
@@ -60,13 +57,13 @@ public static class PlayButtonFilter
     {
         if (worldView)
         {
-            LastDrawnWorld = drawnThisPass;
-            DidDrawWorld = true;
+            lastDrawnWorld = drawnThisPass;
+            didDrawWorld = true;
         }
         else
         {
-            LastDrawnMap = drawnThisPass;
-            DidDrawMap = true;
+            lastDrawnMap = drawnThisPass;
+            didDrawMap = true;
         }
 
         Filtering = false;
@@ -154,10 +151,10 @@ public static class PlayButtonFilter
     {
         if (world)
         {
-            return DidDrawWorld ? LastDrawnWorld : -1;
+            return didDrawWorld ? lastDrawnWorld : -1;
         }
 
-        return DidDrawMap ? LastDrawnMap : -1;
+        return didDrawMap ? lastDrawnMap : -1;
     }
 
     public static int CountVisible(bool world)
@@ -200,7 +197,7 @@ public static class PlayButtonFilter
         string id = ButtonId(world);
         string settingsTip = TextCache.Key("VUIP.PlayButtonSettingsTip");
         Register(id, tex, settingsTip);
-        if (Collapsed || !UiPlusMod.Settings.IsPlayButtonShown(id))
+        if ((Collapsed && UiPlusMod.Enabled) || !UiPlusMod.Settings.IsPlayButtonShown(id))
         {
             return;
         }

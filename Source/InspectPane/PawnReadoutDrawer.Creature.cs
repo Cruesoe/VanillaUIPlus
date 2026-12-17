@@ -30,6 +30,14 @@ public static partial class PawnReadoutDrawer
         // The list view row this card goes on, and its label there when the card has no caption.
         public CreatureLine Line;
         public string? ListCaption;
+
+        // Tooltip text built on first hover and kept for the card's lifetime (its view).
+        private string? tipText;
+
+        public string TipText(PawnReadout.Snapshot snapshot)
+        {
+            return tipText ??= Tip(snapshot);
+        }
     }
 
     private sealed class CreatureView
@@ -73,7 +81,8 @@ public static partial class PawnReadoutDrawer
             {
                 CreatureCard card = view.Cards[i];
                 Rect slot = CardSlot(rect, y + i / CardsPerRow * PawnReadout.ArmorHeight, i % CardsPerRow);
-                Card(slot, card.Icon, card.Caption, card.Value, card.ValueColor, view.Snapshot, card.Tip, card.TipId, card.IconThing, card.IconTexture);
+                CardFace(slot, card.Icon, card.Caption, card.Value, card.ValueColor, card.IconThing, card.IconTexture);
+                CardTip(slot, card, view.Snapshot, card.TipId);
             }
 
             textY = y + view.Rows * PawnReadout.ArmorHeight;
@@ -128,7 +137,7 @@ public static partial class PawnReadoutDrawer
             });
         }
 
-        if (WildAnimalYields.ShowsCards(pawn))
+        if (WildAnimalYields.GetsYields(pawn))
         {
             AddYieldCard(view, pawn, pawn.RaceProps.meatDef, StatDefOf.MeatAmount, 0x5C1A25);
             AddYieldCard(view, pawn, pawn.RaceProps.leatherDef, StatDefOf.LeatherAmount, 0x5C1A26);
@@ -162,21 +171,16 @@ public static partial class PawnReadoutDrawer
     // Meat or leather: the product's icon and name, with the amount a butcher gets before efficiency.
     private static void AddYieldCard(CreatureView view, Pawn pawn, ThingDef? product, StatDef stat, int tipId)
     {
-        if (product == null)
-        {
-            return;
-        }
-
-        float amount = pawn.GetStatValue(stat);
-        if (Mathf.RoundToInt(amount) <= 0)
+        int amount = WildAnimalYields.ButcherAmount(pawn, product, stat);
+        if (product == null || amount <= 0)
         {
             return;
         }
 
         view.Cards.Add(new CreatureCard
         {
-            IconThing = product, Caption = product.LabelCap, Value = Mathf.RoundToInt(amount).ToString(), TipId = tipId,
-            Tip = s => StatTip(s.Pawn, stat, amount) + "\n\n" + "VUIP.PawnPaneYieldTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor)
+            IconThing = product, Caption = product.LabelCap, Value = amount.ToString(), TipId = tipId,
+            Tip = s => StatTip(s.Pawn, stat, s.Pawn.GetStatValue(stat)) + "\n\n" + "VUIP.PawnPaneYieldTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor)
         });
     }
 
@@ -236,9 +240,11 @@ public static partial class PawnReadoutDrawer
         return string.Join("\n", kept);
     }
 
-    /// <summary>Drops the cached view so an unloaded game isn't kept in memory.</summary>
-    public static void ForgetCreature()
+    private static void CardTip(Rect rect, CreatureCard card, PawnReadout.Snapshot snapshot, int tipId)
     {
-        creatureView = null;
+        if (Mouse.IsOver(rect))
+        {
+            TooltipHandler.TipRegion(rect, new TipSignal(card.TipText(snapshot), tipId));
+        }
     }
 }

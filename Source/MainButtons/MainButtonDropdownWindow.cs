@@ -94,7 +94,7 @@ public sealed class MainButtonDropdownWindow : Window
         for (int i = 0; i < buttons.Count; i++)
         {
             MainButtonLayoutEntry entry = buttons[i];
-            MainButtonDef? def = entry.CachedDef ?? DefDatabase<MainButtonDef>.GetNamedSilentFail(entry.defName);
+            MainButtonDef? def = MainButtonLayout.DefOf(entry);
             if (def == null)
             {
                 continue;

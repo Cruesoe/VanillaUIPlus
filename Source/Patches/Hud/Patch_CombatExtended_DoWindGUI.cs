@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using HarmonyLib;
 
@@ -23,7 +24,20 @@ public static class Patch_CombatExtended_DoWindGUI
             return true;
         }
 
-        CombatExtendedWind.Draw(__instance, ref yPos);
-        return false;
+        UiParts.Enter();
+        try
+        {
+            CombatExtendedWind.Draw(__instance, ref yPos);
+            return false;
+        }
+        catch (Exception exception)
+        {
+            UiParts.Fail(UiPart.Hud, exception);
+            return true;
+        }
+        finally
+        {
+            UiParts.Exit();
+        }
     }
 }

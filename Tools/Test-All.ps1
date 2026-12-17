@@ -1,4 +1,4 @@
-# Checks translation keys match the source, no tiny fonts outside the bar label measure, mod textures exist, both game versions and preview size.
+# Checks translation keys match the source, no tiny fonts outside the bar label measure, mod textures exist, both game versions, load order after reflected mods and preview size.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $failures = New-Object System.Collections.Generic.List[string]
@@ -60,6 +60,38 @@ foreach ($version in '1.6', '1.7') {
 [xml]$about = [IO.File]::ReadAllText((Join-Path $root 'About\About.xml'))
 $versions = @($about.ModMetaData.supportedVersions.li)
 foreach ($version in '1.6', '1.7') { if ($versions -notcontains $version) { $failures.Add("About.xml supportedVersions does not list $version") } }
+
+$loadAfter = @($about.ModMetaData.loadAfter.li | ForEach-Object { $_.ToLowerInvariant() })
+# Other mods' namespaces the code reflects on or patches, by the package that holds them.
+$namespacePackages = @{
+    'Analyzer' = 'Dubwise.DubsPerformanceAnalyzer.steam'
+    'AtmosphereOverhaul' = 'acutus.AtmosphereOverhaul.release'
+    'AutoHunt' = 'Snues.AutoHunt'
+    'AutoTame' = 'ceramic.autotame'
+    'BetterTrees' = 'ChaoticEnrico.BetterTrees'
+    'ColoredMoodBar13' = 'CrashM.ColorCodedMoodBar.11'
+    'CombatExtended' = 'CETeam.CombatExtended'
+    'DubsMintMenus' = 'Dubwise.DubsMintMenus'
+    'FPSAndTPS' = 'Yuki.FPSAndTPS'
+    'LaptopBatteryStatus' = 'Mlie.LaptopBatteryStatus'
+    'MoreNotifications' = 'cruesoe.morenotifications'
+    'Numbers' = 'Mehni.Numbers'
+    'PawnTableGrouped' = 'name.krypt.rimworld.pawntablegrouped'
+    'RimHUD' = 'jaxe.rimhud'
+    'TacticalGroups' = 'DerekBickley.LTOColonyGroupsFinal'
+    'TSA_WorldDomination' = 'TSA.WorldDomination'
+    'UIRethemed' = 'LazyFridayStudio.UIRethemed.Architect'
+    'VSE' = 'vanillaexpanded.skills'
+}
+# Quoted names that start like a namespace but aren't one: other mods' translation keys, a vanilla nested type, a control name.
+$notNamespaces = 'BS', 'LeftRectSection', 'VanillaUIPlus', 'VUIP', 'RimWorld', 'Verse', 'UnityEngine', 'System', 'LudeonTK', 'HarmonyLib'
+$packageIds = @([regex]::Matches([IO.File]::ReadAllText((Join-Path $sourceRoot 'OtherMods.cs')), 'const string \w+ = "([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+foreach ($m in [regex]::Matches($sourceText, '"([A-Z][A-Za-z0-9_]*)\.[A-Za-z0-9_.:]+"')) {
+    $namespace = $m.Groups[1].Value
+    if ($notNamespaces -contains $namespace -or $packageIds -contains $m.Value.Trim('"')) { continue }
+    if (-not $namespacePackages.ContainsKey($namespace)) { $failures.Add("Reflected namespace $namespace has no package in Test-All.ps1"); continue }
+    if ($loadAfter -notcontains $namespacePackages[$namespace].ToLowerInvariant()) { $failures.Add("About.xml loadAfter does not list $($namespacePackages[$namespace]) ($namespace)") }
+}
 
 if ((Get-Item (Join-Path $root 'About\Preview.png')).Length -ge 1000000) { $failures.Add('About\Preview.png is 1,000,000 bytes or more') }
 

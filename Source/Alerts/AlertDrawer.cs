@@ -15,8 +15,7 @@ public static class AlertDrawer
     public const float RightAlignPad = 8f;
 
     public static float BarWidth => UiPlusMod.Settings.hudWidth;
-    public static float TextWidth => BarWidth - HorizontalPad * 2f;
-    private static float LabelWidth => UiPlusMod.Settings.rightAlignHudText ? BarWidth - HorizontalPad - RightAlignPad : TextWidth;
+    private static float LabelWidth => BarWidth - HorizontalPad - (UiPlusMod.Settings.rightAlignHudText ? RightAlignPad : HorizontalPad);
     private static readonly Dictionary<Type, Func<Alert, Color>> BgColorGetters = new Dictionary<Type, Func<Alert, Color>>();
     private static readonly Dictionary<Type, Action<Alert>?> OnClickActions = new Dictionary<Type, Action<Alert>?>();
 
@@ -130,7 +129,7 @@ public static class AlertDrawer
 
         if (Widgets.ButtonInvisible(rect))
         {
-            if (Event.current.button == 1)
+            if (Event.current.button == 1 && UiPlusMod.Settings.enableSnooze)
             {
                 SnoozeTracker.Snooze(alert);
             }
@@ -175,7 +174,11 @@ public static class AlertDrawer
             paneAlert = alert;
             paneFrame = Time.frameCount;
             TaggedString explanation = alert.GetExplanation();
-            explanation += "\n\n" + TextCache.Key("VUIP.SnoozeTip", Mathf.Clamp(UiPlusMod.Settings.snoozeDays, 1, 15).ToStringCached());
+            if (UiPlusMod.Settings.enableSnooze)
+            {
+                explanation += "\n\n" + TextCache.Key("VUIP.SnoozeTip", Mathf.Clamp(UiPlusMod.Settings.snoozeDays, 1, 15).ToStringCached());
+            }
+
             if (alert.GetReport().AnyCulpritValid)
             {
                 explanation += "\n\n(" + alert.GetJumpToTargetsText + ")";

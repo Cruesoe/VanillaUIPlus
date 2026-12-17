@@ -4,7 +4,7 @@ using HarmonyLib;
 namespace VanillaUIPlus;
 
 [HarmonyPatch]
-public static class Patch_Analyzer_GUIElement_TPS
+public static class Patch_Analyzer_GUIElement_TPS_Prefix
 {
     public static bool Prepare()
     {

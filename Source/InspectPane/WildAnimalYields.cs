@@ -15,8 +15,8 @@ public static class WildAnimalYields
     private static float cachedAt;
     private static string cachedText = string.Empty;
 
-    // Whether the selected creature shows its yields and revenge chance as cards; the inspect text then leaves them out.
-    public static bool ShowsCards(Pawn pawn)
+    // Whether the creature's yields and revenge chance are shown, as cards on its pane or in its inspect text.
+    public static bool GetsYields(Pawn pawn)
     {
         return UiPlusMod.Settings.showWildAnimalYields && !pawn.Dead && pawn.RaceProps.Animal && pawn.Faction == null;
     }
@@ -44,7 +44,7 @@ public static class WildAnimalYields
     }
 
     // Meat and leather use the same stats as Pawn.ButcherProducts, before the butcher's efficiency.
-    public static string Describe(Pawn pawn, bool cards = false)
+    private static string Describe(Pawn pawn, bool cards)
     {
         StringBuilder sb = new StringBuilder();
         RaceProperties race = pawn.RaceProps;
@@ -84,12 +84,12 @@ public static class WildAnimalYields
 
     private static string? Amount(Pawn pawn, ThingDef? def, StatDef stat)
     {
-        if (def == null)
-        {
-            return null;
-        }
+        int amount = ButcherAmount(pawn, def, stat);
+        return amount > 0 ? amount + " " + def!.label : null;
+    }
 
-        int amount = Mathf.RoundToInt(pawn.GetStatValue(stat));
-        return amount > 0 ? amount + " " + def.label : null;
+    public static int ButcherAmount(Pawn pawn, ThingDef? product, StatDef stat)
+    {
+        return product == null ? 0 : Mathf.Max(0, Mathf.RoundToInt(pawn.GetStatValue(stat)));
     }
 }

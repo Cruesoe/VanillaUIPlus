@@ -10,7 +10,7 @@ namespace VanillaUIPlus;
 /// <summary>Ticked factions are added to this world and the default; all listed are remembered.</summary>
 public class Dialog_NewFactions : Window
 {
-    // WorldFactionsUIUtility's limit on factions shown in the world's faction list (verified on 1.7).
+    // WorldFactionsUIUtility's limit on factions shown in the world's faction list.
     private const int MaxVisibleFactions = 12;
     private const float RowHeight = 30f;
     private const float IconSize = 24f;
@@ -82,7 +82,7 @@ public class Dialog_NewFactions : Window
     {
         Text.Font = GameFont.Medium;
         Rect title = new Rect(inRect.x, inRect.y, inRect.width, 36f);
-        Widgets.Label(title, "VUIP.NewFactionsTitle".Translate());
+        Widgets.Label(title, TextCache.Key("VUIP.NewFactionsTitle"));
         Text.Font = GameFont.Small;
 
         if (introHeight < 0f || introWidth != inRect.width)
@@ -105,7 +105,7 @@ public class Dialog_NewFactions : Window
         Widgets.EndScrollView();
 
         Rect buttons = new Rect(inRect.x, inRect.yMax - ButtonHeight, inRect.width, ButtonHeight);
-        if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(4f, 0f), "VUIP.NewFactionsLater".Translate()))
+        if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(4f, 0f), TextCache.Key("VUIP.NewFactionsLater")))
         {
             Close();
         }

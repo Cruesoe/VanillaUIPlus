@@ -348,7 +348,9 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.WildYieldButchering>Butchering: {0}</VUIP.WildYieldButchering>
   <VUIP.WildYieldShearing>Shearing: {0} {1} every {2} days</VUIP.WildYieldShearing>
   <VUIP.ShowLeatherColumn>Show leather column</VUIP.ShowLeatherColumn>
-  <VUIP.ShowLeatherColumnTip>Adds a column showing the type of leather each animal yields when killed or hunted.</VUIP.ShowLeatherColumnTip>
+  <VUIP.ShowLeatherColumnTip>Adds a column to the Wildlife tab showing the amount and type of leather each animal yields when butchered, before the butcher's efficiency.</VUIP.ShowLeatherColumnTip>
+  <VUIP.ShowMeatColumn>Show meat column</VUIP.ShowMeatColumn>
+  <VUIP.ShowMeatColumnTip>Adds a column to the Wildlife tab showing the amount of meat each animal yields when butchered, before the butcher's efficiency. Hover over an amount to see the type of meat.</VUIP.ShowMeatColumnTip>
   <VUIP.HighlightCurrentWork>Highlight current work</VUIP.HighlightCurrentWork>
   <VUIP.HighlightCurrentWorkTip>Outlines the box in the Work tab for the work each colonist is doing right now.</VUIP.HighlightCurrentWorkTip>
   <VUIP.StorageFilterSection>Item filter tabs</VUIP.StorageFilterSection>
@@ -496,9 +498,9 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.ShowScheduleTimeLine>Current-time line on schedules</VUIP.ShowScheduleTimeLine>
   <VUIP.ShowScheduleTimeLineTip>Draws a thin white line across the pawn schedules at the current map's local time. The line moves continuously through the day. Enabled independently of the custom HUD.</VUIP.ShowScheduleTimeLineTip>
   <VUIP.GroupAnimalsBySpecies>Group animals by species</VUIP.GroupAnimalsBySpecies>
-  <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
+  <VUIP.GroupAnimalsBySpeciesTip>Groups the Animals tab by species under header rows showing each species' count. Species start collapsed, and the tab keeps the ones you expand or collapse until you load a game or return to the main menu. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. The controls on a header apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupAnimalsBySpeciesTip>
   <VUIP.GroupWildlifeBySpecies>Group wildlife by species</VUIP.GroupWildlifeBySpecies>
-  <VUIP.GroupWildlifeBySpeciesTip>Groups the Wildlife tab by species under header rows showing each species' count. Species start collapsed each time the tab opens. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. Each header shows the species' leather, revenge chances and predator icon, and its hunt and tame checkboxes apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupWildlifeBySpeciesTip>
+  <VUIP.GroupWildlifeBySpeciesTip>Groups the Wildlife tab by species under header rows showing each species' count. Species start collapsed, and the tab keeps the ones you expand or collapse until you load a game or return to the main menu. Click a header's name to expand or collapse it, or shift-click to expand or collapse every species. Each header shows the range of meat and leather the species' animals yield (while those columns are shown), its revenge chances and predator icon, and its hunt and tame checkboxes apply to every animal of that species. Column sorting applies within each species.</VUIP.GroupWildlifeBySpeciesTip>
   <VUIP.SpeciesGroupingOtherMod>Turned off while {0} groups this tab.</VUIP.SpeciesGroupingOtherMod>
   <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
   <VUIP.AnimalGroupCollapseTip>Click to collapse this species.\nShift-click to collapse every species.</VUIP.AnimalGroupCollapseTip>

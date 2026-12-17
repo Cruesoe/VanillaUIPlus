@@ -1,3 +1,4 @@
+using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -14,12 +15,14 @@ public sealed partial class Dialog_MainButtonSettings : Window
     private MainButtonLayoutEntry? selected;
     private MainButtonLayoutEntry? dragging;
     private Drop drop;
-    // Set when a name field edit hasn't been saved yet; saved on close.
+    // Set when a name or description edit hasn't been saved yet; saved on close.
     private bool unsaved;
+    private readonly Action confirmReset;
 
     public Dialog_MainButtonSettings(MainButtonLayoutEntry? select = null)
     {
         selected = select;
+        confirmReset = ConfirmReset;
         doCloseX = true;
         closeOnCancel = true;
         absorbInputAroundWindow = true;
@@ -49,7 +52,8 @@ public sealed partial class Dialog_MainButtonSettings : Window
     {
         Text.Font = GameFont.Small;
         drop = default;
-        DrawHeader(new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight));
+        SettingsWidgets.Header(new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight), TextCache.Key("VUIP.ConfigureMainBar"),
+            TextCache.Key("VUIP.ResetSection"), TextCache.Key("VUIP.SectionMainBarResetTip"), confirmReset);
 
         float y = inRect.y + HeaderHeight + 8f;
         Rect hint = new Rect(inRect.x, y, inRect.width, 24f);
@@ -68,24 +72,15 @@ public sealed partial class Dialog_MainButtonSettings : Window
         FinishDrag();
     }
 
-    private void DrawHeader(Rect row)
+    private void ConfirmReset()
     {
-        Rect resetRect = new Rect(row.xMax - 120f, row.y + 3f, 120f, 30f);
-        Text.Font = GameFont.Medium;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(new Rect(row.x, row.y, resetRect.x - row.x - 8f, row.height), TextCache.Key("VUIP.ConfigureMainBar"));
-        Text.Anchor = TextAnchor.UpperLeft;
-        Text.Font = GameFont.Small;
-        TooltipHandler.TipRegion(resetRect, TextCache.Key("VUIP.SectionMainBarResetTip"));
-        if (Widgets.ButtonText(resetRect, TextCache.Key("VUIP.ResetSection")))
-        {
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(TextCache.Key("VUIP.SectionMainBarResetTip"), () =>
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+            TextCache.Key("VUIP.ResetSectionConfirm", TextCache.Key("VUIP.SectionMainBar"), TextCache.Key("VUIP.SectionMainBarResetTip")), () =>
             {
                 MainButtonLayout.ResetToDefaults();
                 UiPlusMod.Instance.WriteSettings();
                 Select(null);
             }, destructive: true));
-        }
     }
 
     private void Select(MainButtonLayoutEntry? entry)

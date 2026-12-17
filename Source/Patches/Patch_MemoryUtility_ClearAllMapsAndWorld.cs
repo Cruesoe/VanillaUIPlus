@@ -11,13 +11,14 @@ public static class Patch_MemoryUtility_ClearAllMapsAndWorld
         DesignatorOverlay.RestoreAll();
         PawnReadout.Forget();
         PawnReadoutDrawer.Forget();
-        PawnReadoutDrawer.ForgetCreature();
         GrowingZoneReadout.Forget();
         ObjectReadout.Forget();
         PlayButtonDefaults.Forget();
         GearSnapshot.Forget();
         GearDollDrawer.Forget();
         WildAnimalYields.Forget();
+        ButcherYields.Forget();
+        AnimalGroups.CollapseAll();
         AlertDrawer.Forget();
         Alert_HostilesPresent.Forget();
         WorldDominationThreat.Forget();

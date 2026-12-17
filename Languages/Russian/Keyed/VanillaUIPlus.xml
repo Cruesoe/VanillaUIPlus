@@ -299,6 +299,27 @@
   <VUIP.GearSlotHandsTip>Перчатки</VUIP.GearSlotHandsTip>
   <VUIP.GearSlotUtility>Пояс</VUIP.GearSlotUtility>
   <VUIP.GearSlotUtilityTip>Пояса и рюкзаки</VUIP.GearSlotUtilityTip>
+  <VUIP.GearSlotFace>Лицо</VUIP.GearSlotFace>
+  <VUIP.GearSlotExtra>Дополнительно</VUIP.GearSlotExtra>
+  <VUIP.GearSlotWeapon>Оружие</VUIP.GearSlotWeapon>
+  <VUIP.GearUnarmed>Без оружия</VUIP.GearUnarmed>
+  <VUIP.GearSlotCoveredBy>{0}: закрыто предметом {1}</VUIP.GearSlotCoveredBy>
+  <VUIP.GearRangeTiles>{0} клеток</VUIP.GearRangeTiles>
+  <VUIP.GearOverviewComfort>Комфорт</VUIP.GearOverviewComfort>
+  <VUIP.GearOverviewMelee>Ближний бой</VUIP.GearOverviewMelee>
+  <VUIP.GearOverviewRanged>Дальний бой</VUIP.GearOverviewRanged>
+  <VUIP.GearOverviewRange>Дальность</VUIP.GearOverviewRange>
+  <VUIP.GearShowList>Список</VUIP.GearShowList>
+  <VUIP.GearShowListTip>Показать снаряжение списком.</VUIP.GearShowListTip>
+  <VUIP.GearShowDoll>Манекен</VUIP.GearShowDoll>
+  <VUIP.GearShowDollTip>Показать снаряжение на манекене.</VUIP.GearShowDollTip>
+  <VUIP.GearMenuInfo>Информация</VUIP.GearMenuInfo>
+  <VUIP.GearMenuWear>Надеть</VUIP.GearMenuWear>
+  <VUIP.GearMenuEquip>Взять в руки</VUIP.GearMenuEquip>
+  <VUIP.GearMenuToInventory>Убрать в инвентарь</VUIP.GearMenuToInventory>
+  <VUIP.GearMenuForce>Носить обязательно</VUIP.GearMenuForce>
+  <VUIP.GearMenuUnforce>Не носить обязательно</VUIP.GearMenuUnforce>
+  <VUIP.GearItemClickTip>Нажмите, чтобы открыть действия.</VUIP.GearItemClickTip>
   <VUIP.GearSlotEmpty>Пусто</VUIP.GearSlotEmpty>
   <VUIP.GearSlotClickTip>Нажмите, чтобы выбрать одежду для этого места.</VUIP.GearSlotClickTip>
   <VUIP.GearSlotNudity>{0} ({1} настроение)</VUIP.GearSlotNudity>
@@ -325,7 +346,11 @@
   <VUIP.WildYieldButchering>Разделка: {0}</VUIP.WildYieldButchering>
   <VUIP.WildYieldShearing>Стрижка: {0} {1} каждые {2} дней</VUIP.WildYieldShearing>
   <VUIP.ShowLeatherColumn>Показать колонку Кожа</VUIP.ShowLeatherColumn>
-  <VUIP.ShowLeatherColumnTip>Добавляет столбец, в котором указывается тип кожи, получаемой от каждого животного при его убое или добыче.</VUIP.ShowLeatherColumnTip>
+  <VUIP.ShowLeatherColumnTip>Добавляет на вкладку «Дикая природа» столбец с количеством и типом кожи, получаемой от каждого животного при разделке, без учёта эффективности разделки.</VUIP.ShowLeatherColumnTip>
+  <VUIP.ShowMeatColumn>Показать колонку Мясо</VUIP.ShowMeatColumn>
+  <VUIP.ShowMeatColumnTip>Добавляет на вкладку «Дикая природа» столбец с количеством мяса, получаемого от каждого животного при разделке, без учёта эффективности разделки. Наведите курсор на число, чтобы увидеть тип мяса.</VUIP.ShowMeatColumnTip>
+  <VUIP.HighlightCurrentWork>Выделять текущую работу</VUIP.HighlightCurrentWork>
+  <VUIP.HighlightCurrentWorkTip>Обводит на вкладке «Работа» ячейку той работы, которой каждый колонист занят прямо сейчас.</VUIP.HighlightCurrentWorkTip>
   <VUIP.StorageFilterSection>Вкладки фильтра товаров</VUIP.StorageFilterSection>
   <VUIP.CollapseFilterCategories>Категории фильтров по умолчанию свернуты</VUIP.CollapseFilterCategories>
   <VUIP.CollapseFilterCategoriesTip>Vanilla открывает первую категорию товаров (обычно «Продукты») в каждом фильтре товаров, а запас отображает те категории, которые остались открытыми в последнем фильтре. Если эта опция включена, при запуске RimWorld все категории будут закрыты; после этого фильтры сохраняют те категории, которые были открыты в последний раз.</VUIP.CollapseFilterCategoriesTip>
@@ -335,6 +360,24 @@
   <VUIP.ResizeFilterTabTip>Открывает вкладку «Фильтр хранилища» с фиксированным размером вместо тесного стандартного варианта, благодаря чему без прокрутки отображается больше категорий.</VUIP.ResizeFilterTabTip>
   <VUIP.FilterTabWidth>Ширина</VUIP.FilterTabWidth>
   <VUIP.FilterTabHeight>Высота</VUIP.FilterTabHeight>
+  <VUIP.QuickDialSection>Быстрый круг</VUIP.QuickDialSection>
+  <VUIP.QuickDialEnabled>Быстрый круг по правому щелчку</VUIP.QuickDialEnabled>
+  <VUIP.QuickDialEnabledTip>Правый щелчок по карте, когда ничего не выбрано, открывает вокруг курсора круг с избранными кнопками архитектора вместо вкладки «Архитектор». Нажмите на кнопку или удерживайте правую кнопку мыши, наведите на нужную и отпустите. Центр круга открывает вкладку «Архитектор».\n\nЧтобы добавить кнопку в избранное, щёлкните по ней правой кнопкой на вкладке «Архитектор» и выберите «Добавить в быстрый круг». Если избранного нет, правый щелчок открывает вкладку «Архитектор», как обычно.</VUIP.QuickDialEnabledTip>
+  <VUIP.QuickDialSteppedAside>Отключено, пока {0} открывает своё колесо по правому щелчку.</VUIP.QuickDialSteppedAside>
+  <VUIP.QuickDialSummary>Избранное: {0}</VUIP.QuickDialSummary>
+  <VUIP.QuickDialFavorites>Упорядочить избранное</VUIP.QuickDialFavorites>
+  <VUIP.QuickDialOrderHint>Перетащите кнопку, чтобы изменить её место. Первая стоит вверху внутреннего кольца, остальные идут по часовой стрелке: 6 на внутреннем кольце, 12 на среднем и 18 на внешнем. В круге показываются первые {0}.</VUIP.QuickDialOrderHint>
+  <VUIP.QuickDialOverflowTip>В круге показываются только первые {0} избранных кнопок. Перетащите эту выше, чтобы она попала в круг.</VUIP.QuickDialOverflowTip>
+  <VUIP.QuickDialNone>Избранного пока нет. Щёлкните правой кнопкой по кнопке на вкладке «Архитектор» и выберите «Добавить в быстрый круг».</VUIP.QuickDialNone>
+  <VUIP.QuickDialMissing>Нет в этом списке модов</VUIP.QuickDialMissing>
+  <VUIP.QuickDialClearConfirm>Убрать все избранные кнопки из быстрого круга?</VUIP.QuickDialClearConfirm>
+  <VUIP.QuickDialAdd>Добавить в быстрый круг</VUIP.QuickDialAdd>
+  <VUIP.QuickDialRemove>Убрать из быстрого круга</VUIP.QuickDialRemove>
+  <VUIP.QuickDialHubTip>Открыть вкладку «Архитектор».</VUIP.QuickDialHubTip>
+  <VUIP.QuickDialNeedsResearch>Требуется исследование: {0}</VUIP.QuickDialNeedsResearch>
+  <VUIP.QuickDialUnavailable>Сейчас недоступно.</VUIP.QuickDialUnavailable>
+  <VUIP.QuickDialNotAllowed>Запрещено в этом сценарии.</VUIP.QuickDialNotAllowed>
+  <VUIP.PartQuickDial>Быстрый круг</VUIP.PartQuickDial>
   <VUIP.SearchSection>Карта и поиск по всему миру</VUIP.SearchSection>
   <VUIP.GroupSearchResults>Результаты группового поиска</VUIP.GroupSearchResults>
   <VUIP.GroupSearchResultsTip>В диалоговых окнах «Карта» и «Поиск по миру» результаты отображаются в виде групп по типу (например, все стальные объекты вместе) с указанием количества. Щелкните по группе, чтобы раскрыть или свернуть её. При наведении курсора на группу на карте курсор указывает на каждый объект в ней.</VUIP.GroupSearchResultsTip>
@@ -410,6 +453,21 @@
   <VUIP.WorldQueryFeature>Особенность</VUIP.WorldQueryFeature>
   <VUIP.WorldQueryAnyAnimal>Любое животное</VUIP.WorldQueryAnyAnimal>
   <VUIP.ResourceReadoutSection>Отображение ресурсов (вверху слева)</VUIP.ResourceReadoutSection>
+  <VUIP.PartsFailedSection>Отключено после ошибки</VUIP.PartsFailedSection>
+  <VUIP.PartFailed>{0}: произошла ошибка, и до конца сеанса показывается вариант из основной игры: {1}</VUIP.PartFailed>
+  <VUIP.PartRestore>Снова включить: {0}</VUIP.PartRestore>
+  <VUIP.PartHud>Интерфейс в правом нижнем углу</VUIP.PartHud>
+  <VUIP.PartAlerts>Предупреждения</VUIP.PartAlerts>
+  <VUIP.PartLetters>Письма</VUIP.PartLetters>
+  <VUIP.PartPawnPane>Панель осмотра пешки</VUIP.PartPawnPane>
+  <VUIP.PartGrowingZonePane>Панель зоны выращивания</VUIP.PartGrowingZonePane>
+  <VUIP.PartObjectPane>Панель осмотра объекта</VUIP.PartObjectPane>
+  <VUIP.PartGearTab>Вкладка «Снаряжение»</VUIP.PartGearTab>
+  <VUIP.PartAnimalGroups>Группировка по видам</VUIP.PartAnimalGroups>
+  <VUIP.PartMainBar>Главная панель</VUIP.PartMainBar>
+  <VUIP.PartResourceReadout>Список ресурсов</VUIP.PartResourceReadout>
+  <VUIP.PartSearchDialogs>Поиск по карте и миру</VUIP.PartSearchDialogs>
+  <VUIP.SteppedAside>Отключено, пока активен {0}: он делает то же самое.</VUIP.SteppedAside>
   <VUIP.CountHiddenInTotals>Включить скрытые ресурсы в итоговые показатели по категориям</VUIP.CountHiddenInTotals>
   <VUIP.CountHiddenInTotalsTip>Когда скрытый ресурс включен, он по-прежнему учитывается в общем количестве ресурсов той категории, к которой он относится. Когда он выключен, в итоговые показатели категории включаются только те ресурсы, которые отображаются.</VUIP.CountHiddenInTotalsTip>
   <VUIP.ShowZeroResources>Показать ресурсы с количеством, равным нулю</VUIP.ShowZeroResources>
@@ -418,6 +476,12 @@
   <VUIP.ResourceCountAllOnMapTip>Учитываются все объекты, расположенные на карте (за исключением тех, что находятся в зоне тумана), а не только те, что хранятся в складе. В случае категории это относится ко всему, что входит в её состав.</VUIP.ResourceCountAllOnMapTip>
   <VUIP.ResourceCountAllInherited>указать категорию</VUIP.ResourceCountAllInherited>
   <VUIP.ResourceCountingAllTip>Учитывать всё, что есть на карте, а не только то, что находится на складе.</VUIP.ResourceCountingAllTip>
+  <VUIP.ResourceTipInStorage>На складе: {0}</VUIP.ResourceTipInStorage>
+  <VUIP.ResourceTipOnMap>На карте: {0} (всё, а не только на складе)</VUIP.ResourceTipOnMap>
+  <VUIP.ResourceTipOutsideStorage>В других местах карты: {0}</VUIP.ResourceTipOutsideStorage>
+  <VUIP.ResourceTipValue>Стоимость: {0}</VUIP.ResourceTipValue>
+  <VUIP.ResourceTipHelp>Нажмите, чтобы перейти к месту хранения, ещё раз — к следующей стопке. Перетащите, чтобы переместить. Правый щелчок — действия.</VUIP.ResourceTipHelp>
+  <VUIP.ResourceNoneToJumpTo>Нет ресурса «{0}», к которому можно перейти.</VUIP.ResourceNoneToJumpTo>
   <VUIP.ReturnResourceToGroup>Вернуться в исходную группу</VUIP.ReturnResourceToGroup>
   <VUIP.ResourceMoveIntoItself>Категорию нельзя переместить внутри самой себя.</VUIP.ResourceMoveIntoItself>
   <VUIP.ResetResourceOrder>Сбросить порядок ресурсов</VUIP.ResetResourceOrder>
@@ -432,9 +496,9 @@
   <VUIP.ShowScheduleTimeLine>Линия «Текущее время» в расписаниях</VUIP.ShowScheduleTimeLine>
   <VUIP.ShowScheduleTimeLineTip>Рисует тонкую белую линию по графику ходов пешек в соответствии с местным временем на текущей карте. Линия непрерывно перемещается в течение дня. Включается независимо от настраиваемого HUD.</VUIP.ShowScheduleTimeLineTip>
   <VUIP.GroupAnimalsBySpecies>Сгруппировать животных по видам</VUIP.GroupAnimalsBySpecies>
-  <VUIP.GroupAnimalsBySpeciesTip>На вкладке «Животные» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. При каждом открытии вкладки список видов по умолчанию свернут. Щелкните название заголовка, чтобы развернуть или свернуть список. Элементы управления в заголовке применяются ко всем животным данного вида. Сортировка по столбцам осуществляется внутри каждого вида..</VUIP.GroupAnimalsBySpeciesTip>
+  <VUIP.GroupAnimalsBySpeciesTip>На вкладке «Животные» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. Сначала все виды свернуты, а вкладка запоминает, какие из них вы развернули или свернули, пока вы не загрузите игру или не вернётесь в главное меню. Щелкните название заголовка, чтобы развернуть или свернуть список. Элементы управления в заголовке применяются ко всем животным данного вида. Сортировка по столбцам осуществляется внутри каждого вида..</VUIP.GroupAnimalsBySpeciesTip>
   <VUIP.GroupWildlifeBySpecies>Сгруппировать диких животных по видам</VUIP.GroupWildlifeBySpecies>
-  <VUIP.GroupWildlifeBySpeciesTip>На вкладке «Дикая природа» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. При каждом открытии вкладки список видов сначала свернут. Щелкните название заголовка, чтобы развернуть или свернуть его. В каждом заголовке отображаются кожа, шансы на месть и значок хищника данного вида, а флажки «Охота» и «Приручение» применяются ко всем животным этого вида. Сортировка по столбцам применяется внутри каждого вида..</VUIP.GroupWildlifeBySpeciesTip>
+  <VUIP.GroupWildlifeBySpeciesTip>На вкладке «Дикая природа» данные сгруппированы по видам под строками заголовков, в которых указано количество особей каждого вида. Сначала все виды свернуты, а вкладка запоминает, какие из них вы развернули или свернули, пока вы не загрузите игру или не вернётесь в главное меню. Щелкните название заголовка, чтобы развернуть или свернуть его. В каждом заголовке отображаются диапазон мяса и кожи, получаемых от животных вида (если эти столбцы показаны), шансы на месть и значок хищника данного вида, а флажки «Охота» и «Приручение» применяются ко всем животным этого вида. Сортировка по столбцам применяется внутри каждого вида..</VUIP.GroupWildlifeBySpeciesTip>
   <VUIP.SpeciesGroupingOtherMod>Отключено, пока мод {0} группирует содержимое этой вкладки.</VUIP.SpeciesGroupingOtherMod>
   <VUIP.AnimalGroupHeader>{0} ({1})</VUIP.AnimalGroupHeader>
   <VUIP.AnimalGroupCollapseTip>Нажмите, чтобы скрыть информацию об этом виде.</VUIP.AnimalGroupCollapseTip>
@@ -573,8 +637,12 @@
   <VUIP.MaxLetterSlotsTip>Ограничивает количество строк, занимаемых стопкой писем. Старые письма, выходящие за пределы этого ограничения, группируются в одну строку-пачку, которая учитывается как одна из строк. При настройке «без ограничения» (по умолчанию) письма объединяются в пачки только тогда, когда для них не хватает места..</VUIP.MaxLetterSlotsTip>
   <VUIP.ReverseOrder>Обратное оповещение и порядок букв</VUIP.ReverseOrder>
   <VUIP.ReverseOrderTip>Размещает письма над оповещениями и переворачивает оба списка. Самые новые письма оказываются вверху, а критические оповещения — ближе к HUD.</VUIP.ReverseOrderTip>
+  <VUIP.RightAlignHudText>Выравнивать текст интерфейса по правому краю</VUIP.RightAlignHudText>
+  <VUIP.RightAlignHudTextTip>Выравнивает предупреждения, письма, дату, температуру и богатство по правому краю экрана, а значки писем ставит справа. Подходит для прозрачного фона панели.</VUIP.RightAlignHudTextTip>
   <VUIP.BarOpacity>Прозрачность фона: {0}%</VUIP.BarOpacity>
   <VUIP.BarOpacityTip>Насколько темные полосы за уведомлениями, письмами и правым HUD. Нолевое скрывает эти полосы.</VUIP.BarOpacityTip>
+  <VUIP.StaticLetters>Неподвижные письма</VUIP.StaticLetters>
+  <VUIP.StaticLettersTip>Письма появляются на месте и не двигаются: без выезда, свечения и подпрыгивания.</VUIP.StaticLettersTip>
   <VUIP.HudWidth>HUD ширина: {0}px</VUIP.HudWidth>
   <VUIP.HudWidthTip>Какова ширина правых полос HUD (предупреждения, буквы, скорость, время, дата, температура).</VUIP.HudWidthTip>
   <VUIP.ColorTemperature>Цветовая температура</VUIP.ColorTemperature>
@@ -597,6 +665,25 @@
   <VUIP.WorldThreatMid>Средняя</VUIP.WorldThreatMid>
   <VUIP.WorldThreatLate>Поздняя</VUIP.WorldThreatLate>
   <VUIP.ColonyWealthTip>Богатство колонии: {0}\nВещи: {1}\nСтроения: {2}\nПешки: {3}</VUIP.ColonyWealthTip>
+  <VUIP.WealthTipRaids>Набеги</VUIP.WealthTipRaids>
+  <VUIP.WealthTipRaidWealth>Богатство для набегов: {0} (постройки по половинной стоимости)</VUIP.WealthTipRaidWealth>
+  <VUIP.WealthTipRaidWealthFixed>Богатство для набегов: {0} (фиксированный режим, зависит от возраста колонии)</VUIP.WealthTipRaidWealthFixed>
+  <VUIP.WealthTipRaidWealthAway>Богатство для набегов: {0} (снаряжение ваших колонистов и животные здесь)</VUIP.WealthTipRaidWealthAway>
+  <VUIP.WealthTipThreatPoints>Очки угрозы сейчас: {0}</VUIP.WealthTipThreatPoints>
+  <VUIP.WealthTipFromPoints>{0} от {1} очков: {2}</VUIP.WealthTipFromPoints>
+  <VUIP.WealthTipSieges>Осады</VUIP.WealthTipSieges>
+  <VUIP.WealthTipSappers>Сапёры</VUIP.WealthTipSappers>
+  <VUIP.WealthTipBreachers>Взломщики</VUIP.WealthTipBreachers>
+  <VUIP.WealthTipMechClusters>Кластеры механоидов</VUIP.WealthTipMechClusters>
+  <VUIP.WealthTipExpectations>Ожидания: {0}</VUIP.WealthTipExpectations>
+  <VUIP.WealthTipNextExpectation>Повысятся до уровня «{0}» при {1}</VUIP.WealthTipNextExpectation>
+  <VUIP.WealthTipHighestExpectation>Уже на высшем уровне</VUIP.WealthTipHighestExpectation>
+  <VUIP.WealthTipOther>Гости и задания</VUIP.WealthTipOther>
+  <VUIP.WealthTipVisitorGifts>Подарки гостей: шанс до {0} за визит, стоимостью {1}–{2}</VUIP.WealthTipVisitorGifts>
+  <VUIP.WealthTipTribute>Сборщики дани от {0}: {1}</VUIP.WealthTipTribute>
+  <VUIP.WealthTipArchonexus>Задание архонексуса от {0}: {1} (все колонии: {2})</VUIP.WealthTipArchonexus>
+  <VUIP.WealthTipReached>достигнуто</VUIP.WealthTipReached>
+  <VUIP.WealthTipNotYet>ещё нет</VUIP.WealthTipNotYet>
   <VUIP.DisableUltrafast>Скрыть ультра скорость</VUIP.DisableUltrafast>
   <VUIP.DisableUltrafastTip>Удаляет четвертую кнопку скорости и соответствующую ей клавишу, как в исходной версии. В режиме разработки по-прежнему можно использовать клавишу ультрафаст.</VUIP.DisableUltrafastTip>
   <VUIP.EventSpeedSetting>Скорость Эвентов: {0}</VUIP.EventSpeedSetting>
@@ -626,6 +713,8 @@
   <VUIP.PlayButtonDefaultNone>В новых играх: не задано</VUIP.PlayButtonDefaultNone>
   <VUIP.PlayButtonsShowAll>Показать все</VUIP.PlayButtonsShowAll>
   <VUIP.PlayButtonsHideAll>Скрыть все</VUIP.PlayButtonsHideAll>
+  <VUIP.PlayButtonsCollapse>Скрыть кнопки и переключатели наложений на этой панели. Их горячие клавиши продолжают работать.</VUIP.PlayButtonsCollapse>
+  <VUIP.PlayButtonsExpand>Показать кнопки и переключатели наложений на этой панели.</VUIP.PlayButtonsExpand>
   <VUIP.PlayButtonSettingsTip>Настройки Vanilla UI+.</VUIP.PlayButtonSettingsTip>
   <VUIP.ClearSnoozes>Очистить дремоту</VUIP.ClearSnoozes>
   <VUIP.ClearSnoozesDone>Сброшено отложенных уведомлений {0} .</VUIP.ClearSnoozesDone>
@@ -656,6 +745,69 @@
   <VUIP.AtmosphereOxygenTip>Кислород: {0}%</VUIP.AtmosphereOxygenTip>
   <VUIP.AtmosphereSoilTip>Вода в почве: {0} of {1} mm</VUIP.AtmosphereSoilTip>
   <VUIP.AtmosphereNoSoilTip>В почве нет воды.</VUIP.AtmosphereNoSoilTip>
+  <VUIP.SectionHud>Интерфейс в правом нижнем углу</VUIP.SectionHud>
+  <VUIP.SectionHudResetTip>Вернуть настройки интерфейса к значениям по умолчанию. Видимость кнопок показа и их начальные состояния в новых играх тоже сбрасываются.</VUIP.SectionHudResetTip>
+  <VUIP.SectionAlerts>Предупреждения и письма</VUIP.SectionAlerts>
+  <VUIP.SectionAlertsResetTip>Вернуть настройки предупреждений и писем к значениям по умолчанию. Отложенные предупреждения сохраняются.</VUIP.SectionAlertsResetTip>
+  <VUIP.SectionInspect>Панель осмотра</VUIP.SectionInspect>
+  <VUIP.SectionInspectResetTip>Вернуть настройки панели осмотра к значениям по умолчанию.</VUIP.SectionInspectResetTip>
+  <VUIP.SectionPawnPane>Панель осмотра пешки</VUIP.SectionPawnPane>
+  <VUIP.SectionPawnPaneResetTip>Вернуть настройки панели осмотра пешки к значениям по умолчанию.</VUIP.SectionPawnPaneResetTip>
+  <VUIP.PawnPaneContentSection>Что показывать</VUIP.PawnPaneContentSection>
+  <VUIP.PawnPaneButtonsSection>Кнопки и значки</VUIP.PawnPaneButtonsSection>
+  <VUIP.SectionGearTab>Вкладка «Снаряжение»</VUIP.SectionGearTab>
+  <VUIP.SectionGearTabResetTip>Снова включить улучшенную вкладку «Снаряжение» с манекеном.</VUIP.SectionGearTabResetTip>
+  <VUIP.SectionPawnTables>Таблицы пешек</VUIP.SectionPawnTables>
+  <VUIP.SectionPawnTablesResetTip>Вернуть настройки таблиц пешек к значениям по умолчанию и удалить сохранённые настройки по умолчанию для новых колонистов и рабов.</VUIP.SectionPawnTablesResetTip>
+  <VUIP.SectionMapTools>Инструменты карты</VUIP.SectionMapTools>
+  <VUIP.SectionMapToolsResetTip>Вернуть настройки инструментов карты к значениям по умолчанию. Также сбрасываются порядок ресурсов, скрытые ресурсы и подсчитываемые категории. Избранное быстрого круга и сохранённые поиски по миру сохраняются.</VUIP.SectionMapToolsResetTip>
+  <VUIP.SectionKeys>Горячие клавиши и режим разработчика</VUIP.SectionKeys>
+  <VUIP.SectionKeysResetTip>Снова включить горячие клавиши и вернуть смещение панели колонистов в режиме разработчика.</VUIP.SectionKeysResetTip>
+  <VUIP.SectionMainBar>Главная панель</VUIP.SectionMainBar>
+  <VUIP.SectionMainBarResetTip>Вернуть расположение главной панели к значению по умолчанию.</VUIP.SectionMainBarResetTip>
+  <VUIP.SectionNewGame>Главное меню и новые игры</VUIP.SectionNewGame>
+  <VUIP.SectionNewGameResetTip>Вернуть настройки главного меню и списка сценариев к значениям по умолчанию и удалить сохранённые настройки рассказчика, мира и наград за задания.</VUIP.SectionNewGameResetTip>
+  <VUIP.ResetSection>Сбросить</VUIP.ResetSection>
+  <VUIP.ResetSectionConfirm>Сбросить раздел «{0}»?\n\n{1}</VUIP.ResetSectionConfirm>
+  <VUIP.ResourceReadoutUnchanged>Порядок ресурсов, скрытые ресурсы и подсчитываемые категории уже по умолчанию.</VUIP.ResourceReadoutUnchanged>
+  <VUIP.MainBarPreviewHint>Так будет выглядеть ваша панель. Нажмите на кнопку, чтобы выбрать её, или перетащите вдоль панели, чтобы переместить.</VUIP.MainBarPreviewHint>
+  <VUIP.MainBarPreviewEmpty>На панели ничего нет.</VUIP.MainBarPreviewEmpty>
+  <VUIP.MainBarGroupBar>На панели</VUIP.MainBarGroupBar>
+  <VUIP.MainBarGroupHidden>Скрытые</VUIP.MainBarGroupHidden>
+  <VUIP.MainBarMenuEmpty>Пусто: перетащите сюда вкладки</VUIP.MainBarMenuEmpty>
+  <VUIP.MainBarHiddenEmpty>Скрытых вкладок нет: перетащите сюда вкладки, чтобы скрыть их</VUIP.MainBarHiddenEmpty>
+  <VUIP.MainBarHiddenByMod>скрыта своим модом</VUIP.MainBarHiddenByMod>
+  <VUIP.MainBarMenuCount>Вкладок: {0}</VUIP.MainBarMenuCount>
+  <VUIP.MainBarSelectHint>Выберите вкладку или меню в списке или на панели, чтобы изменить их.</VUIP.MainBarSelectHint>
+  <VUIP.MainBarLookHeading>Вид</VUIP.MainBarLookHeading>
+  <VUIP.MainBarLookIconOnly>Только значок (половина ширины)</VUIP.MainBarLookIconOnly>
+  <VUIP.MainBarLookIconAndText>Значок и текст</VUIP.MainBarLookIconAndText>
+  <VUIP.MainBarLookTextOnly>Только текст</VUIP.MainBarLookTextOnly>
+  <VUIP.MainBarNameLabel>Название</VUIP.MainBarNameLabel>
+  <VUIP.MainBarDefaultName>Название по умолчанию</VUIP.MainBarDefaultName>
+  <VUIP.MainBarDefaultNameTip>Вернуть игровое название этой вкладки, «{0}», которое следует языку игры.</VUIP.MainBarDefaultNameTip>
+  <VUIP.MainBarIconLabel>Значок</VUIP.MainBarIconLabel>
+  <VUIP.MainBarCustomize>Настроить...</VUIP.MainBarCustomize>
+  <VUIP.MainBarDescriptionHeading>Описание</VUIP.MainBarDescriptionHeading>
+  <VUIP.MainBarDescriptionTip>Показывается при наведении на это меню на панели. Оставьте пустым, чтобы подсказки не было.</VUIP.MainBarDescriptionTip>
+  <VUIP.MainBarDescriptionMoreTip>Показывается при наведении на «Ещё» на панели. Оставьте пустым для текста по умолчанию.</VUIP.MainBarDescriptionMoreTip>
+  <VUIP.MainBarChangeIcon>Сменить значок...</VUIP.MainBarChangeIcon>
+  <VUIP.MainBarPlaceHeading>Где находится</VUIP.MainBarPlaceHeading>
+  <VUIP.MainBarPlaceBar>На панели</VUIP.MainBarPlaceBar>
+  <VUIP.MainBarPlaceMenu>В меню</VUIP.MainBarPlaceMenu>
+  <VUIP.MainBarPlaceHidden>Скрыта</VUIP.MainBarPlaceHidden>
+  <VUIP.MainBarChooseMenu>Выберите меню</VUIP.MainBarChooseMenu>
+  <VUIP.MainBarShowModHidden>Показывать, даже если мод её скрывает</VUIP.MainBarShowModHidden>
+  <VUIP.MainBarShowModHiddenTip>Мод этой вкладки решает, показывать ли её. Если отмечено, она всегда стоит там, куда вы её поместили; если нет — появляется, только пока мод её показывает.</VUIP.MainBarShowModHiddenTip>
   <VUIP.HideSpeedButtons>Скрыть кнопки скорости</VUIP.HideSpeedButtons>
   <VUIP.HideSpeedButtonsTip>Скрывает кнопки паузы и регулировки скорости. Клавиша пробела и клавиши скорости (1–4) по-прежнему работают.</VUIP.HideSpeedButtonsTip>
+  <VUIP.PlayButtonShow>Показывать на панели</VUIP.PlayButtonShow>
+  <VUIP.PlayButtonHide>Скрыть с панели</VUIP.PlayButtonHide>
+  <VUIP.PlayButtonShown>Показана на панели</VUIP.PlayButtonShown>
+  <VUIP.PlayButtonHidden>Скрыта с панели</VUIP.PlayButtonHidden>
+  <VUIP.PlayButtonCurrent>{0} (сейчас)</VUIP.PlayButtonCurrent>
+  <VUIP.PlayButtonCellHint>Нажмите, чтобы переключить, правый щелчок — выбрать.</VUIP.PlayButtonCellHint>
+  <VUIP.PlayButtonDefaultsUseCurrentTip>Новые игры начинаются с каждым переключателем в том же положении, что и в этой игре.</VUIP.PlayButtonDefaultsUseCurrentTip>
+  <VUIP.PlayButtonDefaultsClearTip>Оставить начальное положение всех переключателей на усмотрение игры.</VUIP.PlayButtonDefaultsClearTip>
+  <VUIP.RequiresSettingOff>Требуется, чтобы «{0}» было выключено.</VUIP.RequiresSettingOff>
 </LanguageData>

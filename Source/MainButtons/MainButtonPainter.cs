@@ -22,7 +22,7 @@ public static class MainButtonPainter
     private static readonly List<Window> OpenedWindows = new List<Window>();
     private static readonly HashSet<Window> WindowsBefore = new HashSet<Window>();
 
-    public static MainButtonDef? OpenedBy { get; private set; }
+    private static MainButtonDef? openedBy;
 
     public static int ActivatedOnFrame { get; private set; } = -1;
 
@@ -30,7 +30,7 @@ public static class MainButtonPainter
     {
         OpenedWindows.Clear();
         WindowsBefore.Clear();
-        OpenedBy = null;
+        openedBy = null;
     }
 
     public static bool AnyOpened()
@@ -54,7 +54,7 @@ public static class MainButtonPainter
         }
 
         OpenedWindows.Clear();
-        OpenedBy = null;
+        openedBy = null;
     }
 
     // Clicking the button whose window is open closes it; any other button first closes the last button's windows.
@@ -62,7 +62,7 @@ public static class MainButtonPainter
     {
         ActivatedOnFrame = Time.frameCount;
         WindowStack stack = Find.WindowStack;
-        if (OpenedBy == def && AnyOpened())
+        if (openedBy == def && AnyOpened())
         {
             if (Find.MainTabsRoot.OpenTab == def)
             {
@@ -98,7 +98,7 @@ public static class MainButtonPainter
             return;
         }
 
-        OpenedBy = def;
+        openedBy = def;
         // A mod button's own window replaces an open vanilla tab, as one tab replaces another
         if (tabBefore != null && tabBefore != def && Find.MainTabsRoot.OpenTab == tabBefore)
         {
@@ -225,7 +225,8 @@ public static class MainButtonPainter
         string shortened,
         bool disabled,
         float barPercent,
-        MainButtonDef? activate = null)
+        MainButtonDef? activate = null,
+        MainButtonDrawCache? drawCache = null)
     {
         Text.Font = GameFont.Small;
         Texture2D? icon = ResolveIcon(def, entry);
@@ -247,7 +248,7 @@ public static class MainButtonPainter
         float textLeft = -1f;
         if (showText)
         {
-            MainButtonDrawCache cache = entry.DrawCache;
+            MainButtonDrawCache cache = drawCache ?? entry.DrawCache;
             if (cache.Width != rect.width || cache.Look != look || cache.Label != label || cache.IconPath != entry.iconPath)
             {
                 if (!showIcon)

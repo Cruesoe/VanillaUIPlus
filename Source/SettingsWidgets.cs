@@ -178,6 +178,6 @@ public static class SettingsWidgets
             return tip;
         }
 
-        return tip.NullOrEmpty() ? lockedReason : tip + "\n\n" + lockedReason;
+        return tip.NullOrEmpty() ? lockedReason : TextCache.Joined(tip!, lockedReason);
     }
 }

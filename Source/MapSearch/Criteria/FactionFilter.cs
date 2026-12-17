@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -10,6 +9,11 @@ namespace VanillaUIPlus;
 /// <summary>A specific faction missing from the current game counts as any.</summary>
 public static class FactionFilter
 {
+    // Specific factions found in the current game; cleared on game unload or when the faction list changes.
+    private static readonly Dictionary<(int Id, string? Name), Faction?> Resolved = new Dictionary<(int, string?), Faction?>();
+    private static FactionManager? cachedManager;
+    private static int cachedFactionCount = -1;
+
     public static bool Matches(Faction? faction, FactionMatch match, int factionId, string? factionName)
     {
         if (faction == null)
@@ -78,6 +82,44 @@ public static class FactionFilter
     // Load IDs repeat between games, so the saved name must match too; searches saved without one match by ID alone.
     private static Faction? Specific(int factionId, string? factionName)
     {
-        return factionId < 0 ? null : Find.FactionManager?.AllFactions.FirstOrDefault(f => f.loadID == factionId && (factionName == null || f.Name == factionName));
+        FactionManager? manager = Find.FactionManager;
+        if (factionId < 0 || manager == null)
+        {
+            return null;
+        }
+
+        List<Faction> all = manager.AllFactionsListForReading;
+        if (manager != cachedManager || all.Count != cachedFactionCount)
+        {
+            Forget();
+            cachedManager = manager;
+            cachedFactionCount = all.Count;
+        }
+
+        (int, string?) key = (factionId, factionName);
+        if (Resolved.TryGetValue(key, out Faction? cached))
+        {
+            return cached;
+        }
+
+        Faction? found = null;
+        foreach (Faction faction in all)
+        {
+            if (faction.loadID == factionId && (factionName == null || faction.Name == factionName))
+            {
+                found = faction;
+                break;
+            }
+        }
+
+        Resolved[key] = found;
+        return found;
+    }
+
+    public static void Forget()
+    {
+        Resolved.Clear();
+        cachedManager = null;
+        cachedFactionCount = -1;
     }
 }

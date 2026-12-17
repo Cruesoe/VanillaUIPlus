@@ -431,7 +431,7 @@ public static class MainButtonLayout
         return TextCache.Key("VUIP.MainBarMore");
     }
 
-    private static MainButtonLayoutEntry? FindMenu(string id)
+    public static MainButtonLayoutEntry? FindMenu(string id)
     {
         List<MainButtonLayoutEntry> entries = UiPlusMod.Settings.mainButtons;
         for (int i = 0; i < entries.Count; i++)

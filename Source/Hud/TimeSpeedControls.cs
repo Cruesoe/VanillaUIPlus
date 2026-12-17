@@ -340,12 +340,7 @@ public static class TimeSpeedControls
 
     private static void AddEventSpeedOption(List<FloatMenuOption> options, EventSpeedMode mode, string labelKey)
     {
-        string label = labelKey.Translate();
-        if (UiPlusMod.Settings.eventSpeedMode == mode)
-        {
-            label += " ✓";
-        }
-
+        string label = UiWidgets.MarkCurrent(TextCache.Key(labelKey), UiPlusMod.Settings.eventSpeedMode == mode);
         options.Add(new FloatMenuOption(label, delegate
         {
             UiPlusMod.Settings.eventSpeedMode = mode;

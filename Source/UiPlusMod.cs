@@ -48,6 +48,10 @@ public class UiPlusMod : Mod
     private static TemperatureDisplayMode colorTemperatureMode;
     private static int colorTemperatureGeneration = -1;
 
+    // Readable key names, cleared when the language changes.
+    private static readonly Dictionary<int, string> KeyNames = new Dictionary<int, string>();
+    private static int keyNamesGeneration = -1;
+
     private static string? HudLocked => Settings.enabled ? null : SettingsWidgets.RequiresSetting("VUIP.Enabled");
 
     // In the order they appear on screen, top to bottom.
@@ -157,7 +161,7 @@ public class UiPlusMod : Mod
             if (Mouse.IsOver(switchRect))
             {
                 string tip = switchTipKey == null ? string.Empty : TextCache.Key(switchTipKey);
-                TooltipHandler.TipRegion(switchRect, switchLocked == null ? tip : tip + "\n\n" + switchLocked);
+                TooltipHandler.TipRegion(switchRect, switchLocked == null ? tip : tip.Length == 0 ? switchLocked : TextCache.Joined(tip, switchLocked));
             }
         }
 
@@ -328,7 +332,7 @@ public class UiPlusMod : Mod
         string? alertsLocked = StepAside.Reason(SteppedAsideFeature.Alerts);
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsAdded"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBleedingOutAlert"), ref Settings.showBleedingOutAlert, TextCache.Key("VUIP.ShowBleedingOutAlertTip"), alertsLocked);
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowHostilesPresentAlert"), ref Settings.showHostilesPresentAlert, TextCache.Key("VUIP.ShowHostilesPresentAlertTip"), alertsLocked ?? hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowHostilesPresentAlert"), ref Settings.showHostilesPresentAlert, TextCache.Key("VUIP.ShowHostilesPresentAlertTip"), alertsLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowTraderPresentAlert"), ref Settings.showTraderPresentAlert, TextCache.Key("VUIP.ShowTraderPresentAlertTip"), alertsLocked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowBatteriesLowAlert"), ref Settings.showBatteriesLowAlert, TextCache.Key("VUIP.ShowBatteriesLowAlertTip"), alertsLocked);
         string? batteryLocked = alertsLocked ?? (Settings.showBatteriesLowAlert ? null : SettingsWidgets.RequiresSetting("VUIP.ShowBatteriesLowAlert"));
@@ -344,9 +348,9 @@ public class UiPlusMod : Mod
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsVanilla"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HideLockedResearchBenchAlert"), ref Settings.hideLockedResearchBenchAlert, TextCache.Key("VUIP.HideLockedResearchBenchAlertTip"), alertsLocked);
 
-        // Snoozing is a right-click on the custom HUD's alerts; clearing is offered with snoozing off too, as turning it off leaves snoozes saved.
+        // Saved snoozes apply with the custom HUD off, so only the days slider, used by the HUD's right-click, needs it.
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.NotificationsSnooze"));
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.EnableSnooze"), ref Settings.enableSnooze, TextCache.Key("VUIP.EnableSnoozeTip"), hudLocked);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.EnableSnooze"), ref Settings.enableSnooze, TextCache.Key("VUIP.EnableSnoozeTip"));
         BeginNested(list);
         Settings.snoozeDays = Mathf.Clamp(Mathf.RoundToInt(SettingsWidgets.Slider(list,
             TextCache.Key("VUIP.SnoozeDays", Settings.snoozeDays.ToStringCached()), Settings.snoozeDays, 1f, 15f, TextCache.Key("VUIP.SnoozeDaysTip"),
@@ -440,6 +444,7 @@ public class UiPlusMod : Mod
             GroupedPawnsListsCompat.Handles(PawnTableDefOf.Animals) ? GroupedPawnsListsCompat.Reason : null);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.GroupWildlifeBySpecies"), ref Settings.groupWildlifeBySpecies, TextCache.Key("VUIP.GroupWildlifeBySpeciesTip"),
             GroupedPawnsListsCompat.Handles(PawnTableDefOf.Wildlife) ? GroupedPawnsListsCompat.Reason : null);
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowMeatColumn"), ref Settings.showMeatColumn, TextCache.Key("VUIP.ShowMeatColumnTip"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.ShowLeatherColumn"), ref Settings.showLeatherColumn, TextCache.Key("VUIP.ShowLeatherColumnTip"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.HighlightCurrentWork"), ref Settings.highlightCurrentWork, TextCache.Key("VUIP.HighlightCurrentWorkTip"));
 
@@ -640,7 +645,20 @@ public class UiPlusMod : Mod
     // The option's label with the key it is bound to, as set in the game's keyboard options.
     private static string KeybindLabel(string labelKey, KeyBindingDef def)
     {
-        string key = KeyPrefs.KeyPrefsData.GetBoundKeyCode(def, KeyPrefs.BindingSlot.A).ToStringReadable();
+        int generation = TextCache.Generation;
+        if (generation != keyNamesGeneration)
+        {
+            keyNamesGeneration = generation;
+            KeyNames.Clear();
+        }
+
+        KeyCode code = KeyPrefs.KeyPrefsData.GetBoundKeyCode(def, KeyPrefs.BindingSlot.A);
+        if (!KeyNames.TryGetValue((int)code, out string? key))
+        {
+            key = code.ToStringReadable();
+            KeyNames[(int)code] = key;
+        }
+
         return TextCache.Key("VUIP.KeybindWithAssignedKey", TextCache.Key(labelKey), key);
     }
 
@@ -839,6 +857,7 @@ public class UiPlusMod : Mod
         Settings.pawnPaneShowSelfTend = true;
         Settings.pawnPaneShowRename = true;
         Settings.pawnPaneShowIdentity = true;
+        Settings.pawnPaneNeedsView = false;
     }
 
     private static void ResetGearTab()
@@ -854,6 +873,7 @@ public class UiPlusMod : Mod
         Settings.shiftClickAssignAreaToAll = true;
         Settings.groupAnimalsBySpecies = true;
         Settings.groupWildlifeBySpecies = true;
+        Settings.showMeatColumn = true;
         Settings.showLeatherColumn = true;
         Settings.highlightCurrentWork = true;
         Settings.applyDefaultSchedule = true;
@@ -915,7 +935,6 @@ public class UiPlusMod : Mod
         Settings.rememberStoryteller = true;
         Settings.storytellerDefaults = null;
         Settings.worldDefaults = null;
-        Settings.defaultGoodwillRewards.Clear();
-        Settings.defaultRoyalFavorRewards.Clear();
+        QuestRewardDefaults.Clear();
     }
 }

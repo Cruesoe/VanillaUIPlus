@@ -4,7 +4,7 @@ using HarmonyLib;
 namespace VanillaUIPlus;
 
 [HarmonyPatch]
-public static class Patch_FPSAndTPS_TPSCounter
+public static class Patch_FPSAndTPS_TPSCounter_Draw
 {
     public static bool Prepare()
     {

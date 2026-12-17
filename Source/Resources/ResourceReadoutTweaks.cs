@@ -46,9 +46,9 @@ public static partial class ResourceReadoutTweaks
 
     public static void Forget()
     {
-        totalsCounter = null;
+        TotalsCounter.SetTarget(null);
         CategoryTotals.Clear();
-        countedMap = null;
+        CountedMap.SetTarget(null);
         MapCounts.Clear();
         mapCountsDirty = true;
         ResourceJump.Forget();

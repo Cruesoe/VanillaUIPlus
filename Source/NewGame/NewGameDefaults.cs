@@ -81,11 +81,11 @@ public static class NewGameDefaults
         return new Rect(pageRect.xMax - ButtonWidth, pageRect.y + 4f, ButtonWidth, ButtonHeight);
     }
 
-    public static void Saved()
+    public static void Saved(string messageKey)
     {
         UiPlusMod.Instance.WriteSettings();
         SoundDefOf.Tick_High.PlayOneShotOnCamera();
-        Messages.Message("VUIP.NewGameDefaultsSaved".Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
+        Messages.Message(messageKey.Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
     }
 
     public static void ApplyFactions(List<FactionDef> factions, List<FactionDef> initialFactions)

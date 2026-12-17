@@ -13,6 +13,7 @@ public class CriterionNumber : WorldCriterion
     public TileStat stat;
     public float value;
     public CompareMode mode;
+    private CompareControls.ValueLabel valueLabel;
 
     private sealed class Spec
     {
@@ -48,7 +49,7 @@ public class CriterionNumber : WorldCriterion
     private static Dictionary<TileStat, Spec> Specs => specs ??= new Dictionary<TileStat, Spec>
     {
         [TileStat.Temperature] = new Spec("AvgTemp", 10f, -60f, 60f, 1f, CompareMode.AtLeast,
-            t => t.temperature, v => v.ToStringTemperature("F0")),
+            t => t.temperature, v => v.ToStringTemperatureRaw("F0")),
         [TileStat.GrowingPeriod] = new Spec("OutdoorGrowingPeriod", 30f, 0f, 60f, 5f, CompareMode.AtLeast,
             t => GenTemperature.TwelfthsInAverageTemperatureRange(t.tile, 6f, 42f).Count * 5f, FormatGrowingDays),
         [TileStat.Rainfall] = new Spec("Rainfall", 600f, 0f, 3000f, 50f, CompareMode.AtLeast,
@@ -96,7 +97,33 @@ public class CriterionNumber : WorldCriterion
     public override void DrawControls(Rect rect, ref bool changed)
     {
         Spec spec = StatSpec;
-        CompareControls.Draw(rect, ref value, ref mode, spec.Min, spec.Max, spec.Step, spec.AllowExactly, spec.Format, ref changed);
+        if (stat != TileStat.Temperature)
+        {
+            CompareControls.Draw(rect, ref value, ref mode, spec.Min, spec.Max, spec.Step, spec.AllowExactly, spec.Format, ref valueLabel, ref changed);
+            return;
+        }
+
+        // Temperature slides, steps and rounds in the player's unit; the value is stored in Celsius.
+        TemperatureDisplayMode unit = Prefs.TemperatureMode;
+        float shown = GenTemperature.CelsiusTo(value, unit);
+        float before = shown;
+        float min = Mathf.Round(GenTemperature.CelsiusTo(spec.Min, unit));
+        float max = Mathf.Round(GenTemperature.CelsiusTo(spec.Max, unit));
+        CompareControls.Draw(rect, ref shown, ref mode, min, max, spec.Step, spec.AllowExactly, spec.Format, ref valueLabel, ref changed);
+        if (shown != before)
+        {
+            value = ToCelsius(shown, unit);
+        }
+    }
+
+    private static float ToCelsius(float temperature, TemperatureDisplayMode unit)
+    {
+        return unit switch
+        {
+            TemperatureDisplayMode.Fahrenheit => (temperature - 32f) / 1.8f,
+            TemperatureDisplayMode.Kelvin => temperature - 273.15f,
+            _ => temperature
+        };
     }
 
     public override bool Matches(Tile tile)

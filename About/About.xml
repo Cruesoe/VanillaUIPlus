@@ -18,7 +18,7 @@ Selecting a colonist, slave, prisoner or, unless turned off, anyone else shows a
 
 The title screen can hide the Tutorial button and show a Continue button that loads your latest save.
 
-A default button on the Schedule, Work and Assign tabs saves a pawn's schedule, work priorities or assignments (policies, hostility response, medical care, carried items) as the default for everyone who joins the colony later, or loads it onto one pawn or the whole tab. Slaves can have their own default. Arrows beside the timetable move a whole schedule an hour earlier or later. The Work tab outlines the work each colonist is doing right now. The Animals and Wildlife tabs group by species under collapsible headers (shift-click to expand or collapse them all) whose controls (training, master, medical care, area, hunt, tame) apply to the whole species. The storyteller and world generation pages get a Set as default button.
+A default button on the Schedule, Work and Assign tabs saves a pawn's schedule, work priorities or assignments (policies, hostility response, medical care, carried items) as the default for everyone who joins the colony later, or loads it onto one pawn or the whole tab. Slaves can have their own default. Arrows beside the timetable move a whole schedule an hour earlier or later. The Work tab outlines the work each colonist is doing right now. The Animals and Wildlife tabs group by species under collapsible headers (shift-click to expand or collapse them all) whose controls (training, master, medical care, area, hunt, tame) apply to the whole species, and the Wildlife tab shows how much meat and leather each animal yields. The storyteller and world generation pages get a Set as default button.
 
 The map and world search dialogs group results by kind. The world search can cover every land tile, match biomes, terrain, roads, rivers and stone, tint its results on the planet, and open an advanced search built from dragged conditions (biome, temperature, growing period, stone, settlement distance and more) that can be saved. Based on the ideas of kathanon's Improved Map Search.
 
@@ -40,12 +40,25 @@ Customizes the bottom main menu bar in an editor with a live preview: drag tabs 
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>acutus.AtmosphereOverhaul.release</li>
     <li>CETeam.CombatExtended</li>
+    <li>ceramic.autotame</li>
     <li>ChaoticEnrico.BetterTrees</li>
+    <li>CrashM.ColorCodedMoodBar.11</li>
     <li>cruesoe.morenotifications</li>
+    <li>DerekBickley.LTOColonyGroupsFinal</li>
+    <li>Dubwise.DubsMintMenus</li>
     <li>Dubwise.DubsPerformanceAnalyzer.steam</li>
+    <li>jaxe.rimhud</li>
+    <li>LazyFridayStudio.UIRethemed.Architect</li>
+    <li>Mehni.Numbers</li>
+    <li>Mlie.LaptopBatteryStatus</li>
+    <li>name.krypt.rimworld.pawntablegrouped</li>
+    <li>ruoxue.rimhudfix</li>
+    <li>Snues.AutoHunt</li>
     <li>TSA.WorldDomination</li>
     <li>TSA.WorldDominationExperimental</li>
+    <li>vanillaexpanded.skills</li>
     <li>Yuki.FPSAndTPS</li>
   </loadAfter>
   <incompatibleWith>

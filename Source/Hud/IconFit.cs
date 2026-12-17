@@ -25,7 +25,7 @@ public static class IconFit
         }
     }
 
-    public static Rect Uv(Texture2D tex)
+    private static Rect Uv(Texture2D tex)
     {
         if (!UvByTex.TryGetValue(tex, out Rect uv))
         {

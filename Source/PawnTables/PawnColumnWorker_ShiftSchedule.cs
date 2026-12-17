@@ -63,7 +63,7 @@ public abstract class PawnColumnWorker_ShiftSchedule : PawnColumnWorker
 
     protected override string GetHeaderTip(PawnTable table)
     {
-        return HeaderTipKey.Translate();
+        return TextCache.Key(HeaderTipKey);
     }
 
     public override int GetMinWidth(PawnTable table)

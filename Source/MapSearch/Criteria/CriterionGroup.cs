@@ -108,6 +108,14 @@ public class CriterionGroup : WorldCriterion
         return copy;
     }
 
+    public override void ForgetWorld()
+    {
+        foreach (WorldCriterion child in children)
+        {
+            child.ForgetWorld();
+        }
+    }
+
     public override void ExposeData()
     {
         Scribe_Values.Look(ref mode, "mode");

@@ -11,9 +11,11 @@ namespace VanillaUIPlus;
 
 public static class SkillTooltip
 {
-    // Stats whose skillNeedFactors or skillNeedOffsets name the skill, so modded skill stats are included.
+    // Stats whose skillNeedFactors or skillNeedOffsets name the skill, so modded skill stats are included; rebuilt when the stat count or language changes (a language switch reloads every def).
     private static Dictionary<SkillDef, List<StatDef>>? statsBySkill;
     private static int statDefCount = -1;
+    private static LoadedLanguage? statsLanguage;
+    private static readonly List<StatDef> NoStats = new List<StatDef>();
 
     private static bool expertiseResolved;
     private static Func<Pawn, object?>? expertiseTracker;
@@ -69,9 +71,11 @@ public static class SkillTooltip
     private static List<StatDef> StatsFor(SkillDef skill)
     {
         List<StatDef> all = DefDatabase<StatDef>.AllDefsListForReading;
-        if (statsBySkill == null || statDefCount != all.Count)
+        LoadedLanguage language = LanguageDatabase.activeLanguage;
+        if (statsBySkill == null || statDefCount != all.Count || language != statsLanguage)
         {
             statDefCount = all.Count;
+            statsLanguage = language;
             statsBySkill = new Dictionary<SkillDef, List<StatDef>>();
             foreach (StatDef stat in all)
             {
@@ -85,7 +89,7 @@ public static class SkillTooltip
             }
         }
 
-        return statsBySkill.TryGetValue(skill, out List<StatDef>? stats) ? stats : new List<StatDef>();
+        return statsBySkill.TryGetValue(skill, out List<StatDef>? stats) ? stats : NoStats;
     }
 
     private static void AddNeeds(StatDef stat, List<SkillNeed>? needs)

@@ -64,11 +64,11 @@ public static class WorldSearchTiles
 
     public static string FormatLatitude(float degrees)
     {
-        return Mathf.Abs(degrees).ToString("F0") + "°" + (degrees < 0f ? "VUIP.WorldQuerySouth" : "VUIP.WorldQueryNorth").Translate();
+        return Mathf.Abs(degrees).ToString("F0") + "°" + TextCache.Key(degrees < 0f ? "VUIP.WorldQuerySouth" : "VUIP.WorldQueryNorth");
     }
 
     public static string FormatLongitude(float degrees)
     {
-        return Mathf.Abs(degrees).ToString("F0") + "°" + (degrees < 0f ? "VUIP.WorldQueryWest" : "VUIP.WorldQueryEast").Translate();
+        return Mathf.Abs(degrees).ToString("F0") + "°" + TextCache.Key(degrees < 0f ? "VUIP.WorldQueryWest" : "VUIP.WorldQueryEast");
     }
 }

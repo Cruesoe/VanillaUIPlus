@@ -5,8 +5,17 @@
     <defName>VUIP_Leather</defName>
     <label>leather</label>
     <workerClass>VanillaUIPlus.PawnColumnWorker_Leather</workerClass>
-    <headerTip>Leather\n\nThe type of leather this animal yields when killed or hunted.</headerTip>
+    <headerTip>Leather\n\nThe amount and type of leather this animal yields when butchered, before the butcher's efficiency.</headerTip>
     <width>90</width>
+    <sortable>true</sortable>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>VUIP_Meat</defName>
+    <label>meat</label>
+    <workerClass>VanillaUIPlus.PawnColumnWorker_Meat</workerClass>
+    <headerTip>Meat\n\nThe amount of meat this animal yields when butchered, before the butcher's efficiency.</headerTip>
+    <width>50</width>
     <sortable>true</sortable>
   </PawnColumnDef>
 

@@ -278,6 +278,21 @@ public static class PawnReadout
         public readonly string DpsText;
         public readonly string BleedingText = string.Empty;
 
+        // Tooltip text by tip id, built on first hover and kept for the snapshot's lifetime.
+        private Dictionary<int, string>? tips;
+
+        public string TipText<T>(int tipId, T source, Func<T, string> build)
+        {
+            tips ??= new Dictionary<int, string>();
+            if (!tips.TryGetValue(tipId, out string? text))
+            {
+                text = build(source);
+                tips[tipId] = text;
+            }
+
+            return text;
+        }
+
         public Snapshot(Pawn pawn, int tick)
         {
             Pawn = pawn;
@@ -544,7 +559,7 @@ public static class PawnReadout
         Critical
     }
 
-    public readonly struct HealthRow
+    public sealed class HealthRow
     {
         public readonly string Label;
         public readonly string Value;
@@ -565,6 +580,14 @@ public static class PawnReadout
             SecondBar = secondBar;
             Level = level;
             Tip = tip;
+        }
+
+        // Tooltip text built on first hover and kept for the row's lifetime (its snapshot).
+        private string? tipText;
+
+        public string TipText()
+        {
+            return tipText ??= Tip();
         }
     }
 

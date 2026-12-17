@@ -7,7 +7,7 @@ namespace VanillaUIPlus;
 /// <summary>Jumps to a resource's stored stacks in turn, then to the rest of the map for rows counting everything.</summary>
 public static class ResourceJump
 {
-    // Session lifetime: only the last row clicked is remembered.
+    // Game lifetime: only the last row clicked is remembered.
     private static ThingDef? lastDef;
     private static int lastIndex = -1;
     private static readonly List<Thing> Found = new List<Thing>();

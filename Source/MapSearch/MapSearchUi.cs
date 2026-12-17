@@ -28,6 +28,15 @@ public static class MapSearchUi
 
     private static Texture2D CogIcon => UiIcons.Cog;
 
+    // Each dialog kind's search label, rebuilt when its dialog, the language or the UI scale changes.
+    private static class SearchLabelCache<T>
+        where T : class
+    {
+        public static Window? Dialog;
+        public static int Generation;
+        public static string Text = string.Empty;
+    }
+
     public static bool MapReady => UiPlusMod.Settings.groupSearchResults && SearchDialogAccess<Thing>.Ready && SetInitialSizeAndPosition != null;
 
     public static bool WorldReady => SearchDialogAccess<WorldSearchElement>.Ready && SetInitialSizeAndPosition != null
@@ -44,6 +53,24 @@ public static class MapSearchUi
         worldDialog = null;
         worldList = null;
         drawnDialog = null;
+        SearchLabelCache<Thing>.Dialog = null;
+        SearchLabelCache<WorldSearchElement>.Dialog = null;
+        WorldSearchRange.Forget();
+        WorldQueryPanel.Forget();
+    }
+
+    private static string SearchLabel<T>(Dialog_Search<T> dialog)
+        where T : class
+    {
+        int generation = TextCache.Generation;
+        if (SearchLabelCache<T>.Dialog != dialog || SearchLabelCache<T>.Generation != generation)
+        {
+            SearchLabelCache<T>.Dialog = dialog;
+            SearchLabelCache<T>.Generation = generation;
+            SearchLabelCache<T>.Text = SearchDialogAccess<T>.SearchLabel!(dialog);
+        }
+
+        return SearchLabelCache<T>.Text;
     }
 
     private static bool DrawnRecently(Window window)
@@ -99,6 +126,12 @@ public static class MapSearchUi
             worldDialog = dialog;
             worldList = new SearchResultList<WorldSearchElement>(WorldKey, WorldGroupLabel, () => UiPlusMod.Settings.groupSearchResults,
                 WorldSearchTiles.CoordinateLabel);
+
+            // Vanilla fills the search only when the text changes, so an advanced query left open restarts here.
+            if (WorldQueryPanel.Active)
+            {
+                WorldQueryPanel.NotifyChanged();
+            }
         }
 
         Rect resultsRect = inRect;
@@ -155,8 +188,8 @@ public static class MapSearchUi
             Resize(dialog);
         }
 
-        string searchLabel = SearchDialogAccess<T>.SearchLabel!(dialog);
-        float labelHeight = Text.CalcHeight(searchLabel, rect.width);
+        string searchLabel = SearchLabel(dialog);
+        float labelHeight = TextCache.WrappedHeight(searchLabel, rect.width);
         Rect labelRect = new Rect(rect.x, rect.yMax - QuickSearchWidget.WidgetHeight - labelHeight, rect.width, labelHeight);
         string status;
         if (searching)
@@ -205,9 +238,9 @@ public static class MapSearchUi
             }
 
             rows = mapList.RowCount;
-            searchLabel = SearchDialogAccess<Thing>.SearchLabel!(map);
+            searchLabel = SearchLabel(map);
         }
-        else if (window is Dialog_WorldSearch)
+        else if (window is Dialog_WorldSearch world)
         {
             if (!WorldReady)
             {
@@ -217,7 +250,7 @@ public static class MapSearchUi
             if (window == worldDialog && worldList != null && DrawnRecently(window))
             {
                 rows = worldList.RowCount;
-                searchLabel = SearchDialogAccess<WorldSearchElement>.SearchLabel!(worldDialog);
+                searchLabel = SearchLabel(world);
             }
 
             widen = PanelShown;
@@ -234,7 +267,7 @@ public static class MapSearchUi
             // Margins, status label and search box sit below the rows.
             GameFont font = Text.Font;
             Text.Font = GameFont.Small;
-            float chrome = Window.StandardMargin * 2f + QuickSearchWidget.WidgetHeight + Text.CalcHeight(searchLabel, size.x - Window.StandardMargin * 2f);
+            float chrome = Window.StandardMargin * 2f + QuickSearchWidget.WidgetHeight + TextCache.WrappedHeight(searchLabel, size.x - Window.StandardMargin * 2f);
             Text.Font = font;
             float content = Mathf.Ceil(chrome + rows * SearchResultList<Thing>.RowHeight);
             height = Mathf.Clamp(content, size.y, UI.screenHeight / 2f);

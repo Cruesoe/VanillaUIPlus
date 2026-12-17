@@ -62,9 +62,18 @@ public static class SearchDialogHooks
     public static void WindowUpdate(Window window)
     {
         window.WindowUpdate();
+        if (UiParts.Off(UiPart.SearchDialogs))
+        {
+            return;
+        }
+
         if (window is Dialog_MapSearch)
         {
-            MapSearchUi.DrawGroupArrows(window);
+            if (MapSearchUi.MapReady)
+            {
+                MapSearchUi.DrawGroupArrows(window);
+            }
+
             return;
         }
 

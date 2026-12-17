@@ -3,13 +3,19 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Drawing pieces shared across the mod's panels; each leaves GUI.color, Text.Anchor and Text.WordWrap as it found them.</summary>
+/// <summary>Drawing pieces shared across the mod's panels; any that sets GUI.color, Text.Anchor or Text.Font resets it to the default, and Text.WordWrap is left as found.</summary>
 public static class UiWidgets
 {
     private const float ColumnGap = 8f;
     private static int rightColumnFrame = -1;
     private static float rightColumnLast;
     private static float rightColumnCurrent;
+
+    // A menu option's label, marked when it is the current choice.
+    public static string MarkCurrent(string label, bool current)
+    {
+        return current ? TextCache.Key("VUIP.PlayButtonCurrent", label) : label;
+    }
 
     public static void LineHorizontal(float x, float y, float width, Color color)
     {
