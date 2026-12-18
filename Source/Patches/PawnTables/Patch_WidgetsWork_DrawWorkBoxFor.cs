@@ -19,7 +19,7 @@ public static class Patch_WidgetsWork_DrawWorkBoxFor
         }
 
         Color color = GUI.color;
-        GUI.color = UiStyle.TimeLine;
+        GUI.color = UiStyle.CurrentWork;
         Widgets.DrawBox(new Rect(x, y, WidgetsWork.WorkBoxSize, WidgetsWork.WorkBoxSize), OutlineThickness);
         GUI.color = color;
     }

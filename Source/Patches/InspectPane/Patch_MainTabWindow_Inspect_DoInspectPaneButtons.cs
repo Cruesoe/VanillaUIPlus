@@ -8,6 +8,8 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(MainTabWindow_Inspect), nameof(MainTabWindow_Inspect.DoInspectPaneButtons))]
 public static class Patch_MainTabWindow_Inspect_DoInspectPaneButtons
 {
+    // Surveillance Shift places its button one slot left of the space it reserves, over the next button drawn.
+    [HarmonyBefore("ferny.SurveillanceShift")]
     public static void Postfix(Rect rect, ref float lineEndWidth)
     {
         if (PawnReadout.CardPawn() is Pawn creature)
