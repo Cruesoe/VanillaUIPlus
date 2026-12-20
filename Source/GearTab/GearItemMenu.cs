@@ -44,6 +44,7 @@ public static class GearItemMenu
             }));
         }
 
+        GearDollHooks.AddItemMenuOptions(pawn, thing, options);
         AddDrop(tab, pawn, thing, inventory, options);
         Find.WindowStack.Add(new FloatMenu(options, thing.LabelCapNoCount));
     }
