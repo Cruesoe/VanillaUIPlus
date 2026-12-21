@@ -47,6 +47,7 @@ public static class UiStyle
     public static readonly Color DragSource = new Color(0.45f, 0.78f, 1f, 0.18f);
     public static readonly Color RemoveTint = new Color(1f, 0.3f, 0.3f, 0.12f);
     public static readonly Color TimeLine = new Color(1f, 1f, 1f, 0.8f);
+    public static readonly Color CurrentWork = new Color(0.3f, 0.9f, 0.3f);
 
     public static readonly Color HudBar = new Color(0.08f, 0.08f, 0.08f, 1f);
     public static readonly Color HostileFill = new Color(0.42f, 0.08f, 0.08f, 0.85f);

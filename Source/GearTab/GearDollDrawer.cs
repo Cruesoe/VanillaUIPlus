@@ -243,6 +243,8 @@ public static class GearDollDrawer
             GUI.DrawTexture(portrait.ContractedBy(2f), PortraitsCache.Get(snapshot.Pawn, size, Rot4.South, default, 1f));
         }
 
+        GearDollHooks.DrawPortraitButtons(snapshot.Pawn, portrait);
+
         if (!snapshot.ShowEquipment)
         {
             return;
@@ -373,6 +375,14 @@ public static class GearDollDrawer
         if (warning != null)
         {
             Badge(ref badgeX, box.y + 2f, WidgetsWork.WorkBoxOverlay_Warning);
+        }
+
+        for (int i = GearDollHooks.BadgeCount - 1; i >= 0; i--)
+        {
+            if (GearDollHooks.Badge(pawn, thing, i) is { } badge)
+            {
+                Badge(ref badgeX, box.y + 2f, badge);
+            }
         }
 
         Widgets.DrawHighlightIfMouseover(box);
