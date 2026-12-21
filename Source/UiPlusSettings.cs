@@ -58,7 +58,6 @@ public class UiPlusSettings : ModSettings
     public bool pawnPaneSkillStats = true;
     public bool pawnPaneSkillExpertise = true;
     public bool pawnPaneShowSelfTend = true;
-    public bool pawnPaneShowRename = true;
     public bool pawnPaneShowIdentity = true;
     public bool pawnPaneColorHealthBar = true;
     public bool pawnPaneColorMoodBar = true;
@@ -207,7 +206,6 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref pawnPaneSkillStats, "pawnPaneSkillStats", true);
         Scribe_Values.Look(ref pawnPaneSkillExpertise, "pawnPaneSkillExpertise", true);
         Scribe_Values.Look(ref pawnPaneShowSelfTend, "pawnPaneShowSelfTend", true);
-        Scribe_Values.Look(ref pawnPaneShowRename, "pawnPaneShowRename", true);
         Scribe_Values.Look(ref pawnPaneShowIdentity, "pawnPaneShowIdentity", true);
         Scribe_Values.Look(ref pawnPaneColorHealthBar, "pawnPaneColorHealthBar", true);
         Scribe_Values.Look(ref pawnPaneColorMoodBar, "pawnPaneColorMoodBar", true);

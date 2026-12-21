@@ -6,7 +6,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [list]
 [*][b]HUD:[/b] Alerts, letters, date, weather and speed controls sit in tidy equal-width bars, with a precise clock, colony wealth, five adjustable game speeds and a grid to show, hide or tuck away each play button.
 [*][b]Alerts and letters:[/b] New alerts for hostiles, bleeding out, traders and low batteries, a right-click snooze, and raid letters that show threat points.
-[*][b]Inspect pane:[/b] A taller pane shows a pawn's armor, speed, damage, skills and needs at a glance, and selected buildings, items, zones and caravans show their key numbers.
+[*][b]Inspect pane:[/b] A taller pane shows a pawn's armor, speed, damage, skills and needs at a glance, and selected buildings, items, zones and caravans show their key numbers. Click the name of a colonist, animal, stockpile, shelf or anything else that can be renamed to rename it.
 [*][b]Gear tab:[/b] A paper doll with apparel slots, quality borders and health bars, beside bars for mass, comfort, armor and damage.
 [*][b]Quick dial:[/b] Right-click the map to pick your favorite Architect buttons from a dial around the cursor.
 [*][b]Main bar:[/b] Reorder, rename, hide or group the bottom tabs into your own menus in a drag-and-drop editor.

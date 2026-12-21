@@ -430,7 +430,6 @@ public class UiPlusMod : Mod
 
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.PawnPaneButtonsSection"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.PawnPaneShowSelfTend"), ref Settings.pawnPaneShowSelfTend, TextCache.Key("VUIP.PawnPaneShowSelfTendTip"), locked);
-        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.PawnPaneShowRename"), ref Settings.pawnPaneShowRename, TextCache.Key("VUIP.PawnPaneShowRenameTip"), locked);
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.PawnPaneShowIdentity"), ref Settings.pawnPaneShowIdentity, TextCache.Key("VUIP.PawnPaneShowIdentityTip"), locked);
     }
 
@@ -855,7 +854,6 @@ public class UiPlusMod : Mod
         Settings.pawnPaneColorHealthBar = true;
         Settings.pawnPaneColorMoodBar = true;
         Settings.pawnPaneShowSelfTend = true;
-        Settings.pawnPaneShowRename = true;
         Settings.pawnPaneShowIdentity = true;
         Settings.pawnPaneNeedsView = false;
     }
