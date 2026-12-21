@@ -126,24 +126,6 @@ public static partial class PawnReadoutDrawer
         }
     }
 
-    // Same button and rules as the Bio tab's rename button (CharacterCardUtility): opens the name dialog, which also sets the title.
-    public static void DrawRenameButton(Pawn pawn, Rect paneRect, ref float lineEndWidth)
-    {
-        if (!pawn.IsColonist && !pawn.IsColonySubhuman && !DebugSettings.ShowDevGizmos)
-        {
-            return;
-        }
-
-        Rect button = new Rect(paneRect.width - lineEndWidth - 24f, 0f, 24f, 24f);
-        lineEndWidth += 24f;
-        TooltipHandler.TipRegionByKey(button, "RenameColonist");
-        // Full rect: the rename texture's symbol is shorter than the other header icons.
-        if (Widgets.ButtonImage(button, TexButton.Rename))
-        {
-            Find.WindowStack.Add(pawn.NamePawnDialog());
-        }
-    }
-
     private static string SelfTendTip(Pawn pawn, bool canDoctor, bool on)
     {
         int generation = TextCache.Generation;
@@ -256,7 +238,7 @@ public static partial class PawnReadoutDrawer
         {
             // Creatures can be days or quadrums old, so they get the base game's own age text rather than whole years.
             string age = pawn.RaceProps.Humanlike ? pawn.ageTracker!.AgeBiologicalYears.ToStringCached() : pawn.ageTracker!.AgeNumberString;
-            // Medium font like the pane's name, centered on the icon row as PawnPaneName draws the name; the rect is taller than the row so the line isn't clipped.
+            // Medium font like the pane's name, centered on the icon row as InspectPaneName draws the name; the rect is taller than the row so the line isn't clipped.
             float width = AgeWidth(age) + 6f;
             Rect ageRect = new Rect(paneRect.width - lineEndWidth - width, -3f, width, 30f);
             lineEndWidth += width;

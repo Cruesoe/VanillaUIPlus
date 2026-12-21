@@ -227,8 +227,6 @@
   <VUIP.SkillTipExpertise>Экспертиза</VUIP.SkillTipExpertise>
   <VUIP.PawnPaneShowSelfTend>Показать кнопку «Самообслуживание»</VUIP.PawnPaneShowSelfTend>
   <VUIP.PawnPaneShowSelfTendTip>Добавляет значок «первая помощь» рядом с кнопкой информации, которая включает и выключает функцию «Самолечение» — этот параметр соответствует флажку на вкладке «Здоровье». Значок закрашен, когда функция включена; обведён контуром — когда выключена; отображается серым цветом для персонажей, не умеющих оказывать медицинскую помощь..</VUIP.PawnPaneShowSelfTendTip>
-  <VUIP.PawnPaneShowRename>Показать кнопку Переименовать</VUIP.PawnPaneShowRename>
-  <VUIP.PawnPaneShowRenameTip>Добавляет в верхнюю панель кнопку «Переименовать» из вкладки «Биография», которая открывает диалоговое окно для ввода имени, прозвища и титула персонажа.</VUIP.PawnPaneShowRenameTip>
   <VUIP.PawnPaneShowIdentity>Показать идеологию, ксенотип, пол и возраст</VUIP.PawnPaneShowIdentity>
   <VUIP.PawnPaneShowIdentityTip>Добавляет значок идеологии пешки, значок ксенотипа, символ пола и возраст рядом с кнопками в верхней части экрана. Нажмите на значок идеологии, чтобы открыть подробную информацию, или на значок ксенотипа, чтобы открыть вкладку «Гены».</VUIP.PawnPaneShowIdentityTip>
   <VUIP.PawnPaneColorHealthBar>Индикатор здоровья с цветовой кодировкой</VUIP.PawnPaneColorHealthBar>

@@ -229,8 +229,6 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.SkillTipExpertise>Expertise</VUIP.SkillTipExpertise>
   <VUIP.PawnPaneShowSelfTend>Show self-tend button</VUIP.PawnPaneShowSelfTend>
   <VUIP.PawnPaneShowSelfTendTip>Adds a first aid cross next to the info button that turns self-tend on and off, the same setting as the Health tab's checkbox. Filled when on, outlined when off, grayed out for pawns who can't do doctoring.</VUIP.PawnPaneShowSelfTendTip>
-  <VUIP.PawnPaneShowRename>Show rename button</VUIP.PawnPaneShowRename>
-  <VUIP.PawnPaneShowRenameTip>Adds the Bio tab's rename button to the header, which opens the dialog for the pawn's name, nickname and title.</VUIP.PawnPaneShowRenameTip>
   <VUIP.PawnPaneShowIdentity>Show ideoligion, xenotype, gender and age</VUIP.PawnPaneShowIdentity>
   <VUIP.PawnPaneShowIdentityTip>Adds the pawn's ideoligion icon, xenotype icon, gender symbol and age next to the header buttons. Click the ideoligion icon to open its details, or the xenotype icon to open the Genes tab.</VUIP.PawnPaneShowIdentityTip>
   <VUIP.PawnPaneColorHealthBar>Color-coded health bar</VUIP.PawnPaneColorHealthBar>
