@@ -8,9 +8,11 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(InspectPaneUtility), nameof(InspectPaneUtility.InspectPaneOnGUI))]
 public static class Patch_InspectPaneUtility_InspectPaneOnGUI
 {
-    public static void Prefix(IInspectPane pane)
+    // Runs after other mods' prefixes, so a pane another mod draws itself (RimHUD, Better Inspect Pane) is left alone.
+    [HarmonyPriority(Priority.Last)]
+    public static void Prefix(IInspectPane pane, bool __runOriginal)
     {
-        InspectPaneName.Begin(pane);
+        InspectPaneName.Begin(pane, __runOriginal);
     }
 
     public static void Postfix(Rect inRect, IInspectPane pane)

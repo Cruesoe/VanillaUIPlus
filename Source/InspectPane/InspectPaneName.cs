@@ -17,9 +17,9 @@ public static class InspectPaneName
     private static int measuredGeneration = -1;
     private static Vector2 measuredSize;
 
-    public static void Begin(IInspectPane pane)
+    public static void Begin(IInspectPane pane, bool baseGameDraws)
     {
-        inPaneOnGUI = pane is MainTabWindow_Inspect;
+        inPaneOnGUI = baseGameDraws && pane is MainTabWindow_Inspect;
         pawnHeader = inPaneOnGUI && (PawnReadout.CardPawn() != null || PawnReadout.SelectedPawn() != null);
         label = null;
         PaneRename.Clear();
