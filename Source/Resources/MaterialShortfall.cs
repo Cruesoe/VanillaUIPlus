@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -7,56 +8,38 @@ using Verse;
 
 namespace VanillaUIPlus;
 
-/// <summary>Dims the build material menu's lines for materials with too little in stock for one build; they stay clickable.</summary>
+/// <summary>Dims build material menu lines for materials with too little in stock for one build; they stay clickable.</summary>
 public static class MaterialShortfall
 {
     private const float Brightness = 0.5f;
 
-    private static readonly AccessTools.FieldRef<FloatMenu, List<FloatMenuOption>>? MenuOptions =
-        ReflectionGuard.FieldRef<FloatMenu, List<FloatMenuOption>>(nameof(FloatMenu), "options", AccessTools.Field(typeof(FloatMenu), "options"));
+    // The game tags each material line "SelectStuff-<building defName>-<material defName>"; Material Sub-Menu's submenus copy it.
+    private const string TagPrefix = "SelectStuff-";
 
     private static readonly AccessTools.FieldRef<FloatMenuOption, ThingDef?>? ShownItem =
         ReflectionGuard.FieldRef<FloatMenuOption, ThingDef?>(nameof(FloatMenuOption), "shownItem", AccessTools.Field(typeof(FloatMenuOption), "shownItem"));
 
-    // Entries live as long as their option, so they go with the menu that holds it.
-    private static readonly ConditionalWeakTable<FloatMenuOption, object> ShortOptions = new ConditionalWeakTable<FloatMenuOption, object>();
-    private static readonly object Marker = new object();
+    // Worked out on an option's first draw and kept as long as the option exists.
+    private static readonly ConditionalWeakTable<FloatMenuOption, object> Verdicts = new ConditionalWeakTable<FloatMenuOption, object>();
+    private static readonly object Short = new object();
+    private static readonly object Enough = new object();
 
-    public static void MarkMenu(Designator_Build designator)
-    {
-        if (!UiPlusMod.Settings.dimShortMaterials || MenuOptions == null || ShownItem == null
-            || designator.PlacingDef is not ThingDef { MadeFromStuff: true } building)
-        {
-            return;
-        }
-
-        Map? map = Find.CurrentMap;
-        FloatMenu? menu = Find.WindowStack.FloatMenu;
-        if (map == null || menu == null)
-        {
-            return;
-        }
-
-        foreach (FloatMenuOption option in MenuOptions(menu))
-        {
-            ThingDef? stuff = ShownItem(option);
-            if (stuff == null || !stuff.IsStuff || !stuff.stuffProps.CanMake(building)
-                || map.resourceCounter.GetCount(stuff) >= Needed(building, stuff))
-            {
-                continue;
-            }
-
-            ShortOptions.Remove(option);
-            ShortOptions.Add(option, Marker);
-            Color icon = option.forceThingColor ?? stuff.uiIconColor;
-            option.forceThingColor = Dimmed(icon);
-        }
-    }
-
-    /// <summary>Dims GUI.color for a marked option and returns the color to restore, or null when the option isn't marked.</summary>
+    /// <summary>Dims GUI.color for a short material's line and returns the color to restore, or null for any other line.</summary>
     public static Color? BeginDraw(FloatMenuOption option)
     {
-        if (!ShortOptions.TryGetValue(option, out _))
+        string? tag = option.tutorTag;
+        if (tag == null || !tag.StartsWith(TagPrefix, StringComparison.Ordinal) || !UiPlusMod.Settings.dimShortMaterials)
+        {
+            return null;
+        }
+
+        if (!Verdicts.TryGetValue(option, out object verdict))
+        {
+            verdict = IsShort(option, tag) ? Short : Enough;
+            Verdicts.Add(option, verdict);
+        }
+
+        if (verdict != Short)
         {
             return null;
         }
@@ -64,6 +47,32 @@ public static class MaterialShortfall
         Color color = GUI.color;
         GUI.color = Dimmed(color);
         return color;
+    }
+
+    private static bool IsShort(FloatMenuOption option, string tag)
+    {
+        ThingDef? stuff = ShownItem?.Invoke(option);
+        Map? map = Find.CurrentMap;
+        if (stuff == null || map == null || !stuff.IsStuff)
+        {
+            return false;
+        }
+
+        int nameEnd = tag.Length - stuff.defName.Length - 1;
+        if (nameEnd <= TagPrefix.Length || tag[nameEnd] != '-' || !tag.EndsWith(stuff.defName, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        ThingDef? building = DefDatabase<ThingDef>.GetNamedSilentFail(tag.Substring(TagPrefix.Length, nameEnd - TagPrefix.Length));
+        if (building == null || !building.MadeFromStuff || !stuff.stuffProps.CanMake(building)
+            || map.resourceCounter.GetCount(stuff) >= Needed(building, stuff))
+        {
+            return false;
+        }
+
+        option.forceThingColor = Dimmed(option.forceThingColor ?? stuff.uiIconColor);
+        return true;
     }
 
     private static int Needed(ThingDef building, ThingDef stuff)
