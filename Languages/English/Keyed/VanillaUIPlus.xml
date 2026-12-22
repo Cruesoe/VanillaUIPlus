@@ -165,6 +165,9 @@
   <VUIP.AutoGrowingZoneFertilityTip>Turn on the fertility overlay when selecting the growing-zone tool. Restore its previous state when cancelling or switching tools.</VUIP.AutoGrowingZoneFertilityTip>
   <VUIP.AutoBuildTerrainAffordance>Show terrain affordance while placing buildings</VUIP.AutoBuildTerrainAffordance>
   <VUIP.AutoBuildTerrainAffordanceTip>Turn on the terrain affordance overlay when selecting a building that needs a terrain type to stand on, so unsuitable ground is marked. Restore its previous state when cancelling or switching tools.</VUIP.AutoBuildTerrainAffordanceTip>
+  <VUIP.MaterialMenuSection>Material menu</VUIP.MaterialMenuSection>
+  <VUIP.DimShortMaterials>Dim materials there isn't enough of</VUIP.DimShortMaterials>
+  <VUIP.DimShortMaterialsTip>When choosing what to build something from, dim the materials with less in stock than one build needs. They can still be chosen, to place blueprints ahead of time.</VUIP.DimShortMaterialsTip>
   <VUIP.LettersSection>Letters</VUIP.LettersSection>
   <VUIP.EditResourceReadout>Improve the resource readout</VUIP.EditResourceReadout>
   <VUIP.EditResourceReadoutTip>Widens the resource list at the top left to show each resource's name beside its count, and gives each row a tooltip with how many are in storage, how many are elsewhere on the map and their value. Click a row to jump to where it is stored, and again for the next stack. Top-left messages move to the right of the wider list.

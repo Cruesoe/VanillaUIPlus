@@ -112,6 +112,7 @@ public class UiPlusSettings : ModSettings
     public bool enableTemperatureOverlayHotkey = true;
     public bool autoGrowingZoneFertility = true;
     public bool autoBuildTerrainAffordance = true;
+    public bool dimShortMaterials = true;
     public bool enableDevModeHotkey = true;
     public bool hideSpeedButtons;
     public bool disableUltrafast;
@@ -276,6 +277,7 @@ public class UiPlusSettings : ModSettings
         Scribe_Values.Look(ref enableTemperatureOverlayHotkey, "enableTemperatureOverlayHotkey", true);
         Scribe_Values.Look(ref autoGrowingZoneFertility, "autoGrowingZoneFertility", true);
         Scribe_Values.Look(ref autoBuildTerrainAffordance, "autoBuildTerrainAffordance", true);
+        Scribe_Values.Look(ref dimShortMaterials, "dimShortMaterials", true);
         Scribe_Values.Look(ref enableDevModeHotkey, "enableDevModeHotkey", true);
         Scribe_Values.Look(ref hideSpeedButtons, "hideSpeedButtons", false);
         Scribe_Values.Look(ref disableUltrafast, "disableUltrafast", false);

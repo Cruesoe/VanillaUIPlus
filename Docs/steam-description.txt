@@ -14,7 +14,7 @@ I like vanilla's interface, so this is my take on it. Most features can be switc
 [*][b]Resources:[/b] The readout shows names, storage tooltips and click-to-jump, and can be reordered, regrouped and filtered.
 [*][b]Search:[/b] Map and world search results are grouped, and an advanced world search finds tiles by biome, temperature, growing period, stone and more.
 [*][b]New games:[/b] Storyteller, difficulty and world settings are remembered, and scenarios are sorted by tech level.
-[*][b]Small touches:[/b] A Continue button on the title screen, overlays while placing, resizable item filters and three optional shortcuts.
+[*][b]Small touches:[/b] A Continue button on the title screen, overlays while placing, dimmed materials you're short of, resizable item filters and three optional shortcuts.
 [/list]
 
 [h2]Compatibility[/h2]

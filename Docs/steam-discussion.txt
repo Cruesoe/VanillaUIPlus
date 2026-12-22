@@ -82,6 +82,7 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 [*]Resources: names beside the counts, tooltips with what is in storage, elsewhere on the map and its value, and a click jumps to where it is stored. Rows can be reordered, regrouped and hidden, items you have none of can be listed, and a row can count everything on the map, not just what's stored.
 [*]Search: map and world results are grouped by kind. The advanced world search combines conditions such as biome, temperature, growing period and stone, tints matching tiles on the planet, and can save searches.
 [*]Overlays: fertility turns on while you draw growing zones, and terrain affordance while you place buildings.
+[*]Material menu: materials there isn't enough of for one build are dimmed, and can still be chosen to place blueprints ahead of time.
 [*]Shortcuts: Home allows every forbidden item, Backslash toggles the temperature overlay and Numpad Minus toggles development mode. All three are optional and can be rebound.
 [/list]
 
