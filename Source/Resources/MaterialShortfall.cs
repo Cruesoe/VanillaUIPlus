@@ -33,7 +33,7 @@ public static class MaterialShortfall
             return null;
         }
 
-        if (!Verdicts.TryGetValue(option, out object verdict))
+        if (!Verdicts.TryGetValue(option, out object? verdict))
         {
             verdict = IsShort(option, tag) ? Short : Enough;
             Verdicts.Add(option, verdict);
