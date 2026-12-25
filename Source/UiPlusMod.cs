@@ -479,6 +479,9 @@ public class UiPlusMod : Mod
             DesignatorOverlay.BuildTerrainAffordance.Restore();
         }
 
+        SettingsWidgets.Subheader(list, TextCache.Key("VUIP.MaterialMenuSection"));
+        SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.DimShortMaterials"), ref Settings.dimShortMaterials, TextCache.Key("VUIP.DimShortMaterialsTip"));
+
         SettingsWidgets.Subheader(list, TextCache.Key("VUIP.QuickDialSection"));
         SettingsWidgets.Checkbox(list, TextCache.Key("VUIP.QuickDialEnabled"), ref Settings.quickDial, TextCache.Key("VUIP.QuickDialEnabledTip"), QuickDialCompat.Reason());
         BeginNested(list);
@@ -905,6 +908,7 @@ public class UiPlusMod : Mod
         filterTabHeightBuffer = null;
         Settings.autoGrowingZoneFertility = true;
         Settings.autoBuildTerrainAffordance = true;
+        Settings.dimShortMaterials = true;
         Settings.quickDial = true;
         Settings.groupSearchResults = true;
         Settings.worldSearchAllTiles = true;
