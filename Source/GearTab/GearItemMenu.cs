@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using Verse.Sound;
 
 namespace VanillaUIPlus;
@@ -44,9 +45,48 @@ public static class GearItemMenu
             }));
         }
 
+        AddCombatExtended(snapshot, thing, inventory, options);
         GearDollHooks.AddItemMenuOptions(pawn, thing, options);
         AddDrop(tab, pawn, thing, inventory, options);
         Find.WindowStack.Add(new FloatMenu(options, thing.LabelCapNoCount));
+    }
+
+    // The options Combat Extended's own Gear tab has for an item, its drop and haul aside.
+    private static void AddCombatExtended(GearSnapshot snapshot, Thing thing, bool inventory, List<FloatMenuOption> options)
+    {
+        if (!snapshot.CanAct || !CombatExtendedGear.Active)
+        {
+            return;
+        }
+
+        Pawn pawn = snapshot.Pawn;
+        if (thing == snapshot.Primary && CombatExtendedGear.HasAttachments(thing))
+        {
+            options.Add(new FloatMenuOption("VUIP.GearMenuAttachments".Translate(), () => CombatExtendedGear.OpenAttachments(thing)));
+        }
+
+        if (inventory && !pawn.Drafted)
+        {
+            foreach (Apparel worn in pawn.apparel.WornApparel)
+            {
+                CompApparelReloadable? reloadable = worn.TryGetComp<CompApparelReloadable>();
+                if (reloadable != null && reloadable.AmmoDef == thing.def && reloadable.NeedsReload(allowForcedReload: true))
+                {
+                    options.Add(new FloatMenuOption("CE_ReloadApparel".Translate(worn.Label, thing.Label),
+                        () => pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Reload, worn, thing), JobTag.Misc)));
+                }
+            }
+        }
+
+        if (inventory && CombatExtendedGear.CanForgetHeld && CombatExtendedGear.IsHeld(pawn, thing))
+        {
+            options.Add(new FloatMenuOption("CE_HoldTrackerForget".Translate(), () => CombatExtendedGear.ForgetHeld(pawn, thing)));
+        }
+
+        if ((inventory || thing == snapshot.Primary) && CombatExtendedGear.CanMakeLoadout(pawn))
+        {
+            options.Add(new FloatMenuOption("CE_MakeLoadout".Translate(), () => CombatExtendedGear.MakeLoadout(pawn)));
+        }
     }
 
     // The base game's drop button rules (ITab_Pawn_Gear.DrawThingRow), as a menu option.
@@ -70,7 +110,16 @@ public static class GearItemMenu
             return;
         }
 
-        options.Add(new FloatMenuOption(label, () =>
+        options.Add(DropOption(label, tab, pawn, thing, drop));
+        if (CombatExtendedGear.CanDropHaul(tab))
+        {
+            options.Add(DropOption("CE_DropThingHaul".Translate(), tab, pawn, thing, CombatExtendedGear.DropHaul));
+        }
+    }
+
+    private static FloatMenuOption DropOption(string label, ITab_Pawn_Gear tab, Pawn pawn, Thing thing, Action<ITab_Pawn_Gear, Thing> drop)
+    {
+        return new FloatMenuOption(label, () =>
         {
             Action act = () =>
             {
@@ -83,7 +132,7 @@ public static class GearItemMenu
             {
                 act();
             }
-        }));
+        });
     }
 
     private static string ActionLabel(GearRowAction.ActionKind kind)

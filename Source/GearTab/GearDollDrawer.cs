@@ -91,8 +91,13 @@ public static class GearDollDrawer
         if (snapshot.ShowLoad)
         {
             float fraction = snapshot.LoadFraction;
-            Color color = fraction > 1f ? UiStyle.LoadBarOver : fraction > 0.8f ? UiStyle.LoadBarHeavy : UiStyle.LoadBar;
-            Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("MassCarriedSimple"), snapshot.LoadText, Color.white, snapshot.LoadTip), fraction, color);
+            Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("MassCarriedSimple"), snapshot.LoadText, Color.white, snapshot.LoadTip), fraction, LoadColor(fraction));
+        }
+
+        if (snapshot.ShowBulk)
+        {
+            float fraction = snapshot.BulkFraction;
+            Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("CE_Bulk"), snapshot.BulkText, Color.white, snapshot.BulkTip), fraction, LoadColor(fraction));
         }
 
         if (snapshot.ShowTemperature)
@@ -128,14 +133,27 @@ public static class GearDollDrawer
                 Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewRange"), snapshot.RangeText, Color.white, tip),
                     snapshot.Range / 50f, UiStyle.GaugeBar);
             }
+
+            if (snapshot.ShowMagazine)
+            {
+                Track(Row(rect, ref y, labelWidth, valueWidth, TextCache.Key("VUIP.GearOverviewMagazine"), snapshot.MagazineText, Color.white, snapshot.MagazineTip),
+                    snapshot.MagazineFraction, UiStyle.GaugeBar);
+            }
         }
     }
+
+    private static Color LoadColor(float fraction) => fraction > 1f ? UiStyle.LoadBarOver : fraction > 0.8f ? UiStyle.LoadBarHeavy : UiStyle.LoadBar;
 
     private static void Measure(GearSnapshot snapshot, ref float labelWidth, ref float valueWidth)
     {
         if (snapshot.ShowLoad)
         {
             Fit(TextCache.Key("MassCarriedSimple"), snapshot.LoadText, ref labelWidth, ref valueWidth);
+        }
+
+        if (snapshot.ShowBulk)
+        {
+            Fit(TextCache.Key("CE_Bulk"), snapshot.BulkText, ref labelWidth, ref valueWidth);
         }
 
         if (snapshot.ShowTemperature)
@@ -158,6 +176,11 @@ public static class GearDollDrawer
             {
                 Fit(TextCache.Key("VUIP.GearOverviewRanged"), snapshot.RangedText, ref labelWidth, ref valueWidth);
                 Fit(TextCache.Key("VUIP.GearOverviewRange"), snapshot.RangeText, ref labelWidth, ref valueWidth);
+            }
+
+            if (snapshot.ShowMagazine)
+            {
+                Fit(TextCache.Key("VUIP.GearOverviewMagazine"), snapshot.MagazineText, ref labelWidth, ref valueWidth);
             }
         }
     }
@@ -388,7 +411,7 @@ public static class GearDollDrawer
         Widgets.DrawHighlightIfMouseover(box);
         if (Mouse.IsOver(box))
         {
-            TooltipHandler.TipRegion(box, new TipSignal(ItemTip(thing, locked, forced, warning), thing.thingIDNumber));
+            TooltipHandler.TipRegion(box, new TipSignal(ItemTip(pawn, thing, locked, forced, warning), thing.thingIDNumber));
         }
 
         if (Clicked(box))
@@ -418,7 +441,7 @@ public static class GearDollDrawer
     }
 
     // Rebuilt at most twice a second while the same item is hovered.
-    private static string ItemTip(Thing thing, bool locked, bool forced, string? warning)
+    private static string ItemTip(Pawn pawn, Thing thing, bool locked, bool forced, string? warning)
     {
         float now = Time.realtimeSinceStartup;
         if (thing == itemTipThing && locked == itemTipLocked && forced == itemTipForced && warning == itemTipWarning
@@ -432,17 +455,31 @@ public static class GearDollDrawer
         itemTipForced = forced;
         itemTipWarning = warning;
         itemTipTime = now;
-        itemTip = BuildItemTip(thing, locked, forced, warning);
+        itemTip = BuildItemTip(pawn, thing, locked, forced, warning);
         return itemTip;
     }
 
-    private static string BuildItemTip(Thing thing, bool locked, bool forced, string? warning)
+    private static string BuildItemTip(Pawn pawn, Thing thing, bool locked, bool forced, string? warning)
     {
         Tip.Clear();
         Tip.Append(thing.GetTooltip().text);
         float mass = thing.GetStatValue(StatDefOf.Mass) * thing.stackCount;
         Tip.AppendLine().AppendLine();
         Tip.AppendLine(StatDefOf.Mass.LabelCap + ": " + StatDefOf.Mass.ValueToString(mass));
+        if (CombatExtendedGear.Bulk(thing) is float bulk)
+        {
+            Tip.AppendLine(TextCache.Key("CE_Bulk") + ": " + bulk.ToString("0.##"));
+        }
+
+        if (CombatExtendedGear.TryGetMagazine(thing, out int loaded, out int size, out Def? ammo))
+        {
+            Tip.AppendLine(TextCache.Key("VUIP.GearOverviewMagazine") + ": " + loaded + " / " + size);
+            if (ammo != null)
+            {
+                Tip.AppendLine("VUIP.GearAmmo".Translate(ammo.LabelCap));
+            }
+        }
+
         if (locked)
         {
             Tip.AppendLine("DropThingLocked".Translate());
@@ -451,6 +488,11 @@ public static class GearDollDrawer
         if (forced)
         {
             Tip.AppendLine(TextCache.Key("VUIP.GearForceTip"));
+        }
+
+        if (pawn.inventory != null && pawn.inventory.innerContainer.Contains(thing) && CombatExtendedGear.IsHeld(pawn, thing))
+        {
+            Tip.AppendLine(TextCache.Key("VUIP.GearHeldTip"));
         }
 
         if (warning != null)

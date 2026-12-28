@@ -180,6 +180,11 @@ public static class GearActions
             return;
         }
 
+        if (CombatExtendedGear.TrySwitchToWeapon(pawn, weapon))
+        {
+            return;
+        }
+
         ThingWithComps? primary = pawn.equipment.Primary;
         if (primary != null && !pawn.equipment.TryTransferEquipmentToContainer(primary, pawn.inventory.innerContainer))
         {

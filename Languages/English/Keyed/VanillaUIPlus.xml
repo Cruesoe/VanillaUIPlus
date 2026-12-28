@@ -281,11 +281,12 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.PawnPanePain>Pain</VUIP.PawnPanePain>
   <VUIP.PawnPaneShowNeeds>Show needs</VUIP.PawnPaneShowNeeds>
   <VUIP.PawnPaneShowStats>Show stats</VUIP.PawnPaneShowStats>
-  <VUIP.GearTabEnabledTip>Replaces the Gear tab's layout with a paper doll: the pawn's portrait between apparel slots, the weapon beneath it, the inventory as a grid, and bars for mass carried, comfortable temperature, armor and damage. Click an item for its menu, or an empty slot to choose apparel for it. A button on the tab switches to the base game's list.</VUIP.GearTabEnabledTip>
+  <VUIP.GearTabEnabledTip>Replaces the Gear tab's layout with a paper doll: the pawn's portrait between apparel slots, the weapon beneath it, the inventory as a grid, and bars for mass carried, comfortable temperature, armor and damage. Click an item for its menu, or an empty slot to choose apparel for it. A button on the tab switches to the base game's list. With Combat Extended it also shows bulk, Combat Extended's armor units and the weapon's magazine, and the button switches to Combat Extended's list.</VUIP.GearTabEnabledTip>
   <VUIP.GearLoadValue>{0} / {1} kg</VUIP.GearLoadValue>
   <VUIP.GearOutdoorTemperature>Outdoors now: {0}</VUIP.GearOutdoorTemperature>
   <VUIP.GearArmorNatural>Natural: {0}</VUIP.GearArmorNatural>
   <VUIP.GearArmorTip>Weighted by how much of the body each piece of apparel covers, as on the base game's Gear tab.</VUIP.GearArmorTip>
+  <VUIP.GearArmorTipCombatExtended>The average over the outer body parts, weighted by their size, as on Combat Extended's Gear tab. The sharp and blunt bars are full at marine armor's rating.</VUIP.GearArmorTipCombatExtended>
   <VUIP.GearSlotHead>Head</VUIP.GearSlotHead>
   <VUIP.GearSlotHeadTip>Hats and helmets</VUIP.GearSlotHeadTip>
   <VUIP.GearSlotShirt>Shirt</VUIP.GearSlotShirt>
@@ -312,6 +313,8 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.GearOverviewMelee>Melee</VUIP.GearOverviewMelee>
   <VUIP.GearOverviewRanged>Ranged</VUIP.GearOverviewRanged>
   <VUIP.GearOverviewRange>Range</VUIP.GearOverviewRange>
+  <VUIP.GearOverviewMagazine>Magazine</VUIP.GearOverviewMagazine>
+  <VUIP.GearAmmo>Ammo: {0}</VUIP.GearAmmo>
   <VUIP.GearShowList>List</VUIP.GearShowList>
   <VUIP.GearShowListTip>Show gear as a list.</VUIP.GearShowListTip>
   <VUIP.GearShowDoll>Paper doll</VUIP.GearShowDoll>
@@ -322,6 +325,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.GearMenuToInventory>Put in inventory</VUIP.GearMenuToInventory>
   <VUIP.GearMenuForce>Force wear</VUIP.GearMenuForce>
   <VUIP.GearMenuUnforce>Stop forcing</VUIP.GearMenuUnforce>
+  <VUIP.GearMenuAttachments>Edit attachments</VUIP.GearMenuAttachments>
   <VUIP.GearItemClickTip>Click for options.</VUIP.GearItemClickTip>
   <VUIP.GearSlotEmpty>Empty</VUIP.GearSlotEmpty>
   <VUIP.GearSlotClickTip>Click to choose apparel for this slot.</VUIP.GearSlotClickTip>
@@ -333,6 +337,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.GearWarnBiocoded>Biocoded to someone else, so it can't be used.</VUIP.GearWarnBiocoded>
   <VUIP.GearCannotWear>Can't be worn by this pawn.</VUIP.GearCannotWear>
   <VUIP.GearForceTip>Forced: the pawn keeps wearing this whatever its apparel policy says.</VUIP.GearForceTip>
+  <VUIP.GearHeldTip>Held: the pawn keeps this in the inventory whatever its loadout says.</VUIP.GearHeldTip>
   <VUIP.GearRemoveTip>Take off {0} into the inventory.</VUIP.GearRemoveTip>
   <VUIP.GearWearTip>Put on {0} from the inventory. Anything it replaces goes into the inventory.</VUIP.GearWearTip>
   <VUIP.GearUnequipTip>Put {0} away in the inventory.</VUIP.GearUnequipTip>

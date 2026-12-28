@@ -36,6 +36,11 @@ public static class GearDoll
             return GearDollSlot.Belt;
         }
 
+        if (CombatExtendedGear.IsCarryGear(layers))
+        {
+            return GearDollSlot.Extra;
+        }
+
         bool head = Covers(props, "FullHead") || Covers(props, "UpperHead");
         bool face = Covers(props, "Eyes") || Covers(props, "Teeth") || Covers(props, "Mouth") || Covers(props, "Jaw") || Covers(props, "Nose");
         if (layers.Contains(ApparelLayerDefOf.Overhead) || layers.Contains(ApparelLayerDefOf.EyeCover))
