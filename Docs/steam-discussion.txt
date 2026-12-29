@@ -44,6 +44,7 @@ A closer look at what Vanilla UI+ does. Almost everything can be switched off in
 [*]Items show quality borders, health bars, lock and forced badges, and warnings: torn, outside the apparel policy, a shield that blocks shooting, or biocoded to someone else.
 [*]Click an item for its menu (wear, equip, force, move to inventory, drop, info). Click an empty slot to pick apparel for it from the inventory or the map, best first. Slots that upset the pawn are marked.
 [*]A button at the top switches to the base game's list.
+[*]With Combat Extended, bars show bulk and the weapon's magazine, armor is in Combat Extended's units, and item menus add drop and haul, reloading, attachments, making a loadout and letting go of held items. Bulk is left out when a mod turns it off.
 [/list]
 
 [h2]Quick dial[/h2]

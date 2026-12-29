@@ -28,6 +28,12 @@ public sealed class GearSnapshot
     public readonly string LoadText = string.Empty;
     public readonly string LoadTip = string.Empty;
 
+    // Combat Extended only, as the magazine below.
+    public readonly bool ShowBulk;
+    public readonly float BulkFraction;
+    public readonly string BulkText = string.Empty;
+    public readonly string BulkTip = string.Empty;
+
     public readonly bool ShowTemperature;
     public readonly bool TemperatureOutside;
     public readonly string TemperatureText = string.Empty;
@@ -53,6 +59,10 @@ public sealed class GearSnapshot
     public string RangedText { get; private set; } = string.Empty;
     public float Range { get; private set; }
     public string RangeText { get; private set; } = string.Empty;
+    public bool ShowMagazine { get; private set; }
+    public float MagazineFraction { get; private set; }
+    public string MagazineText { get; private set; } = string.Empty;
+    public string MagazineTip { get; private set; } = string.Empty;
 
     // The doll: the piece in each slot, or the worn piece covering an empty one; anything else worn or held goes in Overflow.
     public bool ShowDoll { get; private set; }
@@ -90,12 +100,27 @@ public sealed class GearSnapshot
         if (!pawn.Dead && GearTabAccess.ShouldShowInventory(tab, pawn))
         {
             ShowLoad = true;
-            float mass = MassUtility.GearAndInventoryMass(pawn);
             StringBuilder capacityExplanation = new StringBuilder();
-            float capacity = MassUtility.Capacity(pawn, capacityExplanation);
+            if (CombatExtendedGear.TryGetWeight(pawn, out float mass, out float capacity))
+            {
+                capacityExplanation.Append(CombatExtendedGear.WeightTip(pawn));
+            }
+            else
+            {
+                mass = MassUtility.GearAndInventoryMass(pawn);
+                capacity = MassUtility.Capacity(pawn, capacityExplanation);
+            }
+
             LoadFraction = capacity > 0f ? mass / capacity : 0f;
             LoadText = "VUIP.GearLoadValue".Translate(mass.ToString("0.#"), capacity.ToString("0.#"));
             LoadTip = "MassCarried".Translate(mass.ToString("0.##"), capacity.ToString("0.##")).Resolve().AsTipTitle() + "\n\n" + capacityExplanation.ToString().TrimEnd();
+            if (CombatExtendedGear.TryGetBulk(pawn, out float bulk, out float bulkCapacity))
+            {
+                ShowBulk = true;
+                BulkFraction = bulkCapacity > 0f ? bulk / bulkCapacity : 0f;
+                BulkText = bulk.ToString("0.#") + " / " + bulkCapacity.ToString("0.#");
+                BulkTip = "CE_Bulk".Translate().Resolve().AsTipTitle() + "\n\n" + CombatExtendedGear.BulkTip(pawn);
+            }
         }
 
         if (!pawn.Dead)
@@ -117,11 +142,11 @@ public sealed class GearSnapshot
             }
         }
 
-        if (GearTabAccess.ShouldShowOverallArmor(tab, pawn))
+        if (GearTabAccess.ShouldShowOverallArmor(tab, pawn) && !PawnReadout.ArmorUnavailable)
         {
             ShowArmor = true;
-            SetArmor(pawn, 0, StatDefOf.ArmorRating_Sharp, "ArmorSharp");
-            SetArmor(pawn, 1, StatDefOf.ArmorRating_Blunt, "ArmorBlunt");
+            SetArmor(pawn, 0, StatDefOf.ArmorRating_Sharp, "ArmorSharp", "CE_mmRHA");
+            SetArmor(pawn, 1, StatDefOf.ArmorRating_Blunt, "ArmorBlunt", "CE_MPa");
             SetArmor(pawn, 2, StatDefOf.ArmorRating_Heat, "ArmorHeat");
         }
 
@@ -308,20 +333,23 @@ public sealed class GearSnapshot
         }
     }
 
-    private void SetArmor(Pawn pawn, int index, StatDef stat, string labelKey)
+    // The unit applies under Combat Extended only; heat stays a percentage there too.
+    private void SetArmor(Pawn pawn, int index, StatDef stat, string labelKey, string? combatExtendedUnitKey = null)
     {
-        float value = PawnReadout.OverallArmor(pawn, stat);
-        ArmorValues[index] = value;
+        bool combatExtended = PawnReadout.CombatExtendedActive;
+        string? unitKey = combatExtended ? combatExtendedUnitKey : null;
+        float value = combatExtended ? CombatExtendedArmor.Overall(pawn, stat) : PawnReadout.OverallArmor(pawn, stat);
+        ArmorValues[index] = unitKey == null ? value : value / CombatExtendedGear.FullArmor(stat);
         ArmorLabels[index] = labelKey.Translate();
-        ArmorTexts[index] = value.ToStringPercent("F0");
+        ArmorTexts[index] = ArmorText(value, unitKey);
 
         StringBuilder sb = new StringBuilder();
-        sb.AppendLine((labelKey.Translate() + ": " + value.ToStringPercent("F0")).AsTipTitle());
+        sb.AppendLine((labelKey.Translate() + ": " + ArmorTexts[index]).AsTipTitle());
         sb.AppendLine();
         float natural = pawn.GetStatValue(stat);
         if (natural > 0f)
         {
-            sb.AppendLine("VUIP.GearArmorNatural".Translate(natural.ToStringPercent("F0")));
+            sb.AppendLine("VUIP.GearArmorNatural".Translate(ArmorText(natural, unitKey)));
         }
 
         List<Apparel>? worn = pawn.apparel?.WornApparel;
@@ -332,14 +360,19 @@ public sealed class GearSnapshot
                 float apparelValue = worn[i].GetStatValue(stat);
                 if (apparelValue > 0f)
                 {
-                    sb.AppendLine("  " + worn[i].LabelCapNoCount + ": " + apparelValue.ToStringPercent("F0"));
+                    sb.AppendLine("  " + worn[i].LabelCapNoCount + ": " + ArmorText(apparelValue, unitKey));
                 }
             }
         }
 
         sb.AppendLine();
-        sb.Append("VUIP.GearArmorTip".Translate().Resolve().Colorize(ColoredText.SubtleGrayColor));
+        sb.Append((combatExtended ? "VUIP.GearArmorTipCombatExtended" : "VUIP.GearArmorTip").Translate().Resolve().Colorize(ColoredText.SubtleGrayColor));
         ArmorTips[index] = sb.ToString();
+    }
+
+    private static string ArmorText(float value, string? unitKey)
+    {
+        return unitKey == null ? value.ToStringPercent("F0") : value.ToStringByStyle(ToStringStyle.FloatMaxTwo) + " " + unitKey.Translate().Resolve();
     }
 
     private void BuildSlots(Pawn pawn)
@@ -451,6 +484,17 @@ public sealed class GearSnapshot
         RangedText = RangedDps >= 0f ? RangedDps.ToString("0.0") : "-";
         Range = verb.verbProps.range;
         RangeText = "VUIP.GearRangeTiles".Translate(Range.ToString("0"));
+        if (CombatExtendedGear.TryGetMagazine(verb.EquipmentSource, out int loaded, out int size, out Def? ammo))
+        {
+            ShowMagazine = true;
+            MagazineFraction = (float)loaded / size;
+            MagazineText = loaded + " / " + size;
+            MagazineTip = "VUIP.GearOverviewMagazine".Translate().Resolve().AsTipTitle();
+            if (ammo != null)
+            {
+                MagazineTip += "\n\n" + "VUIP.GearAmmo".Translate(ammo.LabelCap);
+            }
+        }
     }
 
     // Body part groups the pawn has a bad mood thought about leaving uncovered, from the base game and Ideology nudity thoughts.

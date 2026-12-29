@@ -8,6 +8,8 @@ namespace VanillaUIPlus;
 [HarmonyPatch(typeof(MainTabWindow_Inspect), nameof(MainTabWindow_Inspect.DoInspectPaneButtons))]
 public static class Patch_MainTabWindow_Inspect_DoInspectPaneButtons
 {
+    // Runs before Useful Marks' prefix, which draws a pawn's header buttons itself.
+    [HarmonyPriority(Priority.First)]
     public static void Prefix()
     {
         PaneRename.BeginButtons();

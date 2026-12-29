@@ -13,11 +13,12 @@ public static class GearTabDrawer
     private const float BaseHeight = 450f;
     private const float ToggleWidth = 100f;
     private const float DevButtonWidth = 125f;
+    private const float CombatExtendedToggleHeight = 18f;
 
     private static UiPlusSettings Settings => UiPlusMod.Settings;
 
-    // Session lifetime: the base game shares one tab instance per type.
-    private static readonly HashSet<ITab_Pawn_Gear> Widened = new HashSet<ITab_Pawn_Gear>();
+    // Each widened tab's own size. Session lifetime: the base game shares one tab instance per type.
+    private static readonly Dictionary<ITab_Pawn_Gear, Vector2> Widened = new Dictionary<ITab_Pawn_Gear, Vector2>();
 
     /// <summary>Draws the doll and returns true, or draws only the view button and returns false for the base game to draw the list.</summary>
     public static bool Draw(ITab_Pawn_Gear tab)
@@ -34,7 +35,10 @@ public static class GearTabDrawer
         Rect rect = new Rect(0f, TopPadding, size.x, size.y - TopPadding);
         float buttonRight = rect.xMax - 18f - (Prefs.DevMode ? DevButtonWidth : 0f);
         bool doll = !Settings.gearTabListView;
-        DrawViewToggle(doll, buttonRight);
+        // Combat Extended's list has the headgear button on the right and starts under the top padding, so the button sits above it on the left.
+        DrawViewToggle(doll, doll || !IsCombatExtendedTab(tab)
+            ? new Rect(buttonRight - ToggleWidth - 10f, 5f, ToggleWidth, Text.LineHeight)
+            : new Rect(10f, 1f, ToggleWidth, CombatExtendedToggleHeight));
         if (!doll)
         {
             ResetWidth(tab);
@@ -46,12 +50,17 @@ public static class GearTabDrawer
             Find.WindowStack.Add(new FloatMenu(DebugToolsPawns.PawnGearDevOptions(pawn)));
         }
 
+        CombatExtendedGear.LessonShown();
         GearSnapshot snapshot = GearSnapshot.For(tab, pawn);
         if (Event.current.type == EventType.Layout)
         {
             Vector2 wanted = GearDollDrawer.WantedSize(snapshot);
+            if (!Widened.ContainsKey(tab))
+            {
+                Widened[tab] = size;
+            }
+
             size.x = wanted.x;
-            Widened.Add(tab);
             size.y = Mathf.Min(Mathf.Max(wanted.y, BaseHeight), PawnReadout.MaxTabHeight());
         }
 
@@ -64,15 +73,27 @@ public static class GearTabDrawer
     // Only tabs the doll widened are set back, so mods that size the tab themselves keep their width.
     public static void ResetWidth(ITab_Pawn_Gear tab)
     {
-        if (Widened.Remove(tab) && GearTabAccess.Available)
+        if (!Widened.TryGetValue(tab, out Vector2 original) || !GearTabAccess.Available)
+        {
+            return;
+        }
+
+        Widened.Remove(tab);
+        // The base game's tab sets its own height; Combat Extended's keeps the one it was made with.
+        if (IsCombatExtendedTab(tab))
+        {
+            GearTabAccess.Size(tab) = original;
+        }
+        else
         {
             GearTabAccess.Size(tab).x = VanillaWidth;
         }
     }
 
-    private static void DrawViewToggle(bool doll, float right)
+    private static bool IsCombatExtendedTab(ITab_Pawn_Gear tab) => PawnReadout.CombatExtendedActive && tab.GetType() != typeof(ITab_Pawn_Gear);
+
+    private static void DrawViewToggle(bool doll, Rect button)
     {
-        Rect button = new Rect(right - ToggleWidth - 10f, 5f, ToggleWidth, Text.LineHeight);
         string key = doll ? "VUIP.GearShowList" : "VUIP.GearShowDoll";
         TooltipHandler.TipRegion(button, TextCache.Key(key + "Tip"));
         if (Widgets.ButtonText(button, TextCache.Key(key)))
