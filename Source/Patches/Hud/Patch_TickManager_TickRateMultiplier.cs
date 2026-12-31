@@ -8,7 +8,8 @@ public static class Patch_TickManager_TickRateMultiplier
 {
     public static bool Prefix(TickManager __instance, ref float __result)
     {
-        if (!UiPlusMod.Enabled)
+        // Kept while the HUD is switched off after an error, since this draws nothing.
+        if (!UiPlusMod.Settings.enabled)
         {
             return true;
         }
