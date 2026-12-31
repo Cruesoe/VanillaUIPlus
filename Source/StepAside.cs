@@ -9,7 +9,7 @@ public static class StepAside
     private static readonly Dictionary<SteppedAsideFeature, string[]> TakenOverBy = new Dictionary<SteppedAsideFeature, string[]>
     {
         [SteppedAsideFeature.PawnPane] = new[] { OtherMods.RimHud, OtherMods.RimHudFix, OtherMods.BetterInspectPane },
-        [SteppedAsideFeature.GearTab] = new[] { OtherMods.NiceInventoryTab, OtherMods.RpgStyleInventory, OtherMods.UIRethemedInspectorTabs },
+        [SteppedAsideFeature.GearTab] = new[] { OtherMods.NiceInventoryTab, OtherMods.RpgStyleInventory },
         [SteppedAsideFeature.ResourceReadout] = new[] { OtherMods.ResourceReadoutPlus },
         [SteppedAsideFeature.ThreatPoints] = new[] { OtherMods.VisibleRaidPoints },
         [SteppedAsideFeature.UnforbidAllHotkey] = new[] { OtherMods.KeyzAllowUtilities, OtherMods.AllowTool },

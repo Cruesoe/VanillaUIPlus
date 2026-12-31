@@ -476,6 +476,7 @@ Drag a row in the resource list at the top left to move it; in categorized mode 
   <VUIP.PartResourceReadout>The resource readout</VUIP.PartResourceReadout>
   <VUIP.PartSearchDialogs>Map and world search</VUIP.PartSearchDialogs>
   <VUIP.SteppedAside>Turned off while {0} is active, because it does the same job.</VUIP.SteppedAside>
+  <VUIP.GearTabSteppedAside>Turned off while {0}'s own Gear tab is on. Turn that one off in its settings to use this one.</VUIP.GearTabSteppedAside>
   <VUIP.CountHiddenInTotals>Count hidden resources in category totals</VUIP.CountHiddenInTotals>
   <VUIP.CountHiddenInTotalsTip>When on, a hidden resource still adds to the total of the category it sits in. When off, category totals only include what is shown.</VUIP.CountHiddenInTotalsTip>
   <VUIP.ShowZeroResources>Show resources with a count of zero</VUIP.ShowZeroResources>

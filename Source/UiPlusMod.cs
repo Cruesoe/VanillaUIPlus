@@ -121,7 +121,7 @@ public class UiPlusMod : Mod
         Section(list, SettingsSection.PawnPane, "VUIP.SectionPawnPane", "VUIP.SectionPawnPaneResetTip", ResetPawnPane, DrawPawnPane,
             true, ref Settings.pawnPaneEnabled, "VUIP.PawnPaneEnabledTip", StepAside.Reason(SteppedAsideFeature.PawnPane));
         Section(list, SettingsSection.GearTab, "VUIP.SectionGearTab", "VUIP.SectionGearTabResetTip", ResetGearTab, null,
-            true, ref Settings.gearTabEnabled, "VUIP.GearTabEnabledTip", StepAside.Reason(SteppedAsideFeature.GearTab));
+            true, ref Settings.gearTabEnabled, "VUIP.GearTabEnabledTip", GearTabCompat.Reason());
         Section(list, SettingsSection.PawnTables, "VUIP.SectionPawnTables", "VUIP.SectionPawnTablesResetTip", ResetPawnTables, DrawPawnTables);
         Section(list, SettingsSection.MapTools, "VUIP.SectionMapTools", "VUIP.SectionMapToolsResetTip", ResetMapTools, DrawMapTools);
         Section(list, SettingsSection.Keys, "VUIP.SectionKeys", "VUIP.SectionKeysResetTip", ResetKeys, DrawKeys);
